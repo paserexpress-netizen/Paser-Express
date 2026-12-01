@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Poster Jadwal Paser Express</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A2350; --navy-2:#123A7A; --blue:#1F6FFF; --sky:#E8F0FF;
+    --sun:#FF8A2B; --ink:#0F1B33; --muted:#5B6B86; --line:#E3E9F3; --bg:#F4F7FC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1080px;height:1350px;font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow:hidden;position:relative}
+
+  /* ---------- HEADER ---------- */
+  .hero{position:relative;height:476px;padding:56px 64px 0;color:#fff;
+    background:linear-gradient(160deg,#0A2350 0%,#123A7A 60%,#1F5FD6 100%);overflow:hidden}
+  .hero svg.road{position:absolute;right:-30px;bottom:44px;width:420px;height:322px;opacity:.9}
+  .brand,h1,.sub{position:relative;z-index:1}
+  .brand{display:flex;align-items:center;justify-content:space-between}
+  .logo .w1{font-size:46px;font-weight:800;letter-spacing:4px;line-height:1}
+  .logo .w2{font-size:17px;font-weight:700;letter-spacing:14.4px;color:#8FB6FF;margin-top:6px}
+  .daily{display:flex;align-items:center;gap:10px;background:var(--sun);color:#fff;font-weight:800;font-size:20px;
+    padding:12px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(255,138,43,.35)}
+  .daily i{width:10px;height:10px;border-radius:50%;background:#fff;display:block}
+  h1{margin-top:46px;font-size:72px;line-height:1.02;font-weight:800;letter-spacing:-1.5px}
+  h1 span{color:#8FB6FF}
+  .sub{margin-top:18px;font-size:22px;font-weight:500;color:#C9DAFF;max-width:580px;line-height:1.45}
+  .sub b{color:#fff;font-weight:700}
+
+  /* ---------- CARDS ---------- */
+  .wrap{position:relative;margin:-58px 48px 0;display:flex;flex-direction:column;gap:20px}
+  .card{background:#fff;border-radius:28px;box-shadow:0 14px 40px rgba(10,35,80,.10);padding:26px 30px 14px}
+  .chead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+  .ctitle{display:flex;align-items:center;gap:14px}
+  .cicon{width:46px;height:46px;border-radius:14px;background:var(--sky);display:grid;place-items:center}
+  .ctitle h2{font-size:26px;font-weight:800;letter-spacing:-.3px}
+  .ctitle small{display:block;font-size:15px;font-weight:600;color:var(--muted);margin-top:2px}
+  .from{font-size:15px;color:var(--muted);font-weight:600;text-align:right}
+  .from b{display:block;font-size:26px;color:var(--navy);font-weight:800}
+
+  .row{display:grid;grid-template-columns:118px 1fr auto 112px;align-items:center;gap:18px;padding:13px 0;border-top:1px solid var(--line)}
+  .chead + .row{border-top:none}
+  .time{font-size:34px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+  .route{font-size:21px;font-weight:700;line-height:1.25}
+  .route .arr{color:var(--blue);margin:0 6px}
+  .route small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+  .via{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:700;color:var(--navy-2);
+    background:var(--sky);padding:7px 13px;border-radius:999px;white-space:nowrap}
+  .price{text-align:right;font-size:28px;font-weight:800;color:var(--ink)}
+  .price small{font-size:15px;font-weight:700;color:var(--muted);margin-left:2px}
+  .price.hi{color:var(--sun)}
+
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .duo .row{grid-template-columns:96px 1fr 92px;gap:12px}
+  .duo .time{font-size:30px}
+  .duo .route{font-size:19px}
+  .duo .price{font-size:25px}
+
+  /* ---------- USP + FOOTER ---------- */
+  .usp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 48px 0}
+  .usp div{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;line-height:1.25;color:var(--navy)}
+  .usp svg{flex:none}
+  .foot{position:absolute;left:0;right:0;bottom:0;height:128px;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+  .cta{display:flex;align-items:center;gap:18px}
+  .cta .bubble{width:64px;height:64px;border-radius:50%;background:#25D366;display:grid;place-items:center}
+  .cta small{display:block;font-size:16px;font-weight:600;color:#9FB8E8}
+  .cta b{font-size:38px;font-weight:800;letter-spacing:.5px}
+  .ig{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700;color:#DCE7FF}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <!-- jalan & jembatan, ilustrasi dekoratif -->
+  <svg class="road" width="560" height="430" viewBox="0 0 560 430" fill="none">
+    <circle cx="420" cy="150" r="70" fill="#FF8A2B" opacity=".9"/>
+    <circle cx="420" cy="150" r="110" fill="#FF8A2B" opacity=".12"/>
+    <g stroke="#9DBBFF" stroke-opacity=".55" stroke-width="3">
+      <path d="M300 300 L330 60 L360 300"/>
+      <path d="M330 60 L180 300 M330 60 L230 300 M330 60 L280 300 M330 60 L380 300 M330 60 L430 300 M330 60 L480 300"/>
+    </g>
+    <path d="M0 300 H560 V312 H0Z" fill="#9DBBFF" opacity=".6"/>
+    <path d="M0 330 Q280 300 560 340 V430 H0Z" fill="#0A2350" opacity=".45"/>
+  </svg>
+
+  <div class="brand">
+    <div class="logo"><div class="w1">PASER</div><div class="w2">EXPRESS</div></div>
+    <div class="daily"><i></i>Berangkat Setiap Hari</div>
+  </div>
+  <h1>Jadwal<br><span>Keberangkatan</span></h1>
+  <p class="sub">Dari <b>Tanah Grogot</b> ke Balikpapan, Samarinda, Banjarmasin &amp; Penajam, dan sebaliknya.</p>
+</section>
+
+<main class="wrap">
+  <!-- KORIDOR UTAMA -->
+  <section class="card">
+    <div class="chead">
+      <div class="ctitle">
+        <div class="cicon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#123A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15h18l-2 4H5z"/><path d="M6 15V9h9l3 6"/><path d="M12 9V5"/></svg></div>
+        <div><h2>Balikpapan · Samarinda</h2><small>Via speedboat, ferry &amp; tol</small></div>
+      </div>
+      <div class="from">mulai<b>300rb</b></div>
+    </div>
+
+    <div class="row"><div class="time">09.00</div><div class="route">Grogot<span class="arr">→</span>Balikpapan / Samarinda</div><span class="via">⚡ Speedboat</span><div class="price hi">400<small>rb</small></div></div>
+    <div class="row"><div class="time">21.00</div><div class="route">Grogot<span class="arr">→</span>Balikpapan / Samarinda</div><span class="via">Ferry + Tol</span><div class="price">300<small>rb</small></div></div>
+    <div class="row"><div class="time">13.00</div><div class="route">Balikpapan<span class="arr">→</span>Grogot</div><span class="via">⚡ Speedboat</span><div class="price hi">400<small>rb</small></div></div>
+    <div class="row"><div class="time">17.00</div><div class="route">Balikpapan<span class="arr">→</span>Grogot</div><span class="via">Ferry</span><div class="price">300<small>rb</small></div></div>
+    <div class="row"><div class="time">13.00</div><div class="route">Samarinda<span class="arr">→</span>Grogot</div><span class="via">Tol + Ferry</span><div class="price">300<small>rb</small></div></div>
+  </section>
+
+  <div class="duo">
+    <section class="card">
+      <div class="chead">
+        <div class="ctitle">
+          <div class="cicon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#123A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M5 12h14"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg></div>
+          <div><h2>Banjarmasin</h2><small>Via darat</small></div>
+        </div>
+      </div>
+      <div class="row"><div class="time">20.00</div><div class="route">Grogot<span class="arr">→</span>Bjm</div><div class="price">300<small>rb</small></div></div>
+      <div class="row"><div class="time">20.00</div><div class="route">Bjm<span class="arr">→</span>Grogot</div><div class="price">300<small>rb</small></div></div>
+    </section>
+
+    <section class="card">
+      <div class="chead">
+        <div class="ctitle">
+          <div class="cicon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#123A7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19l6-10 4 6 2-3 6 7z"/></svg></div>
+          <div><h2>Penajam</h2><small>Via darat · wisata</small></div>
+        </div>
+      </div>
+      <div class="row"><div class="time">09.00</div><div class="route">Grogot<span class="arr">→</span>Penajam</div><div class="price">150<small>rb</small></div></div>
+      <div class="row"><div class="time">14.00</div><div class="route">Penajam<span class="arr">→</span>Grogot</div><div class="price">150<small>rb</small></div></div>
+    </section>
+  </div>
+</main>
+
+<section class="usp">
+  <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F6FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v9h9l2 6"/><path d="M7 13l-1 6"/></svg>1 seat pun<br>tetap berangkat</div>
+  <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F6FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>On time<br>sesuai jadwal</div>
+  <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F6FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-6-3-3-6 2-6-4-2 1 4 4-5 2-2-1-1 1z"/></svg>Antar-jemput<br>Bandara BPN</div>
+  <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F6FFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Armada nyaman<br>&amp; terawat</div>
+</section>
+
+<footer class="foot">
+  <div class="cta">
+    <div class="bubble"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg></div>
+    <div><small>Pesan seat via WhatsApp</small><b>0812-5594-7557</b></div>
+  </div>
+  <div class="ig"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#DCE7FF" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#DCE7FF" stroke="none"/></svg>@paserexpress.id</div>
+</footer>
+
+</body>
+</html>
