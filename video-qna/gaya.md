@@ -1,13 +1,10 @@
-# Lembar gaya — Paser Express: 3 Tips Naik Travel
+# Lembar gaya — Paser Express: Q&A (brand awareness)
 
-- **Gaya:** Kartun Cel Cerah, racikan "Terminal pagi" (garis tinta plum, bayangan cel 3 nada, cahaya dari kiri-atas)
-- **Palet (brand asli dari poster):** navy #0B2A5B · biru #1E6FE0 · biru muda #5BB4FF · putih · koper oranye #FF8A2A (kontras) · tinta #2B1A3F
-- **Font:** Montserrat 900/800 (wordmark PASER / E X P R E S S) · Bangers (judul, label nama, angka) · Rubik 800 (balon kata, chip)
-- **Tokoh:** BANG ARI, sopir Paser Express (rambut cepak, kemeja biru muda, rompi biru berstrip pemantul), sekaligus narator
-- **Lokasi:** depan terminal/pool pagi hari, mobil travel navy bergaris biru, wordmark PASER EXPRESS
-- **Kamera:** selalu bergerak, paralaks 7 lapis; zoom kejut ke wajah 1× per ±10 dtk + garis fokus
-- **Subtitle:** balon kata putih di bawah (dasar y 1620), ekor ke mulut Bang Ari, kata aktif oranye
-- **Tanda tangan gerak:** chip & lencana angka "pop" (E.back) + bintang kilau setiap tips muncul
-- **Logo:** wordmark brand di pojok kiri atas sejak detik 1,6 · kartu akhir: logo + tagline SIMPLE – ON TIME – PROFESSIONAL + WhatsApp 0812-5594-7557 + IG paserexpress.id
-- **Acuan brand:** assets/gambar/poster-brand.png
-- **Beda dari contoh bawaan:** lokasi luar ruang (terminal), tokoh pria berompi, warna brand navy-biru, font Bangers + Rubik
+- **Gaya:** Motion Grafis Bersih (racikan, mengikuti 5 poster Q&A brand) — vektor flat, tanpa garis tinta, bayangan lembut
+- **Palet:** navy #0B2A5B · navy gelap #071D42 · biru #1E6FE0 · biru muda #5BB4FF · emas #F5B82E / #FFD66B · putih · langit #7DB9F5→#F3F8FF
+- **Font:** Montserrat (900 logo & judul, 900 italic kata kunci, 700 teks jawaban)
+- **Tokoh:** sopir Paser Express vektor flat — jaket navy berlis emas, topi navy berpita emas, logo di dada; pose: tangan di dagu (bertanya), menunjuk (menjawab), jempol
+- **Latar:** langit cerah, awan flat, jembatan kabel, laut, jalan + mobil SUV putih berlogo, daun di pojok, gelombang navy-emas di bawah (seperti poster)
+- **Struktur:** kartu Q navy (kata kunci emas) di atas · panel visual putih di kanan · kartu A putih bercentang = subtitle per kata (kata aktif biru)
+- **Tanda tangan gerak:** kartu Q meluncur dari kiri + garis kilau emas; panel "pop" dengan sedikit putaran
+- **Hemat:** 1 klip suara (timestamp kata asli ElevenLabs), efek suara pakai ulang, render 24 fps
