@@ -1,4 +1,4 @@
-# Naskah draf · Cara Reservasi & Alur Rute Paser Express (±42 dtk, 9:16)
+# Naskah (final) · Cara Reservasi & Alur Rute Paser Express (±42 dtk, 9:16)
 
 | # | Adegan (yang terlihat) | Kalimat VO | ± dtk |
 |---|---|---|---|
@@ -10,4 +10,4 @@
 | 6 | Cabang selatan ke Banjarmasin | Mau ke Banjarmasin? Lewat Kuaro, Batu Sopang, dan Muara Komam. | 5 |
 | 7 | Penutup: logo, tagline, WA, IG | Pesan sekarang lewat WhatsApp Paser Express. Simple, on time, professional! | 5 |
 
-Perkiraan kredit ElevenLabs: ±560 (satu klip, suara Alvar seperti video sebelumnya).
+Perkiraan kredit ElevenLabs: 569 terpakai (satu klip, suara Alvar seperti video sebelumnya).
