@@ -1,0 +1,263 @@
+<!--@TITLE Rute dan Landmark-->
+<!--@RASIO 9:16-->
+<!--@HEAD-->
+<!-- Gaya MOTION GRAFIS BERSIH (mengikuti poster Q&A brand): flat vektor tanpa garis tinta, navy + biru + emas, Montserrat -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,800;1,900&display=swap">
+<script src="amplop.js" onerror="window.AMPLOP=null"></script>
+<style>
+#stage{background:#EAF4FF}
+.muatFont{position:absolute;left:-9999px;top:0}
+</style>
+<!--@BODY-->
+<div class="muatFont" style="font:900 20px Montserrat">a</div><div class="muatFont" style="font:italic 900 20px Montserrat">a</div><div class="muatFont" style="font:700 20px Montserrat">a</div><div class="muatFont" style="font:800 20px Montserrat">a</div>
+<!--@SCRIPT-->
+/* =====================================================================================
+   PASER EXPRESS · Rute & landmark (tanpa narator, teks besar + efek suara) · gaya MOTION GRAFIS BERSIH
+   1 PALET · 2 ALAT · 3 LATAR (langit, jembatan, jalan, mobil) · 4 LOGO · 5 SOPIR (vektor flat)
+   6 KARTU Q & KARTU A (subtitle) · 7 VISUAL JAWABAN · 8 PEMBUKA & PENUTUP · 9 SCENE
+   ===================================================================================== */
+
+/* == 1. PALET ======================================================================== */
+const C={navy:'#0B2A5B',navy2:'#163F82',navy3:'#071D42',biru:'#1E6FE0',biru2:'#5BB4FF',biruMuda:'#DCEBFF',emas:'#F5B82E',emas2:'#FFD66B',
+  putih:'#FFFFFF',abu:'#E8EEF7',teks:'#0B2A5B',kulit:'#F4CBA5',kulit2:'#E3AE85',rambut:'#1B1D2A',bibir:'#8A2B3C'};
+const F=(w,u,i='')=>`${i}${w} ${u}px Montserrat`;
+
+/* == 2. ALAT ========================================================================= */
+const cv=kanvas(W,H);cv.style.cssText=`position:absolute;left:0;top:0;width:${W}px;height:${H}px`;$('#stage').prepend(cv);
+const X=cv.getContext('2d'),PI=Math.PI;
+function elips(c,x,y,rx,ry,r=0){c.beginPath();c.ellipse(x,y,Math.max(.1,rx),Math.max(.1,ry),r,0,7);}
+function kotak(c,x,y,w,h,r,isi){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=isi;c.fill();}
+function bayang(c,on,blur=40,dy=14,a=.18){if(on){c.shadowColor=`rgba(11,42,91,${a})`;c.shadowBlur=blur;c.shadowOffsetY=dy;}else{c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0;}}
+function ik(S,T,l1,l2,tekuk){const dx=T[0]-S[0],dy=T[1]-S[1],d=clamp(Math.hypot(dx,dy),Math.abs(l1-l2)+1,l1+l2-.5),a=Math.atan2(dy,dx),
+  b=Math.acos(clamp((l1*l1+d*d-l2*l2)/(2*l1*d),-1,1))*tekuk,e=[S[0]+Math.cos(a+b)*l1,S[1]+Math.sin(a+b)*l1],a2=Math.atan2(T[1]-e[1],T[0]-e[0]);
+  return{e,h:[e[0]+Math.cos(a2)*l2,e[1]+Math.sin(a2)*l2]};}
+function centang(c,x,y,r,k,bg=C.biru){if(k<=0)return;c.save();c.translate(x,y);c.scale(k,k);elips(c,0,0,r,r);c.fillStyle=bg;c.fill();
+  c.strokeStyle='#FFFFFF';c.lineWidth=r*.24;c.lineCap=c.lineJoin='round';c.beginPath();c.moveTo(-r*.42,r*.02);c.lineTo(-r*.12,r*.32);c.lineTo(r*.45,-r*.3);c.stroke();c.restore();}
+function bintang4(c,x,y,r,col){c.save();c.translate(x,y);c.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.28:r,a=i*PI/4-PI/2;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}c.closePath();c.fillStyle=col;c.fill();c.restore();}
+const KATA_=()=>window.KATA||[];
+const K=i=>KATA_()[i]||{t0:0,t1:0,w:''};
+
+/* == 3. LATAR ======================================================================== */
+const AWAN=[[120,420,1],[760,300,1.3],[980,560,.8],[380,640,.7]];
+function latar(c,t,geser){c.setTransform(1,0,0,1,0,0);
+  const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7DB9F5');g.addColorStop(.45,'#CFE5FF');g.addColorStop(1,'#F3F8FF');c.fillStyle=g;c.fillRect(0,0,W,H);
+  // cahaya matahari kiri atas
+  const sg=c.createRadialGradient(140,120,0,140,120,700);sg.addColorStop(0,'rgba(255,255,240,.95)');sg.addColorStop(.3,'rgba(255,250,225,.35)');sg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=sg;c.fillRect(0,0,W,H);
+  // awan flat
+  c.fillStyle='rgba(255,255,255,.85)';AWAN.forEach(([x,y,s],i)=>{const xx=((x+t*(8+i*3)-geser*.1)%1400+1400)%1400-200;
+    for(const[u,v,r]of[[0,0,60],[-60,14,44],[62,12,48],[24,-30,46]]){elips(c,xx+u*s,y+v*s,r*s,r*s*.8);c.fill();}});
+  // perbukitan jauh
+  c.fillStyle='#B4D3F2';c.beginPath();c.moveTo(0,1330);for(let i=0;i<=12;i++)c.lineTo(i*95,1250-Math.sin(i*.9+1)*50-Math.sin(i*2.3)*18);c.lineTo(W,1400);c.lineTo(0,1400);c.fill();
+  // jembatan kabel (siluet)
+  const bx=330-geser*.15;c.strokeStyle='#8FB4DD';c.fillStyle='#8FB4DD';
+  c.fillRect(bx-12,1040,24,280);c.lineWidth=3;c.beginPath();for(let i=1;i<=8;i++){c.moveTo(bx,1060+i*6);c.lineTo(bx-i*55,1300);c.moveTo(bx,1060+i*6);c.lineTo(bx+i*55,1300);}c.stroke();
+  c.fillRect(-100,1296,W+200,14);for(let i=0;i<9;i++)c.fillRect(-60+i*150-(geser*.15)%150,1310,16,40);
+  // laut
+  const lg=c.createLinearGradient(0,1330,0,1640);lg.addColorStop(0,'#9CCBF5');lg.addColorStop(1,'#5FA2E6');c.fillStyle=lg;c.fillRect(0,1330,W,320);
+  c.fillStyle='rgba(255,255,255,.35)';for(let i=0;i<14;i++){const x=((hash(i)*W+t*20)%(W+100))-50,y=1360+hash(i+4)*240;c.fillRect(x,y,40+hash(i+8)*50,4);}
+}
+function jalanDepan(c,t,geser){c.setTransform(1,0,0,1,0,0);
+  // pepohonan pinggir jalan
+  c.fillStyle='#6FAE6A';for(let i=0;i<16;i++){const x=((i*80-geser*.6)%1300+1300)%1300-100;elips(c,x,1640,46,30);c.fill();}
+  // jalan
+  c.fillStyle='#C9D3E2';c.fillRect(0,1640,W,16);
+  const jg=c.createLinearGradient(0,1656,0,H);jg.addColorStop(0,'#5E6A80');jg.addColorStop(1,'#3E485C');c.fillStyle=jg;c.fillRect(0,1656,W,H-1656);
+  c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<8;i++){const x=((i*220-geser)%1760+1760)%1760-220;c.fillRect(x,1800,120,10);}}
+function gelombangBawah(c,t){c.setTransform(1,0,0,1,0,0);const y0=1860;
+  c.fillStyle=C.navy;c.beginPath();c.moveTo(0,H);c.lineTo(0,y0+30);c.bezierCurveTo(300,y0-40+Math.sin(t)*6,700,y0+40,W,y0-30);c.lineTo(W,H);c.fill();
+  c.strokeStyle=C.emas;c.lineWidth=6;c.beginPath();c.moveTo(0,y0+30);c.bezierCurveTo(300,y0-40+Math.sin(t)*6,700,y0+40,W,y0-30);c.stroke();}
+function daunPojok(c,t){c.setTransform(1,0,0,1,0,0);c.save();c.translate(-30,-30);
+  [[60,60,.6],[130,40,1.0],[40,150,1.4],[170,110,.8],[100,200,1.2]].forEach(([x,y,a],i)=>{c.save();c.translate(x,y);c.rotate(a+Math.sin(t*1.4+i)*.06);
+    c.fillStyle=i%2?'#C9B43A':'#8FB33F';elips(c,30,0,38,16);c.fill();c.restore();});c.restore();}
+// mobil SUV putih flat (titik = tengah bawah ban)
+function mobil(c,x,y,s,t,jalan){c.save();c.translate(x,y);c.scale(s,s);
+  c.fillStyle='rgba(20,30,60,.25)';elips(c,0,6,330,22);c.fill();
+  c.fillStyle='#FFFFFF';c.beginPath();c.moveTo(-320,-40);c.lineTo(-322,-120);c.quadraticCurveTo(-318,-150,-280,-158);c.lineTo(-170,-170);c.lineTo(-90,-250);c.lineTo(190,-258);
+  c.quadraticCurveTo(250,-256,280,-200);c.lineTo(318,-150);c.lineTo(324,-60);c.quadraticCurveTo(326,-30,300,-28);c.lineTo(-300,-28);c.closePath();c.fill();
+  c.fillStyle='#E3EAF4';c.beginPath();c.moveTo(-322,-80);c.lineTo(324,-80);c.lineTo(324,-60);c.quadraticCurveTo(326,-30,300,-28);c.lineTo(-300,-28);c.lineTo(-320,-40);c.fill();
+  c.fillStyle='#2C3E5E';c.beginPath();c.moveTo(-150,-166);c.lineTo(-80,-236);c.lineTo(40,-240);c.lineTo(40,-166);c.fill();
+  c.beginPath();c.moveTo(56,-166);c.lineTo(56,-241);c.lineTo(185,-244);c.quadraticCurveTo(230,-240,262,-176);c.lineTo(262,-166);c.fill();
+  c.fillStyle='rgba(255,255,255,.25)';c.beginPath();c.moveTo(-60,-232);c.lineTo(-20,-232);c.lineTo(-70,-170);c.lineTo(-110,-170);c.fill();
+  c.fillStyle='#C9D3E2';c.fillRect(-80,-266,250,8);
+  c.fillStyle='#E04B4B';kotak(c,300,-140,22,30,6,'#E04B4B');c.fillStyle='#FFE9A8';kotak(c,-322,-128,20,22,6,'#FFE9A8');
+  // wordmark di pintu
+  c.textAlign='center';c.textBaseline='alphabetic';c.font=F(900,50);c.fillStyle=C.navy;c.fillText('PASER',40,-100);
+  c.font=F(700,19);c.letterSpacing='9px';c.fillStyle=C.biru;c.fillText('EXPRESS',46,-74);c.letterSpacing='0px';
+  for(const wx of[-200,210]){c.fillStyle='#22283A';elips(c,wx,-30,64,64);c.fill();c.fillStyle='#C9D3E2';elips(c,wx,-30,34,34);c.fill();
+    c.save();c.translate(wx,-30);c.rotate(jalan*.05);c.fillStyle='#8B97AE';for(let i=0;i<5;i++){c.rotate(PI*2/5);c.fillRect(-4,8,8,22);}c.restore();}
+  c.restore();}
+
+/* == 4. LOGO ========================================================================= */
+function logo(c,x,y,u,tag=true,warnaPaser=C.navy){c.save();c.textAlign='center';c.textBaseline='alphabetic';
+  c.font=F(900,u);c.fillStyle=warnaPaser;c.fillText('PASER',x,y);
+  c.font=F(700,u*.4);c.letterSpacing=`${u*.4*.75}px`;c.fillStyle=C.biru;c.fillText('EXPRESS',x+u*.15,y+u*.52);c.letterSpacing='0px';
+  if(tag){const ty=y+u*.86;c.font=F(800,u*.2);c.letterSpacing=`${u*.035}px`;c.fillStyle=C.navy;c.fillText('SIMPLE – ON TIME – PROFESSIONAL',x,ty);
+    const lw=c.measureText('SIMPLE – ON TIME – PROFESSIONAL').width;c.letterSpacing='0px';c.fillRect(x-lw/2-u*.62,ty-u*.07,u*.45,3);c.fillRect(x+lw/2+u*.17,ty-u*.07,u*.45,3);}
+  c.restore();}
+
+/* == 5. IKON ==== */
+/* == 5. IKON & HP =================================================================== */
+function ikonStep(c,j,col=C.navy){c.save();c.strokeStyle=col;c.fillStyle=col;c.lineWidth=9;c.lineCap=c.lineJoin='round';
+  if(j==='wa'){c.beginPath();c.arc(0,0,38,0,PI*2);c.stroke();c.beginPath();c.moveTo(-30,22);c.lineTo(-44,46);c.lineTo(-16,36);c.fill();
+    c.lineWidth=11;c.beginPath();c.moveTo(-13,-17);c.quadraticCurveTo(-13,15,17,15);c.stroke();}
+  else if(j==='kal'){c.beginPath();c.roundRect(-40,-32,80,74,12);c.stroke();c.fillRect(-40,-32,80,20);c.fillRect(-26,-48,10,24);c.fillRect(16,-48,10,24);
+    for(let r=0;r<2;r++)for(let k=0;k<3;k++)c.fillRect(-27+k*20,-2+r*20,13,12);}
+  else if(j==='org'){elips(c,0,-18,21,21);c.fill();c.beginPath();c.ellipse(0,42,38,32,0,PI,0);c.fill();}
+  else if(j==='kartu'){c.beginPath();c.roundRect(-44,-30,88,62,10);c.stroke();c.fillRect(-44,-14,88,12);c.fillRect(-30,12,30,8);}
+  else if(j==='tiket'){c.save();c.rotate(-.3);c.beginPath();c.roundRect(-46,-26,92,52,8);c.fill();c.globalCompositeOperation='destination-out';
+    elips(c,-46,0,10,10);c.fill();elips(c,46,0,10,10);c.fill();c.restore();centang(c,28,20,20,1,C.emas);}
+  else if(j==='mobil'){kotak(c,-40,-6,80,30,10,col);c.beginPath();c.moveTo(-28,-6);c.lineTo(-18,-26);c.lineTo(18,-26);c.lineTo(28,-6);c.fill();
+    c.fillStyle='#fff';elips(c,-22,24,9,9);c.fill();elips(c,22,24,9,9);c.fill();}
+  else if(j==='kapal'){c.beginPath();c.moveTo(-44,0);c.lineTo(44,0);c.lineTo(30,22);c.lineTo(-30,22);c.fill();c.fillRect(-18,-22,36,18);
+    c.lineWidth=5;c.beginPath();for(let i=0;i<3;i++){c.moveTo(-44+i*30,34);c.quadraticCurveTo(-36+i*30,28,-28+i*30,34);}c.stroke();}
+  else if(j==='tol'){c.beginPath();c.moveTo(-14,-36);c.lineTo(-36,36);c.moveTo(14,-36);c.lineTo(36,36);c.stroke();c.lineWidth=7;c.beginPath();c.moveTo(0,-30);c.lineTo(0,-14);c.moveTo(0,0);c.lineTo(0,14);c.moveTo(0,26);c.lineTo(0,38);c.stroke();}
+  else if(j==='pin'){c.beginPath();c.arc(0,-12,30,PI*.85,PI*.15);c.lineTo(0,40);c.closePath();c.fill();c.fillStyle='#fff';elips(c,0,-12,12,12);c.fill();}
+  c.restore();}
+/* == 9. PETA RUTE ===================================================================== */
+const KOTA={sam:[760,170,'Samarinda','kiri'],bpn:[650,470,'Balikpapan','kanan'],pnj:[420,820,'Penajam','kiri'],bab:[360,1060,'Babulu','kanan'],
+  lkl:[330,1290,'Long Kali','kanan'],lik:[360,1510,'Long Ikis','kanan'],kua:[430,1730,'Kuaro','kiri'],tgr:[740,1830,'Tanah Grogot','atas'],
+  bts:[330,1990,'Batu Sopang','kanan'],mkm:[220,2230,'Muara Komam','kanan'],bjm:[280,2490,'Banjarmasin','kanan']};
+const UTARA=['tgr','kua','lik','lkl','bab','pnj','bpn','sam'],SELATAN=['tgr','kua','bts','mkm','bjm'];
+let cam={cx:540,cy:1500,s:.62};
+const toS=p=>[(p[0]-cam.cx)*cam.s+540,(p[1]-cam.cy)*cam.s+990];
+function posJalur(ids,A,t){const P=ids.map(i=>KOTA[i]);if(t<=A[0])return{p:P[0],i:0,f:0};
+  for(let i=0;i<P.length-1;i++){const dep=Math.max(A[i]+.15,A[i+1]-1.4);if(t<dep)return{p:P[i],i,f:0};
+    if(t<A[i+1]){const f=E.io(seg(t,dep,A[i+1]));return{p:[lerp(P[i][0],P[i+1][0],f),lerp(P[i][1],P[i+1][1],f)],i,f};}}
+  return{p:P[P.length-1],i:P.length-1,f:0};}
+const SEA=[[1000,-600],[960,200],[1010,420],[930,760],[920,1100],[890,1500],[880,1800],[850,2150],[820,2700],[800,3200],[3000,3200],[3000,-600]];
+function petaLatar(c,t){c.fillStyle='#EEF5EC';c.fillRect(0,0,W,H);
+  // kebun & hutan kecil
+  for(let i=0;i<70;i++){const p=toS([-300+hash(i)*1300,-200+hash(i+50)*2900]),r=(16+hash(i+9)*22)*cam.s;c.fillStyle=i%3?'#D5E8C9':'#C6DFB8';elips(c,p[0],p[1],r,r*.8);c.fill();}
+  // sungai
+  c.strokeStyle='#B9DBF7';c.lineWidth=10*cam.s;c.lineCap='round';c.beginPath();let q=toS([900,1880]);c.moveTo(q[0],q[1]);for(const pt of[[760,1900],[600,1960],[420,2100],[200,2150],[-200,2200]]){q=toS(pt);c.lineTo(q[0],q[1]);}c.stroke();
+  // laut + teluk Balikpapan
+  const lg=c.createLinearGradient(0,0,W,0);lg.addColorStop(0,'#A9D2F7');lg.addColorStop(1,'#7DB9F5');c.fillStyle=lg;c.beginPath();SEA.forEach((p,i)=>{const s=toS(p);i?c.lineTo(s[0],s[1]):c.moveTo(s[0],s[1]);});c.fill();
+  c.strokeStyle='#A9D2F7';c.lineWidth=150*cam.s;c.beginPath();q=toS([1100,620]);c.moveTo(q[0],q[1]);let q2=toS([620,700]),q3=toS([180,600]);c.quadraticCurveTo(q2[0],q2[1],q3[0],q3[1]);c.stroke();
+  c.fillStyle='rgba(255,255,255,.5)';for(let i=0;i<16;i++){const p=toS([960+hash(i+3)*500,-200+hash(i+7)*2700]);c.fillRect(p[0]+((t*14)%40),p[1],40*cam.s,4);}
+  c.fillStyle='rgba(11,42,91,.35)';c.font=F(800,26*Math.max(cam.s,.8),'italic ');c.textAlign='center';let lb=toS([1000,1300]);c.fillText('Selat Makassar',lb[0]+40,lb[1]);
+  lb=toS([300,640]);c.fillText('Teluk Balikpapan',lb[0],lb[1]);}
+function garisJalur(c,ids,gaya,lebar,warna,sampai){// sampai: {i,f} progres; null = penuh
+  const P=ids.map(i=>toS(KOTA[i]));c.lineCap=c.lineJoin='round';
+  for(let i=0;i<P.length-1;i++){let f=1;if(sampai){if(i>sampai.i)break;if(i===sampai.i)f=sampai.f;}if(f<=0)continue;
+    const g=gaya(i),a=P[i],b=[lerp(P[i][0],P[i+1][0],f),lerp(P[i][1],P[i+1][1],f)];
+    c.strokeStyle=warna;c.lineWidth=lebar*cam.s*(g==='laut'?.55:1);c.setLineDash(g==='laut'?[26*cam.s,20*cam.s]:[]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();
+    if(g==='tol'&&!sampai){c.strokeStyle='rgba(255,255,255,.9)';c.lineWidth=5*cam.s;c.setLineDash([18*cam.s,14*cam.s]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1]);c.stroke();}}
+  c.setLineDash([]);}
+function titikKota(c,id,tiba,t){const[x,y,nama,sisi]=KOTA[id],p=toS([x,y]),on=t>=tiba,k=on?E.back(seg(t,tiba,tiba+.4)):0,ls=.85+.15*Math.min(1,cam.s);
+  const r=(on?24:18)*Math.max(cam.s,.7);elips(c,p[0],p[1],r+6,r+6);c.fillStyle='#FFFFFF';c.fill();elips(c,p[0],p[1],r,r);c.fillStyle=on?C.emas:C.navy2;c.fill();
+  if(on&&k<1.2){c.strokeStyle=C.emas;c.globalAlpha=1-seg(t,tiba,tiba+.8);c.lineWidth=5;elips(c,p[0],p[1],r+seg(t,tiba,tiba+.8)*70,r+seg(t,tiba,tiba+.8)*70);c.stroke();c.globalAlpha=1;}
+  c.font=F(900,34*ls);const w=c.measureText(nama).width+44,h=60*ls;let lx=sisi==='kiri'?p[0]-r-24-w:sisi==='kanan'?p[0]+r+24:p[0]-w/2,ly=sisi==='bawah'?p[1]+r+18:sisi==='atas'?p[1]-r-52-h:p[1]-h/2;
+  const ks=on?Math.max(.85,k):.85;c.save();c.translate(lx+w/2,ly+h/2);c.scale(ks,ks);bayang(c,1,16,6,.2);kotak(c,-w/2,-h/2,w,h,h/2,on?C.navy:'rgba(255,255,255,.95)');bayang(c,0);
+  c.fillStyle=on?'#FFFFFF':C.navy;c.textAlign='center';c.textBaseline='middle';c.fillText(nama,0,2);c.restore();}
+function penanda(c,p,t,j){const s=toS(p),r=40*Math.max(cam.s,.75);c.fillStyle='rgba(30,111,224,.25)';const pr=r+10+Math.sin(t*6)*6;elips(c,s[0],s[1],pr,pr);c.fill();
+  bayang(c,1,16,6,.3);elips(c,s[0],s[1],r,r);c.fillStyle=C.navy;c.fill();bayang(c,0);c.save();c.translate(s[0],s[1]+(j==='kapal'?-4:-2));c.scale(r/52,r/52);
+  if(j==='kapal')c.rotate(Math.sin(t*5)*.08);ikonStep(c,j,'#FFFFFF');c.restore();}
+function chipPeta(c,pos,teks,ikonJ,tt,t){const k=E.back(seg(t,tt,tt+.4));if(k<=0)return;const p=toS(pos);c.save();c.translate(p[0],p[1]);c.scale(k,k);
+  c.font=F(900,30,'italic ');const w=c.measureText(teks).width+96;bayang(c,1,16,6,.22);kotak(c,-w/2,-34,w,68,34,C.emas);bayang(c,0);
+  c.save();c.translate(-w/2+40,0);c.scale(.5,.5);ikonStep(c,ikonJ,C.navy);c.restore();c.fillStyle=C.navy;c.textAlign='left';c.textBaseline='middle';c.fillText(teks,-w/2+72,2);c.restore();}
+
+/* == 7. LANDMARK & TEKS BESAR (tanpa narator) ========================================== */
+function ikonLandmark(c,j,col=C.navy){c.save();c.fillStyle=col;c.strokeStyle=col;c.lineWidth=8;c.lineCap=c.lineJoin='round';
+  if(j==='kota'){c.fillRect(-46,-10,26,50);c.fillRect(-14,-40,30,80);c.fillRect(22,-22,24,62);c.fillStyle='#fff';for(let r=0;r<4;r++){c.fillRect(-8,-32+r*18,7,9);c.fillRect(3,-32+r*18,7,9);}}
+  else if(j==='simpang'){c.fillRect(-5,-44,10,88);c.beginPath();c.moveTo(-4,-40);c.lineTo(40,-40);c.lineTo(52,-28);c.lineTo(40,-16);c.lineTo(-4,-16);c.fill();
+    c.beginPath();c.moveTo(4,-8);c.lineTo(-40,-8);c.lineTo(-52,4);c.lineTo(-40,16);c.lineTo(4,16);c.fill();}
+  else if(j==='pohon'){for(const[x,s]of[[-22,1],[22,.8]]){c.fillRect(x-4,0,8,40*s);elips(c,x,-8*s,26*s,30*s);c.fill();}}
+  else if(j==='jalan'){c.beginPath();c.moveTo(-20,-44);c.lineTo(20,-44);c.lineTo(46,44);c.lineTo(-46,44);c.closePath();c.fill();c.fillStyle='#fff';for(let i=0;i<3;i++)c.fillRect(-3,-36+i*28,6,16);}
+  else if(j==='gapura'){c.fillRect(-44,-20,16,64);c.fillRect(28,-20,16,64);c.beginPath();c.moveTo(-54,-20);c.lineTo(0,-50);c.lineTo(54,-20);c.closePath();c.fill();c.fillRect(-54,-24,108,12);}
+  else if(j==='kapal'){c.beginPath();c.moveTo(-50,0);c.lineTo(50,0);c.lineTo(34,26);c.lineTo(-34,26);c.fill();c.fillRect(-24,-26,48,22);c.fillRect(-8,-42,10,18);
+    c.lineWidth=5;c.beginPath();for(let i=0;i<3;i++){c.moveTo(-48+i*34,40);c.quadraticCurveTo(-40+i*34,33,-32+i*34,40);}c.stroke();}
+  else if(j==='pesawat'){c.rotate(-.5);c.beginPath();c.ellipse(0,0,52,10,0,0,PI*2);c.fill();c.beginPath();c.moveTo(-6,-6);c.lineTo(-24,-44);c.lineTo(-10,-44);c.lineTo(18,-6);c.fill();
+    c.beginPath();c.moveTo(-6,6);c.lineTo(-24,44);c.lineTo(-10,44);c.lineTo(18,6);c.fill();c.beginPath();c.moveTo(-44,-2);c.lineTo(-54,-20);c.lineTo(-46,-20);c.lineTo(-34,-2);c.fill();}
+  else if(j==='masjid'){c.fillRect(-36,6,72,36);c.beginPath();c.arc(0,6,30,PI,0);c.fill();c.fillRect(-2,-34,4,14);c.fillRect(-52,-36,10,78);c.fillRect(42,-36,10,78);
+    c.beginPath();c.moveTo(-52,-36);c.lineTo(-47,-50);c.lineTo(-42,-36);c.moveTo(42,-36);c.lineTo(47,-50);c.lineTo(52,-36);c.fill();c.fillStyle='#fff';c.beginPath();c.arc(0,42,10,PI,0);c.fill();}
+  else if(j==='perahu'){c.beginPath();c.moveTo(-54,4);c.quadraticCurveTo(0,30,54,4);c.lineTo(46,-2);c.quadraticCurveTo(0,16,-46,-2);c.fill();
+    c.fillStyle=C.emas;for(const[x,r]of[[-22,12],[0,14],[22,12]]){elips(c,x,-10,r,r*.8);c.fill();}c.lineWidth=5;c.beginPath();c.moveTo(-50,30);c.quadraticCurveTo(-25,22,0,30);c.quadraticCurveTo(25,38,50,30);c.stroke();}
+  c.restore();}
+const TU={tgr:5.2,kua:8.2,lik:10.8,lkl:13,bab:15.4,pnj:18,bpn:21.4,sam:24.8},TS={tgr:30.6,kua:31.8,bts:33.6,mkm:35.4,bjm:37.4};
+const T={hook2:2.7,ikut:3.9,J1:26.4,sel:29.4,J2:38.9,pnj:41.1,P:44.6};
+const STOP=[['tgr',TU.tgr,'Tanah Grogot','TITIK BERANGKAT','Ibu kota Kabupaten Paser','kota'],['kua',TU.kua,'Kuaro','SIMPANG','Jalur utara & selatan berpisah','simpang'],
+  ['lik',TU.lik,'Long Ikis','JALAN POROS','Lewat desa & kebun','pohon'],['lkl',TU.lkl,'Long Kali','JALAN POROS','Terus melaju ke utara','jalan'],
+  ['bab',TU.bab,'Babulu','GERBANG PPU','Masuk Penajam Paser Utara','gapura'],['pnj',TU.pnj,'Penajam','PENYEBERANGAN','Via speed atau ferry','kapal'],
+  ['bpn',TU.bpn,'Balikpapan','BANDARA','Bisa sampai Bandara Internasional','pesawat'],['sam',TU.sam,'Samarinda','LEWAT TOL','Kota Masjid Islamic Center','masjid'],
+  ['kua',TS.kua,'Kuaro','SIMPANG','Belok ke jalur selatan','simpang'],['bts',TS.bts,'Batu Sopang','JALAN POROS','Menuju Kalimantan Selatan','jalan'],
+  ['mkm',TS.mkm,'Muara Komam','JALAN POROS','Terus melaju ke selatan','pohon'],['bjm',TS.bjm,'Banjarmasin','KOTA SERIBU SUNGAI','Tujuan jalur selatan','perahu']];
+const BATAS=[T.J1,T.sel,T.J2,T.pnj,T.P];
+function teksPas(c,teks,x,y,ukuran,maks,isi,garis,miring='italic '){c.save();c.font=F(900,ukuran,miring);const w=c.measureText(teks).width,s=Math.min(1,maks/w);c.translate(x,y);c.scale(s,s);
+  c.textAlign='center';c.textBaseline='alphabetic';if(garis){c.lineWidth=18;c.lineJoin='round';c.strokeStyle=garis;c.strokeText(teks,0,0);}c.fillStyle=isi;c.fillText(teks,0,0);c.restore();}
+function stopAktif(t){let s=-1;STOP.forEach((st,i)=>{if(t>=st[1]-.15)s=i;});if(s<0)return null;const st=STOP[s],akhir=Math.min(STOP[s+1]?STOP[s+1][1]-.15:99,BATAS.find(b=>b>st[1])||99);return t<akhir?{st,a:st[1]-.15,b:akhir}:null;}
+function namaBesar(c,t){const o=stopAktif(t);if(!o)return;const{st,a,b}=o,k=E.back(seg(t,a,a+.35)),ex=E.in(seg(t,b-.25,b));if(ex>=1)return;c.setTransform(1,0,0,1,0,0);
+  c.save();c.globalAlpha=1-ex;c.translate(540,470);c.scale(k,k);c.font=F(800,26);c.letterSpacing='6px';const lw=c.measureText(st[3]).width+50;
+  bayang(c,1,12,4,.25);kotak(c,-lw/2,-96,lw,50,25,C.navy);bayang(c,0);c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.fillText(st[3],3,-70);c.letterSpacing='0px';
+  teksPas(c,st[2].toUpperCase(),0,60,124,960,C.navy,'#FFFFFF');c.restore();
+  // kartu landmark bawah
+  const kk=E.back(seg(t,a+.15,a+.5));if(kk<=0)return;c.save();c.globalAlpha=1-ex;c.translate(540,1480);c.scale(kk,kk);bayang(c,1,30,12,.25);kotak(c,-440,-100,880,200,50,'rgba(255,255,255,.97)');bayang(c,0);
+  kotak(c,-440,-100,14,200,7,C.emas);elips(c,-330,0,74,74);c.fillStyle=C.biruMuda;c.fill();c.save();c.translate(-330,0);const pk=1+Math.sin(seg(t,a+.2,a+.8)*PI)*.15;c.scale(pk,pk);ikonLandmark(c,st[5]);c.restore();
+  c.textAlign='left';c.textBaseline='middle';c.fillStyle=C.navy;c.font=F(900,44,'italic ');const tw=c.measureText(st[6]||st[4]).width;teksPasKiri(c,st[4],-226,0,44,620,C.navy);c.restore();}
+function teksPasKiri(c,teks,x,y,u,maks,isi){c.save();c.font=F(900,u,'italic ');const w=c.measureText(teks).width,s=Math.min(1,maks/w);c.translate(x,y);c.scale(s,s);c.fillStyle=isi;c.textAlign='left';c.textBaseline='middle';c.fillText(teks,0,2);c.restore();}
+function kartuJadwal(c,t,a,b,judul,baris,tingkat=1180){const k=E.back(seg(t,a,a+.4)),ex=E.in(seg(t,b-.3,b));if(k<=0||ex>=1)return;c.setTransform(1,0,0,1,0,0);
+  const h=150+baris.length*120;c.save();c.globalAlpha=1-ex;c.translate(540,tingkat);c.scale(k,k);bayang(c,1,40,16,.3);kotak(c,-460,-h/2,920,h,50,'rgba(255,255,255,.98)');bayang(c,0);
+  kotak(c,-460,-h/2,920,100,50,C.navy);c.fillStyle=C.navy;c.fillRect(-460,-h/2+50,920,50);c.fillStyle='#fff';c.font=F(900,40,'italic ');c.textAlign='center';c.textBaseline='middle';c.fillText(judul,0,-h/2+52);
+  baris.forEach(([jam,via,harga],i)=>{const kk=E.back(seg(t,a+.25+i*.3,a+.6+i*.3));if(kk<=0)return;const y=-h/2+170+i*120;c.save();c.translate(0,y);c.scale(kk,kk);
+    kotak(c,-420,-48,840,96,48,i%2?'#F1F5FB':'#E6EEF8');c.fillStyle=C.navy;c.font=F(900,50);c.textAlign='left';c.fillText(jam,-390,4);
+    c.font=F(800,30,'italic ');c.fillStyle=C.biru;c.fillText(via,-200,4);kotak(c,170,-36,230,72,36,C.navy);c.fillStyle='#fff';c.font=F(900,32,'italic ');c.textAlign='center';c.fillText(harga,285,4);c.restore();});
+  c.restore();}
+function hook(c,t){const ex=E.in(seg(t,T.ikut+.9,T.ikut+1.3));if(ex>=1)return;c.setTransform(1,0,0,1,0,0);
+  c.fillStyle=`rgba(243,248,255,${.55*(1-ex)})`;c.fillRect(0,0,W,H);
+  const sw=E.io(seg(t,T.ikut-.25,T.ikut+.1));c.save();c.globalAlpha=1-ex;
+  if(sw<1){c.save();c.globalAlpha*=1-sw;const k1=E.back(seg(t,.05,.4)),k2=E.back(seg(t,.4,.75)),k3=E.back(seg(t,1.0,1.4));
+    c.save();c.translate(540,720);c.scale(k1,k1);teksPas(c,'Naik Paser Express',0,0,84,920,C.navy,'#FFFFFF');c.restore();
+    c.save();c.translate(540,820);c.scale(k2,k2);teksPas(c,'dari Grogot,',0,0,84,920,C.biru,'#FFFFFF');c.restore();
+    c.save();c.translate(540,990);c.scale(k3,k3);c.rotate(Math.sin(seg(t,1.2,1.9)*PI*3)*.03);teksPas(c,'LEWAT',0,0,150,920,C.emas,C.navy);c.restore();
+    const k4=E.back(seg(t,1.4,1.8));c.save();c.translate(540,1150);c.scale(k4,k4);teksPas(c,'MANA AJA?',0,0,150,940,C.emas,C.navy);c.restore();c.restore();}
+  if(sw>0){const k=E.back(seg(t,T.ikut-.1,T.ikut+.3));c.save();c.translate(540,940);c.scale(k,k);teksPas(c,'Yuk, ikut',0,-30,110,920,C.navy,'#FFFFFF');teksPas(c,'jalannya!',0,100,130,920,C.biru,'#FFFFFF');c.restore();}
+  c.restore();}
+function tanyaPenajam(c,t){const a=T.pnj,k=E.back(seg(t,a,a+.4)),ex=E.in(seg(t,T.P-.3,T.P));if(k<=0||ex>=1)return;c.setTransform(1,0,0,1,0,0);
+  c.save();c.globalAlpha=1-ex;c.translate(540,500);c.scale(k,k);bayang(c,1,30,12,.25);kotak(c,-450,-100,900,150,75,C.emas);bayang(c,0);teksPas(c,'Ke Penajam aja?',0,10,96,820,C.navy,null);c.restore();}
+function adeganPeta(c,t){c.setTransform(1,0,0,1,0,0);
+  const AU=UTARA.map(i=>TU[i]),AS=SELATAN.map(i=>TS[i]);const mu=posJalur(UTARA,AU,t),ms=posJalur(SELATAN,AS,t),selatan=t>=T.sel;
+  const lebar0={cx:560,cy:1300,s:.5},ikut={cx:540,cy:mu.p[1]-40,s:1},lebar1={cx:520,cy:1960,s:.62},lebar2={cx:560,cy:1320,s:.5};
+  const z1=E.io(seg(t,T.ikut+.6,TU.tgr)),z2=E.io(seg(t,T.sel,T.sel+1.1)),z3=E.io(seg(t,T.pnj-.2,T.pnj+.8)),ld=(a,b,k)=>({cx:lerp(a.cx,b.cx,k),cy:lerp(a.cy,b.cy,k),s:lerp(a.s,b.s,k)});
+  cam=ld(ld(ld(lebar0,ikut,z1),lebar1,z2),lebar2,z3);cam.s*=1+.02*Math.sin(t*.5);
+  petaLatar(c,t);const gaya=i=>i===5?'laut':i===6?'tol':'darat';
+  // garis rute tergambar saat hook
+  const gd=E.io(seg(t,.3,2.6));c.save();c.globalAlpha=Math.max(gd,.0);garisJalur(c,UTARA,gaya,30,'#C3D2E8',{i:Math.floor(gd*7),f:(gd*7)%1});garisJalur(c,SELATAN,()=>'darat',30,'#C3D2E8',{i:Math.floor(gd*4),f:(gd*4)%1});if(gd>=1){garisJalur(c,UTARA,gaya,30,'#C3D2E8',null);garisJalur(c,SELATAN,()=>'darat',30,'#C3D2E8',null);}c.restore();
+  garisJalur(c,UTARA,gaya,30,C.emas,mu);if(selatan)garisJalur(c,SELATAN,()=>'darat',30,C.biru,ms);
+  if(t>=T.pnj){const pk=.5+.5*Math.sin(t*6);c.save();c.globalAlpha=.5+.5*pk;garisJalur(c,UTARA.slice(0,6),()=>'darat',40,'#E04B4B',null);c.restore();}
+  UTARA.forEach((id,i)=>titikKota(c,id,AU[i],t));SELATAN.slice(2).forEach((id,i)=>titikKota(c,id,AS[i+2],t));
+  if(t>=T.pnj)penanda(c,KOTA.pnj,t,'mobil');else if(!selatan||t<AS[0])penanda(c,mu.p,t,mu.i===5&&mu.f>0?'kapal':'mobil');else penanda(c,ms.p,t,'mobil');
+  const tg=c.createLinearGradient(0,0,0,420);tg.addColorStop(0,'rgba(243,248,255,1)');tg.addColorStop(.78,'rgba(243,248,255,.92)');tg.addColorStop(1,'rgba(243,248,255,0)');c.fillStyle=tg;c.fillRect(0,0,W,420);}
+function penutup(c,t){const a=T.P,k=E.back(seg(t,a+.1,a+.6));if(k<=0)return;c.setTransform(1,0,0,1,0,0);
+  c.fillStyle=`rgba(243,248,255,${.88*clamp(seg(t,a-.2,a+.3))})`;c.fillRect(0,0,W,H);
+  c.save();c.translate(540,640);c.scale(k,k);bayang(c,1,50,20,.25);kotak(c,-430,-210,860,420,60,'rgba(255,255,255,.97)');bayang(c,0);logo(c,0,-20,150,true);c.restore();
+  [['Jadwal Setiap Hari',a+.5,C.navy,'#fff'],['1 Seat Tetap Berangkat',a+.75,C.emas,C.navy]].forEach(([s,tt,bg,fg],n)=>{const kk=E.back(seg(t,tt,tt+.35));if(kk<=0)return;
+    c.save();c.translate(540,960+n*110);c.scale(kk,kk);c.font=F(900,40,'italic ');const w=c.measureText(s).width+90;bayang(c,1,16,6,.2);kotak(c,-w/2,-44,w,88,44,bg);bayang(c,0);
+    c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';c.fillText(s,0,2);c.restore();});
+  [['wa','WhatsApp','0812-5594-7557',a+1.1],['ig','Instagram','paserexpress.id',a+1.35]].forEach(([j,lab,isi_,tt],n)=>{const kk=E.back(seg(t,tt,tt+.4));if(kk<=0)return;
+    c.save();c.translate(540,1250+n*130);c.scale(kk,kk);bayang(c,1,30,12,.2);kotak(c,-380,-54,760,108,54,'#FFFFFF');bayang(c,0);
+    elips(c,-316,0,38,38);c.fillStyle=C.navy;c.fill();c.strokeStyle='#FFFFFF';c.fillStyle='#FFFFFF';c.lineWidth=6;
+    if(j==='wa'){elips(c,-316,0,20,20);c.stroke();c.beginPath();c.moveTo(-332,12);c.lineTo(-338,24);c.lineTo(-324,18);c.fill();}
+    else{c.beginPath();c.roundRect(-336,-20,40,40,12);c.stroke();elips(c,-316,0,9,9);c.stroke();elips(c,-304,-11,3,3);c.fill();}
+    c.textAlign='left';c.textBaseline='middle';c.fillStyle=C.biru;c.font=F(800,26);c.fillText(lab,-256,-22);c.fillStyle=C.navy;c.font=F(900,46);c.fillText(isi_,-256,16);c.restore();});
+  const tg=E.back(seg(t,a+1.8,a+2.2));if(tg>0){c.save();c.translate(540,1560);c.scale(tg,tg);c.font=F(900,44,'italic ');c.fillStyle=C.navy;c.textAlign='center';c.textBaseline='middle';
+    c.fillText('Simple – On Time – Professional',0,0);c.restore();}}
+
+/* == 8. SCENE ======================================================================= */
+const SCENE={
+  dur:49,
+  sub:{gaya:'mati'},
+  audio:{vo:[],sfx:[],music:null},
+  muat(){return Promise.all([document.fonts.load(F(900,40)),document.fonts.load(F(900,40,'italic ')),document.fonts.load(F(800,40,'italic ')),document.fonts.load(F(700,40)),document.fonts.load(F(800,40))]);},
+  frame(t){const c=X;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
+    adeganPeta(c,t);hook(c,t);namaBesar(c,t);
+    kartuJadwal(c,t,T.J1,T.sel,'Grogot → Balikpapan / Samarinda',[['09.00','Via Speed','mulai 400k'],['21.00','Via Ferry & Tol','mulai 300k']]);
+    kartuJadwal(c,t,T.J2,T.pnj,'Grogot → Banjarmasin',[['20.00','Via Darat','mulai 300k']]);
+    tanyaPenajam(c,t);kartuJadwal(c,t,T.pnj+.5,T.P,'Grogot → Penajam',[['09.00','Via Darat','mulai 150k']],1380);
+    penutup(c,t);
+    const lk=E.back(seg(t,.05,.45))*(1-E.in(seg(t,T.P-.2,T.P+.1)));if(lk>0){c.setTransform(1,0,0,1,0,0);c.save();c.translate(540,250);c.scale(lk,lk);logo(c,0,0,92,true);c.restore();}
+    daunPojok(c,t);gelombangBawah(c,t);}
+};
+{const S=(f,at,vol)=>SCENE.audio.sfx.push({src:`assets/audio/sfx-${f}.mp3`,at,vol});
+  S('whoosh',.05,.35);S('pop',.4,.3);S('pop',.75,.3);S('tok',1.05,.4);S('pop',1.45,.3);S('whoosh',T.ikut-.2,.35);S('pop',T.ikut,.3);
+  STOP.forEach(st=>{S('whoosh',st[1]-.5,.22);S('pop',st[1]-.15,.32);S('pop',st[1]+.2,.18);});
+  S('whoosh',T.J1-.1,.3);S('ting',T.J1+.3,.4);S('whoosh',T.sel,.35);S('whoosh',T.J2-.1,.3);S('ting',T.J2+.3,.4);
+  S('tok',T.pnj,.4);S('ting',T.pnj+.8,.4);S('whoosh',T.P-.1,.35);S('pop',T.P+.5,.3);S('pop',T.P+.75,.3);S('pop',T.P+1.1,.25);S('pop',T.P+1.35,.25);S('ting',T.P+1.9,.5);}
