@@ -1,7 +1,7 @@
-# Lembar gaya — Rute & Landmark (versi tanpa narator)
+# Lembar gaya — Rute & Landmark (versi podcast)
 
 - **Gaya:** Motion grafis navy-emas, peta skematik rute (dasar dari video Reservasi) — seri yang sama
-- **Tanpa narator:** cerita lewat teks besar (nama kecamatan 124px + label kategori) dan kartu landmark di bawah; efek suara whoosh/pop/ting di tiap perpindahan
+- **Podcast:** Alvar bertanya, Citra jadi pemandu rute (ElevenLabs eleven_v4); kata.js memuat KATA, SEG, AMP; panel podcast sama dengan video Papan Jadwal; teks besar kecamatan + kartu landmark tetap, waktunya mengikuti kata yang diucapkan
 - **Palet:** navy #0B2A5B · biru #1E6FE0 · emas #F5B82E · darat #EEF5EC · laut #A9D2F7
 - **Kamera:** peta lebar → ikuti mobil ke utara (Grogot–Samarinda) → lebar ke selatan (Banjarmasin) → lebar lagi untuk Penajam
 - **Kartu jadwal:** dari poster (01, 05, 06, 08) — jam, via, harga mulai
