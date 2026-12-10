@@ -102,7 +102,7 @@ function teksPas(c,teks,x,y,ukuran,maks,isi,garis,miring='italic '){c.save();c.f
 // [dari, ke, jam, via(ikon), teks via, harga, arah]
 const SG=i=>window.SEG[i],KW=(g,w,n=0)=>{const L=window.KATA.filter(k=>k.g===g&&k.w===w);return(L[n]||L[0]).t0;};
 const G=[
- {n:'PAGI',sub:'2 jadwal · 09.00',ic:'pagi',h:9,R:[['Grogot','Balikpapan / Samarinda','09.00','speed','Via Speed','400k','PERGI'],['Grogot','Penajam','09.00','tol','Via Tol','150k','PERGI']]},
+ {n:'PAGI',sub:'2 jadwal · 09.00',ic:'pagi',h:9,R:[['Grogot','Balikpapan / Samarinda','09.00','speed','Via Speed','400k','PERGI'],['Grogot','Penajam','09.00','darat','Via Darat','150k','PERGI']]},
  {n:'SIANG',sub:'3 jadwal · 13.00 & 14.00',ic:'siang',h:13,R:[['Balikpapan','Grogot','13.00','speed','Via Speed','400k','PULANG'],['Samarinda','Grogot','13.00','tol+ferry','Via Tol & Ferry','300k','PULANG'],['Penajam','Grogot','14.00','darat','Via Darat','150k','PULANG']]},
  {n:'SORE',sub:'1 jadwal · 17.00',ic:'sore',h:17,R:[['Balikpapan','Grogot','17.00','ferry','Via Ferry','300k','PULANG']]},
  {n:'MALAM',sub:'3 jadwal · 20.00 & 21.00',ic:'malam',h:20,R:[['Grogot','Banjarmasin','20.00','ferry','Via Ferry','300k','PERGI'],['Banjarmasin','Grogot','20.00','ferry','Via Ferry','300k','PULANG'],['Grogot','Balikpapan / Samarinda','21.00','ferry+tol','Via Ferry & Tol','300k','PERGI']]}];
