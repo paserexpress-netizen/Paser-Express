@@ -425,7 +425,7 @@ const ROWS=PI_.map(i=>JW[i]);
 const KB={P:SG(SEGN-1).t1+.35};
 const HX=window.SEG.map((s,i)=>s.s!=='C'?i:-1).filter(i=>i>=0),CX=window.SEG.map((s,i)=>s.s==='C'?i:-1).filter(i=>i>=0);
 const NH=HX.length;
-const T={intro:SG(0).t0,c:SG(CX[0]).t0,cEnd:SG(CX[CX.length-1]).t1,b4:SG(HX[NH-4]).t0,wa:SG(HX[NH-3]).t0,travel:SG(HX[NH-2]).t0,ingat:KW(HX[NH-1],'Ingatnya,')};
+const T={intro:SG(0).t0,c:SG(CX[0]).t0,cEnd:SG(CX[CX.length-1]).t1,b4:SG(HX.find(i=>SG(i).t0>SG(CX[CX.length-1]).t1)).t0,wa:SG(HX[NH-3]).t0,travel:SG(HX[NH-2]).t0,ingat:KW(HX[NH-1],'Ingatnya,')};
 
 const ROWT=ROWS.map((r,i)=>{const a=NOMOR[i]?NOMOR[i].t0:1e9;const nx=NOMOR[i+1]?NOMOR[i+1].t0:T.cEnd+.3;
   const ws=KC.filter(k=>k.t0>=a&&k.t0<nx);const f=w=>{const x=ws.find(k=>k.w.replace(/[.,]/g,'')===w);return x?x.t0:a+.8;};const jam=f('pukul');return{a,b:nx,via:f('via'),jam,harga:Math.min(jam+1.1,nx-.4)};});
@@ -469,15 +469,14 @@ function kartuJW(c,t){c.setTransform(1,0,0,1,0,0);const y=1345,ex0=E.in(seg(t,T.
     if(kh>0){c.save();c.translate(390,30);c.scale(kh,kh);c.rotate(-.05);kotak(c,-95,-50,190,100,24,HJ);c.fillStyle='#fff';c.font=F(800,18,'italic ');c.textAlign='center';c.fillText('MULAI',0,-26);c.font=F(900,44,'italic ');c.fillText(r[4],0,14);c.restore();}
     c.restore();return;}
   const K=[[T.intro,T.c-.05,JUDUL[0],JUDUL[1],PART===3?HJ:C.navy],
-    [T.cEnd+.1,T.b4-.05,'☀️ Pagi · Siang · Malam','Ke Balikpapan & Samarinda, ada semua!',C.biru],
-    [T.b4-.05,T.wa-.05,'💺 1 Seat Tetap Berangkat','✓ On Time sesuai jadwal · Armada nyaman',C.navy],
-    [T.wa-.05,T.travel-.1,'📲 WA 0812-5594-7557','IG @paserexpress.id',HJ]];
+        [T.b4-.05,T.wa-.05,'💺 1 Seat Tetap Berangkat','✓ On Time sesuai jadwal · Armada nyaman',C.navy],
+    [T.wa-.05,T.travel-.1,'📲 WA 0812-5594-7557','IG @paserexpress.id · 1 seat tetap berangkat',HJ]];
   K.forEach(([a,b,h1,h2,col])=>{if(b-a<.5)return;const w=jendela(t,a,b);if(!w)return;c.save();c.globalAlpha=(1-w.ex)*(1-ex0);c.translate(540,y);c.scale(w.k,w.k);
     bayang(c,1,40,12,.45);kotak(c,-500,-110,1000,220,40,col);bayang(c,0);teksPas(c,h1,0,-34,58,920,'#fff',null);teksPas(c,h2,0,52,32,920,'rgba(255,255,255,.92)',null);c.restore();});
   {const a=T.c,b=NOMOR[0]?NOMOR[0].t0:a+3;const w=jendela(t,a,b);if(w){
     c.save();c.globalAlpha=1-w.ex;c.translate(540,y);c.scale(w.k,w.k);bayang(c,1,40,12,.45);kotak(c,-500,-110,1000,220,40,'#0A0F1E');bayang(c,0);
     c.fillStyle=AMBER;c.font=F(900,34,'italic ');c.textAlign='center';c.textBaseline='middle';c.fillText('🔔 PERHATIAN · ATTENTION',0,-42);teksPas(c,JUDUL[2],0,34,50,920,'#fff',null);c.restore();}}}
-const SCENE={dur:KB.P+4.2,sub:{gaya:'mati'},
+const SCENE={dur:KB.P+3.4,sub:{gaya:'mati'},
   audio:{vo:[{src:'assets/audio/vo-podcast.mp3',at:0,vol:1}],sfx:[],music:null},
   muat(){return Promise.all([document.fonts.load(F(900,40)),document.fonts.load(F(900,40,'italic ')),document.fonts.load(F(800,40,'italic ')),document.fonts.load(F(700,40)),document.fonts.load(F(800,40))]);},
   frame(t){const c=X;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);latarTerminal(c,t);papanJW(c,t);kartuJW(c,t);kepalaJW(c,t);
