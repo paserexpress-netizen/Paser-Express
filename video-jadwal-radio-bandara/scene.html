@@ -293,8 +293,8 @@ const JW=[
  ['05','GROGOT → BALIKPAPAN / SAMARINDA','FERRY + TOL','21.00','300K',0],
  ['06','GROGOT → BANJARMASIN','DARAT','20.00','300K',0],
  ['07','BANJARMASIN → GROGOT','DARAT','20.00','300K',0],
- ['08','GROGOT → PENAJAM','DARAT','09.00','150K',0],
- ['09','PENAJAM → GROGOT','DARAT','14.00','150K',0],
+ ['08','GROGOT → PENAJAM','DARAT','09.00','200K',0],
+ ['09','PENAJAM → GROGOT','DARAT','14.00','200K',0],
  ['10','BATU KAJANG → PNJ → BPN → SMD','SPEED','09.00','400K',1],
  ['11','BATU KAJANG → PENAJAM','DARAT','12.00/13.00','200K',1],
  ['12','BATU KAJANG → PENAJAM','DARAT','16.00/17.00','200K',1],
@@ -303,13 +303,14 @@ const JW=[
 const KC=(window.KATA||[]).filter(k=>k.s==='C');
 const NOMOR=KC.filter(k=>k.w==='Nomor');
 const KB={P:SG(SEGN-1).t1+.35};
-const T={intro:SG(0).t0,citra:SG(1).t0,c1:SG(3).t0,b2:SG(4).t0,c2:SG(6).t0,a4:SG(7).t0,b3:SG(8).t0,c3:SG(9).t0,b4:SG(10).t0,wa:SG(11).t0,travel:SG(12).t0,ingat:KW(13,'Ingatnya,')};
-const BLOK=[[T.c1,SG(3).t1],[T.c2,SG(6).t1],[T.c3,SG(9).t1]];
+const HX=window.SEG.map((s,i)=>s.s!=='C'?i:-1).filter(i=>i>=0);
+const BLOK=[[SG(HX[2]+1).t0,SG(HX[3]-1).t1],[SG(HX[4]+1).t0,SG(HX[5]-1).t1],[SG(HX[6]+1).t0,SG(HX[7]-1).t1]];
+const T={intro:SG(HX[0]).t0,citra:SG(HX[1]).t0,c1:BLOK[0][0],b2:SG(HX[3]).t0,c2:BLOK[1][0],a4:SG(HX[5]).t0,b3:SG(HX[6]).t0,c3:BLOK[2][0],b4:SG(HX[7]).t0,wa:SG(HX[8]).t0,travel:SG(HX[9]).t0,ingat:KW(HX[10],'Ingatnya,')};
 // waktu tiap baris
 const ROWT=JW.map((r,i)=>{const a=NOMOR[i]?NOMOR[i].t0:1e9;const blk=BLOK.find(([x,y])=>a>=x-.01&&a<=y+.01)||[0,1e9];const nx=NOMOR[i+1]&&NOMOR[i+1].t0<=blk[1]+.01?NOMOR[i+1].t0:blk[1]+.3;
-  const ws=KC.filter(k=>k.t0>=a&&k.t0<nx);const f=w=>{const x=ws.find(k=>k.w.replace(/[.,]/g,'')===w);return x?x.t0:a+.8;};return{a,b:nx,via:f('via'),jam:f('pukul'),harga:f('Mulai')};});
+  const ws=KC.filter(k=>k.t0>=a&&k.t0<nx);const f=w=>{const x=ws.find(k=>k.w.replace(/[.,]/g,'')===w);return x?x.t0:a+.8;};const jam=f('pukul');return{a,b:nx,via:f('via'),jam,harga:Math.min(jam+1.1,nx-.4)};});
 const aktifRow=t=>ROWT.findIndex(r=>t>=r.a-.05&&t<r.b-.05);
-const VIA_IKON={SPEED:'⛴',FERRY:'⛴','TOL + FERRY':'🛣','FERRY + TOL':'⛴',DARAT:'🚐'};
+const SPD='#3EE0FF';const VIA_IKON={SPEED:'⛴',FERRY:'⛴','TOL + FERRY':'🛣','FERRY + TOL':'⛴',DARAT:'🚐'};
 function kepalaJW(c,t){const k=E.back(seg(t,.1,.5)),ex=E.in(seg(t,T.travel-.4,T.travel-.1));if(k<=0||ex>=1)return;c.setTransform(1,0,0,1,0,0);c.save();c.globalAlpha=1-ex;
   c.save();c.translate(540,96);c.scale(k*.8,k*.8);bayang(c,1,30,10,.4);kotak(c,-250,-72,500,144,40,'#fff');bayang(c,0);logo(c,0,0,50,true);c.restore();
   const kk=E.back(seg(t,.3,.7));c.save();c.translate(0,214);c.scale(1,kk);
@@ -319,7 +320,7 @@ function papanJW(c,t){const k=E.back(seg(t,.4,.9)),ex=E.in(seg(t,T.travel-.4,T.t
   const y0=290,RH=60,top=y0,ht=70+14*RH+14;c.translate(540,top);c.scale(k,k);c.translate(-540,-top);
   bayang(c,1,40,16,.5);kotak(c,30,top,1020,ht,26,'#0A0F1E');bayang(c,0);kotak(c,30,top,1020,62,26,'#141B30');c.fillStyle='#141B30';c.fillRect(30,top+30,1020,32);
   c.fillStyle=AMBER;c.font=F(900,30,'italic ');c.textAlign='left';c.textBaseline='middle';c.fillText('✈ JADWAL KEBERANGKATAN',60,top+32);
-  c.fillStyle='rgba(255,194,61,.6)';c.font=F(800,20,'italic ');c.textAlign='right';c.fillText('VIA · JAM · MULAI',1020,top+32);
+  c.fillStyle='rgba(255,194,61,.6)';c.font=F(800,20,'italic ');c.textAlign='right';c.fillText('VIA · JAM · MULAI',1020,top+32);kotak(c,560,top+14,160,36,18,SPD);c.fillStyle='#05203A';c.font=F(900,18,'italic ');c.textAlign='center';c.fillText('⚡ = VIA SPEED',640,top+33);
   const ar=aktifRow(t);
   JW.forEach((r,i)=>{const y=top+70+i*RH+RH/2,t0=.7+i*.06,rt=ROWT[i],done=t>=rt.b-.05,on=i===ar;
     const p=on?E.out(seg(t,rt.a,rt.a+.25)):0;if(on){c.fillStyle=`rgba(255,194,61,${.95*p})`;c.beginPath();c.roundRect(40,y-RH/2+3,1000,RH-6,12);c.fill();}
@@ -328,7 +329,8 @@ function papanJW(c,t){const k=E.back(seg(t,.4,.9)),ex=E.in(seg(t,T.travel-.4,T.t
     kotak(c,52,y-20,56,40,10,on?C.navy:(r[5]?'#2D6BE0':'#1E2A48'));c.fillStyle='#fff';c.font=MONO(800,24);c.textAlign='center';c.fillText(r[0],80,y+2);
     let x=124;if(r[5]){kotak(c,x,y-14,62,28,8,AMBER);c.fillStyle='#0A0F1E';c.font=F(900,16,'italic ');c.fillText('BARU',x+31,y+1);x+=72;}
     {const mw=600-x;let u=27;c.font=F(900,u,'italic ');const ww=c.measureText(r[1]).width;if(ww>mw){u=Math.floor(u*mw/ww);c.font=F(900,u,'italic ');}c.textAlign='left';c.fillStyle=ink;c.fillText(flap(r[1],t0,t),x,y+2);}
-    c.font=F(800,19,'italic ');c.fillStyle=hi?'#0A0F1E':'rgba(255,231,168,.75)';c.textAlign='center';c.fillText(flap(r[2],t0,t),670,y+2);
+    if(r[2]==='SPEED'){const g=.75+.25*Math.sin(t*5+i);c.save();c.shadowColor=SPD;c.shadowBlur=hi?0:18*g;kotak(c,612,y-17,116,34,17,hi?C.navy:SPD);c.restore();c.fillStyle=hi?SPD:'#05203A';c.font=F(900,19,'italic ');c.textAlign='center';c.fillText('⚡ SPEED',670,y+2);if(!hi){c.fillStyle=SPD;c.fillRect(40,y-RH/2+3,6,RH-6);}}
+    else{c.font=F(800,17,'italic ');c.fillStyle=hi?'#0A0F1E':'rgba(255,231,168,.5)';c.textAlign='center';c.fillText(flap(r[2],t0,t),670,y+2);}
     c.font=MONO(800,r[3].length>5?22:30);c.fillStyle=ink;c.fillText(flap(r[3],t0,t),810,y+2);
     c.font=MONO(800,29);c.fillStyle=hi?'#0A0F1E':HIJAU_N;c.textAlign='right';c.fillText(flap(r[4],t0,t),990,y+2);
     if(done){c.fillStyle=hi?'#0A0F1E':HIJAU_N;c.font=F(900,22);c.textAlign='center';c.fillText('✓',1020,y+2);}});
@@ -342,7 +344,7 @@ function kartuJW(c,t){c.setTransform(1,0,0,1,0,0);const y=1345,ex0=E.in(seg(t,T.
     if(r[5]){kotak(c,-470,52,90,34,10,AMBER);c.fillStyle='#0A0F1E';c.font=F(900,20,'italic ');c.fillText('BARU',-425,70);}
     teksPas(c,r[1],95,-60,50,680,C.navy,null);
     const kv=E.back(seg(t,rt.via,rt.via+.3)),kj=E.back(seg(t,rt.jam,rt.jam+.3)),kh=E.back(seg(t,rt.harga,rt.harga+.3));
-    if(kv>0){c.save();c.translate(-170,30);c.scale(kv,kv);kotak(c,-110,-34,220,68,34,'#E8F1FF');c.fillStyle=C.biru;c.font=F(900,26,'italic ');c.textAlign='center';c.fillText('VIA '+r[2],0,2);c.restore();}
+    if(kv>0){const sp=r[2]==='SPEED',pp=sp?1+.05*Math.sin(t*7):1;c.save();c.translate(-170,30);c.scale(kv*pp,kv*pp);if(sp){c.shadowColor=SPD;c.shadowBlur=24;}kotak(c,-120,-36,240,72,36,sp?SPD:'#E8F1FF');c.shadowBlur=0;c.fillStyle=sp?'#05203A':C.biru;c.font=F(900,sp?30:24,'italic ');c.textAlign='center';c.fillText(sp?'⚡ VIA SPEED':'VIA '+r[2],0,2);c.restore();}
     if(kj>0){c.save();c.translate(120,30);c.scale(kj,kj);kotak(c,-150,-42,300,84,18,'#0A0F1E');c.fillStyle=AMBER;c.font=MONO(800,r[3].length>5?34:56);c.textAlign='center';c.fillText(r[3],0,4);c.restore();}
     if(kh>0){c.save();c.translate(390,30);c.scale(kh,kh);c.rotate(-.05);kotak(c,-95,-50,190,100,24,HJ);c.fillStyle='#fff';c.font=F(800,18,'italic ');c.textAlign='center';c.fillText('MULAI',0,-26);c.font=F(900,44,'italic ');c.fillText(r[4],0,14);c.restore();}
     c.restore();return;}

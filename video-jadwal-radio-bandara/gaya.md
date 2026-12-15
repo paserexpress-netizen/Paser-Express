@@ -8,3 +8,5 @@
 - Selingan host: 14 rute · Pagi/Siang/Malam · Rute baru Batu Kajang · 1 Seat Tetap Berangkat & On Time · WA/IG.
 - Penutup: jingle "Travel? Ingatnya, Paser Express!" + kartu WA 0812-5594-7557 / IG paserexpress.id.
 - Timing penyiar dari transkrip faster-whisper (take panjang tanpa timestamp); host dari timestamp ElevenLabs.
+- Revisi 1: penyiar tidak lagi membacakan "mulai … ribu" (harga tetap tampil di papan/kartu) → durasi ±2:26.
+  Baris & kartu VIA SPEED disorot (pil biru-neon ⚡ berpendar + garis tepi kiri). Grogot ⇄ Penajam mulai 200K.
