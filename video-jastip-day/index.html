@@ -387,9 +387,9 @@ const AMBER='#FFC23D',HJ='#1FA67A',MERAH='#E04B4B';
 const KF=(g,w,n=0)=>{const L=(window.KATA||[]).filter(k=>k.g===g&&k.w.replace(/[.,!?…:]/g,'').toLowerCase()===w.toLowerCase());return L.length?(L[n]||L[L.length-1]).t0:SG(g).t0+.4;};
 const KB={P:SG(8).t1+.35};
 const T={kangen:SG(0).t0,tenang:SG(1).t0,terus:SG(2).t0,h1:SG(3).t0,h2:SG(4).t0,order:SG(5).t0,tiba:SG(6).t0,wa:SG(7).t0,travel:SG(8).t0,ingat:KW(8,'Ingatnya,')};
-const JT=[['SEN','Chikuro','Long Filled Crunchy Chicken',KF(3,'Chikuro')],['SEL','Fore Coffee','Coffee & Beverages',KF(3,'Fore')],['RAB','J.CO','Donuts & Beverages',KF(3,'JCO')],
- ['KAM','Shihlin','Taiwan Street Snacks',KF(3,'Shihlin')],['JUM','Reddog','Korean Street Food',KF(3,'Reddog')],['SAB','Sabrina Bakery','Roti & Kue Premium',KF(4,'Sabrina')],
- ['MIN','Yoshinoya','Japanese Beef Bowl',KF(4,'Yoshinoya')],['SEN','Richeese Factory','Chicken & Beverages',KF(4,'Richeese')],['SEL','Mie Gacoan','Mie & Camilan',KF(4,'Gacoan')]];
+const JT=[['SEN','Chikuro','Long Filled Crunchy Chicken',KF(3,'Senin')],['SEL','Fore Coffee','Coffee & Beverages',KF(3,'Selasa')],['RAB','J.CO','Donuts & Beverages',KF(3,'Rabu')],
+ ['KAM','Shihlin','Taiwan Street Snacks',KF(3,'Kamis')],['JUM','Reddog','Korean Street Food',KF(3,'Jumat')],['SAB','Sabrina Bakery','Roti & Kue Premium',KF(4,'Sabtu')],
+ ['MIN','Yoshinoya','Japanese Beef Bowl',KF(4,'Minggu')],['SEN','Richeese Factory','Chicken & Beverages',KF(4,'Senin')],['SEL','Mie Gacoan','Mie & Camilan',KF(4,'Selasa')]];
 function latarJT(c,t){c.setTransform(1,0,0,1,0,0);const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#EAF3FF');g.addColorStop(.6,'#F7FAFF');g.addColorStop(1,'#D6E6FB');c.fillStyle=g;c.fillRect(0,0,W,H);
   c.fillStyle='rgba(30,111,224,.06)';for(let i=0;i<8;i++){elips(c,(i*173+t*12)%1300-110,300+hash(i)*1100,60+hash(i+5)*90,60+hash(i+5)*90);c.fill();}
   c.fillStyle=C.navy;c.beginPath();c.moveTo(0,1470);c.quadraticCurveTo(540,1380,W,1470);c.lineTo(W,H);c.lineTo(0,H);c.fill();}
