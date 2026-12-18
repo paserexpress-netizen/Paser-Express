@@ -514,19 +514,19 @@ function gagalCard(c,t){const a=T.gagal,b=T.p3+.1,w=jendela(t,a,b);if(!w)return;
   c.fillStyle='#fff';c.font=F(900,32,'italic ');c.textAlign='left';c.textBaseline='middle';c.fillText('✦ PANTUN ALVAR #2',-420,-185);
   L.forEach(([s,tt],i)=>{const kk=E.out(seg(t,tt-.1,tt+.25));if(kk<=0)return;c.save();c.globalAlpha*=kk;c.fillStyle=i===2?MERAH:C.navy;c.textAlign='center';teksPas(c,s,0,-70+i*115,i===2?44:50,860,i===2?MERAH:C.navy,null);c.restore();});
   if(t>=T.sampir){c.strokeStyle='#2B3448';c.lineWidth=5;c.beginPath();c.moveTo(-200,-230);c.lineTo(-150,-90);c.lineTo(-220,20);c.lineTo(-160,230);c.stroke();}
-  c.restore();if(t>=T.sampir)stempel(c,t,T.sampir,'SAMPIRAN GAGAL ❌',540,1180,MERAH,50);}
+  c.restore();if(t>=T.sampir)stempel(c,t,T.sampir,'SAMPIRAN GAGAL ❌',540,1215,MERAH,46);}
 function kartuBuka(c,t){const w=jendela(t,T.halo+.1,T.p1-.25);if(!w)return;c.setTransform(1,0,0,1,0,0);c.save();c.globalAlpha=1-w.ex;c.translate(540,820);c.scale(w.k,w.k);c.rotate(-.03);
   bayang(c,1,40,12,.5);kotak(c,-470,-230,940,460,50,C.navy);bayang(c,0);c.fillStyle=AMBER;c.font=F(900,40,'italic ');c.textAlign='center';c.textBaseline='middle';c.fillText('📻 ON AIR · EDISI LIBURAN',0,-150);
   teksPas(c,'PANTUN MUDIK',0,-40,104,880,'#fff',null);kotak(c,-380,60,760,90,45,'#fff');c.fillStyle=C.navy;c.font=F(900,38,'italic ');c.fillText('Jadwal Khusus Akhir & Awal Tahun',0,108);
   c.fillStyle='rgba(255,255,255,.9)';c.font=F(800,32,'italic ');c.fillText('18 Des 2026 – 5 Jan 2027',0,190);c.restore();}
 function adegan(c,t){
   kartuBuka(c,t);
-  kartuPantun(c,t,T.p1+.05,T.p2-.25,1,[['Jalan-jalan ke Pulau Balang,',KF(1,'Jalan-jalan')],['jembatannya panjang membentang.',KF(1,'jembatannya')],['Libur akhir tahun jangan bimbang,',KF(1,'Libur')],['jadwal khusus Paser Express datang!',KF(1,'jadwal')]],{y:960,label:'📻 ALVAR',warna:C.navy,stempel:['📅 18 DES – 5 JAN',KF(1,'datang')+.3,'#D98A00']});
-  kartuPantun(c,t,T.p2+.05,T.pa1-.25,1,[['Naik speed membelah ombak,',KF(2,'Naik')],['ke Balikpapan tak pakai lama.',KF(2,'ke')],['Pilih jembatan atau speed boleh, Kak,',KF(2,'Pilih')],['yang penting berangkatnya bersama!',KF(2,'yang')]],{y:960,label:'🎙️ CITRA',warna:'#E0559A',stempel:['⚡ VIA SPEED',KF(2,'bersama')+.2,'#0891B2']});
+  kartuPantun(c,t,T.p1+.05,T.p2-.25,1,[['Jalan-jalan ke Pulau Balang,',KF(1,'Jalan-jalan')],['jembatannya panjang membentang.',KF(1,'jembatannya')],['Libur akhir tahun jangan bimbang,',KF(1,'Libur')],['jadwal khusus Paser Express datang!',KF(1,'jadwal')]],{y:1090,label:'📻 ALVAR',warna:C.navy,stempel:['📅 18 DES – 5 JAN',KF(1,'datang')+.3,'#D98A00']});
+  kartuPantun(c,t,T.p2+.05,T.pa1-.25,1,[['Naik speed membelah ombak,',KF(2,'Naik')],['ke Balikpapan tak pakai lama.',KF(2,'ke')],['Pilih jembatan atau speed boleh, Kak,',KF(2,'Pilih')],['yang penting berangkatnya bersama!',KF(2,'yang')]],{y:1090,label:'🎙️ CITRA',warna:'#E0559A',stempel:['⚡ VIA SPEED',KF(2,'bersama')+.2,'#0891B2']});
   papan(c,t,B1,T.pa1-.05,T.pa2-.05,'Keberangkatan dari Grogot','09.00 PAGI');
   papan(c,t,B2,T.pa2-.05,T.gagal-.05,'Keberangkatan ke Grogot','');
   gagalCard(c,t);
-  gelembung(c,t,T.sampir,T.p3,'Sampirannya mana, Var?! 😂',600,1300,1,42,'#E0559A','#fff');
+  gelembung(c,t,T.sampir,T.p3,'Sampirannya mana, Var?! 😂',600,1360,1,42,'#E0559A','#fff');
   kartuPantun(c,t,T.p3-.05,T.final-.1,2,[['Pesawat mendarat pelan-pelan,',KF(7,'Pesawat')],['koper banyak bikin pegal.',KF(7,'koper')],['Antar jemput bandara, Kawan,',KF(7,'Antar')],['edisi liburan, layanan spesial!',KF(7,'edisi')]],{y:930,label:'🎙️ CITRA',warna:'#E0559A',stempel:['✈ ANTAR JEMPUT BANDARA',KF(7,'spesial')+.1,HJ]});
   kartuGelap(c,t,T.final-.05,T.p4-.1,'⚠️ PANGGILAN TERAKHIR','Seat terbatas setiap harinya 💺',MERAH,'#fff',820,true);
   kartuPantun(c,t,T.p4-.05,T.travel-.1,3,[['Buah salak buah kedondong,',KF(9,'Buah')],['dibeli Citra di pasar pagi.',KF(9,'dibeli')],['Seat terbatas, buruan dong,',KF(9,'Seat')],['kalau penuh jangan sedih lagi!',KF(9,'kalau')]],{y:900,label:'📻 ALVAR',warna:C.navy,stempel:['📲 0812-5594-7557',KF(9,'lagi')+.1,HJ]});
