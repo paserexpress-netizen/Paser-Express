@@ -241,16 +241,16 @@ function penutupKabin(c,t,K){const a=K.P,k=E.back(seg(t,a+.1,a+.6));if(k<=0)retu
 /* == 13. EDISI LIBURAN · POV PULAU BALANG vs SPEED + JADWAL KHUSUS ===================== */
 const AMBER='#FFC23D',SPD='#22D3EE',HJ='#1FA67A';
 const KF=(g,w,n=0)=>{const L=(window.KATA||[]).filter(k=>k.g===g&&k.w.replace(/[.,!?:]/g,'')===w);return L.length?(L[n]||L[L.length-1]).t0:SG(g).t0+.5;};
-const KB={P:SG(9).t1+.35};
-const T={pov:SG(0).t0,balang:SG(1).t0,speed:SG(2).t0,periode:SG(3).t0,b1:SG(4).t0,b2:SG(5).t0,bandara:SG(6).t0,seat:SG(7).t0,wa:SG(8).t0,travel:SG(9).t0,ingat:KF(9,'Ingatnya')};
-const B1=[['jembatan','Grogot – Balikpapan','Via Jembatan Pulau Balang','','300K',0,()=>KF(4,'Balikpapan')],
- ['jembatan','Grogot – Samarinda','Via Jembatan Pulau Balang','','350K',0,()=>KF(4,'Samarinda')],
- ['mobil','Grogot – Penajam','Darat','','200K',0,()=>KF(4,'Penajam')],
- ['speed','Grogot – Balikpapan','Via Speed','','400K',1,()=>KF(4,'speed')]];
-const B2=[['jembatan','Samarinda – Grogot','Via Tol & Jembatan Pulau Balang','13.00','350K',0,()=>KF(5,'Samarinda')],
- ['jembatan','Balikpapan – Grogot','Via Jembatan Pulau Balang','15.00/16.00','300K',0,()=>KF(5,'Balikpapan')],
- ['speed','Balikpapan – Grogot','Via Speed','13.00','400K',1,()=>KF(5,'speed')],
- ['mobil','Penajam – Grogot','Darat','14.00','200K',0,()=>KF(5,'Penajam')]];
+const KB={P:SG(10).t1+.35};
+const T={pov:SG(0).t0,balang:SG(1).t0,speed:SG(2).t0,periode:SG(4).t0,b1:SG(5).t0,b2:SG(6).t0,bandara:SG(7).t0,seat:SG(8).t0,wa:SG(9).t0,travel:SG(10).t0,ingat:KF(10,'Ingatnya')};
+const B1=[['jembatan','Grogot – Balikpapan','Via Jembatan Pulau Balang','','300K',0,()=>KF(5,'Balikpapan')],
+ ['jembatan','Grogot – Samarinda','Via Jembatan Pulau Balang','','350K',0,()=>KF(5,'Samarinda')],
+ ['mobil','Grogot – Penajam','Darat','','200K',0,()=>KF(5,'Penajam')],
+ ['speed','Grogot – Balikpapan','Via Speed','','400K',1,()=>KF(5,'speed')]];
+const B2=[['jembatan','Samarinda – Grogot','Via Tol & Jembatan Pulau Balang','13.00','350K',0,()=>KF(6,'Samarinda')],
+ ['jembatan','Balikpapan – Grogot','Via Jembatan Pulau Balang','15.00/16.00','300K',0,()=>KF(6,'Balikpapan')],
+ ['speed','Balikpapan – Grogot','Via Speed','13.00','400K',1,()=>KF(6,'speed')],
+ ['mobil','Penajam – Grogot','Darat','14.00','200K',0,()=>KF(6,'Penajam')]];
 B1.forEach(r=>r[6]=r[6]());B2.forEach(r=>r[6]=r[6]());
 /* --- POV jembatan --- */
 function langitSiang(c,hz){const g=c.createLinearGradient(0,0,0,hz);g.addColorStop(0,'#3E86E0');g.addColorStop(.7,'#A9D2FA');g.addColorStop(1,'#FFE6B8');c.fillStyle=g;c.fillRect(0,0,W,hz);
@@ -320,10 +320,10 @@ function teksPOV(c,t){c.setTransform(1,0,0,1,0,0);
 function kartuPeriode(c,t){const w=jendela(t,T.periode,T.b1-.05);if(!w)return;c.setTransform(1,0,0,1,0,0);c.save();c.globalAlpha=1-w.ex;c.translate(540,820);c.scale(w.k,w.k);
   bayang(c,1,40,14,.4);kotak(c,-470,-330,940,660,50,'#fff');bayang(c,0);kotak(c,-470,-330,940,120,50,C.navy);c.fillStyle=C.navy;c.fillRect(-470,-260,940,50);
   c.fillStyle='#fff';c.font=F(900,46,'italic ');c.textAlign='center';c.textBaseline='middle';c.fillText('JADWAL KHUSUS',0,-268);
-  [[-230,'18','DESEMBER','2026',KF(3,'delapan')],[230,'5','JANUARI','2027',KF(3,'lima')]].forEach(([x,d,m,y,tt])=>{const kk=E.back(seg(t,tt-.1,tt+.25));if(kk<=0)return;c.save();c.translate(x,40);c.scale(kk,kk);
+  [[-230,'18','DESEMBER','2026',KF(4,'delapan')],[230,'5','JANUARI','2027',KF(4,'lima')]].forEach(([x,d,m,y,tt])=>{const kk=E.back(seg(t,tt-.1,tt+.25));if(kk<=0)return;c.save();c.translate(x,40);c.scale(kk,kk);
     kotak(c,-170,-190,340,380,30,'#F2F6FC');kotak(c,-170,-190,340,80,30,'#E04B4B');c.fillStyle='#E04B4B';c.fillRect(-170,-140,340,30);c.fillStyle='#fff';c.font=F(900,34,'italic ');c.fillText(m,0,-148);
     c.fillStyle=C.navy;c.font=F(900,170);c.fillText(d,0,30);c.font=F(800,40);c.fillStyle=C.biru;c.fillText(y,0,140);c.restore();});
-  const ka=E.back(seg(t,KF(3,'sampai')-.05,KF(3,'sampai')+.3));if(ka>0){c.save();c.translate(0,40);c.scale(ka,ka);c.fillStyle=AMBER;elips(c,0,0,46,46);c.fill();c.fillStyle=C.navy;c.font=F(900,44);c.fillText('→',0,3);c.restore();}
+  const ka=E.back(seg(t,KF(4,'sampai')-.05,KF(4,'sampai')+.3));if(ka>0){c.save();c.translate(0,40);c.scale(ka,ka);c.fillStyle=AMBER;elips(c,0,0,46,46);c.fill();c.fillStyle=C.navy;c.font=F(900,44);c.fillText('→',0,3);c.restore();}
   c.restore();}
 /* --- papan jadwal --- */
 function papan(c,t,ROWS,a,b,judul,jamTeks){const w=jendela(t,a,b);if(!w)return;c.setTransform(1,0,0,1,0,0);c.save();c.globalAlpha=1-w.ex;
@@ -331,7 +331,7 @@ function papan(c,t,ROWS,a,b,judul,jamTeks){const w=jendela(t,a,b);if(!w)return;c
   bayang(c,1,40,16,.4);kotak(c,30,top,1020,ht,40,'rgba(255,255,255,.97)');bayang(c,0);kotak(c,30,top,1020,120,40,C.navy);c.fillStyle=C.navy;c.fillRect(30,top+80,1020,40);
   kotak(c,60,top+28,64,64,16,AMBER);c.save();c.translate(92,top+62);c.scale(.5,.5);mobilIkon(c,C.navy);c.restore();
   c.fillStyle='#fff';c.textAlign='left';c.textBaseline='middle';teksKiri(c,judul,145,top+62,44,jamTeks?540:860);
-  if(jamTeks){const tj=KF(4,'sembilan'),kj=E.back(seg(t,tj-.1,tj+.3)),p=t>tj?1+.04*Math.sin(t*7):1;if(kj>0){c.save();c.translate(870,top+60);c.scale(kj*p,kj*p);kotak(c,-150,-40,300,80,40,AMBER);c.fillStyle=C.navy;c.font=F(900,34,'italic ');c.textAlign='center';c.fillText(jamTeks,0,2);c.restore();}}
+  if(jamTeks){const tj=KF(5,'sembilan'),kj=E.back(seg(t,tj-.1,tj+.3)),p=t>tj?1+.04*Math.sin(t*7):1;if(kj>0){c.save();c.translate(870,top+60);c.scale(kj*p,kj*p);kotak(c,-150,-40,300,80,40,AMBER);c.fillStyle=C.navy;c.font=F(900,34,'italic ');c.textAlign='center';c.fillText(jamTeks,0,2);c.restore();}}
   let ar=-1;ROWS.forEach((r,i)=>{if(t>=r[6]-.05)ar=i;});
   ROWS.forEach((r,i)=>{const y=top+130+i*RH+RH/2,on=i===ar,done=t>=r[6]-.05,sp=r[5],kk=E.out(seg(t,r[6]-.05,r[6]+.25));
     c.save();if(on){c.translate(540,y);c.scale(1+.03*kk,1+.03*kk);c.translate(-540,-y);}
@@ -358,7 +358,7 @@ function kartuBandara(c,t){const w=jendela(t,T.bandara,T.seat-.05);if(!w)return;
   const pt=((t-T.bandara)*.35)%1.2,px=-560+pt*1100,py=-120-pt*260;c.save();c.translate(px,py);c.rotate(-.25);pesawat(c);c.restore();
   const cx=420-((t-T.bandara)*160)%1100;c.font=F(900,90);c.save();c.translate(cx,-70);c.scale(-1,1);mobilIkon(c,C.navy);c.restore();c.restore();
   const kb=E.back(seg(t,T.bandara+.3,T.bandara+.7));c.save();c.translate(0,-400);c.scale(kb,kb);kotak(c,-300,-34,600,68,34,AMBER);c.fillStyle=C.navy;c.font=F(900,30,'italic ');c.textAlign='center';c.textBaseline='middle';c.fillText('★ LAYANAN SPESIAL LIBURAN',0,2);c.restore();
-  const ka=Math.min(KF(6,'antar'),KF(6,'layanan')),k2=E.back(seg(t,ka-.1,ka+.3));if(k2>0){c.save();c.translate(0,110);c.scale(k2,k2);teksPas(c,'ANTAR JEMPUT',0,0,96,880,C.navy,null);teksPas(c,'BANDARA',0,100,96,880,C.biru,null);c.restore();}
+  const ka=Math.min(KF(7,'antar'),KF(7,'layanan')),k2=E.back(seg(t,ka-.1,ka+.3));if(k2>0){c.save();c.translate(0,110);c.scale(k2,k2);teksPas(c,'ANTAR JEMPUT',0,0,96,880,C.navy,null);teksPas(c,'BANDARA',0,100,96,880,C.biru,null);c.restore();}
   [['Antar ke bandara',-225],['Jemput dari bandara',225]].forEach(([s,x],n)=>{const kk=E.back(seg(t,ka+.5+n*.2,ka+.9+n*.2));if(kk<=0)return;c.save();c.translate(x,340);c.scale(kk,kk);kotak(c,-210,-44,420,88,44,n?HJ:C.navy);c.fillStyle='#fff';c.font=F(900,30,'italic ');c.textAlign='center';c.textBaseline='middle';c.fillText(s,0,2);c.restore();});
   c.restore();}
 /* --- seat & WA --- */
@@ -388,8 +388,8 @@ const SCENE={dur:KB.P+3.4,sub:{gaya:'mati'},
     kartuBandara(c,t);kartuSeat(c,t);karaoke(c,t);kepalaJA(c,t);jingle(c,t,T.travel,T.ingat,KB.P+.3);penutupKabin(c,t,KB);}};
 {const S=(f,at,vol)=>SCENE.audio.sfx.push({src:`assets/audio/sfx-${f}.mp3`,at,vol:vol*.6});
   S('whoosh',.3,.35);S('pop',T.pov+.1,.35);S('pop',T.balang,.3);S('whoosh',T.speed-.2,.5);S('pop',T.speed+.1,.3);S('whoosh',T.periode-.3,.4);
-  S('tok',KF(3,'delapan'),.35);S('tok',KF(3,'lima'),.35);S('whoosh',T.b1-.1,.35);S('ting',KF(4,'sembilan'),.35);B1.forEach(r=>S('tok',r[6],.3));S('whoosh',T.b2-.1,.35);B2.forEach(r=>S('tok',r[6],.3));
-  S('chime',T.bandara-.2,.5);S('ting',KF(6,'antar'),.45);S('whoosh',T.seat-.1,.35);[0,1,2].forEach(i=>S('pop',T.seat+.2+i*.15,.3));S('ting',T.wa,.4);
+  S('tok',KF(4,'delapan'),.35);S('tok',KF(4,'lima'),.35);S('whoosh',T.b1-.1,.35);S('ting',KF(5,'sembilan'),.35);B1.forEach(r=>S('tok',r[6],.3));S('whoosh',T.b2-.1,.35);B2.forEach(r=>S('tok',r[6],.3));
+  S('chime',T.bandara-.2,.5);S('ting',KF(7,'antar'),.45);S('whoosh',T.seat-.1,.35);[0,1,2].forEach(i=>S('pop',T.seat+.2+i*.15,.3));S('ting',T.wa,.4);
   S('whoosh',T.travel-.1,.45);S('pop',T.travel,.35);S('pop',T.ingat,.35);S('ting',T.ingat+.45,.5);
   S('whoosh',KB.P-.1,.35);S('pop',KB.P+.5,.3);S('pop',KB.P+.75,.3);S('pop',KB.P+.95,.3);S('ting',KB.P+1.3,.4);}
 
