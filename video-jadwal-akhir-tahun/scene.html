@@ -246,10 +246,10 @@ const T={pov:SG(0).t0,balang:SG(1).t0,speed:SG(2).t0,periode:SG(4).t0,b1:SG(5).t
 const B1=[['jembatan','Grogot – Balikpapan','Via Jembatan Pulau Balang','','300K',0,()=>KF(5,'Balikpapan')],
  ['jembatan','Grogot – Samarinda','Via Jembatan Pulau Balang','','350K',0,()=>KF(5,'Samarinda')],
  ['mobil','Grogot – Penajam','Darat','','200K',0,()=>KF(5,'Penajam')],
- ['speed','Grogot – Balikpapan','Via Speed','','400K',1,()=>KF(5,'speed')]];
+ ['speed','Grogot – Balikpapan','Darat ke Penajam, lanjut speed','','400K',1,()=>KF(5,'speed')]];
 const B2=[['jembatan','Samarinda – Grogot','Via Tol & Jembatan Pulau Balang','13.00','350K',0,()=>KF(6,'Samarinda')],
  ['jembatan','Balikpapan – Grogot','Via Jembatan Pulau Balang','15.00/16.00','300K',0,()=>KF(6,'Balikpapan')],
- ['speed','Balikpapan – Grogot','Via Speed','13.00','400K',1,()=>KF(6,'speed')],
+ ['speed','Balikpapan – Grogot','Speed ke Penajam, lanjut darat','13.00','400K',1,()=>KF(6,'speed')],
  ['mobil','Penajam – Grogot','Darat','14.00','200K',0,()=>KF(6,'Penajam')]];
 B1.forEach(r=>r[6]=r[6]());B2.forEach(r=>r[6]=r[6]());
 /* --- POV jembatan --- */
@@ -312,7 +312,7 @@ function teksPOV(c,t){c.setTransform(1,0,0,1,0,0);
   {const w=jendela(t,T.pov,T.balang-.05);if(w){c.save();c.globalAlpha=1-w.ex;c.translate(540,560);c.scale(w.k,w.k);c.rotate(-.03);
     bayang(c,1,30,10,.45);kotak(c,-170,-150,340,110,30,'#fff');bayang(c,0);c.fillStyle=C.navy;c.font=F(900,80,'italic ');c.textAlign='center';c.textBaseline='middle';c.fillText('POV:',0,-92);
     kotak(c,-470,-20,940,190,40,'rgba(11,42,91,.92)');teksPas(c,'Libur akhir tahun,',0,30,64,880,'#fff',null);teksPas(c,'nyebrang bareng Paser Express',0,110,46,880,AMBER,null);c.restore();}}
-  [[T.balang,T.speed,'VIA JEMBATAN PULAU BALANG','Santai, pemandangan laut',C.navy,'#fff'],[T.speed,T.periode,'⚡ VIA SPEED','Lebih cepat ke Balikpapan',SPD,'#05203A']].forEach(([a,b,h1,h2,bg,fg])=>{const w=jendela(t,a,b-.05);if(!w)return;
+  [[T.balang,T.speed,'VIA JEMBATAN PULAU BALANG','Santai, pemandangan laut',C.navy,'#fff'],[T.speed,T.periode,'⚡ VIA SPEED','Penyeberangan Penajam – Balikpapan',SPD,'#05203A']].forEach(([a,b,h1,h2,bg,fg])=>{const w=jendela(t,a,b-.05);if(!w)return;
     c.save();c.globalAlpha=1-w.ex;c.translate(540,470);c.scale(w.k,w.k);bayang(c,1,30,10,.45);if(bg===SPD){c.shadowColor=SPD;c.shadowBlur=40;}kotak(c,-450,-90,900,180,46,bg);c.shadowBlur=0;bayang(c,0);
     teksPas(c,h1,0,-24,62,840,fg,null);teksPas(c,h2,0,48,34,840,fg===('#fff')?'rgba(255,255,255,.85)':'#05203A',null);c.restore();});
   {const a=T.speed-.25,b=T.speed+.25;if(t>a&&t<b){const p=seg(t,a,b);c.fillStyle='#fff';c.globalAlpha=1-Math.abs(p-.5)*2;c.fillRect(0,0,W,H);c.globalAlpha=1;}}}
@@ -378,8 +378,8 @@ function karaoke(c,t){if(t>=T.travel-.1)return;const ch=CH.find(q=>t>=q.a&&t<q.b
   c.save();c.translate(540,1640);c.scale(.92+.08*k,.92+.08*k);let u=66;c.font=F(900,u,'italic ');const ws=ch.w.map(w=>w.w.toUpperCase()),sp=u*.4;let tot=ws.reduce((a,s)=>a+c.measureText(s).width+sp,-sp);if(tot>960){u=Math.floor(u*960/tot);c.font=F(900,u,'italic ');tot=ws.reduce((a,s)=>a+c.measureText(s).width+sp*u/66,-sp*u/66);}
   let x=-tot/2;c.textBaseline='middle';c.lineJoin='round';ws.forEach((s,j)=>{const w=ch.w[j],ww=c.measureText(s).width,on=t>=w.t0-.04,now=on&&t<w.t1+.06;c.save();c.translate(x+ww/2,0);if(now)c.scale(1.08,1.08);
     c.lineWidth=u*.22;c.strokeStyle='rgba(5,10,25,.95)';c.textAlign='center';c.strokeText(s,0,0);c.fillStyle=now?AMBER:on?'#fff':'rgba(255,255,255,.55)';c.fillText(s,0,0);c.restore();x+=ww+sp*u/66;});c.restore();}
-const SCENE={dur:KB.P+3.4,sub:{gaya:'mati'},
-  audio:{vo:[{src:'assets/audio/vo-podcast.mp3',at:0,vol:1}],sfx:[],music:null},
+const SCENE={dur:KB.P+3.9,sub:{gaya:'mati'},
+  audio:{vo:[{src:'assets/audio/vo-podcast.mp3',at:0,vol:1},{src:'assets/audio/vo-tagline.mp3',at:KB.P+.4,vol:1}],sfx:[],music:null},
   muat(){return Promise.all([document.fonts.load(F(900,40)),document.fonts.load(F(900,40,'italic ')),document.fonts.load(F(800,40,'italic ')),document.fonts.load(F(700,40,'italic ')),document.fonts.load(F(800,40))]);},
   frame(t){const c=X;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,W,H);
     if(t<T.speed)povBalang(c,t);else if(t<T.periode)povSpeed(c,t);else latarPapan(c,t);
