@@ -671,7 +671,7 @@ const AD=[
   [[-1.28,.4],[-1.28,-.4],[-2.08,.35]].forEach(([a,c],i)=>{pos(TM[i],W(a,.96,c),PI/2-.2,1);TM[i].atur(t,i+3,{lambai:i===0?.0:0,toleh:-.3+.2*i});TM[i].rotation.z=Math.sin(t*3.1+i)*.04;});
   CAMAR.forEach((c,i)=>{c.visible=true;const q=Math.sin(t*8+i*2);c.position.set(x-1.6+i*2.3+Math.sin(t*.7+i)*.6,3.9+i*.55+Math.sin(t*1.6+i*2)*.25,-3.2-i*1.3);c.rotation.set(q*.03,0,.08);c.scale.set(1,1+q*.45,1);});
   const k=E2(t,17.9,19.1);kmr(t,[V3(x+5.6,1.75,7.4),V3(x-.2,1.3,0),41],[V3(x-.1,1.95,4.6),V3(x-.42,1.55,.2),36],k,.07);}},
-/* 6 — jalan darat, seluruh kawanan tertidur */
+/* 6 — jalan darat, semua penumpang tertidur */
 {a:GN.a6,b:GN.a7,f(t){const x=181+(t-GN.a6)*8.0;mobil(x,LJ,t);darat(lerp(.5,.72,seg(t,21.3,26)),mo.g.position.clone());const at=E.back(seg(t,21.55,22.15));mo.atap.position.y=at*2.7;mo.atap.rotation.z=at*.05+Math.sin(t*3)*.015*at;mo.g.updateMatrixWorld(true);
   sopir.atur(t,2,{toleh:.25*buk(t,24.9,1.1)});
   const L=[[pd,2,23.0],[TM[0],3,22.75],[TM[1],4,23.35],[TM[2],5,23.6]];
@@ -680,7 +680,7 @@ const AD=[
     for(let j=0;j<3;j++){const u=(t-a-.5)*.62-j*.33,q=ZZ[i*3+j];if(u<=0)continue;const v=u%1;q.visible=true;q.position.copy(s.localToWorld(V3(.12-v*.35,1.0+v*.95,(i%2?-.12:.12)+Math.sin(v*7+i)*.1)));q.scale.setScalar(.16+v*.24);q.material.opacity=Math.sin(Math.min(1,v*1.25)*PI*.8);}});
   DEBU.forEach((d,i)=>{const u=(t*1.5+i/14)%1;d.visible=true;d.position.copy(mo.g.localToWorld(V3(-2.0-u*2.6,.2+u*.5,(i%2?.8:-.8)+(hash(i)-.5)*.5)));d.scale.setScalar(.4+u*1.5);d.material.opacity=(1-u)*.33;});
   const W1=(a,b,c)=>mo.g.localToWorld(V3(a,b,c));kmr(t,[W1(5.4,2.3,5.4),W1(-.1,1.1,0),42],[W1(3.1,3.0,4.1),W1(-.62,1.18,0),37],E2(t,21.3,23.6),.03);}},
-/* 7 — habitat asli: yang diserbu oleh-olehnya */
+/* 7 — kampung halaman: yang diserbu oleh-olehnya */
 {a:GN.a7,b:GN.a8,f(t){darat(.85,T1(stR,0,0,-3));rmR.lampu.visible=true;ISI.position.copy(T1(stR,-3,5,4));ISI.intensity=.5;taruh(mo.g,stR,-3.2,.02,-4.1,-.5);mo.bd.position.y=0;mo.atap.position.y=0;
   const kc=E2(t,TW.oleh+.25,TW.oleh+.6),px=-.42;pos(pn,T1(stR,px,.02+hop(t,26.2,28.6,6)*.12,-1.75),stR.rotation.y+lerp(.5,0,E2(t,29.6,30.1))+lerp(0,0,kc),1);
   pn.atur(t,1,{toleh:lerp(.35,.8*(1-kc),E2(t,29.5,29.8)),angguk:kc*.08});const bk=1-E2(t,TW.oleh+.1,TW.oleh+.75);lgn(pn,[[-.5*bk-.05,.25+1.45*bk+Math.sin(t*12)*.1*bk*(t<28.8)],[-.5*bk-.05,.25+1.45*bk-Math.sin(t*12)*.1*bk*(t<28.8)]]);
@@ -711,7 +711,7 @@ function klip(t,im){if(!im)return;const n=nKlip(t),bk=E.io(seg(t,11.62,12.12)),f
   kx.fillStyle='#05080F';kx.fillRect(0,0,W,H);kx.save();kx.beginPath();kx.arc(W/2+NZ(t*1.6,4)*16*(1-bk),cy+NZ(t*1.5,7)*14*(1-bk),R,0,7);kx.clip();if(f>0)kx.filter=`blur(${(f*22).toFixed(1)}px)`;kx.translate(W/2+ox,H/2+oy);kx.scale(z,z);kx.translate(-W/2,-H/2);kx.drawImage(im,0,0,W,H);pelat(n);kx.restore();
   if(bk<1){const a=1-bk,X=W/2+NZ(t*1.6,4)*16*a,Y=cy+NZ(t*1.5,7)*14*a;kx.save();kx.globalAlpha=a;const g=kx.createRadialGradient(X,Y,R*.72,X,Y,R);g.addColorStop(0,'rgba(5,8,15,0)');g.addColorStop(1,'rgba(5,8,15,.75)');kx.fillStyle=g;kx.beginPath();kx.arc(X,Y,R+2,0,7);kx.fill();kx.strokeStyle='#1C2740';kx.lineWidth=26;kx.beginPath();kx.arc(X,Y,R+12,0,7);kx.stroke();kx.strokeStyle='rgba(255,255,255,.7)';kx.lineWidth=3;for(let i=-6;i<=6;i++){const h=i%3?12:24;kx.beginPath();kx.moveTo(X+i*52,Y-h);kx.lineTo(X+i*52,Y+h);kx.stroke();}kx.beginPath();kx.moveTo(X-330,Y);kx.lineTo(X+330,Y);kx.stroke();kx.restore();}}
 /* label buku lapangan */
-const LB=[[.9,5.2,'Penumpang Mudik','Homo mudikus'],[12.15,13.72,'Innova Reborn','Jemputan, datang sendiri'],[16.95,20.0,'Musim Menyeberang','Semayang → Penajam, naik speed'],[21.75,25.75,'Kawanan Tertidur','Penajam → Grogot, jalan darat'],[26.45,31.6,'Habitat Asli','Tanah Grogot']];
+const LB=[[.9,5.2,'Penumpang Mudik','Siap pulang kampung'],[12.15,13.72,'Innova Reborn','Jemputan, datang sendiri'],[16.95,20.0,'Musim Menyeberang','Semayang → Penajam, naik speed'],[21.75,25.75,'Semua Tertidur','Penajam → Grogot, jalan darat'],[26.45,31.6,'Kampung Halaman','Tanah Grogot']];
 function label2(t){LB.forEach(([a,b,s,u])=>{if(t<a||t>b)return;const k=E.out(seg(t,a,a+.45)),o=1-seg(t,b-.22,b),x0=92,y=316;kx.save();kx.globalAlpha=o;kx.textBaseline='alphabetic';kx.textAlign='left';kx.fillStyle=EMAS;kx.fillRect(x0,y-74+(1-k)*75,9,150*k);kx.beginPath();kx.rect(x0+22,y-100,W-160,210);kx.clip();const dx=-(1-k)*420;
   kx.lineJoin='round';kx.strokeStyle='rgba(8,24,58,.9)';kx.fillStyle='#FFFFFF';kx.font=F(900,74);kx.lineWidth=13;kx.strokeText(s,x0+34+dx,y);kx.fillText(s,x0+34+dx,y);const k2=E.out(seg(t,a+.16,a+.6));kx.font=F(700,42);kx.lineWidth=10;kx.fillStyle=EMAS2;kx.strokeText(u,x0+36-(1-k2)*420,y+62);kx.fillText(u,x0+36-(1-k2)*420,y+62);kx.restore();});}
 function hitung(t){const i=JTK.filter(a=>t>=a-.02).length;if(!i||t>=GN.klip)return;const u=t-JTK[i-1],s=1+.55*Math.max(0,1-u/.2)+.05*Math.sin(u*14)*Math.exp(-u*5);kx.save();kx.translate(W/2,395);kx.scale(s,s);kx.rotate((i%2?-1:1)*.05);kx.textAlign='center';kx.textBaseline='middle';kx.font=F(900,i===5?330:270);kx.lineJoin='round';kx.lineWidth=44;kx.strokeStyle='#0A2450';kx.strokeText(i,0,0);kx.fillStyle=i===5?'#FF6B52':'#FFD23F';kx.fillText(i,0,0);kx.restore();}
@@ -728,7 +728,7 @@ function iris(t){const a=seg(t,GN.klip-.26,GN.klip),b=seg(t,GN.a4,GN.a4+.3),tp=s
 function layar2D(t,im){kx.clearRect(0,0,W,H);if(im)klip(t,im);hitung(t);story(t);label2(t);iris(t);sapu(t);}
 
 const adegan=t=>AD.find(a=>t>=a.a-1e-4&&t<a.b-1e-4);
-const SCENE={dur:DUR,kata:window.KATA,sub:{gaya:'polos',maks:3,y:t=>({x:W/2,y:H*(t>=33.4?.525:t>=GN.a8?.825:t>=GN.klip-.2&&t<GN.a4?.5:t>=GN.a5&&t<GN.a6?.8:.81)}),font:"800 66px Montserrat, sans-serif",warna:'#FFFFFF',aksen:'#FFD23F',kunci:['balikpapan','penumpang','mudik','satu','tas','hitung','jemputannya','terminal','menyeberang','story','tertidur','habitat','oleh-olehnya','paser','express','whatsapp']},
+const SCENE={dur:DUR,kata:window.KATA,sub:{gaya:'polos',maks:3,y:t=>({x:W/2,y:H*(t>=33.4?.525:t>=GN.a8?.825:t>=GN.klip-.2&&t<GN.a4?.5:t>=GN.a5&&t<GN.a6?.8:.81)}),font:"800 66px Montserrat, sans-serif",warna:'#FFFFFF',aksen:'#FFD23F',kunci:['balikpapan','penumpang','mudik','satu','tas','hitung','jemputannya','terminal','menyeberang','story','tertidur','kampung','halaman','oleh-olehnya','paser','express','whatsapp']},
  audio:{vo:[{src:'assets/audio/vo-dok.mp3',at:0,vol:1}],sfx:[],music:null},
  muat(){return Promise.all([700,800,900].map(w=>document.fonts.load(F(w,40)))).then(()=>{SIAP.font=true;TXS.forEach(f=>f());});},
  siap(t){const a=adegan(t);if(!a.klip)return;return muatKlip(nKlip(t)).then(i=>layar2D(t,i));},

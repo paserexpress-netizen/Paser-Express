@@ -6,3 +6,4 @@
 - Alur: Balikpapan → dijemput di rumah → speed Semayang–Penajam → jalan darat → Tanah Grogot.
 - Klip Innova: Higgsfield, 3 kredit (`assets/klip-innova-higgsfield.mp4`). Sebelum membuka `index.html` atau render: jalankan `siapkan-klip.sh`. Tulisan pelat ditempel dari `pelat.js` (dibuat `lacak-pelat.py`).
 - Tanpa musik latar dan tanpa menyebut harga.
+- Aturan kata: penumpang selalu disebut dengan kata untuk manusia ("seorang", "semua penumpang", "kampung halaman"). Jangan pakai istilah hewan seperti "seekor", "kawanan", atau "habitat".
