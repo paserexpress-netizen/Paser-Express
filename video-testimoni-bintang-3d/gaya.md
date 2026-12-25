@@ -1,0 +1,11 @@
+# Biar Bintang yang Bicara (versi 3D dengan narator)
+- **Gaya:** diorama mainan 3D di satu jalan panjang (three.js), 9:16, 59 detik. Sembilan testimoni asli jadi satu perjalanan mobil Paser Express.
+- **Waktu:** sore keemasan → senja ungu → malam berbintang. Warna langit, lampu jalan, dan jendela rumah ikut berubah.
+- **Palet:** navy #0B2A5B, biru #1E6FE0, emas #F5B82E, putih; hijau daun dan jingga senja sebagai dunia.
+- **Huruf:** Montserrat 700–900. Judul timbul 3D; subtitle 62 px bergaris tepi navy, kata kunci kuning.
+- **Tokoh:** si Bintang emas menjadi narator (mulutnya mengikuti suara), hinggap di pojok balon chat dan melompat ke balon berikutnya.
+- **Tanda tangan gerak:** tiap pujian melempar bintang emas ke atap mobil; di akhir semuanya terbang mengelilingi papan logo.
+- **Kamera:** selalu bergerak, mengikuti mobil; atap mobil terangkat supaya penumpang terlihat. Pindah adegan lewat rumpun daun, naik ke peta, awan, dan langit malam.
+- **Kutipan:** persis dari tangkapan layar, sebagian dipotong ("…" menandai potongan). Tanpa nama, foto, alamat, resi, atau harga.
+- **Suara:** narator Citra (ElevenLabs), jingle rekaman lama, efek buatan sendiri. Tanpa musik dan tanpa suara latar.
+- **Peta:** garis pantai asli (Natural Earth, domain publik).
