@@ -1,0 +1,5 @@
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');
+(async()=>{const D=__dirname,sv=http.createServer((q,r)=>{const p=path.join(D,decodeURIComponent(q.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':p.endsWith('.html')?'text/html':p.endsWith('.js')?'text/javascript':'font/woff2'});r.end(b);});}).listen(0);
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const pg=await b.newPage();await pg.goto(`http://127.0.0.1:${sv.address().port}/studio.html?w=744&h=1200`);await pg.waitForFunction('window.SIAP3');
+ const r=await pg.evaluate(()=>{const o=ASET.kabin();bidik(o);const P=(x,y,z)=>{const v=V3(x,y,z).project(cam);return [+((v.x+1)*50).toFixed(2),+((1-v.y)*50).toFixed(2)];};return Object.fromEntries(Object.entries(KURSI).map(([n,[x,z]])=>[n,{orang:P(x+.02,.98,z),bantal:P(x+.05,.70,z),jok:P(x-.08,.72,z)}]));});
+ console.log(JSON.stringify(r,null,1));await b.close();sv.close();})();

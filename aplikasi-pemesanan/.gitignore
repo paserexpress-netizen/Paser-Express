@@ -1,0 +1,11 @@
+__pycache__/
+ui/lokal/*
+!ui/lokal/support.js
+ui/potret/
+ui/_*
+studio/three.min.js
+studio/huruf3.js
+studio/studio.js
+studio/studio.html
+studio/hasil/
+studio/pra/
