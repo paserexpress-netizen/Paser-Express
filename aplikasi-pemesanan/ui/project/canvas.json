@@ -1,156 +1,178 @@
 {
- "v": 3,
- "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-27T01:15:37Z"
- },
- "title": "Aplikasi pemesanan Paser Express",
- "launch": {
-  "view": "focused",
-  "file": "Main.dc.html"
- },
- "pages": [],
- "boards": {
-  "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Prototipe (bisa ditekan)",
-   "is_interactive": true,
-   "expand": "fill"
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Artboard-b0f3.dc.html": {
+      "h": 600,
+      "handmade": true,
+      "page": "page-3qw9ef",
+      "title": "Artboard 1",
+      "w": 800,
+      "x": 0,
+      "y": 0
+    },
+    "Banjarmasin.dc.html": {
+      "h": 844,
+      "title": "Tujuan Banjarmasin",
+      "w": 390,
+      "x": 940,
+      "y": 1264
+    },
+    "Batukajang.dc.html": {
+      "h": 844,
+      "title": "Tujuan Batu Kajang",
+      "w": 390,
+      "x": 1880,
+      "y": 1264
+    },
+    "Bayar.dc.html": {
+      "h": 844,
+      "title": "5 Cek dan bayar",
+      "w": 390,
+      "x": 2820,
+      "y": 0
+    },
+    "Berhasil.dc.html": {
+      "h": 844,
+      "title": "Pesanan masuk",
+      "w": 390,
+      "x": 3290,
+      "y": 0
+    },
+    "Data.dc.html": {
+      "h": 844,
+      "title": "4 Data penumpang",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "Grogot.dc.html": {
+      "h": 844,
+      "title": "Tujuan Tanah Grogot",
+      "w": 390,
+      "x": 1410,
+      "y": 1264
+    },
+    "Jadwal.dc.html": {
+      "h": 844,
+      "title": "1 Pilih jam",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "Jemput.dc.html": {
+      "h": 844,
+      "title": "3 Titik jemput dan antar",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "Kota.dc.html": {
+      "h": 844,
+      "title": "Pilih kota tujuan",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Kursi.dc.html": {
+      "h": 844,
+      "title": "2 Pilih kursi",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 844,
+      "is_interactive": true,
+      "title": "Prototipe (bisa ditekan)",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "Penajam.dc.html": {
+      "h": 844,
+      "title": "Tujuan Penajam",
+      "w": 390,
+      "x": 470,
+      "y": 1264
+    },
+    "Perjalanan.dc.html": {
+      "h": 844,
+      "title": "Pantau perjalanan",
+      "w": 390,
+      "x": 4230,
+      "y": 0
+    },
+    "Samarinda.dc.html": {
+      "h": 844,
+      "title": "Tujuan Samarinda",
+      "w": 390,
+      "x": 0,
+      "y": 1264
+    },
+    "Tiket.dc.html": {
+      "h": 844,
+      "title": "Tiket dan promo Januari",
+      "w": 390,
+      "x": 3760,
+      "y": 0
+    }
   },
-  "Kota.dc.html": {
-   "x": 470,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Pilih kota tujuan"
+  "createdOnFiles": {
+    "at": "2026-12-27T01:15:37Z",
+    "v": 1
   },
-  "Jadwal.dc.html": {
-   "x": 940,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "1 Pilih jam"
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
   },
-  "Kursi.dc.html": {
-   "x": 1410,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "2 Pilih kursi"
+  "notes": {
+    "alur": {
+      "kind": "title1",
+      "maxW": 4620,
+      "text": "Pesan kursi, dari pilih kota sampai pantau perjalanan",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "kota": {
+      "kind": "title1",
+      "maxW": 2270,
+      "text": "Tiap tujuan punya warna dan miniaturnya sendiri",
+      "w": 240,
+      "x": 0,
+      "y": 964
+    }
   },
-  "Jemput.dc.html": {
-   "x": 1880,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "3 Titik jemput dan antar"
-  },
-  "Data.dc.html": {
-   "x": 2350,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "4 Data penumpang"
-  },
-  "Bayar.dc.html": {
-   "x": 2820,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "5 Cek dan bayar"
-  },
-  "Berhasil.dc.html": {
-   "x": 3290,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Pesanan masuk"
-  },
-  "Tiket.dc.html": {
-   "x": 3760,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Tiket dan promo Januari"
-  },
-  "Perjalanan.dc.html": {
-   "x": 4230,
-   "y": 0,
-   "w": 390,
-   "h": 844,
-   "title": "Pantau perjalanan"
-  },
-  "Samarinda.dc.html": {
-   "x": 0,
-   "y": 1264,
-   "w": 390,
-   "h": 844,
-   "title": "Tujuan Samarinda"
-  },
-  "Penajam.dc.html": {
-   "x": 470,
-   "y": 1264,
-   "w": 390,
-   "h": 844,
-   "title": "Tujuan Penajam"
-  },
-  "Banjarmasin.dc.html": {
-   "x": 940,
-   "y": 1264,
-   "w": 390,
-   "h": 844,
-   "title": "Tujuan Banjarmasin"
-  },
-  "Grogot.dc.html": {
-   "x": 1410,
-   "y": 1264,
-   "w": 390,
-   "h": 844,
-   "title": "Tujuan Tanah Grogot"
-  },
-  "Batukajang.dc.html": {
-   "x": 1880,
-   "y": 1264,
-   "w": 390,
-   "h": 844,
-   "title": "Tujuan Batu Kajang"
-  }
- },
- "order": [
-  "Main.dc.html",
-  "Kota.dc.html",
-  "Jadwal.dc.html",
-  "Kursi.dc.html",
-  "Jemput.dc.html",
-  "Data.dc.html",
-  "Bayar.dc.html",
-  "Berhasil.dc.html",
-  "Tiket.dc.html",
-  "Perjalanan.dc.html",
-  "Samarinda.dc.html",
-  "Penajam.dc.html",
-  "Banjarmasin.dc.html",
-  "Grogot.dc.html",
-  "Batukajang.dc.html"
- ],
- "notes": {
-  "alur": {
-   "x": 0,
-   "y": -300,
-   "text": "Pesan kursi, dari pilih kota sampai pantau perjalanan",
-   "kind": "title1",
-   "maxW": 4620
-  },
-  "kota": {
-   "x": 0,
-   "y": 964,
-   "text": "Tiap tujuan punya warna dan miniaturnya sendiri",
-   "kind": "title1",
-   "maxW": 2270
-  }
- },
- "designSystems": []
+  "order": [
+    "Main.dc.html",
+    "Kota.dc.html",
+    "Jadwal.dc.html",
+    "Kursi.dc.html",
+    "Jemput.dc.html",
+    "Data.dc.html",
+    "Bayar.dc.html",
+    "Berhasil.dc.html",
+    "Tiket.dc.html",
+    "Perjalanan.dc.html",
+    "Samarinda.dc.html",
+    "Penajam.dc.html",
+    "Banjarmasin.dc.html",
+    "Grogot.dc.html",
+    "Batukajang.dc.html",
+    "Artboard-b0f3.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "page-1",
+      "name": "Page 1"
+    },
+    {
+      "id": "page-3qw9ef",
+      "name": "Page 2"
+    }
+  ],
+  "title": "Aplikasi pemesanan Paser Express"
 }

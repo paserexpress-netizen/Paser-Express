@@ -39,7 +39,7 @@ input:focus-visible{outline:none;box-shadow:none!important}
 </style>
 </helmet>
 <div style="height: 100vh; min-height: 480px; display: flex; justify-content: center; background: #D5E2F7; color: #0B2A5B; font-family: Montserrat, system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.4; overflow: hidden; -webkit-tap-highlight-color: transparent">
-<main class="app" style="--bid: clamp(180px, calc(100vh - 38px - clamp(58px, 9vh, 68px) - clamp(20px, 3.6vh, 28px) - 2 * clamp(50px, 7.6vh, 55px) - 3 * clamp(8px, 1.5vh, 14px) - clamp(50px, 8.6vh, 60px) - clamp(50px, 8.4vh, 58px)), 580px); --mini: min(86cqw, calc((var(--bid) - var(--ruang)) * 1.16)); position: relative; width: 100%; max-width: 440px; height: 100%; overflow: clip; background: #F2F6FD; container-type: inline-size; display: flex; flex-direction: column">
+<main class="app" style="--bid: clamp(180px, calc(100vh - 38px - clamp(58px, 9vh, 68px) - clamp(20px, 3.6vh, 28px) - 2 * clamp(50px, 7.6vh, 55px) - 3 * clamp(8px, 1.5vh, 14px) - clamp(50px, 8.6vh, 60px) - clamp(50px, 8.4vh, 58px)), 580px); --mini: min(86cqw, calc((var(--bid) - var(--ruang)) * 1.16)); position: relative; width: 100%; max-width: 440px; height: 100%; overflow: clip; box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom, 0px); background: #F2F6FD; container-type: inline-size; display: flex; flex-direction: column">
 
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: {{ bidang.tinggi }}; background: {{ bidang.lama }}; overflow: hidden; transition: height .6s cubic-bezier(.3,0,.1,1)">
 <div ref="{{ refSapu }}" style="position: absolute; inset: 0; background: {{ kota.warna }}"></div>
@@ -81,7 +81,7 @@ Chat admin</a>
 <button aria-label="Tukar asal dan tujuan" onClick="{{ tukar }}" style="position: absolute; right: 14px; top: 50%; margin-top: -24px; width: 48px; height: 48px; border-radius: 24px; background: #0B2A5B; color: #FFC53D; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{ putarTukar }}); transition: transform .4s cubic-bezier(.3,0,.1,1)"><path d="M7.5 19V5M3.8 8.7 7.5 5l3.7 3.7M16.5 5v14M12.8 15.3l3.7 3.7 3.7-3.7"></path></svg></button>
 </div>
 
-<div class="gulir" role="group" aria-label="Tanggal berangkat" style="flex: none; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px">
+<div class="gulir" ref="{{ refHari }}" role="group" aria-label="Tanggal berangkat" style="flex: none; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px">
 <sc-for list="{{ hari }}" as="d" hint-placeholder-count="7"><button aria-pressed="{{ d.pilih }}" onClick="{{ d.ambil }}" style="flex: none; min-width: 62px; height: clamp(50px, 8.6vh, 60px); padding: 0 10px; border-radius: 18px; background: {{ d.latar }}; color: {{ d.tinta }}; transition: background-color .2s, color .2s"><span style="display: block; font-size: 13px; line-height: 1.2; font-weight: 700">{{ d.atas }}</span><span style="display: block; font-size: 20px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">{{ d.tgl }}</span></button></sc-for>
 </div>
 
@@ -177,8 +177,8 @@ Chat admin</a>
 
 <sc-if value="{{ di.jemput }}" hint-placeholder-val="{{ false }}">
 <section style="position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column">
-<div ref="{{ refKotakPeta }}" onPointerDown="{{ petaTurun }}" onPointerMove="{{ petaJalan }}" onPointerUp="{{ petaLepas }}" onPointerCancel="{{ petaLepas }}" style="position: relative; flex: 1 0 130px; overflow: clip; background: #A6E37F; touch-action: none; cursor: grab">
-<img ref="{{ refPeta }}" src="@@peta@@" alt="Peta kampung, geser untuk memindah titik" draggable="false" style="position: absolute; left: 0; top: 0; width: 900px; height: 675px; max-width: none; display: block; user-select: none; -webkit-user-select: none">
+<div ref="{{ refKotakPeta }}" onPointerDown="{{ petaTurun }}" onPointerMove="{{ petaJalan }}" onPointerUp="{{ petaLepas }}" onPointerCancel="{{ petaLepas }}" style="position: relative; flex: 1 0 130px; overflow: clip; background: #A6E37F; touch-action: none; cursor: {{ peta.kursor }}">
+<img ref="{{ refPeta }}" src="@@peta@@" alt="{{ peta.ucap }}" draggable="false" style="position: absolute; left: 0; top: 0; width: 900px; height: 675px; max-width: none; display: block; user-select: none; -webkit-user-select: none">
 <div aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 22px; height: 9px; margin: -5px 0 0 -11px; border-radius: 50%; background: rgba(11,42,91,.35)"></div>
 <div ref="{{ refPin }}" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 50px; margin: -77px 0 0 -25px; transition: transform .2s cubic-bezier(.3,0,.1,1)"><img src="@@pin@@" alt="" draggable="false" style="width: 100%; display: block; animation: jatuh .6s .2s cubic-bezier(.3,.6,.3,1) backwards"></div>
 <sc-if value="{{ tempat.udara }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: #BFE0FF; display: flex; align-items: center; justify-content: center; animation: redup .25s"><img src="@@pesawat@@" alt="Bandara" draggable="false" style="height: 86%; max-height: 250px; animation: terbang .9s cubic-bezier(.15,.7,.2,1)"></div></sc-if>
@@ -188,10 +188,11 @@ Chat admin</a>
 <div role="group" aria-label="Titik yang diatur" style="flex: none; display: flex; padding: 4px; border-radius: 20px; background: #E4ECFA"><sc-for list="{{ sisi }}" as="s" hint-placeholder-count="2"><button aria-pressed="{{ s.pilih }}" onClick="{{ s.ambil }}" style="flex: 1; min-width: 0; height: 48px; padding: 0 6px; border-radius: 16px; background: {{ s.latar }}; color: #0B2A5B; font-size: 15px; font-weight: 800; white-space: nowrap; transition: background-color .2s">{{ s.nama }}</button></sc-for></div>
 <div class="gulir" style="flex: 0 1 auto; min-height: 0; overflow-y: auto; margin-top: 12px; border-radius: 18px">
 <div role="group" aria-label="Jenis tempat" style="display: grid; grid-template-columns: {{ kolomJenis }}; gap: 8px"><sc-for list="{{ jenis }}" as="t" hint-placeholder-count="4"><button aria-pressed="{{ t.pilih }}" onClick="{{ t.ambil }}" style="height: 84px; border-radius: 18px; background: {{ t.latar }}; box-shadow: {{ t.bingkai }}; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 8px; box-sizing: border-box; font-size: 13px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em"><img src="{{ t.gambar }}" alt="" draggable="false" style="width: 66px; height: 50px; object-fit: contain; margin-bottom: 3px">{{ t.nama }}</button></sc-for></div>
-<label class="isian" style="display: block; margin-top: 12px; border-radius: 16px; background: #F2F6FD; padding: 8px 14px 6px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Alamat</span><input type="text" value="{{ alamat }}" onChange="{{ ubahAlamat }}" placeholder="Jalan, gang, nomor rumah" style="display: block; width: 100%; height: 28px; border: 0; padding: 0; background: transparent; font-size: 16px; font-weight: 700"></label>
+<sc-if value="{{ lokasi.tampak }}" hint-placeholder-val="{{ false }}"><button aria-pressed="{{ lokasi.ada }}" onClick="{{ lokasi.tekan }}" style="margin-top: 10px; width: 100%; height: 48px; box-sizing: border-box; padding: 0 14px 0 13px; border-radius: 16px; background: {{ lokasi.latar }}; color: {{ lokasi.tinta }}; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 800; text-align: left; transition: background-color .2s"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="6.5"></circle><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"></path><circle cx="12" cy="12" r="1.4" fill="currentColor"></circle></svg><span style="flex: 1; min-width: 0">{{ lokasi.teks }}</span><sc-if value="{{ lokasi.ada }}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 14px; text-decoration: underline; text-underline-offset: 3px">Hapus</span></sc-if></button></sc-if>
+<label class="isian" style="display: block; margin-top: 12px; border-radius: 16px; background: #F2F6FD; padding: 8px 14px 6px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Alamat</span><input type="text" data-isi="alamat" autocomplete="street-address" value="{{ alamat }}" onChange="{{ ubahAlamat }}" placeholder="{{ contohAlamat }}" style="display: block; width: 100%; height: 28px; border: 0; padding: 0; background: transparent; font-size: 16px; font-weight: 700"></label>
 <label class="isian" style="display: block; margin-top: 8px; border-radius: 16px; background: #F2F6FD; padding: 8px 14px 6px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Patokan</span><input type="text" value="{{ patokan }}" onChange="{{ ubahPatokan }}" placeholder="{{ contohPatokan }}" style="display: block; width: 100%; height: 28px; border: 0; padding: 0; background: transparent; font-size: 16px; font-weight: 700"></label>
 </div>
-<button onClick="{{ lanjutJemput }}" style="flex: none; margin-top: 12px; width: 100%; height: 58px; border-radius: 20px; background: #0B2A5B; color: #FFFFFF; font-size: 17px; font-weight: 800">{{ ajakanJemput }}</button>
+<button onClick="{{ lanjutJemput }}" style="flex: none; margin-top: 12px; width: 100%; height: 58px; border-radius: 20px; background: {{ latarJemput }}; color: {{ tintaJemput }}; font-size: 17px; font-weight: 800">{{ ajakanJemput }}</button>
 </div>
 </section>
 </sc-if>
@@ -202,12 +203,13 @@ Chat admin</a>
 <sc-for list="{{ penumpang }}" as="p" hint-placeholder-count="2"><div style="flex: none; border-radius: 26px; background: #FFFFFF; padding: 12px; animation: naik .45s {{ p.tunda }} cubic-bezier(.2,.7,.2,1) backwards">
 <div style="display: flex; align-items: center; gap: 12px">
 <img src="{{ p.potret }}" alt="" style="flex: none; width: 74px; height: 74px; border-radius: 20px; background: {{ p.latar }}; display: block">
-<label style="flex: 1; min-width: 0; display: block"><span style="display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.2; color: #4A5F86"><span style="padding: 3px 8px; border-radius: 9px; background: #FFC53D; color: #0B2A5B; font-size: 14px; line-height: 1.15; font-weight: 900">{{ p.kursi }}</span>{{ p.peran }}</span><input class="garis" type="text" value="{{ p.nama }}" onChange="{{ p.ubah }}" placeholder="Nama lengkap" aria-label="{{ p.ucap }}" style="display: block; width: 100%; height: 40px; border: 0; border-bottom: 2px solid #D3DFF2; padding: 0; background: transparent; box-sizing: border-box; font-size: 19px; font-weight: 800"></label>
+<label style="flex: 1; min-width: 0; display: block"><span style="display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.2; color: #4A5F86"><span style="padding: 3px 8px; border-radius: 9px; background: #FFC53D; color: #0B2A5B; font-size: 14px; line-height: 1.15; font-weight: 900">{{ p.kursi }}</span>{{ p.peran }}</span><input class="garis" type="text" data-isi="{{ p.isi }}" autocomplete="{{ p.otomatis }}" value="{{ p.nama }}" onChange="{{ p.ubah }}" placeholder="Nama lengkap" aria-label="{{ p.ucap }}" style="display: block; width: 100%; height: 40px; border: 0; border-bottom: 2px solid #D3DFF2; padding: 0; background: transparent; box-sizing: border-box; font-size: 19px; font-weight: 800"></label>
 </div>
-<sc-if value="{{ p.utama }}" hint-placeholder-val="{{ true }}"><label class="isian" style="display: block; margin-top: 10px; border-radius: 16px; background: #F2F6FD; padding: 8px 14px 6px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Nomor WhatsApp untuk konfirmasi</span><input type="tel" inputmode="tel" value="{{ wa }}" onChange="{{ ubahWa }}" placeholder="08xx xxxx xxxx" style="display: block; width: 100%; height: 30px; border: 0; padding: 0; background: transparent; font-size: 17px; font-weight: 800; letter-spacing: .01em"></label></sc-if>
+<sc-if value="{{ p.utama }}" hint-placeholder-val="{{ true }}"><label class="isian" style="display: block; margin-top: 10px; border-radius: 16px; background: #F2F6FD; padding: 8px 14px 6px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Nomor WhatsApp untuk konfirmasi</span><input type="tel" inputmode="tel" data-isi="wa" autocomplete="tel" value="{{ wa }}" onChange="{{ ubahWa }}" placeholder="08xx xxxx xxxx" style="display: block; width: 100%; height: 30px; border: 0; padding: 0; background: transparent; font-size: 17px; font-weight: 800; letter-spacing: .01em"></label></sc-if>
 </div></sc-for>
 <h2 style="flex: none; margin: 8px 4px 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.015em">Bawa apa saja?</h2>
 <div style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ barang }}" as="b" hint-placeholder-count="3"><div style="border-radius: 22px; background: #FFFFFF; padding: 12px 2px 8px; text-align: center"><img src="{{ b.gambar }}" alt="" style="width: 84px; height: 76px; object-fit: contain; display: block; margin: 0 auto; transform: scale({{ b.besar }}); transition: transform .25s cubic-bezier(.3,1.6,.5,1)"><div style="margin-top: 4px; font-size: 14px; line-height: 1.2; font-weight: 800">{{ b.nama }}</div><div style="margin-top: 4px; display: flex; align-items: center; justify-content: space-between"><button aria-label="{{ b.kurangUcap }}" onClick="{{ b.kurang }}" disabled="{{ b.nol }}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; color: {{ b.tintaKurang }}; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span style="font-size: 20px; font-weight: 900">{{ b.n }}</span><button aria-label="{{ b.tambahUcap }}" onClick="{{ b.tambah }}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button></div></div></sc-for></div>
+<sc-if value="{{ catatanData }}" hint-placeholder-val="{{ false }}"><p style="flex: none; margin: 0 4px; font-size: 14px; line-height: 1.4; color: #4A5F86">Data ini hanya tersimpan di perangkatmu dan dikirim ke admin lewat WhatsApp.</p></sc-if>
 </div>
 <div style="flex: none; background: #FFFFFF; padding: 12px 16px 16px; border-radius: 28px 28px 0 0"><button onClick="{{ keBayar }}" style="width: 100%; height: 58px; border-radius: 20px; background: {{ latarData }}; color: {{ tintaData }}; font-size: 17px; font-weight: 800">{{ ajakanData }}</button></div>
 </section>
@@ -244,9 +246,9 @@ Chat admin</a>
 <div class="gulir" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 16px 16px 22px; display: flex; flex-direction: column">
 <sc-if value="{{ di.berhasil }}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; text-align: center; color: {{ kota.tinta }}">
-<img src="@@berangkat@@" alt="Alvar dan Citra siap berangkat dengan Innova Paser Express" style="width: 100%; max-width: 372px; display: block; margin: 0 auto; animation: naik .5s cubic-bezier(.2,.7,.2,1) backwards">
-<h1 style="margin: 2px 0 0; font-size: 34px; line-height: 1.05; font-weight: 900; letter-spacing: -.035em">Pesanan masuk!</h1>
-<p style="margin: 6px auto 0; max-width: 300px; font-size: 15px; line-height: 1.35; font-weight: 700">Satu langkah lagi: kirim ke admin supaya kursimu dikunci.</p>
+<img src="@@berangkat@@" alt="Dua penumpang siap berangkat dengan mobil Paser Express" style="width: 100%; max-width: 372px; display: block; margin: 0 auto; animation: naik .5s cubic-bezier(.2,.7,.2,1) backwards">
+<h1 style="margin: 2px 0 0; font-size: 34px; line-height: 1.05; font-weight: 900; letter-spacing: -.035em">{{ sukses.judul }}</h1>
+<p style="margin: 6px auto 0; max-width: 300px; font-size: 15px; line-height: 1.35; font-weight: 700">{{ sukses.ket }}</p>
 </div>
 </sc-if>
 <sc-if value="{{ di.daftarTiket }}" hint-placeholder-val="{{ false }}">
@@ -264,14 +266,14 @@ Chat admin</a>
 <div aria-hidden="true" style="position: relative; height: 24px; background: linear-gradient(#0B2A5B 50%, #FFFFFF 50%)"><span style="position: absolute; left: -12px; top: 0; width: 24px; height: 24px; border-radius: 12px; background: {{ latarLayar }}"></span><span style="position: absolute; right: -12px; top: 0; width: 24px; height: 24px; border-radius: 12px; background: {{ latarLayar }}"></span><svg style="position: absolute; left: 20px; top: 10px; width: calc(100% - 40px); height: 4px"><line x1="0" y1="2" x2="100%" y2="2" stroke="#FFC53D" stroke-width="3" stroke-linecap="round" stroke-dasharray="9 11"></line></svg></div>
 <div style="border-radius: 0 0 26px 26px; background: #FFFFFF; color: #0B2A5B; padding: 8px 20px 16px">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="min-width: 0"><div style="font-size: 13px; line-height: 1.2; color: #4A5F86">{{ t.nama }}</div><div style="font-size: {{ t.ukKursi }}; line-height: 1.2; font-weight: 900; letter-spacing: -.03em">{{ t.kursi }}</div></div><div style="flex: none; text-align: right"><div style="font-size: 13px; line-height: 1.2; color: #4A5F86">{{ t.cara }}</div><div style="font-size: 18px; line-height: 1.4; font-weight: 900; letter-spacing: -.02em">{{ t.total }}</div></div></div>
-<div style="margin-top: 10px; display: flex; align-items: center; gap: 10px; border-radius: 14px; background: #FFF1CC; padding: 10px 12px; font-size: 14px; line-height: 1.25; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5.4l3.4 2"></path></svg>Menunggu konfirmasi admin</div>
+<sc-if value="{{ t.polos }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 10px; display: flex; align-items: center; gap: 10px; border-radius: 14px; background: #FFF1CC; padding: 10px 12px; font-size: 14px; line-height: 1.25; font-weight: 800"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5.4l3.4 2"></path></svg>{{ t.status }}</div></sc-if><sc-if value="{{ t.tautan }}" hint-placeholder-val="{{ false }}"><a href="{{ t.tautan }}" target="_blank" rel="noopener" onClick="{{ t.kirim }}" style="margin-top: 10px; display: flex; align-items: center; gap: 10px; border-radius: 14px; background: #FFF1CC; padding: 10px 12px; font-size: 14px; line-height: 1.25; font-weight: 800; min-height: 44px; box-sizing: border-box; color: #0B2A5B; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5.4l3.4 2"></path></svg><span style="flex: 1; min-width: 0">{{ t.status }}</span><span style="flex: none; color: #1546A8; text-decoration: underline; text-underline-offset: 3px">{{ t.ajak }}</span></a></sc-if><sc-if value="{{ t.batal }}" hint-placeholder-val="{{ false }}"><button onClick="{{ t.hapus }}" style="display: block; width: 100%; height: 44px; margin: 4px 0 -8px; font-size: 14px; font-weight: 800; color: {{ t.tintaHapus }}">{{ t.ajakHapus }}</button></sc-if>
 </div>
 </article>
 </sc-for>
 <sc-if value="{{ di.kosong }}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; margin-top: 14px; border-radius: 26px; background: #0B2A5B; color: #FFFFFF; padding: 18px 20px 20px; text-align: center"><img src="@@berangkat@@" alt="" style="width: 100%; max-width: 310px; display: block; margin: 0 auto"><p style="margin: 6px 0 0; font-size: 19px; line-height: 1.2; font-weight: 900; letter-spacing: -.015em">Belum ada tiket aktif</p><button onClick="{{ keBeranda }}" style="margin-top: 14px; width: 100%; height: 54px; border-radius: 18px; background: #FFC53D; color: #0B2A5B; font-size: 16px; font-weight: 800">Pesan kursi</button></div>
 </sc-if>
-<sc-if value="{{ di.daftarTiket }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ di.promo }}" hint-placeholder-val="{{ false }}">
 <article style="flex: none; position: relative; margin-top: 26px; border-radius: 26px; background: #FFFFFF; padding: 18px 18px 14px">
 <img src="@@tiket-emas@@" alt="" style="position: absolute; right: -8px; top: -20px; width: 128px; transform: rotate(5deg)">
 <h2 style="margin: 0; max-width: 210px; font-size: clamp(18px, 5.6cqw, 22px); line-height: 1.1; font-weight: 900; letter-spacing: -.025em">5 kali berangkat, gratis 1 kali</h2>
@@ -280,8 +282,8 @@ Chat admin</a>
 <svg aria-hidden="true" style="position: absolute; left: 30px; top: 28px; width: calc(100% - 60px); height: 4px"><line x1="0" y1="2" x2="100%" y2="2" stroke="#FFC53D" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 9"></line></svg>
 <sc-for list="{{ cap }}" as="c" hint-placeholder-count="5"><span style="position: relative; width: 46px; height: 46px; border-radius: 23px; background: {{ c.latar }}; box-shadow: {{ c.bingkai }}; color: #FFFFFF; display: grid; place-items: center; font-size: 17px; font-weight: 900"><sc-if value="{{ c.isi }}" hint-placeholder-val="{{ true }}"><img src="@@samping@@" alt="" style="width: 40px; display: block"></sc-if><sc-if value="{{ c.kosong }}" hint-placeholder-val="{{ false }}">{{ c.n }}</sc-if></span></sc-for>
 </div>
-<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.3; font-weight: 800">3 dari 5 tiket terkumpul</p>
-<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.35; font-weight: 600; color: #4A5F86">Grogot ke Balikpapan, jam 09.00</p>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.3; font-weight: 800">{{ promo.judul }}</p>
+<p style="margin: 2px 0 0; font-size: 14px; line-height: 1.35; font-weight: 600; color: #4A5F86">{{ promo.ket }}</p>
 <button aria-expanded="{{ syaratBuka }}" onClick="{{ ubahSyarat }}" style="margin-top: 4px; width: 100%; height: 46px; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800; color: #1546A8">Syarat promo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{ putarSyarat }}); transition: transform .25s"><path d="M5 9l7 7 7-7"></path></svg></button>
 <sc-if value="{{ syaratBuka }}" hint-placeholder-val="{{ false }}"><ul style="margin: 0 0 6px; padding: 0 0 0 18px; font-size: 14px; line-height: 1.45; font-weight: 600"><li>Berlaku juga kalau beli 5 tiket sekaligus.</li><li>Tiket bisa dikumpulkan bareng orang terdekat.</li><li>Dipakai paling lambat 1 bulan setelah keberangkatan kelima.</li><li>Reseller dengan 5 tiket bisa klaim uang tunai senilai 1 tiket.</li></ul></sc-if>
 </article>
@@ -289,7 +291,7 @@ Chat admin</a>
 </div>
 <sc-if value="{{ di.berhasil }}" hint-placeholder-val="{{ false }}">
 <div style="flex: none; padding: 10px 16px 16px; display: flex; flex-direction: column; gap: 8px">
-<a href="{{ tautanWa }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; border-radius: 20px; background: {{ kota.ajak }}; color: {{ kota.ajakTinta }}; font-size: 17px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z"></path><path d="M8.7 11.6h.01M12 11.6h.01M15.3 11.6h.01"></path></svg>Kirim ke WhatsApp admin</a>
+<a href="{{ tautanWa }}" target="_blank" rel="noopener" onClick="{{ sukses.tandai }}" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 58px; border-radius: 20px; background: {{ kota.ajak }}; color: {{ kota.ajakTinta }}; font-size: 17px; font-weight: 800; text-decoration: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z"></path><path d="M8.7 11.6h.01M12 11.6h.01M15.3 11.6h.01"></path></svg>{{ sukses.ajak }}</a>
 <button onClick="{{ keTiket }}" style="height: 50px; border-radius: 18px; background: {{ kota.tabirTeks }}; color: {{ kota.tinta }}; font-size: 16px; font-weight: 800">Lihat semua tiket</button>
 </div>
 </sc-if>
@@ -316,7 +318,7 @@ Chat admin</a>
 <div style="min-width: 0"><div style="font-size: 13px; line-height: 1.2; color: #4A5F86">{{ status.atas }}</div><div aria-live="polite" style="font-size: 24px; line-height: 1.12; font-weight: 900; letter-spacing: -.03em">{{ status.kini }}</div><div style="margin-top: 2px; font-size: 14px; line-height: 1.25; font-weight: 700">{{ status.nanti }}</div></div>
 <button aria-label="{{ status.ucap }}" onClick="{{ jalankan }}" style="flex: none; width: 60px; height: 60px; border-radius: 30px; background: #0B2A5B; color: #FFC53D; display: grid; place-items: center"><sc-if value="{{ berhenti }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6c0-.9 1-1.5 1.8-1l11 7.4c.7.5.7 1.5 0 2l-11 7.4c-.8.5-1.8-.1-1.8-1Z"></path></svg></sc-if><sc-if value="{{ berjalan }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.6"></rect><rect x="14" y="4" width="5" height="16" rx="1.6"></rect></svg></sc-if></button>
 </div>
-<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; border-radius: 22px; background: #0B2A5B; color: #FFFFFF; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px"><img src="@@serong@@" alt="" style="flex: none; width: 76px; display: block"><p style="margin: 0; flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; font-weight: 700">Nama sopir dan nomor unit muncul di sini setelah admin konfirmasi.</p></div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 12px; border-radius: 22px; background: #0B2A5B; color: #FFFFFF; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px"><img src="@@serong@@" alt="" style="flex: none; width: 76px; display: block"><p style="margin: 0; flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; font-weight: 700">{{ status.kabar }}</p></div>
 </section>
 </sc-if>
 
@@ -364,7 +366,7 @@ class Component extends DCLogic {
     ['02', 'balikpapan', ['grogot'], '13.00', '', 'speed', 400],
     ['04', 'balikpapan', ['grogot'], '17.00', '', 'ferry', 300],
     ['14', 'balikpapan', ['batukajang'], '12.00', '13.00', 'speed', 400],
-    ['03', 'samarinda', ['grogot'], '13.00', '', 'ferry', 300],
+    ['03', 'samarinda', ['grogot'], '13.00', '', 'ferry', 350],
     ['07', 'banjarmasin', ['grogot'], '20.00', '', 'darat', 300],
     ['09', 'penajam', ['grogot'], '14.00', '', 'darat', 200],
     ['10', 'batukajang', ['balikpapan', 'samarinda'], '09.00', '', 'speed', 400],
@@ -412,19 +414,24 @@ class Component extends DCLogic {
 
   state = this.awal(this.props);
 
+  /* prototipe di kanvas memakai isian contoh; versi situs (properti "situs") mulai kosong dan mengingat tiket di HP pemesan */
   awal(props) {
-    const p = props || {}, K = this.KOTA, asli = p.layar || 'beranda', layar = asli === 'kota' ? 'beranda' : asli;
+    const p = props || {}, K = this.KOTA, situs = this.situs = !!p.situs, asli = (!situs && p.layar) || 'beranda', layar = asli === 'kota' ? 'beranda' : asli;
     const dari = K[p.asal] ? p.asal : 'grogot', L = this.tujuan(dari), ke = L.indexOf(p.tujuan) >= 0 ? p.tujuan : L[0];
     this.kunciAwal = [p.layar, p.asal, p.tujuan].join();
+    /* satu mobil 7 kursi; di prototipe selalu ada kursi contoh yang terisi, jadi paling banyak 6 */
+    this.MUAT = situs ? 7 : 6;
+    const simpanan = situs ? this.baca('tiket') : null, tiket = Array.isArray(simpanan) ? simpanan.filter((t) => this.utuh(t)) : [], akhir = tiket[tiket.length - 1];
     const s = {
-      layar, dari, ke, lama: K[ke].warna, detak: 0, arah: 1, hari: 1, orang: 2, jadwal: null, kursi: [],
-      sisi: 'jemput', tempat: { jemput: 'rumah', antar: 'rumah' },
-      alamat: { jemput: 'Jl. Contoh No. 12, ' + K[dari].nama, antar: '' }, patokan: { jemput: 'Pagar biru, seberang masjid', antar: '' },
-      nama: ['Alvar', 'Citra', '', '', '', '', ''], wa: '0812 0000 0000', barang: { koper: 1, ransel: 0, kardus: 0 },
-      bayar: 'lunas', tiket: [], lembar: asli === 'kota' ? 'ke' : null, syarat: false, jalan: false, titik: 0, pesan2: '', tukar: 0, jauh: 0, melaju: false
+      layar, dari, ke, lama: K[ke].warna, detak: 0, arah: 1, hari: 1, orang: situs ? 1 : 2, jadwal: null, kursi: [],
+      sisi: 'jemput', tempat: { jemput: 'rumah', antar: 'rumah' }, lokasi: null, cari: false, hapus: null,
+      alamat: { jemput: this.isiTempat('rumah', 'jemput', dari), antar: '' }, patokan: { jemput: situs ? '' : 'Pagar biru, seberang masjid', antar: '' },
+      nama: situs ? [akhir ? akhir.nama[0] : '', '', '', '', '', '', ''] : ['Alvar', 'Citra', '', '', '', '', ''], wa: situs ? (akhir ? akhir.wa : '') : '0812 0000 0000', barang: { koper: situs ? 0 : 1, ransel: 0, kardus: 0 },
+      bayar: 'lunas', tiket, lembar: asli === 'kota' ? 'ke' : null, syarat: false, jalan: false, titik: 0, pesan2: '', tukar: 0, jauh: 0, melaju: false
     };
     const i = this.URUT.indexOf(layar);
-    if (i > 0 || ['berhasil', 'tiket', 'perjalanan'].indexOf(layar) >= 0) {
+    if (situs) this.pulihkan(s);
+    else if (i > 0 || ['berhasil', 'tiket', 'perjalanan'].indexOf(layar) >= 0) {
       const j = this.daftar(dari, ke, s.hari).L[0];
       s.jadwal = j[0];
       s.kursi = this.bebas(j[0], s.hari).slice(0, 2).sort();
@@ -434,13 +441,67 @@ class Component extends DCLogic {
     }
     return s;
   }
-  /* tiket adalah salinan saat dipesan, jadi tidak berubah ketika mulai pesanan baru */
-  salin(s) { return { dari: s.dari, ke: s.ke, hari: s.hari, orang: s.orang, jadwal: s.jadwal, kursi: s.kursi, nama: s.nama, wa: s.wa, alamat: s.alamat, patokan: s.patokan, tempat: s.tempat, barang: s.barang, bayar: s.bayar }; }
+  /* tiket adalah salinan saat dipesan: tanggalnya tetap dan baris jadwalnya ikut tersimpan, jadi tidak berubah besok atau saat jadwal berganti */
+  salin(s) {
+    const L = this.daftar(s.dari, s.ke, s.hari).L;
+    return { dari: s.dari, ke: s.ke, hari: this.tanggal(s.hari).n, orang: s.orang, jadwal: s.jadwal, baris: L.filter((j) => j[0] === s.jadwal)[0] || L[0], kursi: s.kursi, nama: s.nama, wa: s.wa, alamat: s.alamat, patokan: s.patokan, tempat: s.tempat, lokasi: s.lokasi, barang: s.barang, bayar: s.bayar, terkirim: false };
+  }
 
-  /* waktu selalu WITA */
+  /* ---- hanya situs: ingatan di HP pemesan dan tombol kembali ---- */
+  baca(k, sesi) { try { return JSON.parse((sesi ? sessionStorage : localStorage).getItem('paser-express-' + k)); } catch (e) { return null; } }
+  tulis(k, v, sesi) { try { const g = sesi ? sessionStorage : localStorage; if (v == null) g.removeItem('paser-express-' + k); else g.setItem('paser-express-' + k, JSON.stringify(v)); } catch (e) { /* mode privat: cukup di layar */ } }
+  /* tiket yang rusak, atau yang berangkatnya sudah lewat sebulan, tidak ikut dimuat */
+  utuh(t) { try { return t.baris.length > 6 && t.hari >= this.tanggal(-30).n && !!this.rangkum(t).teks; } catch (e) { return false; } }
+  /* pesanan yang belum selesai dilanjutkan kalau halaman termuat ulang */
+  pulihkan(s) {
+    const r = history.state, k = r && r.k ? r.k.split('|') : [], d = this.baca('draf', true);
+    if (k[0] === 'tiket' || k[0] === 'perjalanan') { s.layar = k[0]; return; }
+    if (!d || !r || d.kunci !== r.k || !this.KOTA[d.isi.dari] || !this.KOTA[d.isi.ke]) return;
+    for (let i = 0; i < 30; i++) if (this.tanggal(i).n === d.hari) { Object.assign(s, d.isi, { hari: i, lama: this.KOTA[d.isi.ke].warna }); return; }
+  }
+  kunci(s) { return s.layar + '|' + (s.layar === 'jemput' ? s.sisi : '') + '|' + (s.lembar || ''); }
+  lompat(n) { this.abaikan = (this.abaikan || 0) + 1; history.go(n); }
+  /* tiap layar jadi satu langkah riwayat, jadi tombol kembali di HP mundur satu layar dan bukan menutup situs */
+  riwayat() {
+    const k = this.kunci(this.state);
+    if (k === this.kunciKini) return;
+    this.kunciKini = k; this.sejak = Date.now();
+    const r = history.state || {}, n = r.n || 0;
+    if (k === 'beranda||' && n) this.lompat(-n);
+    else if (n && r.dari === k) this.lompat(-1);
+    else history.pushState({ n: n + 1, k, dari: r.k || '' }, '');
+  }
+  /* ketukan kedua yang terlalu cepat tidak ikut menekan tombol di layar berikutnya */
+  tahan = (e) => { if (Date.now() - (this.sejak || 0) < 350) { e.preventDefault(); e.stopPropagation(); } };
+  esc = (e) => { if (e.key === 'Escape' && this.state.lembar) this.setState({ lembar: null }); };
+  saatMundur = (e) => {
+    const r = e.state || { n: 0, k: 'beranda||' }, s = this.state;
+    if (this.abaikan) { this.abaikan--; if (!this.abaikan && r.k !== this.kunciKini) history.pushState({ n: r.n + 1, k: this.kunciKini, dari: r.k }, ''); return; }
+    const [layar, sisi, lembar] = r.k.split('|'), i = this.URUT.indexOf(layar);
+    const boleh = i < 0 ? layar !== 'berhasil' || s.tiket.length > 0 : i <= s.jauh && (i < 2 || s.kursi.length === s.orang);
+    const awal = { layar: 'beranda', lembar: null, jalan: false, jadwal: null, kursi: [], jauh: 0, pesan2: '' };
+    if (!boleh) { this.kunciKini = 'beranda||'; if (r.n) this.lompat(-r.n); this.setState(awal); return; }
+    this.kunciKini = r.k;
+    this.setState(layar === 'beranda' ? Object.assign(awal, { lembar: lembar || null }) : { layar, sisi: sisi || s.sisi, lembar: lembar || null, jalan: false, melaju: false, pesan2: '' });
+  };
+  ingat() {
+    const s = this.state, m = document.querySelector('meta[name=theme-color]'), warna = s.layar === 'tiket' ? '#F2F6FD' : s.layar === 'perjalanan' ? '#D9EFC8' : this.KOTA[s.ke].warna;
+    if (m && m.content !== warna) m.content = warna;
+    this.riwayat();
+    if (this.tiketLama !== s.tiket) { this.tiketLama = s.tiket; this.tulis('tiket', s.tiket); }
+    if (this.URUT.indexOf(s.layar) < 0) { this.tulis('draf', null, true); return; }
+    const isi = {};
+    ['layar', 'sisi', 'dari', 'ke', 'orang', 'jadwal', 'kursi', 'tempat', 'alamat', 'patokan', 'lokasi', 'nama', 'wa', 'barang', 'bayar', 'jauh'].forEach((q) => { isi[q] = s[q]; });
+    this.tulis('draf', { kunci: this.kunci(s), hari: this.tanggal(s.hari).n, isi }, true);
+  }
+  tandaiKirim(t) { if (this.situs && !t.terkirim) this.setState((s) => ({ tiket: s.tiket.map((q) => (q === t ? Object.assign({}, t, { terkirim: true }) : q)) })); }
+  tautan(teks) { return 'https://wa.me/6281255947557?text=' + encodeURIComponent(teks); }
+  fokus(n) { const e = document.querySelector('[data-isi=' + n + ']'); if (e) e.focus(); }
+
+  /* waktu selalu WITA; i = selisih hari dari hari ini, atau tanggal tetap seperti 20261228 */
   tanggal(i) {
-    const d = new Date(Date.now() + 288e5 + i * 864e5), h = d.getUTCDay(), b = d.getUTCMonth(), t = d.getUTCDate(), y = d.getUTCFullYear();
-    return { n: y * 10000 + (b + 1) * 100 + t, tgl: t, hari: this.NAMA_HARI[h], panjang: this.NAMA_HARI[h] + ', ' + t + ' ' + this.BULAN[b], sedang: this.NAMA_HARI[h] + ', ' + t + ' ' + this.BULAN[b] + ' ' + y, tahun: y };
+    const d = i > 1e6 ? new Date(Date.UTC(Math.floor(i / 1e4), (Math.floor(i / 100) % 100) - 1, i % 100)) : new Date(Date.now() + 288e5 + i * 864e5), h = d.getUTCDay(), b = d.getUTCMonth(), t = d.getUTCDate(), y = d.getUTCFullYear();
+    return { n: y * 10000 + (b + 1) * 100 + t, tgl: t, hari: this.NAMA_HARI[h], panjang: this.NAMA_HARI[h] + ', ' + t + ' ' + this.BULAN[b], sedang: this.NAMA_HARI[h] + ', ' + t + ' ' + this.BULAN[b] + ' ' + y, bulan: this.BULAN[b].slice(0, 3), tahun: y };
   }
   jamSekarang() { const d = new Date(Date.now() + 288e5); return d.getUTCHours() + d.getUTCMinutes() / 60; }
   liburan(i) { const n = this.tanggal(i).n; return n >= 20261218 && n <= 20270105; }
@@ -456,7 +517,9 @@ class Component extends DCLogic {
     const U = ['balikpapan', 'samarinda', 'penajam', 'banjarmasin', 'grogot', 'batukajang'];
     return U.filter((k) => this.JADWAL.some((j) => j[1] === dari && j[2].indexOf(k) >= 0));
   }
+  /* kursi terisi hanya contoh di prototipe; situs belum tahu kursi yang sudah terjual, jadi tidak mengarang */
   terisi(id, i) {
+    if (this.situs) return [];
     let h = this.tanggal(i).n + id.charCodeAt(0) * 31 + id.charCodeAt(1) * 97;
     const out = [], n = 1 + (h % 3);
     for (let q = 0; q < n; q++) { h = (h * 9301 + 49297) % 233280; const k = this.KURSI[h % 7][0]; if (out.indexOf(k) < 0) out.push(k); }
@@ -543,6 +606,13 @@ class Component extends DCLogic {
 
   /* ---- peta titik jemput ---- */
   refPeta = (e) => { this.ePeta = e; if (e) this.pusatkan(false); };
+  /* tanggal terpilih digeser ke tengah deretan, jadi tanggal sesudahnya ikut terlihat; roda tetikus menggesernya ke samping */
+  refHari = (e) => { this.eHari = e; if (e) { e.addEventListener('wheel', this.roda, { passive: false }); this.tengahkan(false); } };
+  roda = (e) => { const d = e.currentTarget; if (!e.deltaX && d.scrollWidth > d.clientWidth) { d.scrollLeft += e.deltaY; e.preventDefault(); } };
+  tengahkan(halus) {
+    const e = this.eHari, b = e && e.querySelector('[aria-pressed=true]');
+    if (b && e.scrollTo) e.scrollTo({ left: 16 + b.offsetLeft - e.firstElementChild.offsetLeft + (b.offsetWidth - e.clientWidth) / 2, behavior: halus && !this.tenang() ? 'smooth' : 'auto' });
+  }
   refKotakPeta = (e) => { this.eKotak = e; if (e) this.pusatkan(false); };
   refPin = (e) => { this.ePin = e; };
   taruhPeta(x, y, halus) {
@@ -557,6 +627,7 @@ class Component extends DCLogic {
     const id = this.state.tempat[this.state.sisi], titik = this.JENIS.filter((q) => q.id === id)[0][this.state.sisi];
     this.taruhPeta(this.eKotak.offsetWidth / 2 - titik[0], this.eKotak.offsetHeight / 2 - titik[1], halus);
   }
+  diam = () => {};
   petaTurun = (e) => { this.pegang = { x: e.clientX - (this.px || 0), y: e.clientY - (this.py || 0), mx: e.clientX, my: e.clientY }; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); if (this.ePin) this.ePin.style.transform = 'translateY(-16px)'; };
   petaJalan = (e) => { if (this.pegang) this.taruhPeta(e.clientX - this.pegang.x, e.clientY - this.pegang.y, false); };
   petaLepas = (e) => {
@@ -564,11 +635,12 @@ class Component extends DCLogic {
     if (this.ePin) this.ePin.style.transform = 'none';
     if (!p || Math.abs(e.clientX - p.mx) + Math.abs(e.clientY - p.my) < 8) return;
     const no = 1 + Math.abs(Math.round(this.px / 7) + Math.round(this.py / 11)) % 96;
-    this.setState((s) => ({ alamat: Object.assign({}, s.alamat, { [s.sisi]: 'Jl. Contoh No. ' + no + ', ' + this.KOTA[s.sisi === 'jemput' ? s.dari : s.ke].nama }) }));
+    if (!this.situs) this.setState((s) => ({ alamat: Object.assign({}, s.alamat, { [s.sisi]: 'Jl. Contoh No. ' + no + ', ' + this.KOTA[s.sisi === 'jemput' ? s.dari : s.ke].nama }) }));
   };
 
   isiTempat(id, sisi, kota) {
-    return { rumah: 'Jl. Contoh No. ' + (sisi === 'jemput' ? 12 : 8) + ', ' + this.KOTA[kota].nama, kantor: 'Kantor, Jl. Contoh No. 45', mes: 'Mes karyawan, blok C nomor 7', bandara: 'Bandara, pintu ' + (sisi === 'jemput' ? 'kedatangan' : 'keberangkatan'), pelabuhan: 'Pelabuhan, pintu masuk' }[id];
+    const pintu = 'Bandara, pintu ' + (sisi === 'jemput' ? 'kedatangan' : 'keberangkatan');
+    return this.situs ? (id === 'bandara' ? pintu : '') : { rumah: 'Jl. Contoh No. ' + (sisi === 'jemput' ? 12 : 8) + ', ' + this.KOTA[kota].nama, kantor: 'Kantor, Jl. Contoh No. 45', mes: 'Mes karyawan, blok C nomor 7', bandara: pintu, pelabuhan: 'Pelabuhan, pintu masuk' }[id];
   }
   /* titik kembali ke awal hanya di sisi yang kotanya berganti */
   titikUntuk(s, dari, ke) {
@@ -576,20 +648,29 @@ class Component extends DCLogic {
     return {
       tempat: { jemput: d ? 'rumah' : s.tempat.jemput, antar: k ? 'rumah' : s.tempat.antar },
       alamat: { jemput: d ? this.isiTempat('rumah', 'jemput', dari) : s.alamat.jemput, antar: k ? '' : s.alamat.antar },
-      patokan: { jemput: d ? '' : s.patokan.jemput, antar: k ? '' : s.patokan.antar }
+      patokan: { jemput: d ? '' : s.patokan.jemput, antar: k ? '' : s.patokan.antar }, lokasi: d ? null : s.lokasi
     };
   }
   /* tukar arah: titik antar jadi titik jemput, dan sebaliknya */
   titikTukar(s) {
     const isi = (sisi, dariSisi, kota) => s.tempat[dariSisi] === 'bandara' || !s.alamat[dariSisi] ? this.isiTempat(s.tempat[dariSisi], sisi, kota) : s.alamat[dariSisi];
-    return { tempat: { jemput: s.tempat.antar, antar: s.tempat.jemput }, alamat: { jemput: isi('jemput', 'antar', s.ke), antar: isi('antar', 'jemput', s.dari) }, patokan: { jemput: s.patokan.antar, antar: s.patokan.jemput } };
+    return { tempat: { jemput: s.tempat.antar, antar: s.tempat.jemput }, alamat: { jemput: isi('jemput', 'antar', s.ke), antar: isi('antar', 'jemput', s.dari) }, patokan: { jemput: s.patokan.antar, antar: s.patokan.jemput }, lokasi: null };
   }
   pilihJenis(id) {
     this.setState((s) => {
-      const isi = this.isiTempat(id, s.sisi, s.sisi === 'jemput' ? s.dari : s.ke);
-      return { tempat: Object.assign({}, s.tempat, { [s.sisi]: id }), alamat: Object.assign({}, s.alamat, { [s.sisi]: isi }), patokan: Object.assign({}, s.patokan, { [s.sisi]: '' }) };
+      /* alamat yang sudah diketik pemesan di situs tidak dihapus saat ganti jenis tempat */
+      const kota = s.sisi === 'jemput' ? s.dari : s.ke, kini = s.alamat[s.sisi], diketik = this.situs && kini && kini !== this.isiTempat(s.tempat[s.sisi], s.sisi, kota);
+      return { tempat: Object.assign({}, s.tempat, { [s.sisi]: id }), alamat: Object.assign({}, s.alamat, { [s.sisi]: diketik ? kini : this.isiTempat(id, s.sisi, kota) }), patokan: this.situs ? s.patokan : Object.assign({}, s.patokan, { [s.sisi]: '' }) };
     }, () => this.pusatkan(true));
   }
+  /* situs: titik lokasi HP pemesan, ikut di pesan WhatsApp sebagai tautan peta */
+  ambilLokasi = () => {
+    if (this.state.lokasi) { this.setState({ lokasi: null }); return; }
+    const gagal = () => { this.setState({ cari: false }); this.kabari('Lokasi tidak terbaca. Tulis alamatnya saja, ya.'); };
+    if (!navigator.geolocation) { gagal(); return; }
+    this.setState({ cari: true });
+    navigator.geolocation.getCurrentPosition((p) => this.setState({ cari: false, lokasi: p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6) }), gagal, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  };
 
   /* ---- perjalanan ---- */
   refRute = (e) => { this.eRute = e; if (e) this.siapkanJalan(); };
@@ -668,9 +749,16 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this.detakLama = this.state.detak; this.layarLama = this.state.layar;
+    addEventListener('keydown', this.esc);
+    if (this.situs) {
+      this.kunciKini = this.kunci(this.state); this.tiketLama = this.state.tiket;
+      if (!history.state || history.state.k !== this.kunciKini) history.replaceState({ n: 0, k: this.kunciKini, dari: '' }, '');
+      addEventListener('popstate', this.saatMundur); addEventListener('click', this.tahan, true); this.ingat();
+    }
     if (!(this.props && this.props.layar)) {
       this.pra = [];
-      Object.keys(this.KOTA).forEach((k, i) => { this['tm' + i] = setTimeout(() => { ['diam', 'putar'].forEach((q) => { const g = new Image(); g.src = this.KOTA[k][q]; this.pra.push(g); }); }, 600 + i * 220); });
+      /* di situs hanya gambar kecil yang diambil lebih dulu, supaya hemat kuota */
+      Object.keys(this.KOTA).forEach((k, i) => { this['tm' + i] = setTimeout(() => { (this.situs ? ['diam'] : ['diam', 'putar']).forEach((q) => { const g = new Image(); g.src = this.KOTA[k][q]; this.pra.push(g); }); }, 600 + i * 220); });
       this.tm9 = setTimeout(() => this.balik(34, 900), 260);
     }
   }
@@ -681,22 +769,24 @@ class Component extends DCLogic {
       this.balik(this.state.arah > 0 ? 40 : -40, 760);
     }
     if (this.sisiLama !== this.state.sisi) { this.sisiLama = this.state.sisi; this.pusatkan(true); }
+    if (this.hariLama !== this.state.hari) { this.hariLama = this.state.hari; this.tengahkan(true); }
+    if (this.situs) this.ingat();
   }
-  componentWillUnmount() { cancelAnimationFrame(this.rPutar); cancelAnimationFrame(this.rJalan); clearTimeout(this.jamPesan); clearTimeout(this.tm9); clearTimeout(this.tLaju); clearTimeout(this.tTitik); for (let i = 0; i < 6; i++) clearTimeout(this['tm' + i]); }
+  componentWillUnmount() { removeEventListener('keydown', this.esc); removeEventListener('popstate', this.saatMundur); removeEventListener('click', this.tahan, true); cancelAnimationFrame(this.rPutar); cancelAnimationFrame(this.rJalan); clearTimeout(this.jamPesan); clearTimeout(this.tm9); clearTimeout(this.tLaju); clearTimeout(this.tTitik); for (let i = 0; i < 6; i++) clearTimeout(this['tm' + i]); }
 
   /* satu pesanan menjadi teks siap tampil */
   rangkum(s) {
-    const asal = this.KOTA[s.dari], kota = this.KOTA[s.ke], T = this.tanggal(s.hari), L = this.daftar(s.dari, s.ke, s.hari).L, j = L.filter((q) => q[0] === s.jadwal)[0] || L[0], v = this.LEWAT[j[5]];
+    const asal = this.KOTA[s.dari], kota = this.KOTA[s.ke], T = this.tanggal(s.hari), L = s.baris ? [s.baris] : this.daftar(s.dari, s.ke, s.hari).L, j = L.filter((q) => q[0] === s.jadwal)[0] || L[0], v = this.LEWAT[j[5]];
     const K = s.kursi.slice().sort(), kursi = K.join(', ') || 'Menyusul', nama = s.nama.slice(0, s.orang).map((n) => n.trim()).filter(Boolean).join(', ') || 'Nama menyusul', total = this.rupiah(j[6] * s.orang);
-    const bawaan = ['koper', 'ransel', 'kardus'].filter((b) => s.barang[b]).map((b) => s.barang[b] + ' ' + b).join(', ') || 'tanpa bagasi', jemput = s.alamat.jemput || 'Alamat menyusul', antar = s.alamat.antar || 'Alamat menyusul', cara = s.bayar === 'lunas' ? 'Bayar lunas' : 'Bayar DP dulu';
-    const teks = ['Halo Admin Paser Express, saya mau pesan:', 'Rute: ' + asal.nama + ' ke ' + kota.nama, 'Berangkat: ' + T.sedang + ', jam ' + j[3] + (j[4] ? '/' + j[4] : '') + ' WITA', 'Lewat: ' + v.singkat, 'Kursi: ' + kursi + ' (' + s.orang + ' orang)', 'Nama: ' + nama, 'WhatsApp: ' + s.wa, 'Jemput: ' + jemput + (s.patokan.jemput ? ' (' + s.patokan.jemput + ')' : ''), 'Antar: ' + antar + (s.patokan.antar ? ' (' + s.patokan.antar + ')' : ''), 'Bawaan: ' + bawaan, 'Pembayaran: ' + cara, 'Perkiraan total: ' + total].join('\n');
-    return { jam: j[3], tgl: T.sedang, tglPanjang: T.panjang, via: j[5], lewat: v.nama + (j[4] ? ', atau jam ' + j[4] : ''), gambar: v.gambar, rute: asal.pendek + ' ke ' + kota.pendek, diam: kota.diam, atas: 140 * kota.turun - 24 + 'px', jemput, antar, nama, kursi, ukKursi: K.length > 3 ? '19px' : '27px', rinci: 'Kursi ' + kursi + ', ' + bawaan, hitung: s.orang + ' orang, mulai ' + this.rupiah(j[6]), cara, total, teks };
+    const bawaan = ['koper', 'ransel', 'kardus'].filter((b) => s.barang[b]).map((b) => s.barang[b] + ' ' + b).join(', ') || 'tanpa bagasi', jemput = s.alamat.jemput.trim() || (s.lokasi ? 'Sesuai titik lokasi' : 'Alamat menyusul'), antar = s.alamat.antar.trim() || 'Alamat menyusul', cara = s.bayar === 'lunas' ? 'Bayar lunas' : 'Bayar DP dulu';
+    const teks = ['Halo Admin Paser Express, saya mau pesan:', 'Rute: ' + asal.nama + ' ke ' + kota.nama, 'Berangkat: ' + T.sedang + ', jam ' + j[3] + (j[4] ? '/' + j[4] : '') + ' WITA', 'Lewat: ' + v.singkat, 'Kursi: ' + kursi + ' (' + s.orang + ' orang)', 'Nama: ' + nama, 'WhatsApp: ' + s.wa, 'Jemput: ' + jemput + (s.patokan.jemput ? ' (' + s.patokan.jemput + ')' : ''), s.lokasi ? 'Peta jemput: https://maps.google.com/?q=' + s.lokasi : '', 'Antar: ' + antar + (s.patokan.antar ? ' (' + s.patokan.antar + ')' : ''), 'Bawaan: ' + bawaan, 'Pembayaran: ' + cara, 'Perkiraan total: ' + total].filter(Boolean).join('\n');
+    return { jam: j[3], tgl: T.sedang, tglPanjang: T.panjang, via: j[5], lewat: v.nama + (j[4] ? ', atau jam ' + j[4] : ''), gambar: v.gambar, rute: asal.pendek + ' ke ' + kota.pendek, diam: kota.diam, atas: 140 * kota.turun - 24 + 'px', jemput, antar, nama, kursi, ukKursi: K.length > 3 ? '19px' : '27px', rinci: 'Kursi ' + kursi + ', ' + bawaan, hitung: s.orang + ' orang, mulai ' + this.rupiah(j[6]), cara, total, teks, selesai: s.hari > 1e6 && s.hari < this.tanggal(0).n };
   }
 
   renderVals() {
     const p = this.props || {};
     if ([p.layar, p.asal, p.tujuan].join() !== this.kunciAwal) this.state = this.awal(p);
-    const s = this.state, L = s.layar, K = this.KOTA, kota = K[s.ke], asal = K[s.dari], N = '#0B2A5B', T = this.tanggal(s.hari), ubah = (o) => this.setState(o);
+    const s = this.state, situs = this.situs, L = s.layar, K = this.KOTA, kota = K[s.ke], asal = K[s.dari], N = '#0B2A5B', T = this.tanggal(s.hari), ubah = (o) => this.setState(o);
     const iL = this.URUT.indexOf(L), langkah = iL >= 0, hasil = this.daftar(s.dari, s.ke, s.hari), semua = hasil.L, jd = semua.filter((j) => j[0] === s.jadwal)[0] || semua[0];
     const sisaHari = semua.filter((j) => !this.lampau(j, s.hari)).length, kurang = s.orang - s.kursi.length;
     const samping = '@@samping@@', dg = L === 'jemput' ? s.sisi : 'jemput', tp = s.tempat[dg], KT = K[dg === 'jemput' ? s.dari : s.ke].tempat;
@@ -717,7 +807,7 @@ class Component extends DCLogic {
       const kosong = 7 - this.terisi(j[0], s.hari).length, lampau = this.lampau(j, s.hari), sempit = kosong < s.orang, tutup = lampau || sempit, sama = s.jadwal === j[0], v = this.LEWAT[j[5]];
       return {
         jam: j[3], jam2: j[4] ? 'atau jam ' + j[4] : '', lewat: v.nama, gambar: v.gambar, ruas: ruas(j[5]), urut: 'Rute dari ' + asal.nama + ' ke ' + kota.nama + ', ' + v.nama,
-        harga: this.rupiah(j[6]), sisa: lampau ? 'Sudah berangkat' : kosong + ' kursi kosong', warnaSisa: tutup ? '#4A5F86' : '#0B7A55', lampau: tutup, tunda: i * .07 + 's',
+        harga: this.rupiah(j[6]), sisa: lampau ? 'Sudah berangkat' : situs ? 'Kursi dicek admin' : kosong + ' kursi kosong', warnaSisa: tutup || situs ? '#4A5F86' : '#0B7A55', lampau: tutup, tunda: i * .07 + 's',
         tombol: lampau ? 'Terlewat' : sempit ? 'Tidak cukup' : 'Pilih kursi', latarTombol: tutup ? '#E4ECFA' : N, tintaTombol: tutup ? '#4A5F86' : '#FFFFFF',
         ambil: () => this.pindah('kursi', { jadwal: j[0], kursi: sama ? s.kursi : [], jauh: sama ? Math.max(1, s.jauh) : 1 })
       };
@@ -739,15 +829,19 @@ class Component extends DCLogic {
     /* isian */
     const rombongan = this.ORANG.slice(0, s.orang).map((o) => ({ potret: o.potret, latar: o.latar }));
     const penumpang = this.ORANG.slice(0, s.orang).map((o, i) => ({
-      potret: o.potret, latar: o.latar, kursi: s.kursi[i] || '', peran: i ? 'Penumpang ' + (i + 1) : 'Pemesan', ucap: 'Nama untuk kursi ' + (s.kursi[i] || ''), nama: s.nama[i], utama: i === 0, tunda: i * .06 + 's',
+      potret: o.potret, latar: o.latar, kursi: s.kursi[i] || '', peran: i ? 'Penumpang ' + (i + 1) : 'Pemesan', ucap: 'Nama untuk kursi ' + (s.kursi[i] || ''), nama: s.nama[i], isi: i ? 'nama-' + (i + 1) : 'nama', otomatis: i ? 'off' : 'name', utama: i === 0, tunda: i * .06 + 's',
       ubah: (e) => { const v = e.target.value; this.setState((z) => { const a = z.nama.slice(); a[i] = v; return { nama: a }; }); }
     }));
     const barang = [['koper', 'Koper', '@@koper@@'], ['ransel', 'Ransel', '@@ransel@@'], ['kardus', 'Kardus', '@@kardus@@']].map(([id, nama, gambar]) => {
       const n = s.barang[id], atur = (d) => () => this.setState((z) => ({ barang: Object.assign({}, z.barang, { [id]: Math.max(0, Math.min(9, z.barang[id] + d)) }) }));
       return { nama, gambar, n, nol: n === 0, besar: n ? '1' : '.82', tintaKurang: n ? N : '#8FA3C4', kurangUcap: 'Kurangi ' + nama, tambahUcap: 'Tambah ' + nama, kurang: atur(-1), tambah: atur(1) };
     });
-    const dataLengkap = s.nama[0].trim() && s.wa.replace(/\D/g, '').length >= 9, pesan = this.rangkum(s), total = pesan.total;
-    const tiket = (L === 'berhasil' ? s.tiket.slice(-1) : L === 'tiket' ? s.tiket.slice().reverse() : []).map((t) => this.rangkum(t));
+    const dataLengkap = s.nama[0].trim() && s.wa.replace(/\D/g, '').length >= 10, jemputSiap = !!(s.alamat.jemput.trim() || s.lokasi), jemputBuntu = s.sisi === 'jemput' && !jemputSiap, pesan = this.rangkum(s), total = pesan.total;
+    const tiket = (L === 'berhasil' ? s.tiket.slice(-1) : L === 'tiket' ? s.tiket.slice().reverse() : []).map((t) => {
+      const r = this.rangkum(t), buka = situs && L === 'tiket' && !r.selesai;
+      return Object.assign(r, { status: r.selesai ? 'Perjalanan selesai' : situs && !t.terkirim ? 'Belum dikirim ke admin' : 'Menunggu konfirmasi admin', polos: !buka, tautan: buka ? this.tautan(r.teks) : '', ajak: t.terkirim ? 'Buka chat' : 'Kirim', kirim: () => this.tandaiKirim(t), batal: buka && !t.terkirim, ajakHapus: s.hapus === t ? 'Ketuk lagi untuk menghapus' : 'Hapus pesanan ini', tintaHapus: s.hapus === t ? '#A3341F' : '#4A5F86', hapus: () => { if (s.hapus !== t) this.setState({ hapus: t }); else { this.setState({ hapus: null, tiket: s.tiket.filter((q) => q !== t) }); this.kabari('Pesanan dihapus.'); } } });
+    });
+    const tiketAkhir = s.tiket[s.tiket.length - 1];
 
     /* lembar pilih kota */
     const asalDulu = s.lembar === 'dari', boleh = asalDulu ? Object.keys(K) : this.tujuan(s.dari);
@@ -761,7 +855,7 @@ class Component extends DCLogic {
     });
 
     /* perjalanan: tiket terakhir, atau rute yang sedang dipilih */
-    const jl = s.tiket.length ? s.tiket[s.tiket.length - 1] : s, R = this.rangkum(jl);
+    const jalanNanti = s.tiket.filter((t) => t.hari >= this.tanggal(0).n), jl = jalanNanti[jalanNanti.length - 1] || s, R = this.rangkum(jl);
     this.trip = this.rute(jl.dari, jl.ke, R.via);
     const TT = this.trip.T, ti = Math.min(s.titik, TT.length - 1), naik = { speed: 'Naik speedboat', ferry: 'Naik ferry', jembatan: 'Pulau Balang' }[R.via] || 'Menyeberang';
     const namaT = (t) => (t.laut ? naik : t.kota ? t.kota.nama : t.kunci), utama = { speed: { penajam: 'Pelabuhan Chevron', balikpapan: 'Pelabuhan Semayang' }, ferry: { penajam: 'Pelabuhan ferry', balikpapan: 'Pelabuhan Kariangau' } }[R.via] || {};
@@ -777,8 +871,8 @@ class Component extends DCLogic {
       })
     });
     const sampai = ti === TT.length - 1, lagi = TT[ti + 1], status = {
-      atas: sampai ? 'Selesai' : ti === 0 ? 'Berangkat ' + R.tglPanjang + ', ' + R.jam : 'Posisi mobil', kini: sampai ? 'Sampai tujuan' : ti === 0 ? 'Dijemput di ' + jl.tempat.jemput : namaT(TT[ti]),
-      nanti: sampai ? namaT(TT[ti]) : 'Berikutnya ' + (!lagi.laut ? namaT(lagi) : R.via === 'jembatan' ? 'Jembatan Pulau Balang' : naik.toLowerCase()), ucap: s.jalan ? 'Jeda simulasi' : 'Jalankan simulasi'
+      atas: sampai ? 'Selesai' : ti > 0 ? (situs ? 'Simulasi rute' : 'Posisi mobil') : jl === s ? R.rute : 'Berangkat ' + R.tglPanjang + ', ' + R.jam, kini: sampai ? 'Sampai tujuan' : ti === 0 ? 'Dijemput di ' + jl.tempat.jemput : namaT(TT[ti]),
+      nanti: sampai ? namaT(TT[ti]) : 'Berikutnya ' + (!lagi.laut ? namaT(lagi) : R.via === 'jembatan' ? 'Jembatan Pulau Balang' : naik.toLowerCase()), ucap: s.jalan ? 'Jeda simulasi' : 'Jalankan simulasi', kabar: situs ? 'Ini simulasi rute. Kabar mobil dan sopirnya dikirim admin lewat WhatsApp.' : 'Nama sopir dan nomor unit muncul di sini setelah admin konfirmasi.'
     };
 
     const warnaTab = (a) => (a ? N : '#4A5F86'), dt = L === 'berhasil' || L === 'tiket', gerak = s.detak % 2 ? 'hurufB' : 'hurufA';
@@ -787,7 +881,7 @@ class Component extends DCLogic {
       jemput: [s.sisi === 'jemput' ? 'Dijemput di mana?' : 'Diantar ke mana?', s.sisi === 'jemput' ? asal.nama : kota.nama], data: ['Siapa yang naik?', 'Kursi ' + urutKursi.join(', ')], bayar: ['Cek pesananmu', asal.pendek + ' ke ' + kota.pendek]
     }[L] || ['', ''];
     return {
-      di: { beranda: L === 'beranda', langkah, jadwal: L === 'jadwal', kursi: L === 'kursi', jemput: L === 'jemput', data: L === 'data', bayar: L === 'bayar', tiket: dt, berhasil: L === 'berhasil', daftarTiket: L === 'tiket', kosong: L === 'tiket' && !s.tiket.length, perjalanan: L === 'perjalanan', tab: L === 'beranda' || L === 'tiket' || L === 'perjalanan' },
+      di: { beranda: L === 'beranda', langkah, jadwal: L === 'jadwal', kursi: L === 'kursi', jemput: L === 'jemput', data: L === 'data', bayar: L === 'bayar', tiket: dt, berhasil: L === 'berhasil', daftarTiket: L === 'tiket', kosong: L === 'tiket' && !s.tiket.length, promo: L === 'tiket' && (!situs || this.tanggal(0).n <= 20270131), perjalanan: L === 'perjalanan', tab: L === 'beranda' || L === 'tiket' || L === 'perjalanan' },
       bidang: { tinggi: L === 'beranda' ? 'var(--bid)' : langkah ? '138px' : L === 'berhasil' ? '100%' : '0px', lama: s.lama },
       mini: L === 'beranda' ? { kiri: 'calc(50cqw - var(--mini) / 2)', atas: 'calc(var(--bid) - 6px - var(--mini) * ' + (.87 - kota.turun) + ')', lebar: 'var(--mini)', tampak: 1 } : { kiri: 'calc(100cqw - 116px)', atas: 112 * kota.turun - 1 + 'px', lebar: '112px', tampak: langkah ? 1 : 0 },
       latarLayar: L === 'berhasil' ? kota.warna : '#F2F6FD',
@@ -795,24 +889,33 @@ class Component extends DCLogic {
       kota: { nama: kota.nama, warna: kota.warna, tinta: kota.tinta, tabir: kota.tabir, tabirTeks: kota.tinta === N ? 'rgba(11,42,91,.12)' : 'rgba(11,42,91,.34)', ajak: kota.tinta === N ? N : '#FFC53D', ajakTinta: kota.tinta === N ? '#FFFFFF' : N, uk: kota.uk, diam: kota.diam, putar: kota.putar, huruf: kota.besar.split('').map((a, i) => ({ a, gerak: gerak + ' .5s ' + i * .025 + 's cubic-bezier(.2,.8,.2,1) backwards' })) },
       asal: { nama: asal.nama }, banyakTujuan: this.tujuan(s.dari).length > 1, tujuanMundur: () => this.geserTujuan(-1), tujuanMaju: () => this.geserTujuan(1),
       bukaDari: () => ubah({ lembar: 'dari' }), bukaKe: () => ubah({ lembar: 'ke' }), tutupLembar: () => ubah({ lembar: null }), tukar: this.tukar, putarTukar: s.tukar * 180 + 'deg',
-      hari: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => { const t = this.tanggal(i), a = i === s.hari; return { atas: i === 0 ? 'Hari ini' : i === 1 ? 'Besok' : t.hari, tgl: t.tgl, pilih: a, latar: a ? N : '#F2F6FD', tinta: a ? '#FFFFFF' : N, ambil: () => ubah({ hari: i, jadwal: null, kursi: [] }) }; }),
-      rombongan, orangTeks: s.orang + ' orang', orangMin: s.orang <= 1, orangMaks: s.orang >= 6, tintaMin: s.orang <= 1 ? '#8FA3C4' : N, tintaMaks: s.orang >= 6 ? '#8FA3C4' : N,
-      kurangOrang: () => this.setState((z) => ({ orang: Math.max(1, z.orang - 1), kursi: [] })), tambahOrang: () => this.setState((z) => ({ orang: Math.min(6, z.orang + 1), kursi: [] })),
+      hari: Array.from({ length: 30 }, (_, i) => { const t = this.tanggal(i), a = i === s.hari; return { atas: i === 0 ? 'Hari ini' : i === 1 ? 'Besok' : t.hari, tgl: t.tgl === 1 ? '1 ' + t.bulan : t.tgl, pilih: a, latar: a ? N : '#F2F6FD', tinta: a ? '#FFFFFF' : N, ambil: () => ubah({ hari: i, jadwal: null, kursi: [] }) }; }),
+      rombongan, orangTeks: s.orang + ' orang', orangMin: s.orang <= 1, orangMaks: s.orang >= this.MUAT, tintaMin: s.orang <= 1 ? '#8FA3C4' : N, tintaMaks: s.orang >= this.MUAT ? '#8FA3C4' : N,
+      kurangOrang: () => this.setState((z) => ({ orang: Math.max(1, z.orang - 1), kursi: [] })), tambahOrang: () => this.setState((z) => ({ orang: Math.min(this.MUAT, z.orang + 1), kursi: [] })),
       keJadwal: this.keJadwal, ajakan: sisaHari ? 'Lihat ' + sisaHari + ' keberangkatan' : 'Cek jadwal besok',
       kepala: { judul: kepala[0], ket: kepala[1] }, kembali: this.kembali, mobilKiri: 10 + iL * 20 + '%',
       langkah: this.URUT.map((id, i) => ({ nama: ['Jam', 'Kursi', 'Jemput', 'Data', 'Bayar'][i], tebal: i === iL ? 900 : 700, kini: i === iL ? 'step' : 'false', kunci: i > s.jauh || (i > 1 && kurang > 0), buka: () => this.pindah(id) })),
       jadwal, libur: hasil.libur, tgl: { panjang: T.panjang, sedang: T.sedang }, hariMundur: () => ubah({ hari: Math.max(0, s.hari - 1), jadwal: null, kursi: [], jauh: 0 }), hariMaju: () => ubah({ hari: Math.min(29, s.hari + 1), jadwal: null, kursi: [], jauh: 0 }), hariAwal: s.hari === 0, hariAkhir: s.hari >= 29, tintaHariAwal: s.hari === 0 ? '#8FA3C4' : N,
       kursi, kursiTeks: urutKursi.join(', ') || 'Belum ada', total, kursiKurang: kurang > 0, latarKursi: kurang > 0 ? '#D3DFF2' : N, tintaKursi: kurang > 0 ? N : '#FFFFFF', ajakanKursi: kurang > 0 ? 'Pilih ' + kurang + ' kursi' + (s.kursi.length ? ' lagi' : '') : 'Lanjut ke titik jemput', keJemput: this.keJemput, lajuMobil: s.melaju ? 'translateY(-125%)' : 'none', contohPatokan: { rumah: 'Pagar biru, seberang masjid', kantor: 'Lantai atau pintu masuk', mes: 'Nomor kamar, dekat pos jaga', bandara: 'Nomor penerbangan, jam tiba', pelabuhan: 'Nama kapal, jam tiba' }[tp],
-      refPeta: this.refPeta, refKotakPeta: this.refKotakPeta, refPin: this.refPin, petaTurun: this.petaTurun, petaJalan: this.petaJalan, petaLepas: this.petaLepas, tempat: { udara: tp === 'bandara', laut: tp === 'pelabuhan' },
+      refPeta: this.refPeta, refKotakPeta: this.refKotakPeta, refPin: this.refPin, petaTurun: situs ? this.diam : this.petaTurun, petaJalan: situs ? this.diam : this.petaJalan, petaLepas: situs ? this.diam : this.petaLepas, peta: { kursor: situs ? 'default' : 'grab', ucap: situs ? 'Gambar suasana kampung' : 'Peta kampung, geser untuk memindah titik' }, tempat: { udara: tp === 'bandara', laut: tp === 'pelabuhan' },
       sisi: [['jemput', 'Dijemput'], ['antar', 'Diantar']].map(([id, n]) => ({ nama: n, pilih: s.sisi === id, latar: s.sisi === id ? '#FFFFFF' : 'transparent', ambil: () => ubah({ sisi: id }) })),
       kolomJenis: 'repeat(' + KT.length + ', minmax(0, 1fr))', jenis: this.JENIS.filter((j) => KT.indexOf(j.id) >= 0).map((j) => ({ nama: j.nama, gambar: j.gambar, pilih: tp === j.id, latar: tp === j.id ? '#FFF1CC' : '#F2F6FD', bingkai: tp === j.id ? 'inset 0 0 0 3px #FFC53D' : 'none', ambil: () => this.pilihJenis(j.id) })),
       alamat: s.alamat[dg], patokan: s.patokan[dg], ubahAlamat: (e) => { const v = e.target.value; this.setState((z) => ({ alamat: Object.assign({}, z.alamat, { [z.sisi]: v }) })); }, ubahPatokan: (e) => { const v = e.target.value; this.setState((z) => ({ patokan: Object.assign({}, z.patokan, { [z.sisi]: v }) })); },
-      ajakanJemput: s.sisi === 'jemput' ? 'Lanjut, atur titik antar' : 'Lanjut ke data penumpang', lanjutJemput: () => { if (s.sisi === 'jemput') { this.setState((z) => ({ sisi: 'antar', alamat: Object.assign({}, z.alamat, { antar: z.alamat.antar || 'Jl. Contoh No. 8, ' + kota.nama }) })); } else this.pindah('data'); },
-      penumpang, wa: s.wa, ubahWa: (e) => ubah({ wa: e.target.value }), barang, latarData: dataLengkap ? N : '#D3DFF2', tintaData: dataLengkap ? '#FFFFFF' : N, ajakanData: dataLengkap ? 'Lanjut ke pembayaran' : 'Isi nama dan WhatsApp pemesan', keBayar: () => { if (dataLengkap) this.pindah('bayar'); },
+      contohAlamat: { rumah: 'Jalan, gang, nomor rumah', kantor: 'Nama kantor dan jalannya', mes: 'Nama mes, blok, nomor', bandara: 'Pintu kedatangan', pelabuhan: 'Nama pelabuhan' }[tp],
+      lokasi: { tampak: situs && s.sisi === 'jemput', ada: !!s.lokasi, tekan: this.ambilLokasi, teks: s.cari ? 'Mencari lokasimu…' : s.lokasi ? 'Titik lokasimu ikut dikirim' : 'Pakai lokasi saya sekarang', latar: s.lokasi ? '#D6F2E4' : '#E4ECFA', tinta: s.lokasi ? '#07573D' : N },
+      ajakanJemput: jemputBuntu ? 'Isi alamat jemput' : s.sisi === 'jemput' ? 'Lanjut, atur titik antar' : 'Lanjut ke data penumpang', latarJemput: jemputBuntu ? '#D3DFF2' : N, tintaJemput: jemputBuntu ? N : '#FFFFFF',
+      lanjutJemput: () => {
+        if (jemputBuntu) this.fokus('alamat');
+        else if (s.sisi === 'jemput') this.setState((z) => ({ sisi: 'antar', alamat: Object.assign({}, z.alamat, { antar: z.alamat.antar || this.isiTempat(z.tempat.antar, 'antar', z.ke) }) }));
+        else this.pindah('data');
+      },
+      penumpang, catatanData: situs, wa: s.wa, ubahWa: (e) => ubah({ wa: e.target.value }), barang, latarData: dataLengkap ? N : '#D3DFF2', tintaData: dataLengkap ? '#FFFFFF' : N, ajakanData: dataLengkap ? 'Lanjut ke pembayaran' : 'Isi nama dan WhatsApp pemesan', keBayar: () => { if (dataLengkap) this.pindah('bayar'); else this.fokus(s.nama[0].trim() ? 'wa' : 'nama'); },
       pesan, bayar: [['lunas', 'Lunas', total], ['dp', 'DP dulu', 'Nominal DP dari admin']].map(([id, nama, ket]) => { const a = s.bayar === id; return { nama, ket, pilih: a, latar: a ? N : '#FFFFFF', tinta: a ? '#FFFFFF' : N, bingkai: a ? 'inset 0 0 0 3px #FFC53D' : 'none', ambil: () => ubah({ bayar: id }) }; }),
-      kirimPesanan: () => this.pindah('berhasil', { tiket: s.tiket.concat([this.salin(s)]) }), tiket, tautanWa: 'https://wa.me/6281255947557?text=' + encodeURIComponent(pesan.teks), keTiket: this.keTiket, keBeranda: this.keBeranda, kePerjalanan: this.kePerjalanan,
-      cap: [1, 2, 3, 4, 5].map((n) => ({ n, isi: n <= 3, kosong: n > 3, latar: n <= 3 ? '#FFC53D' : N, bingkai: n <= 3 ? 'none' : 'inset 0 0 0 3px #6F8BC0' })), syaratBuka: s.syarat, ubahSyarat: () => ubah({ syarat: !s.syarat }), putarSyarat: s.syarat ? '180deg' : '0deg',
-      trip, status, jalankan: this.jalankan, berjalan: s.jalan, berhenti: !s.jalan, refRute: this.refRute, refMobil: this.refMobil, refPerahu: this.refPerahu,
+      kirimPesanan: () => this.pindah('berhasil', { tiket: s.tiket.concat([this.salin(s)]), jadwal: null, kursi: [], jauh: 0 }), tiket, tautanWa: this.tautan(L === 'berhasil' && tiket.length ? tiket[0].teks : pesan.teks),
+      sukses: Object.assign({ tandai: () => { if (tiketAkhir) this.tandaiKirim(tiketAkhir); }, ajak: 'Kirim ke WhatsApp admin' }, !situs ? { judul: 'Pesanan masuk!', ket: 'Satu langkah lagi: kirim ke admin supaya kursimu dikunci.' } : tiketAkhir && tiketAkhir.terkirim ? { judul: 'Tunggu kabar admin', ket: 'Kursi dan cara bayarnya dikonfirmasi lewat WhatsApp.', ajak: 'Buka WhatsApp lagi' } : { judul: 'Satu langkah lagi!', ket: 'Kirim pesananmu ke admin lewat WhatsApp. Kursinya dikunci setelah admin konfirmasi.' }), keTiket: this.keTiket, keBeranda: this.keBeranda, kePerjalanan: this.kePerjalanan,
+      cap: [1, 2, 3, 4, 5].map((n) => { const isi = !situs && n <= 3; return { n, isi, kosong: !isi, latar: isi ? '#FFC53D' : N, bingkai: isi ? 'none' : 'inset 0 0 0 3px #6F8BC0' }; }),
+      promo: situs ? { judul: 'Kumpulkan 5 tiket', ket: 'Tiket gratisnya diklaim lewat admin.' } : { judul: '3 dari 5 tiket terkumpul', ket: 'Grogot ke Balikpapan, jam 09.00' }, syaratBuka: s.syarat, ubahSyarat: () => ubah({ syarat: !s.syarat }), putarSyarat: s.syarat ? '180deg' : '0deg',
+      trip, status, jalankan: this.jalankan, berjalan: s.jalan, berhenti: !s.jalan, refRute: this.refRute, refHari: this.refHari, refMobil: this.refMobil, refPerahu: this.refPerahu,
       tab: { pesan: L === 'beranda' ? 'page' : 'false', tiket: L === 'tiket' ? 'page' : 'false', jalan: L === 'perjalanan' ? 'page' : 'false', pesanWarna: warnaTab(L === 'beranda'), tiketWarna: warnaTab(L === 'tiket'), jalanWarna: warnaTab(L === 'perjalanan'), pesanTebal: L === 'beranda' ? 900 : 700, tiketTebal: L === 'tiket' ? 900 : 700, jalanTebal: L === 'perjalanan' ? 900 : 700 },
       lembar: { buka: !!s.lembar, judul: asalDulu ? 'Dijemput dari mana?' : 'Mau diantar ke mana?', kota: kotaLembar }, pesan2: s.pesan2
     };

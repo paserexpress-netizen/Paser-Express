@@ -1,10 +1,55 @@
-# Aplikasi pemesanan Paser Express (rancangan tampilan)
+# Aplikasi pemesanan Paser Express
 
 ![Sembilan layar utama](pratinjau.jpg)
 
-Prototipe yang bisa ditekan: pilih kota, jam, kursi, titik jemput dan antar, data penumpang, cek dan bayar, lalu tiket dan pantau perjalanan. Belum ada pesanan yang tersimpan di server; langkah terakhir membuka WhatsApp admin dengan rincian pesanan yang sudah terisi.
+Pilih kota, jam, kursi, titik jemput dan antar, data penumpang, cek dan bayar, lalu tiket dan pantau perjalanan. Langkah terakhir membuka WhatsApp admin dengan rincian pesanan yang sudah terisi; tidak ada pesanan yang tersimpan di server.
 
-Kanvas: https://claude.ai/artifact/4CVfvkzCb3zY7dwJ8KLiyw
+Ada dua bentuk dari satu sumber (`ui/sumber/Main.dc.html`):
+
+| Bentuk | Isi | Letak |
+|---|---|---|
+| Website | untuk pelanggan, tanpa isian contoh | folder `situs/` |
+| Prototipe | untuk melihat rancangan, dengan isian contoh | [kanvas](https://claude.ai/artifact/4CVfvkzCb3zY7dwJ8KLiyw) |
+
+## Menayangkan website
+
+Isi folder `situs/` sudah lengkap: HTML, skrip, gambar, dan huruf. Tidak perlu server, database, atau perintah build. Paling cepat lewat Cloudflare Pages (gratis, jumlah kunjungan ke halaman statis tidak dibatasi):
+
+1. Masuk ke dash.cloudflare.com, buka **Workers & Pages**, lalu **Create application**.
+2. Di bagian Pages pilih **Get started**, lalu **Drag and drop your files**.
+3. Isi nama proyek. Nama itu jadi alamatnya: `nama-proyek.pages.dev`.
+4. Masukkan zip atau folder `situs/`, lalu tekan **Deploy site**.
+
+Hosting sendiri (cPanel dan sejenisnya): unggah isi `situs/` ke `public_html` atau ke subfolder mana pun. Pakai https, karena tombol lokasi hanya jalan di https.
+
+Domain sendiri dipasang dari proyeknya: **Custom domains**, **Set up a custom domain**.
+
+Tautan bisa langsung menuju satu rute, misalnya `?asal=samarinda&tujuan=grogot`. Nama kotanya: `grogot`, `balikpapan`, `samarinda`, `penajam`, `batukajang`, `banjarmasin`.
+
+### Membuat ulang isi `situs/`
+
+```bash
+npm install
+```
+
+```bash
+node situs.mjs https://alamat-situs
+```
+
+Alamatnya dipakai untuk gambar pratinjau saat tautan dibagikan. Zip untuk diunggah:
+
+```bash
+python3 -c "import shutil; shutil.make_archive('paser-express-situs', 'zip', 'situs')"
+```
+
+### Beda website dengan prototipe
+
+- Semua isian mulai kosong, 1 orang, tanpa bagasi. Nama dan nomor terisi sendiri dari tiket terakhir di perangkat yang sama.
+- Kursi belum tersambung ke data penjualan, jadi tertulis "Kursi dicek admin" dan semua kursi bisa dipilih. Admin yang mengunci.
+- Tiket disimpan di perangkat pemesan, tanggalnya tetap, dan hilang sebulan setelah berangkat.
+- "Pakai lokasi saya" menambahkan tautan peta ke pesan WhatsApp.
+- Perjalanan ditulis sebagai simulasi rute. Kartu promo Januari hilang sendiri mulai 1 Februari 2027.
+- Tombol kembali di HP mundur satu layar.
 
 ## Arah tampilan
 
@@ -14,11 +59,11 @@ Kanvas: https://claude.ai/artifact/4CVfvkzCb3zY7dwJ8KLiyw
 - Tokoh tanpa wajah, tanpa logo merek mobil, tanpa nomor pelat.
 - Harga selalu ditulis "mulai".
 
-## Isi yang masih contoh
+## Isi yang masih contoh di prototipe
 
 | Bagian | Isi sekarang |
 |---|---|
-| Susunan kursi | 1A, 2A sampai 2C, 3A sampai 3C (7 penumpang) |
+| Susunan kursi (juga di website) | 1A, 2A sampai 2C, 3A sampai 3C (7 penumpang) |
 | Kursi yang sudah terisi | contoh |
 | Nama, nomor, alamat | Alvar, Citra, 0812 0000 0000, "Jl. Contoh" |
 | Promo Januari | "3 dari 5 tiket terkumpul" |
@@ -43,6 +88,10 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `node kontras.js 'layar=bayar'` | memeriksa keterbacaan teks |
 | `node ukur.js` | jarak tombol utama di 18 ukuran layar |
 | `python3 susun.py terbit` | menulis `project/Main.dc.html` untuk kanvas |
+| `node banding-situs.js` | membandingkan `situs/` dengan prototipe, 14 layar |
+| `node uji-situs.js` | memakai `situs/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
+| `node kuota.js` | kuota dan waktu buka pertama di 4G lambat |
+| `node ikon.js` | ikon aplikasi dan gambar pratinjau tautan |
 
 `galeri.py` membuat 14 layar lain di kanvas; semuanya memakai `Main`, jadi ikut berubah sendiri. `blob.json` memetakan nama gambar ke alamatnya di kanvas.
 

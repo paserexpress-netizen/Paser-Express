@@ -9,3 +9,5 @@ studio/studio.js
 studio/studio.html
 studio/hasil/
 studio/pra/
+node_modules/
+*.zip
