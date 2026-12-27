@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profil Paser Express</title>
+<meta name="claude:search" content="Company profile interaktif Paser Express, travel antar jemput dari Tanah Grogot. Pengunjung memilih jenis penumpang, menggeser mobil di jalan, mengisi kursi, memutar miniatur kota, dan menyusun pesan ke admin. Ilustrasi 3D berwarna cerah.">
+<meta name="description" content="Kenalan dengan Paser Express: travel antar jemput dari Tanah Grogot ke Penajam, Balikpapan, Samarinda, dan Banjarmasin.">
+<meta name="theme-color" content="#0B2A5B">
+<link rel="icon" href="ikon/favicon-48.png"><link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Bagian halaman"><a href="#profil">Profil</a><a href="#model">Model</a><a href="#perjalanan">Perjalanan</a><a href="#rute">Rute</a><a href="#kontak">Kontak</a></nav>
+  <div class="jalan" aria-hidden="true"><img id="mobilNav" src="aset/samping.webp" alt="" width="522" height="248"></div>
+</header>
+
+<main>
+<section class="buka" id="awal">
+  <div class="isi">
+    <div>
+      <p class="logo">PASER<span>EXPRESS</span></p>
+      <h1>Terminalnya di depan rumahmu</h1>
+      <p class="besar">Paser Express adalah travel antar jemput dari Tanah Grogot. Kamu dijemput di rumah dan diantar sampai depan pintu tujuan.</p>
+      <p class="aksi"><a class="tbl kuning" href="#model">Lihat cara kerjanya</a><a class="tbl garis" href="https://wa.me/6281255947557">Chat admin</a></p>
+    </div>
+    <img src="aset/berangkat.webp" alt="Innova putih Paser Express siap berangkat bersama dua penumpang, koper, ransel, dan kardus oleh-oleh" width="1017" height="494">
+  </div>
+</section>
+
+<section class="putih" id="profil">
+  <div class="isi">
+    <h2>Siapa Paser Express</h2>
+    <div class="dua">
+      <div>
+        <p class="besar">Kami menghubungkan Kabupaten Paser dengan kota dan daerah di sekitarnya, untuk orang yang bepergian dan barang yang dititipkan.</p>
+        <p>Pegangan kerjanya tiga kata: simple, on time, professional.</p>
+      </div>
+      <ul class="fakta"><li><b>6</b>daerah yang dilayani</li><li><b>14</b>jadwal reguler</li><li><b>1</b>penumpang tetap berangkat</li></ul>
+    </div>
+    <h3>Setiap huruf punya janji. Tekan hurufnya.</h3>
+    <div class="huruf" id="huruf" role="group" aria-label="Arti nama Paser Express"></div>
+    <div class="arti" id="arti" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="kuning" id="model">
+  <div class="isi">
+    <h2>Model bisnisnya, dilihat dari kursi penumpang</h2>
+    <p class="besar">Pilih satu orang. Empat kotak di bawah menunjukkan apa yang ia butuhkan dan bagaimana kami melayaninya.</p>
+    <div class="orang" id="orang" role="group" aria-label="Pilih jenis pelanggan"></div>
+    <div class="papan" id="papan" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="langit" id="perjalanan">
+  <div class="isi">
+    <h2>Geser mobilnya, ikuti perjalanannya</h2>
+    <div class="lintas"><div class="aspal" aria-hidden="true"></div><img id="mobilGeser" src="aset/samping.webp" alt="" width="522" height="248"><input type="range" id="geser" min="0" max="4" step="0.01" value="0" aria-label="Posisi mobil dalam perjalanan"></div>
+    <div class="titik" id="titik"></div>
+    <div class="cerita" id="cerita" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="merah" id="janji">
+  <div class="isi kursiku">
+    <div>
+      <h2>Satu penumpang pun tetap berangkat</h2>
+      <p class="besar">Coba isi mobilnya. Tekan kursi mana saja.</p>
+      <p class="status" id="status" aria-live="polite"></p>
+      <dl><dt>Simple</dt><dd>Pesan, konfirmasi, berangkat.</dd><dt>On time</dt><dd>Jadwalnya pasti, jadi rencanamu ikut pasti.</dd><dt>Professional</dt><dd>Ramah, aman, bersih, dan nyaman.</dd></dl>
+    </div>
+    <div class="kabin" id="kabin"><img src="aset/kabin.webp" alt="Bagian dalam mobil dilihat dari atas" width="744" height="1200"></div>
+  </div>
+</section>
+
+<section id="rute">
+  <div class="isi">
+    <h2>Berangkat dari mana?</h2>
+    <div class="kota" id="kota" role="group" aria-label="Pilih kota asal"></div>
+    <div class="dua rute">
+      <div class="mini"><div class="putar" id="putar" role="slider" tabindex="0" aria-label="Putar miniatur kota" aria-valuemin="-40" aria-valuemax="40" aria-valuenow="0"><img id="lembar" alt="" draggable="false"></div><p>Geser miniaturnya untuk memutar</p></div>
+      <div><p class="nama" id="nama"></p><ul id="jadwal" aria-live="polite"></ul><p class="kecil">Ini jadwal reguler. Tanggal 18 Desember 2026 sampai 5 Januari 2027 memakai jadwal liburan, jadi tanyakan jamnya ke admin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tua" id="kontak">
+  <div class="isi dua">
+    <div>
+      <h2>Mau mulai dari mana?</h2>
+      <p class="besar">Pilih keperluanmu, pesannya langsung tersusun.</p>
+      <div class="perlu" id="perlu" role="group" aria-label="Pilih keperluan"></div>
+    </div>
+    <div class="chat"><p id="pesan" aria-live="polite"></p><a class="tbl kuning" id="kirim" href="https://wa.me/6281255947557">Buka WhatsApp</a></div>
+  </div>
+  <footer class="isi"><p class="logo">PASER<span>EXPRESS</span></p><p>WhatsApp <a href="https://wa.me/6281255947557">0812-5594-7557</a></p><p>Instagram <a href="https://www.instagram.com/paserexpress.id">paserexpress.id</a></p><p>Travel? Ingatnya Paser Express!</p></footer>
+</section>
+</main>
+<script src="situs.js"></script>
+</body>
+</html>
