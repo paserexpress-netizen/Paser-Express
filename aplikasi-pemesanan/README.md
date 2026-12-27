@@ -13,12 +13,16 @@ Ada dua bentuk dari satu sumber (`ui/sumber/Main.dc.html`):
 
 ## Menayangkan website
 
+![Website di laptop dan HP](pratinjau-website.jpg)
+
 Isi folder `situs/` sudah lengkap: HTML, skrip, gambar, dan huruf. Tidak perlu server, database, atau perintah build. Paling cepat lewat Cloudflare Pages (gratis, jumlah kunjungan ke halaman statis tidak dibatasi):
 
 1. Masuk ke dash.cloudflare.com, buka **Workers & Pages**, lalu **Create application**.
 2. Di bagian Pages pilih **Get started**, lalu **Drag and drop your files**.
 3. Isi nama proyek. Nama itu jadi alamatnya: `nama-proyek.pages.dev`.
-4. Masukkan zip atau folder `situs/`, lalu tekan **Deploy site**.
+4. Masukkan zip atau folder `situs/`, tekan **Deploy site**, lalu **Save and Deploy** setelah unggahan selesai.
+
+Versi baru: buka proyeknya, **Create a new deployment**, pilih production, masukkan zip yang baru.
 
 Hosting sendiri (cPanel dan sejenisnya): unggah isi `situs/` ke `public_html` atau ke subfolder mana pun. Pakai https, karena tombol lokasi hanya jalan di https.
 
@@ -91,7 +95,7 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `node banding-situs.js` | membandingkan `situs/` dengan prototipe, 14 layar |
 | `node uji-situs.js` | memakai `situs/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
 | `node kuota.js` | kuota dan waktu buka pertama di 4G lambat |
-| `node ikon.js` | ikon aplikasi dan gambar pratinjau tautan |
+| `node ikon.js`, `node pratinjau-situs.js` | ikon aplikasi, gambar pratinjau tautan, dan gambar tampilan website |
 
 `galeri.py` membuat 14 layar lain di kanvas; semuanya memakai `Main`, jadi ikut berubah sendiri. `blob.json` memetakan nama gambar ke alamatnya di kanvas.
 
