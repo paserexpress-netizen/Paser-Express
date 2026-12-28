@@ -12,7 +12,15 @@ Di [kanvas](https://claude.ai/artifact/4CVfvkzCb3zY7dwJ8KLiyw), `Satu` menyatuka
 - **Pesan** (`ui/sumber/Main.dc.html`): aplikasi pemesanan.
 - **Finance** (`ui/sumber/Keuangan.dc.html`): pesanan yang selesai masuk sendiri ke "Belum lunas". Catatan tersimpan begitu lengkap, tanpa tombol simpan. Untuk COD, kolom biaya diisi nilai barang yang disetor, jadi hanya selisihnya yang dihitung.
 
-Catatan Finance di kanvas tersimpan di perangkat itu saja. Pembukuan utama tetap di [Finance Paser Express](https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu); tombol Salin di bagian Atur memindahkannya. Finance hanya untuk pemilik dan tidak ikut ke folder `situs/`.
+### Versi online
+
+[Paser Express online](https://claude.ai/artifact/DhExHaKfzxyE7CvJbn5ev8) berisi tiga bagian yang sama, dan catatan Finance-nya tersimpan online: dibuka dari HP atau laptop mana pun dengan akun pemilik, isinya sama. Hanya pemilik dan orang yang diberi hak edit yang bisa membaca pembukuannya.
+
+- Rakit: `node daring.mjs` (hasil di `daring/`, tidak ikut disimpan di sini). Uji dua perangkat: `node ui/uji-daring.js`.
+- Data: `catatan/<hari>-<kode>` berisi baris per id (baris terhapus bernilai `null`), `atur/utama` berisi kategori dan target.
+- Yang belum terkirim dititipkan di perangkat, lalu dikirim saat tersambung lagi.
+
+Finance di kanvas desain tetap contoh dan hanya tersimpan di perangkat. Pembukuan di [Finance lama](https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu) terpisah dan tidak diubah. Finance hanya untuk pemilik dan tidak ikut ke folder `situs/`.
 
 Menyusun ulang kanvas dari folder `ui/`: `python3 susun.py terbit`, lalu `python3 gabung.py <canvas.json terbaru>`. Uji: `python3 susun.py lokal`, lalu `node uji-satu.js`.
 

@@ -1,7 +1,7 @@
 /* node situs.mjs [https://alamat-situs]
    Merakit folder situs/ yang siap diunggah: templat <x-dc> diterjemahkan ke React, lalu dibungkus jadi satu skrip.
    Alamat situs hanya dipakai untuk gambar pratinjau saat tautannya dibagikan. */
-import { parse, defaultTreeAdapter as T } from 'parse5';
+import { terjemah } from './terjemah.mjs';
 import * as esbuild from 'esbuild';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -20,42 +20,16 @@ const gambar = {};
 const token = (t) => t.replace(/@@([\w-]+)@@/g, (_, n) => (gambar[n] ||= salin(`ui/aset/${n}.webp`, `aset/${n}.webp`)));
 
 const mentah = fs.readFileSync(path.join(D, 'ui/sumber/Main.dc.html'), 'utf8').replace(/calc\(([\d.]+) \* var\(--v, 1vh\)\)/g, '$1vh').replace('<div style="height: 100vh; min-height: 480px;', '<div style="height: var(--layar); min-height: 480px;');
-const pohon = parse(token(satuan(mentah)));
-const cari = (n, f) => { if (f(n)) return n; for (const a of n.childNodes || []) { const h = cari(a, f); if (h) return h; } return null; };
-const attr = (n, k) => (n.attrs.find((a) => a.name === k) || {}).value;
-const xdc = cari(pohon, (n) => n.tagName === 'x-dc'), helmet = cari(xdc, (n) => n.tagName === 'helmet');
-const gayaAsal = cari(helmet, (n) => n.tagName === 'style').childNodes[0].value;
+const { gaya: gayaAsal, kelas: kelasAsal, isi, tetap } = terjemah(token(satuan(mentah)));
 /* "situs" dijadikan nilai tetap, jadi isian contoh milik prototipe tersapu habis oleh esbuild */
-const kelas = cari(pohon, (n) => n.tagName === 'script' && n.attrs.some((a) => a.name === 'data-dc-script')).childNodes[0].value
+const kelas = kelasAsal
   .replace('situs = this.situs = !!p.situs, ', '').replace('situs = this.situs, ', '').replace(/\bthis\.situs\b/g, 'situs');
 if (/\bsitus\s*=[^=]/.test(kelas)) throw new Error('penanda situs berubah, sesuaikan penggantinya');
 
-/* ---- templat menjadi pemanggilan React; aturannya sama dengan ui/lokal/support.js ---- */
-const EV = Object.fromEntries('onClick onChange onInput onPointerDown onPointerMove onPointerUp onPointerCancel onKeyDown onSubmit onScroll onFocus onBlur onLoad onAnimationEnd onTransitionEnd'.split(' ').map((k) => [k.toLowerCase(), k]));
-const AT = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', maxlength: 'maxLength', inputmode: 'inputMode', autocomplete: 'autoComplete', readonly: 'readOnly', crossorigin: 'crossOrigin', enterkeyhint: 'enterKeyHint' };
-const KOSONG = new Set(['input', 'img', 'br', 'hr', 'line', 'path', 'circle', 'rect']), J = JSON.stringify, tetap = [], tetapKe = {};
-const unta = (k) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-const jalur = (p, lok) => { p = p.trim(); if (/^(true|false|-?[\d.]+)$/.test(p)) return p; if (!/^[\w$]+(\.[\w$]+)*$/.test(p)) throw new Error('lubang bukan nama: ' + p); const [a, ...r] = p.split('.'); return (lok.includes(a) ? a : '$v.' + a) + r.map((q) => '?.' + q).join(''); };
-const nilai = (t, lok) => { const m = t.match(/^\s*\{\{([^}]*)\}\}\s*$/); if (m) return jalur(m[1], lok); if (!t.includes('{{')) return J(t); return '(""+' + t.split(/(\{\{[^}]*\}\})/).filter(Boolean).map((q) => (q.startsWith('{{') ? `$t(${jalur(q.slice(2, -2), lok)})` : J(q))).join('+') + ')'; };
-const gaya = (t, lok) => {
-  const o = []; t.split(/;(?![^(]*\))/).forEach((d) => { const i = d.indexOf(':'); if (i < 0) return; let k = d.slice(0, i).trim(); const v = d.slice(i + 1).trim(); if (!k || !v) return; if (!k.startsWith('--')) k = unta(k.replace(/^-(webkit|moz|ms)-/, (_, a) => a[0].toUpperCase() + a.slice(1) + '-')); o.push([k, v]); });
-  const isi = '{' + o.map(([k, v]) => J(k) + ':' + (/^\s*\{\{[^}]*\}\}\s*$/.test(v) ? `""+$t(${nilai(v, lok)})` : nilai(v, lok))).join(',') + '}';
-  if (t.includes('{{')) return isi; if (tetapKe[isi] === undefined) tetapKe[isi] = tetap.push(isi) - 1; return `$S[${tetapKe[isi]}]`;
-};
-const susun = (n, lok) => {
-  if (T.isTextNode(n)) { const t = n.value; if (!t.trim() && /\n/.test(t)) return null; const r = t.replace(/\s+/g, ' '); return nilai(t.includes('{{') && t.trim() === t ? t : r, lok); }
-  if (!T.isElementNode(n)) return null;
-  const tag = n.tagName, anak = (l) => n.childNodes.map((a) => susun(a, l)).filter((a) => a !== null);
-  if (tag === 'sc-if') { const A = anak(lok); return `(${nilai(attr(n, 'value'), lok)}?${A.length === 1 ? A[0] : `$h($F,null,${A.join(',')})`}:null)`; }
-  if (tag === 'sc-for') { const as = attr(n, 'as'); return `${nilai(attr(n, 'list'), lok)}.map((${as},$i)=>$h($F,{key:$i},${anak([...lok, as]).join(',')}))`; }
-  const p = n.attrs.map(({ name, value }) => { if (name === 'style') return 'style:' + gaya(value, lok); if (/^on/.test(name) && !EV[name]) throw new Error('kejadian tak dikenal: ' + name); let k = EV[name] || AT[name] || name; if (k.includes('-') && !/^(aria|data)-/.test(k)) k = unta(k); return J(k) + ':' + (value === '' && ['disabled', 'checked'].includes(k) ? 'true' : nilai(value, lok)); });
-  return `$h(${[J(tag), p.length ? `{${p.join(',')}}` : 'null', ...(KOSONG.has(tag) ? [] : anak(lok))].join(',')})`;
-};
-const isi = xdc.childNodes.filter((n) => n !== helmet).map((n) => susun(n, [])).filter((n) => n !== null).join(',');
 
-const WA = 'https://wa.me/6281255947557';
+const J = JSON.stringify, WA = 'https://wa.me/6281255947557';
 const modul = `import React from 'react';import { createRoot } from 'react-dom/client';
-const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${tetap.join(',')}];
+const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${tetap}];
 const tampil=($v)=>$h($F,null,${isi});
 class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
 ${kelas}
