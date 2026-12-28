@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Paser Express: website, pemesanan, dan finance</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;display=swap">
+<style>
+body{margin:0;background:#0B2A5B}
+.satu .pilihan button:focus-visible{outline:3px solid #FFC53D;outline-offset:-3px;box-shadow:none!important}
+@keyframes masukKabar{from{transform:translateY(-20px);opacity:0}}
+</style>
+</helmet>
+<div class="satu" style="height: 100vh; min-height: 520px; display: flex; flex-direction: column; overflow: hidden; background: #0B2A5B; font-family: Montserrat, system-ui, sans-serif">
+<div class="pilihan" role="group" aria-label="Pilih bagian" style="flex: none; height: 56px; display: flex; justify-content: center; background: #0B2A5B">
+<sc-for list="{{ bagian }}" as="b" hint-placeholder-count="3"><button aria-pressed="{{ b.pilih }}" onClick="{{ b.buka }}" style="position: relative; flex: 1 1 0; max-width: 220px; height: 56px; border: 0; margin: 0; padding: 0 4px; background: {{ b.latar }}; color: {{ b.tinta }}; font-family: inherit; font-size: 15px; font-weight: 800; border-radius: 18px 18px 0 0; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px">{{ b.nama }}<sc-if value="{{ b.baru }}" hint-placeholder-val="{{ false }}"><span aria-label="{{ b.ucap }}" style="min-width: 22px; height: 22px; box-sizing: border-box; padding: 0 6px; border-radius: 11px; background: #FFC53D; color: #0B2A5B; font-size: 13px; line-height: 22px; text-align: center">{{ b.baru }}</span></sc-if></button></sc-for>
+</div>
+<div style="--v: calc((max(100vh, 520px) - 56px) / 100); flex: 1; min-height: 0; position: relative; overflow: hidden">
+<div style="display: {{ tampak.website }}"><dc-import name="Website" saat-pesan="{{ keRute }}" hint-size="100%,788px"></dc-import></div>
+<div style="display: {{ tampak.pesan }}"><dc-import name="Main" asal="{{ asal }}" tujuan="{{ tujuan }}" ulang="{{ ulang }}" saat-pesan="{{ terima }}" hint-size="100%,788px"></dc-import></div>
+<div style="display: {{ tampak.finance }}"><dc-import name="Keuangan" pesanan="{{ pesanan }}" hint-size="100%,788px"></dc-import></div>
+<sc-if value="{{ kabar }}" hint-placeholder-val="{{ false }}"><button onClick="{{ keFinance }}" style="position: absolute; z-index: 40; left: 12px; right: 12px; top: 10px; max-width: 406px; margin: 0 auto; min-height: 56px; box-sizing: border-box; border: 0; border-radius: 20px; background: #FFFFFF; color: #0B2A5B; padding: 8px 18px; font-family: inherit; font-size: 15px; line-height: 1.3; font-weight: 800; text-align: left; cursor: pointer; box-shadow: 0 8px 24px rgba(11,42,91,.3); animation: masukKabar .3s cubic-bezier(.2,.7,.2,1); display: flex; align-items: center; justify-content: space-between; gap: 12px"><span>{{ kabar }}</span><span style="color: #1546A8">Buka</span></button></sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"buka":{"editor":"enum","default":"website","options":["website","pesan","finance"],"section":"Pratinjau"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  state = { buka: (this.props && this.props.buka) || 'website', pesanan: [], baru: 0, asal: 'grogot', tujuan: 'balikpapan', kabar: '', ulang: 0 };
+  componentWillUnmount() { clearTimeout(this.jam); }
+  pindah(buka) { this.setState((s) => ({ buka, baru: buka === 'finance' ? 0 : s.baru, kabar: '' })); }
+  keFinance = () => this.pindah('finance');
+  /* tombol pesan di website membuka aplikasi dengan rute yang sama */
+  keRute = (asal, tujuan) => { if (asal) this.setState((s) => ({ asal, tujuan, ulang: s.ulang + 1 })); this.pindah('pesan'); };
+  /* pesanan yang selesai langsung diteruskan ke Finance */
+  terima = (o) => {
+    this.setState((s) => ({ pesanan: s.pesanan.concat([o]), baru: s.baru + 1, kabar: 'Pesanan ' + o.name + ' masuk ke Finance' }));
+    clearTimeout(this.jam); this.jam = setTimeout(() => this.setState({ kabar: '' }), 5000);
+  };
+  renderVals() {
+    const s = this.state, ada = (k) => (s.buka === k ? 'block' : 'none');
+    return {
+      bagian: [['website', 'Website'], ['pesan', 'Pesan'], ['finance', 'Finance']].map(([id, nama]) => ({ nama, pilih: s.buka === id, latar: s.buka === id ? '#FFFFFF' : 'transparent', tinta: s.buka === id ? '#0B2A5B' : '#FFFFFF', baru: id === 'finance' && s.baru ? s.baru : '', ucap: s.baru + ' pesanan baru', buka: () => this.pindah(id) })),
+      tampak: { website: ada('website'), pesan: ada('pesan'), finance: ada('finance') }, keRute: this.keRute, terima: this.terima, keFinance: this.keFinance, pesanan: s.pesanan, asal: s.asal, tujuan: s.tujuan, kabar: s.kabar, ulang: s.ulang
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 /* Pengganti kecil untuk pratinjau lokal: membaca <x-dc>, menyusun elemen React, memperingatkan pemakaian yang tidak didukung. */
 (function(){const sync=u=>{const x=new XMLHttpRequest();x.open('GET',u,false);x.send();return x.status<400?x.responseText:'';};
 (0,eval)(sync('react.js'));(0,eval)(sync('react-dom.js'));window.__warn=[];const warn=m=>{if(!__warn.includes(m))__warn.push(m);};const h=React.createElement;
-const EV={};'onClick onChange onInput onPointerDown onPointerMove onPointerUp onPointerCancel onKeyDown onSubmit onScroll onFocus onBlur onLoad onAnimationEnd onTransitionEnd'.split(' ').forEach(k=>EV[k.toLowerCase()]=k);
+const EV={};'onClick onChange onInput onPointerDown onPointerMove onPointerUp onPointerCancel onPointerLeave onKeyDown onSubmit onScroll onFocus onBlur onLoad onAnimationEnd onTransitionEnd'.split(' ').forEach(k=>EV[k.toLowerCase()]=k);
 const AT={class:'className',for:'htmlFor',tabindex:'tabIndex',maxlength:'maxLength',inputmode:'inputMode',autocomplete:'autoComplete',readonly:'readOnly',crossorigin:'crossOrigin',enterkeyhint:'enterKeyHint'};
 const get=(p,s)=>{p=p.trim();if(p==='true')return true;if(p==='false')return false;if(/^-?[\d.]+$/.test(p))return +p;if(!/^[\w$]+(\.[\w$]+)*$/.test(p)){warn('hole bukan lookup: '+p);return;}let v=s;for(const k of p.split('.')){if(v==null)return;v=v[k];}if(v===undefined)warn('hole kosong: '+p);return v;};
 const nilai=(t,s)=>{const m=t.match(/^\s*\{\{([^}]*)\}\}\s*$/);if(m)return get(m[1],s);return t.replace(/\{\{([^}]*)\}\}/g,(_,p)=>{const v=get(p,s);return v==null?'':v;});};

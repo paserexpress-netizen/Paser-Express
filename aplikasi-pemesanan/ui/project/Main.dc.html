@@ -38,8 +38,8 @@ input:focus-visible{outline:none;box-shadow:none!important}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
-<div style="height: 100vh; min-height: 480px; display: flex; justify-content: center; background: #D5E2F7; color: #0B2A5B; font-family: Montserrat, system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.4; overflow: hidden; -webkit-tap-highlight-color: transparent">
-<main class="app" style="--bid: clamp(180px, calc(100vh - 38px - clamp(58px, 9vh, 68px) - clamp(20px, 3.6vh, 28px) - 2 * clamp(50px, 7.6vh, 55px) - 3 * clamp(8px, 1.5vh, 14px) - clamp(50px, 8.6vh, 60px) - clamp(50px, 8.4vh, 58px)), 580px); --mini: min(86cqw, calc((var(--bid) - var(--ruang)) * 1.16)); position: relative; width: 100%; max-width: 440px; height: 100%; overflow: clip; box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom, 0px); background: #F2F6FD; container-type: inline-size; display: flex; flex-direction: column">
+<div style="height: calc(100 * var(--v, 1vh)); min-height: 480px; display: flex; justify-content: center; background: #D5E2F7; color: #0B2A5B; font-family: Montserrat, system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.4; overflow: hidden; -webkit-tap-highlight-color: transparent">
+<main class="app" style="--bid: clamp(180px, calc(calc(100 * var(--v, 1vh)) - 38px - clamp(58px, calc(9 * var(--v, 1vh)), 68px) - clamp(20px, calc(3.6 * var(--v, 1vh)), 28px) - 2 * clamp(50px, calc(7.6 * var(--v, 1vh)), 55px) - 3 * clamp(8px, calc(1.5 * var(--v, 1vh)), 14px) - clamp(50px, calc(8.6 * var(--v, 1vh)), 60px) - clamp(50px, calc(8.4 * var(--v, 1vh)), 58px)), 580px); --mini: min(86cqw, calc((var(--bid) - var(--ruang)) * 1.16)); position: relative; width: 100%; max-width: 440px; height: 100%; overflow: clip; box-sizing: border-box; padding-bottom: env(safe-area-inset-bottom, 0px); background: #F2F6FD; container-type: inline-size; display: flex; flex-direction: column">
 
 <div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: {{ bidang.tinggi }}; background: {{ bidang.lama }}; overflow: hidden; transition: height .6s cubic-bezier(.3,0,.1,1)">
 <div ref="{{ refSapu }}" style="position: absolute; inset: 0; background: {{ kota.warna }}"></div>
@@ -64,7 +64,7 @@ Chat admin</a>
 </div>
 <div style="position: absolute; z-index: 1; left: 0; right: 0; top: 62px; text-align: center; color: {{ kota.tinta }}">
 <div class="ke" style="font-size: 16px; font-weight: 700">Berangkat ke</div>
-<h1 aria-label="{{ kota.nama }}" style="margin: 2px 0 0; font-size: min({{ kota.uk }}, 10.5vh); font-weight: 900; line-height: .98; letter-spacing: -.035em; white-space: pre"><sc-for list="{{ kota.huruf }}" as="h" hint-placeholder-count="10"><span aria-hidden="true" style="display: inline-block; animation: {{ h.gerak }}">{{ h.a }}</span></sc-for></h1>
+<h1 aria-label="{{ kota.nama }}" style="margin: 2px 0 0; font-size: min({{ kota.uk }}, calc(10.5 * var(--v, 1vh))); font-weight: 900; line-height: .98; letter-spacing: -.035em; white-space: pre"><sc-for list="{{ kota.huruf }}" as="h" hint-placeholder-count="10"><span aria-hidden="true" style="display: inline-block; animation: {{ h.gerak }}">{{ h.a }}</span></sc-for></h1>
 </div>
 <div onPointerDown="{{ geserTurun }}" onPointerMove="{{ geserJalan }}" onPointerUp="{{ geserLepas }}" onPointerCancel="{{ geserLepas }}" style="position: absolute; z-index: 4; left: 0; right: 0; top: 130px; height: calc(var(--bid) - 140px); touch-action: pan-y; cursor: grab"></div>
 <sc-if value="{{ banyakTujuan }}" hint-placeholder-val="{{ true }}">
@@ -72,17 +72,17 @@ Chat admin</a>
 <button aria-label="Tujuan berikutnya" onClick="{{ tujuanMaju }}" style="position: absolute; z-index: 5; right: 10px; top: max(calc(var(--bid) * .56), min(calc(var(--bid) - 76px), 135px)); width: 44px; height: 44px; border-radius: 22px; background: {{ kota.tabir }}; color: {{ kota.tinta }}; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5l7 7-7 7"></path></svg></button>
 </sc-if>
 
-<div class="gulir" style="position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--bid) - 24px); bottom: 0; overflow-y: auto; box-sizing: border-box; padding: clamp(20px, 3.6vh, 28px) 16px 14px; border-radius: 28px 28px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: clamp(8px, 1.5vh, 14px)">
+<div class="gulir" style="position: absolute; z-index: 2; left: 0; right: 0; top: calc(var(--bid) - 24px); bottom: 0; overflow-y: auto; box-sizing: border-box; padding: clamp(20px, calc(3.6 * var(--v, 1vh)), 28px) 16px 14px; border-radius: 28px 28px 0 0; background: #FFFFFF; display: flex; flex-direction: column; gap: clamp(8px, calc(1.5 * var(--v, 1vh)), 14px)">
 <div style="position: relative; flex: none; border-radius: 20px; background: #F2F6FD">
 <svg aria-hidden="true" width="24" height="84" viewBox="0 0 24 84" style="position: absolute; left: 16px; top: 50%; margin-top: -42px"><rect x="0" y="0" width="24" height="84" rx="12" fill="#0B2A5B"></rect><path d="M12 25v36" stroke="#FFC53D" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 9"></path><circle cx="12" cy="12" r="5" fill="#FFFFFF"></circle><circle cx="12" cy="72" r="7" fill="#FFC53D"></circle><circle cx="12" cy="72" r="2.6" fill="#0B2A5B"></circle></svg>
-<button onClick="{{ bukaDari }}" style="display: block; width: 100%; box-sizing: border-box; min-height: clamp(50px, 7.6vh, 55px); padding: 6px 76px 5px 54px; text-align: left"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Dijemput dari</span><span style="display: block; font-size: 18px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em">{{ asal.nama }}</span></button>
+<button onClick="{{ bukaDari }}" style="display: block; width: 100%; box-sizing: border-box; min-height: clamp(50px, calc(7.6 * var(--v, 1vh)), 55px); padding: 6px 76px 5px 54px; text-align: left"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Dijemput dari</span><span style="display: block; font-size: 18px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em">{{ asal.nama }}</span></button>
 <div aria-hidden="true" style="height: 1px; margin: 0 76px 0 54px; background: #D3DFF2"></div>
-<button onClick="{{ bukaKe }}" style="display: block; width: 100%; box-sizing: border-box; min-height: clamp(50px, 7.6vh, 55px); padding: 6px 76px 5px 54px; text-align: left"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Diantar sampai</span><span style="display: block; font-size: 18px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em">{{ kota.nama }}</span></button>
+<button onClick="{{ bukaKe }}" style="display: block; width: 100%; box-sizing: border-box; min-height: clamp(50px, calc(7.6 * var(--v, 1vh)), 55px); padding: 6px 76px 5px 54px; text-align: left"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Diantar sampai</span><span style="display: block; font-size: 18px; line-height: 1.25; font-weight: 800; letter-spacing: -.01em">{{ kota.nama }}</span></button>
 <button aria-label="Tukar asal dan tujuan" onClick="{{ tukar }}" style="position: absolute; right: 14px; top: 50%; margin-top: -24px; width: 48px; height: 48px; border-radius: 24px; background: #0B2A5B; color: #FFC53D; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transform: rotate({{ putarTukar }}); transition: transform .4s cubic-bezier(.3,0,.1,1)"><path d="M7.5 19V5M3.8 8.7 7.5 5l3.7 3.7M16.5 5v14M12.8 15.3l3.7 3.7 3.7-3.7"></path></svg></button>
 </div>
 
 <div class="gulir" ref="{{ refHari }}" role="group" aria-label="Tanggal berangkat" style="flex: none; display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px">
-<sc-for list="{{ hari }}" as="d" hint-placeholder-count="7"><button aria-pressed="{{ d.pilih }}" onClick="{{ d.ambil }}" style="flex: none; min-width: 62px; height: clamp(50px, 8.6vh, 60px); padding: 0 10px; border-radius: 18px; background: {{ d.latar }}; color: {{ d.tinta }}; transition: background-color .2s, color .2s"><span style="display: block; font-size: 13px; line-height: 1.2; font-weight: 700">{{ d.atas }}</span><span style="display: block; font-size: 20px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">{{ d.tgl }}</span></button></sc-for>
+<sc-for list="{{ hari }}" as="d" hint-placeholder-count="7"><button aria-pressed="{{ d.pilih }}" onClick="{{ d.ambil }}" style="flex: none; min-width: 62px; height: clamp(50px, calc(8.6 * var(--v, 1vh)), 60px); padding: 0 10px; border-radius: 18px; background: {{ d.latar }}; color: {{ d.tinta }}; transition: background-color .2s, color .2s"><span style="display: block; font-size: 13px; line-height: 1.2; font-weight: 700">{{ d.atas }}</span><span style="display: block; font-size: 20px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">{{ d.tgl }}</span></button></sc-for>
 </div>
 
 <div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 46px">
@@ -96,7 +96,7 @@ Chat admin</a>
 </div>
 </div>
 
-<button onClick="{{ keJadwal }}" style="flex: none; height: clamp(50px, 8.4vh, 58px); border-radius: 20px; background: #0B2A5B; color: #FFFFFF; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 12px">{{ ajakan }}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"></path></svg></button>
+<button onClick="{{ keJadwal }}" style="flex: none; height: clamp(50px, calc(8.4 * var(--v, 1vh)), 58px); border-radius: 20px; background: #0B2A5B; color: #FFFFFF; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 12px">{{ ajakan }}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"></path></svg></button>
 </div>
 </section>
 </sc-if>
@@ -323,7 +323,7 @@ Chat admin</a>
 </sc-if>
 
 <sc-if value="{{ di.tab }}" hint-placeholder-val="{{ true }}">
-<nav aria-label="Menu utama" style="position: relative; z-index: 5; flex: none; height: clamp(58px, 9vh, 68px); background: #FFFFFF; border-top: 1px solid #D3DFF2; display: flex">
+<nav aria-label="Menu utama" style="position: relative; z-index: 5; flex: none; height: clamp(58px, calc(9 * var(--v, 1vh)), 68px); background: #FFFFFF; border-top: 1px solid #D3DFF2; display: flex">
 <button aria-current="{{ tab.pesan }}" onClick="{{ keBeranda }}" style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; line-height: 1.2; font-weight: {{ tab.pesanTebal }}; color: {{ tab.pesanWarna }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5h3.2a2 2 0 0 1 2 1.7l1 6.3H18a2 2 0 0 1 2 2V19"></path><path d="M7 4.5 8.6 15a2 2 0 0 0 2 1.7H20M10.5 16.7V20M13 9.5h4"></path></svg>Pesan</button>
 <button aria-current="{{ tab.tiket }}" onClick="{{ keTiket }}" style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; line-height: 1.2; font-weight: {{ tab.tiketTebal }}; color: {{ tab.tiketWarna }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5a1.8 1.8 0 0 1 1.8-1.8h13.4a1.8 1.8 0 0 1 1.8 1.8v2a2.5 2.5 0 0 0 0 5v2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8v-2a2.5 2.5 0 0 0 0-5Z"></path><path d="M14.5 6v2.2M14.5 11v2M14.5 15.8V18"></path></svg>Tiket</button>
 <button aria-current="{{ tab.jalan }}" onClick="{{ kePerjalanan }}" style="position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 13px; line-height: 1.2; font-weight: {{ tab.jalanTebal }}; color: {{ tab.jalanWarna }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18.5" r="2.5"></circle><path d="M8.5 18.5H16a3.4 3.4 0 0 0 0-6.8H9a3.4 3.4 0 0 1 0-6.7h5"></path><circle cx="17" cy="5" r="2.5"></circle></svg>Perjalanan</button>
@@ -347,7 +347,7 @@ Chat admin</a>
 </main>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"layar":{"editor":"enum","default":"beranda","options":["beranda","kota","jadwal","kursi","jemput","data","bayar","berhasil","tiket","perjalanan"],"section":"Pratinjau"},"asal":{"editor":"enum","default":"grogot","options":["grogot","balikpapan","samarinda","penajam","batukajang","banjarmasin"],"section":"Pratinjau"},"tujuan":{"editor":"enum","default":"balikpapan","options":["balikpapan","samarinda","penajam","banjarmasin","grogot","batukajang"],"section":"Pratinjau"},"$preview":{"width":390,"height":844}}'>
+<script type="text/x-dc" data-dc-script data-props='{"layar":{"editor":"enum","default":"beranda","options":["beranda","kota","jadwal","kursi","jemput","data","bayar","berhasil","tiket","perjalanan"],"section":"Pratinjau"},"asal":{"editor":"enum","default":"grogot","options":["grogot","balikpapan","samarinda","penajam","batukajang","banjarmasin"],"section":"Pratinjau"},"tujuan":{"editor":"enum","default":"balikpapan","options":["balikpapan","samarinda","penajam","banjarmasin","grogot","batukajang"],"section":"Pratinjau"},"saatPesan":{"editor":null},"ulang":{"editor":null},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
   KOTA = {
     grogot: { nama: 'Tanah Grogot', pendek: 'Grogot', besar: 'GROGOT', warna: '#0B8763', tinta: '#FFFFFF', tabir: 'rgba(255,255,255,.2)', uk: '20cqw', turun: 0.013, diam: '/_blob/7d373236083e6ffdc036a8c76c92732f', putar: '/_blob/231c268cb63ad3f55435218855105edb', tempat: ['rumah', 'kantor', 'mes'] },
@@ -418,7 +418,7 @@ class Component extends DCLogic {
   awal(props) {
     const p = props || {}, K = this.KOTA, situs = this.situs = !!p.situs, asli = (!situs && p.layar) || 'beranda', layar = asli === 'kota' ? 'beranda' : asli;
     const dari = K[p.asal] ? p.asal : 'grogot', L = this.tujuan(dari), ke = L.indexOf(p.tujuan) >= 0 ? p.tujuan : L[0];
-    this.kunciAwal = [p.layar, p.asal, p.tujuan].join();
+    this.kunciAwal = [p.layar, p.asal, p.tujuan, p.ulang].join();
     /* satu mobil 7 kursi; di prototipe selalu ada kursi contoh yang terisi, jadi paling banyak 6 */
     this.MUAT = situs ? 7 : 6;
     const simpanan = situs ? this.baca('tiket') : null, tiket = Array.isArray(simpanan) ? simpanan.filter((t) => this.utuh(t)) : [], akhir = tiket[tiket.length - 1];
@@ -763,6 +763,7 @@ class Component extends DCLogic {
     }
   }
   componentDidUpdate() {
+    if (this.setel) { const s = this.setel; this.setel = null; this.setState(s); }
     if (this.detakLama !== this.state.detak) {
       this.detakLama = this.state.detak;
       if (this.eSapu && this.eSapu.animate && !this.tenang()) this.eSapu.animate([{ clipPath: 'circle(0% at 50% 80%)' }, { clipPath: 'circle(125% at 50% 80%)' }], { duration: 640, easing: 'cubic-bezier(.3,0,.2,1)' });
@@ -783,9 +784,15 @@ class Component extends DCLogic {
     return { jam: j[3], tgl: T.sedang, tglPanjang: T.panjang, via: j[5], lewat: v.nama + (j[4] ? ', atau jam ' + j[4] : ''), gambar: v.gambar, rute: asal.pendek + ' ke ' + kota.pendek, diam: kota.diam, atas: 140 * kota.turun - 24 + 'px', jemput, antar, nama, kursi, ukKursi: K.length > 3 ? '19px' : '27px', rinci: 'Kursi ' + kursi + ', ' + bawaan, hitung: s.orang + ' orang, mulai ' + this.rupiah(j[6]), cara, total, teks, selesai: s.hari > 1e6 && s.hari < this.tanggal(0).n };
   }
 
+  /* aplikasi gabungan: satu pesanan jadi satu baris pemasukan di Finance */
+  untukFinance(t) {
+    const r = this.rangkum(t), h = String(t.hari), at = Date.now();
+    return { id: 'app-' + at.toString(36), ref: 'APP-' + at.toString(36).slice(-5).toUpperCase(), d: h.slice(0, 4) + '-' + h.slice(4, 6) + '-' + h.slice(6), name: r.nama, note: r.rute + ', jam ' + r.jam + ', kursi ' + r.kursi, dari: t.dari, ke: t.ke, via: r.via, total: t.baris[6] * t.orang * 1000, cara: t.bayar, at };
+  }
+
   renderVals() {
     const p = this.props || {};
-    if ([p.layar, p.asal, p.tujuan].join() !== this.kunciAwal) this.state = this.awal(p);
+    if ([p.layar, p.asal, p.tujuan, p.ulang].join() !== this.kunciAwal) { const tiket = this.state.tiket; this.setel = this.state = this.awal(p); if (p.saatPesan) this.state.tiket = tiket; }
     const s = this.state, situs = this.situs, L = s.layar, K = this.KOTA, kota = K[s.ke], asal = K[s.dari], N = '#0B2A5B', T = this.tanggal(s.hari), ubah = (o) => this.setState(o);
     const iL = this.URUT.indexOf(L), langkah = iL >= 0, hasil = this.daftar(s.dari, s.ke, s.hari), semua = hasil.L, jd = semua.filter((j) => j[0] === s.jadwal)[0] || semua[0];
     const sisaHari = semua.filter((j) => !this.lampau(j, s.hari)).length, kurang = s.orang - s.kursi.length;
@@ -911,7 +918,7 @@ class Component extends DCLogic {
       },
       penumpang, catatanData: situs, wa: s.wa, ubahWa: (e) => ubah({ wa: e.target.value }), barang, latarData: dataLengkap ? N : '#D3DFF2', tintaData: dataLengkap ? '#FFFFFF' : N, ajakanData: dataLengkap ? 'Lanjut ke pembayaran' : 'Isi nama dan WhatsApp pemesan', keBayar: () => { if (dataLengkap) this.pindah('bayar'); else this.fokus(s.nama[0].trim() ? 'wa' : 'nama'); },
       pesan, bayar: [['lunas', 'Lunas', total], ['dp', 'DP dulu', 'Nominal DP dari admin']].map(([id, nama, ket]) => { const a = s.bayar === id; return { nama, ket, pilih: a, latar: a ? N : '#FFFFFF', tinta: a ? '#FFFFFF' : N, bingkai: a ? 'inset 0 0 0 3px #FFC53D' : 'none', ambil: () => ubah({ bayar: id }) }; }),
-      kirimPesanan: () => this.pindah('berhasil', { tiket: s.tiket.concat([this.salin(s)]), jadwal: null, kursi: [], jauh: 0 }), tiket, tautanWa: this.tautan(L === 'berhasil' && tiket.length ? tiket[0].teks : pesan.teks),
+      kirimPesanan: () => { const t = this.salin(s); this.pindah('berhasil', { tiket: s.tiket.concat([t]), jadwal: null, kursi: [], jauh: 0 }); if (p.saatPesan) p.saatPesan(this.untukFinance(t)); }, tiket, tautanWa: this.tautan(L === 'berhasil' && tiket.length ? tiket[0].teks : pesan.teks),
       sukses: Object.assign({ tandai: () => { if (tiketAkhir) this.tandaiKirim(tiketAkhir); }, ajak: 'Kirim ke WhatsApp admin' }, !situs ? { judul: 'Pesanan masuk!', ket: 'Satu langkah lagi: kirim ke admin supaya kursimu dikunci.' } : tiketAkhir && tiketAkhir.terkirim ? { judul: 'Tunggu kabar admin', ket: 'Kursi dan cara bayarnya dikonfirmasi lewat WhatsApp.', ajak: 'Buka WhatsApp lagi' } : { judul: 'Satu langkah lagi!', ket: 'Kirim pesananmu ke admin lewat WhatsApp. Kursinya dikunci setelah admin konfirmasi.' }), keTiket: this.keTiket, keBeranda: this.keBeranda, kePerjalanan: this.kePerjalanan,
       cap: [1, 2, 3, 4, 5].map((n) => { const isi = !situs && n <= 3; return { n, isi, kosong: !isi, latar: isi ? '#FFC53D' : N, bingkai: isi ? 'none' : 'inset 0 0 0 3px #6F8BC0' }; }),
       promo: situs ? { judul: 'Kumpulkan 5 tiket', ket: 'Tiket gratisnya diklaim lewat admin.' } : { judul: '3 dari 5 tiket terkumpul', ket: 'Grogot ke Balikpapan, jam 09.00' }, syaratBuka: s.syarat, ubahSyarat: () => ubah({ syarat: !s.syarat }), putarSyarat: s.syarat ? '180deg' : '0deg',

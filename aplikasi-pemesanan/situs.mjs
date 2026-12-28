@@ -19,7 +19,7 @@ const satuan = (t) => t.replace(/(\d*\.?\d+)cqw\b/g, 'calc($1 * var(--l))').repl
 const gambar = {};
 const token = (t) => t.replace(/@@([\w-]+)@@/g, (_, n) => (gambar[n] ||= salin(`ui/aset/${n}.webp`, `aset/${n}.webp`)));
 
-const mentah = fs.readFileSync(path.join(D, 'ui/sumber/Main.dc.html'), 'utf8').replace('<div style="height: 100vh; min-height: 480px;', '<div style="height: var(--layar); min-height: 480px;');
+const mentah = fs.readFileSync(path.join(D, 'ui/sumber/Main.dc.html'), 'utf8').replace(/calc\(([\d.]+) \* var\(--v, 1vh\)\)/g, '$1vh').replace('<div style="height: 100vh; min-height: 480px;', '<div style="height: var(--layar); min-height: 480px;');
 const pohon = parse(token(satuan(mentah)));
 const cari = (n, f) => { if (f(n)) return n; for (const a of n.childNodes || []) { const h = cari(a, f); if (h) return h; } return null; };
 const attr = (n, k) => (n.attrs.find((a) => a.name === k) || {}).value;

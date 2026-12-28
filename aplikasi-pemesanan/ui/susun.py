@@ -1,8 +1,11 @@
-"""susun.py lokal|terbit : isi token @@aset@@ lalu tulis berkas project/."""
-import re,sys,json,os
+"""susun.py lokal|terbit : isi token @@aset@@ lalu tulis semua berkas sumber/*.dc.html ke lokal/ atau project/."""
+import re,sys,json,os,glob
 m=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__));o=D+('/lokal/' if m=='lokal' else '/project/')
 url=json.load(open(D+'/blob.json')) if m!='lokal' else None
-s=open(D+'/sumber/Main.dc.html').read();pakai=set(re.findall(r'@@([\w-]+)@@',s));ada={f[:-5] for f in os.listdir(D+'/aset')}
-if pakai-ada: sys.exit('aset tidak ada: %s'%(pakai-ada))
-s=re.sub(r'@@([\w-]+)@@',lambda a:'aset/%s.webp'%a[1] if m=='lokal' else url[a[1]],s)
-open(o+'Main.dc.html','w').write(s);print(m,len(s),'huruf; aset dipakai',len(pakai),'; belum dipakai',sorted(ada-pakai))
+ada={f[:-5] for f in os.listdir(D+'/aset')};semua=set()
+for f in sorted(glob.glob(D+'/sumber/*.dc.html')):
+    s=open(f).read();pakai=set(re.findall(r'@@([\w-]+)@@',s));semua|=pakai
+    if pakai-ada: sys.exit('aset tidak ada: %s'%(pakai-ada))
+    s=re.sub(r'@@([\w-]+)@@',lambda a:'aset/%s.webp'%a[1] if m=='lokal' else url[a[1]],s)
+    open(o+os.path.basename(f),'w').write(s);print(m,os.path.basename(f),len(s),'huruf; aset',len(pakai))
+print('belum dipakai',sorted(ada-semua))

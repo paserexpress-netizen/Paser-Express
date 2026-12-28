@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Website Paser Express</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;display=swap">
+<style>
+body{margin:0}
+.web{color-scheme:light;--tua:#0B2A5B;--biru:#1E6FE0;--kuning:#FFC53D}
+.web *{box-sizing:border-box;min-width:0}
+.web{margin:0;background:#fff;color:var(--tua);font:600 17px/1.5 Montserrat,"Trebuchet MS",sans-serif;overflow-x:hidden;overflow-y:auto;height:calc(100 * var(--v, 1vh));min-height:420px;position:relative;scroll-behavior:smooth}
+.web img{max-width:100%;height:auto;display:block}
+.web button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.web a{color:inherit}
+.web :focus-visible{outline:4px solid var(--tua);outline-offset:3px}
+.web .tua :focus-visible,.web .buka :focus-visible,.web .merah :focus-visible{outline-color:#fff}
+.web .isi{max-width:1200px;margin:auto;padding:clamp(56px,8vw,104px) max(5vw,18px)}
+.web h1{margin:0;font-weight:900;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.web h2{margin:0 0 20px;font-weight:900;font-size:clamp(31px,4.4vw,50px);line-height:1.06;letter-spacing:-.03em;text-wrap:balance;max-width:20ch}
+.web h3{margin:clamp(40px,5vw,64px) 0 16px;font-weight:800;font-size:20px;line-height:1.3}
+.web p{margin:0 0 14px;max-width:62ch}
+.web .besar{font-size:clamp(18px,1.7vw,21px);line-height:1.45;max-width:46ch}
+.web .dua{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px);align-items:center}
+.web header{position:sticky;top:0;z-index:9;background:var(--tua);color:#fff}
+.web nav{display:flex;justify-content:space-between;max-width:760px;margin:auto;padding:0 8px}
+.web nav a{flex:1;min-height:44px;display:grid;place-items:center;font-weight:700;font-size:clamp(13px,3.6vw,15px);text-decoration:none}
+.web nav a[aria-current]{color:var(--kuning)}
+.web nav a:focus-visible{outline-color:#fff;outline-offset:-5px}
+.web .jalan{position:relative;height:24px;background:#24375F}
+.web .jalan::before{content:"";position:absolute;inset:11px 0 auto;height:2px;background:repeating-linear-gradient(90deg,var(--kuning) 0 18px,transparent 18px 36px)}
+.web .jalan img{position:absolute;left:0;bottom:1px;width:64px;max-width:none;will-change:transform}
+.web .logo{margin:0;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.02em;width:max-content}
+.web .logo span{display:block;margin-top:5px;font-weight:700;font-size:13px;letter-spacing:.46em}
+.web .buka{background:var(--biru);color:#fff;overflow:clip}
+.web .buka .isi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:center;min-height:min(780px,calc(100 * var(--v, 1vh) - 68px));padding-block:40px}
+.web .buka h1{margin:36px 0 18px}
+.web .buka .isi>img{width:116%;max-width:none;animation:webTiba 1s cubic-bezier(.2,.8,.2,1)}
+@keyframes webTiba{from{transform:translateX(-60%)}}
+.web .aksi{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.web .tbl{min-height:56px;padding:0 26px;border-radius:18px;display:inline-grid;place-items:center;font-weight:800;text-decoration:none}
+.web .tbl.kuning{background:var(--kuning);color:var(--tua)}
+.web .tbl.garis{box-shadow:inset 0 0 0 2px #fff}
+.web .tbl:active{transform:scale(.97)}
+.web .fakta{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;line-height:1.3}
+.web .fakta b{display:block;font-weight:900;font-size:clamp(54px,8vw,104px);line-height:1;letter-spacing:-.05em;color:var(--biru)}
+.web .huruf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) .2fr repeat(7,minmax(0,1fr));gap:8px}
+.web .huruf button{aspect-ratio:1/1.15;border-radius:16px;background:#E3EDFF;font-weight:900;font-size:clamp(24px,4vw,46px);padding:0}
+.web .huruf button[aria-pressed=true]{background:var(--biru);color:#fff;transform:translateY(-6px)}
+.web .huruf .spasi{grid-column-start:7}
+.web .arti{margin-top:18px;min-height:86px}
+.web .arti b{display:block;font-weight:900;font-size:clamp(26px,3.4vw,38px);line-height:1.15;letter-spacing:-.02em}
+.web section.kuning{background:var(--kuning)}
+.web .orang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:28px 0 0}
+.web .orang button{padding:12px 6px 16px;border-radius:24px;background:#FFDC86;font-weight:800;font-size:15px;line-height:1.2;display:flex;flex-direction:column;align-items:center;gap:8px}
+.web .orang img{width:min(104px,100%)}
+.web .orang button[aria-pressed=true]{background:var(--tua);color:#fff}
+.web .papan{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:28px;overflow:hidden}
+.web .papan div{padding:26px 24px 28px;position:relative}
+.web .papan div+div{border-left:2px dashed var(--kuning)}
+.web .papan img{height:92px;width:auto;object-fit:contain;margin-bottom:16px}
+.web .papan b{display:block;font-weight:900;font-size:19px;line-height:1.2;margin-bottom:6px}
+.web .papan p{margin:0;font-size:16px}
+.web .langit{background:#CFE3FF}
+.web .cerita{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px clamp(24px,5vw,64px);align-items:center;min-height:350px;margin-top:22px}
+.web .cerita>img{width:min(420px,100%);max-height:330px;object-fit:contain;justify-self:center}
+.web .cerita b{display:block;font-weight:900;font-size:clamp(25px,3vw,36px);line-height:1.12;letter-spacing:-.02em;margin-bottom:10px}
+.web .pilih{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.web .pilih button{min-height:46px;padding:0 17px;border-radius:15px;background:#fff;font-weight:800;font-size:15px}
+.web .pilih button[aria-pressed=true]{background:var(--tua);color:#fff}
+.web .lintas{position:relative;height:96px;margin-top:18px}
+.web .aspal{position:absolute;inset:46px 0 0;border-radius:18px;background:#24375F}
+.web .aspal::before{content:"";position:absolute;inset:23px 20px auto;height:4px;background:repeating-linear-gradient(90deg,var(--kuning) 0 26px,transparent 26px 52px)}
+.web .lintas img{position:absolute;bottom:12px;left:0;width:132px;max-width:none;pointer-events:none;will-change:transform}
+.web .lintas input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:grab}
+.web .lintas:has(input:focus-visible){outline:4px solid var(--tua);outline-offset:4px;border-radius:18px}
+.web .titik{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:8px}
+.web .titik button{background:none;min-height:46px;padding:4px 2px;font-weight:700;font-size:clamp(13px,1.6vw,16px);line-height:1.2}
+.web .titik button:first-child{text-align:left}
+.web .titik button:last-child{text-align:right}
+.web .titik button[aria-current]{font-weight:900;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px;text-decoration-color:var(--biru)}
+.web .merah{background:#C92F63;color:#fff}
+.web .kursiku{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center}
+.web .status{font-weight:900;font-size:clamp(23px,2.7vw,32px);line-height:1.2;min-height:2.4em;margin:24px 0;color:#FFD973}
+.web dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px}
+.web dt{font-weight:900}
+.web dd{margin:0}
+.web .kabin{position:relative;width:min(390px,100%);justify-self:center}
+.web .kabin button{position:absolute;width:19%;aspect-ratio:1/1.25;transform:translate(-50%,-50%);background:none;padding:0;border-radius:14px;font-weight:900;font-size:17px;color:var(--tua)}
+.web .kabin button span{position:absolute;inset:auto 0 18%;margin:auto;width:42px;border-radius:12px;background:#fff;line-height:28px}
+.web .kabin button img{position:absolute;left:-9%;top:-2%;width:118%;max-width:none;animation:webDuduk .3s ease-out}
+.web .kabin button[aria-pressed=true] span{visibility:hidden}
+@keyframes webDuduk{from{transform:translateY(-60px) scale(1.25)}}
+.web .rutenya{background:var(--w,#0B8763);color:var(--t,#fff);transition:background-color .3s}
+.web .rutenya :focus-visible{outline-color:var(--t)}
+.web .kota{display:flex;flex-wrap:wrap;gap:9px}
+.web .kota button{min-height:48px;padding:0 18px;border-radius:16px;background:var(--k);font-weight:800;font-size:16px}
+.web .kota button[aria-pressed=true]{background:#fff;color:var(--tua)}
+.web .rute{margin-top:12px}
+.web .mini{text-align:center}
+.web .mini p{margin:0 auto;font-size:15px}
+.web .putar{aspect-ratio:1;width:min(440px,100%);margin:auto;overflow:hidden;cursor:grab;touch-action:pan-y;border-radius:36px;user-select:none}
+.web .putar img{width:600%;max-width:none;pointer-events:none}
+.web .nama{font-weight:900;font-size:clamp(33px,5vw,60px);line-height:1;letter-spacing:-.035em;margin-bottom:18px}
+.web #jadwal{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px}
+.web #jadwal li{display:grid;grid-template-columns:auto minmax(0,1fr) 82px;gap:6px 18px;align-items:center;padding:14px 18px;border-radius:22px;background:#fff;color:var(--tua)}
+.web #jadwal time{font-weight:900;font-size:27px;letter-spacing:-.04em;line-height:1.05;font-variant-numeric:tabular-nums}
+.web #jadwal time small{display:block;font-weight:700;font-size:14px;letter-spacing:0}
+.web #jadwal b{display:block;font-weight:800;line-height:1.25}
+.web #jadwal span{font-size:15px}
+.web .kecil{font-size:15px}
+.web .tua{background:var(--tua);color:#fff}
+.web .perlu{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.web .perlu button{min-height:52px;padding:0 20px;border-radius:17px;background:#24437D;font-weight:800;font-size:16px}
+.web .perlu button[aria-pressed=true]{background:#fff;color:var(--tua)}
+.web .chat #pesan{background:#fff;color:var(--tua);border-radius:28px 28px 8px 28px;padding:26px 28px;font-size:19px;line-height:1.45;min-height:138px;margin:0 0 16px;max-width:none}
+.web .chat .tbl{width:100%}
+.web footer.isi{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-block:26px 48px;border-top:2px solid #24437D}
+.web footer p{margin:0;font-weight:700}
+@media(max-width:760px){
+.web .dua,.web .kursiku,.web .buka .isi{grid-template-columns:minmax(0,1fr)}
+.web .buka .isi{min-height:0;gap:26px;padding-block:30px 44px}
+.web .buka h1{margin:26px 0 14px}
+.web .buka .isi>img{width:112%;margin-left:-4%}
+.web .huruf{grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.web .huruf .spasi{grid-column-start:1}
+.web .huruf button{border-radius:13px;min-height:46px;aspect-ratio:auto;height:54px}
+.web .orang{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);scrollbar-width:none}
+.web .orang button{flex:0 0 122px;scroll-snap-align:center}
+.web .orang img{width:84px}
+.web .papan{grid-template-columns:minmax(0,1fr)}
+.web .papan div{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:18px;align-items:center;padding:20px}
+.web .papan div+div{border-left:0;border-top:2px dashed var(--kuning)}
+.web .papan img{width:86px;height:74px;margin:0;grid-row:span 3}
+.web .papan b{margin-bottom:4px}
+.web .lintas img{width:104px}
+.web .kabin{width:min(330px,88%)}
+.web .putar{width:min(340px,100%);margin-block:-10px}
+.web #jadwal li{grid-template-columns:auto minmax(0,1fr) 62px;gap:6px 14px;padding:13px 14px}
+}
+@media(max-width:560px){
+.web .cerita{grid-template-columns:minmax(0,1fr);min-height:440px;align-content:start;gap:14px}
+.web .cerita>img{height:176px}
+}
+@media(max-width:359px){
+.web nav{padding:0}
+.web nav a{font-size:12px;letter-spacing:-.02em}
+.web h1{font-size:35px}
+.web h2{font-size:28px}
+.web dl{grid-template-columns:minmax(0,1fr);gap:2px}
+.web dd{margin-bottom:10px}
+.web .huruf{gap:5px}
+.web .huruf button{font-size:21px}
+.web .papan div{grid-template-columns:64px minmax(0,1fr);padding:18px 14px}
+.web .papan img{width:64px}
+.web .tbl{padding:0 20px}
+.web .fakta{gap:8px}
+.web .fakta li{font-size:14px}
+.web #jadwal li{grid-template-columns:auto minmax(0,1fr)}
+.web #jadwal img{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+.web *{animation:none!important;transition:none!important}
+}
+.web .papan .ket{font-size:14px;font-weight:700;margin-bottom:2px}
+.web #jadwal .ke{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.web #jadwal .ke a{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:14px;background:#FFC53D;color:#0B2A5B;display:grid;place-items:center;font-weight:800;font-size:15px;text-decoration:none}
+.web .kursi-huruf{visibility:visible}
+@media(prefers-reduced-motion:reduce){.web{scroll-behavior:auto!important}}
+</style>
+</helmet>
+<div class="web" ref="{{ refWeb }}" onScroll="{{ gulir }}">
+<header>
+<nav aria-label="Bagian halaman"><sc-for list="{{ bagian }}" as="b" hint-placeholder-count="5"><a href="{{ b.ke }}" onClick="{{ b.buka }}" aria-current="{{ b.kini }}">{{ b.nama }}</a></sc-for></nav>
+<div class="jalan" aria-hidden="true"><img ref="{{ refNav }}" src="@@samping@@" alt=""></div>
+</header>
+<section class="buka">
+<div class="isi">
+<div>
+<p class="logo">PASER<span>EXPRESS</span></p>
+<h1>Terminalnya di depan rumahmu</h1>
+<p class="besar">Paser Express adalah travel antar jemput dari Tanah Grogot. Kamu dijemput di rumah dan diantar sampai depan pintu tujuan.</p>
+<p class="aksi"><a class="tbl kuning" href="Main.dc.html" onClick="{{ pesanKursi }}">Pesan kursi</a><a class="tbl garis" href="https://wa.me/6281255947557" target="_blank" rel="noopener">Chat admin</a></p>
+</div>
+<img src="@@berangkat@@" alt="Innova putih Paser Express siap berangkat bersama dua penumpang, koper, ransel, dan kardus oleh-oleh">
+</div>
+</section>
+
+<section id="web-profil">
+<div class="isi">
+<h2>Siapa Paser Express</h2>
+<div class="dua">
+<div>
+<p class="besar">Kami menghubungkan Kabupaten Paser dengan kota dan daerah di sekitarnya, untuk orang yang bepergian dan barang yang dititipkan.</p>
+<p>Pegangan kerjanya tiga kata: simple, on time, professional.</p>
+</div>
+<ul class="fakta"><li><b>6</b>daerah yang dilayani</li><li><b>14</b>jadwal reguler</li><li><b>1</b>penumpang tetap berangkat</li></ul>
+</div>
+<h3>Setiap huruf punya janji. Tekan hurufnya.</h3>
+<div class="huruf" role="group" aria-label="Arti nama Paser Express"><sc-for list="{{ huruf }}" as="h" hint-placeholder-count="12"><button class="{{ h.kelas }}" aria-label="{{ h.ucap }}" aria-pressed="{{ h.pilih }}" onClick="{{ h.ambil }}">{{ h.a }}</button></sc-for></div>
+<div class="arti" aria-live="polite"><b>{{ arti.nama }}</b>{{ arti.teks }}</div>
+</div>
+</section>
+
+<section class="kuning" id="web-model">
+<div class="isi">
+<h2>Model bisnisnya, dilihat dari kursi penumpang</h2>
+<p class="besar">Pilih satu orang. Empat kotak di bawah menunjukkan apa yang ia butuhkan dan bagaimana kami melayaninya.</p>
+<div class="orang" role="group" aria-label="Pilih jenis pelanggan"><sc-for list="{{ orang }}" as="o" hint-placeholder-count="5"><button aria-pressed="{{ o.pilih }}" onClick="{{ o.ambil }}"><img src="{{ o.gambar }}" alt="">{{ o.nama }}</button></sc-for></div>
+<div class="papan" aria-live="polite"><sc-for list="{{ papan }}" as="p" hint-placeholder-count="4"><div><img src="{{ p.gambar }}" alt=""><p class="ket">{{ p.ket }}</p><b>{{ p.judul }}</b><p>{{ p.teks }}</p></div></sc-for></div>
+</div>
+</section>
+
+<section class="langit" id="web-perjalanan">
+<div class="isi">
+<h2>Geser mobilnya, ikuti perjalanannya</h2>
+<div class="lintas"><div class="aspal" aria-hidden="true"></div><img ref="{{ refMobil }}" src="@@samping@@" alt="" style="left: {{ mobil.kiri }}; transform: translateX({{ mobil.geser }})"><input type="range" min="0" max="4" step="0.01" value="{{ mobil.nilai }}" aria-label="Posisi mobil dalam perjalanan" aria-valuetext="{{ cerita.judul }}" onChange="{{ mobil.ubah }}" onPointerUp="{{ mobil.lepas }}" onKeyDown="{{ mobil.tombol }}"></div>
+<div class="titik"><sc-for list="{{ titik }}" as="t" hint-placeholder-count="5"><button aria-current="{{ t.kini }}" onClick="{{ t.buka }}">{{ t.nama }}</button></sc-for></div>
+<div class="cerita" aria-live="polite"><img src="{{ cerita.gambar }}" alt=""><div><b>{{ cerita.judul }}</b><p class="besar">{{ cerita.teks }}</p><sc-if value="{{ cerita.pilih }}" hint-placeholder-val="{{ false }}"><div class="pilih"><sc-for list="{{ via }}" as="v" hint-placeholder-count="4"><button aria-pressed="{{ v.pilih }}" onClick="{{ v.ambil }}">{{ v.nama }}</button></sc-for></div></sc-if></div></div>
+</div>
+</section>
+
+<section class="merah">
+<div class="isi kursiku">
+<div>
+<h2>Satu penumpang pun tetap berangkat</h2>
+<p class="besar">Coba isi mobilnya. Tekan kursi mana saja.</p>
+<p class="status" aria-live="polite">{{ status }}</p>
+<dl><dt>Simple</dt><dd>Pesan, konfirmasi, berangkat.</dd><dt>On time</dt><dd>Jadwalnya pasti, jadi rencanamu ikut pasti.</dd><dt>Professional</dt><dd>Ramah, aman, bersih, dan nyaman.</dd></dl>
+</div>
+<div class="kabin"><img src="@@kabin@@" alt="Bagian dalam mobil dilihat dari atas"><sc-for list="{{ kursi }}" as="k" hint-placeholder-count="7"><button aria-label="{{ k.ucap }}" aria-pressed="{{ k.isi }}" onClick="{{ k.ambil }}" style="left: {{ k.x }}; top: {{ k.y }}"><span>{{ k.nama }}</span><sc-if value="{{ k.isi }}" hint-placeholder-val="{{ false }}"><img src="{{ k.gambar }}" alt=""></sc-if></button></sc-for></div>
+</div>
+</section>
+
+<section class="rutenya" id="web-rute" style="background: {{ rute.warna }}; color: {{ rute.tinta }}">
+<div class="isi">
+<h2>Berangkat dari mana?</h2>
+<div class="kota" role="group" aria-label="Pilih kota asal"><sc-for list="{{ kota }}" as="k" hint-placeholder-count="6"><button aria-pressed="{{ k.pilih }}" onClick="{{ k.ambil }}" style="background: {{ k.latar }}; color: {{ k.warna }}">{{ k.nama }}</button></sc-for></div>
+<div class="dua rute">
+<div class="mini"><div class="putar" role="slider" tabindex="0" aria-label="Putar miniatur kota" aria-valuemin="-40" aria-valuemax="40" aria-valuenow="{{ rute.sudut }}" onPointerDown="{{ rute.turun }}" onPointerMove="{{ rute.jalan }}" onPointerUp="{{ rute.lepas }}" onPointerCancel="{{ rute.lepas }}" onKeyDown="{{ rute.tombol }}"><img src="{{ rute.gambar }}" alt="" draggable="false" style="transform: {{ rute.letak }}"></div><p>Geser miniaturnya untuk memutar</p></div>
+<div><p class="nama">{{ rute.nama }}</p><ul id="jadwal" aria-live="polite"><sc-for list="{{ jadwal }}" as="j" hint-placeholder-count="3"><li><time>{{ j.jam }}<sc-if value="{{ j.jam2 }}" hint-placeholder-val="{{ false }}"><small>{{ j.jam2 }}</small></sc-if></time><div><b>{{ j.ke }}</b><span>{{ j.lewat }}</span></div><img src="{{ j.gambar }}" alt=""><div class="ke"><sc-for list="{{ j.pesan }}" as="p" hint-placeholder-count="2"><a href="Main.dc.html" onClick="{{ p.buka }}">{{ p.nama }}</a></sc-for></div></li></sc-for></ul><p class="kecil">Ini jadwal reguler. Tanggal 18 Desember 2026 sampai 5 Januari 2027 memakai jadwal liburan, dan aplikasinya sudah menyesuaikan.</p></div>
+</div>
+</div>
+</section>
+
+<section class="tua" id="web-kontak">
+<div class="isi dua">
+<div>
+<h2>Mau mulai dari mana?</h2>
+<p class="besar">Pilih keperluanmu, pesannya langsung tersusun.</p>
+<div class="perlu" role="group" aria-label="Pilih keperluan"><sc-for list="{{ perlu }}" as="p" hint-placeholder-count="4"><button aria-pressed="{{ p.pilih }}" onClick="{{ p.ambil }}">{{ p.nama }}</button></sc-for></div>
+</div>
+<div class="chat"><p id="pesan" aria-live="polite">{{ chat.teks }}</p><a class="tbl kuning" href="{{ chat.tautan }}" target="_blank" rel="noopener">Buka WhatsApp</a></div>
+</div>
+<footer class="isi"><p class="logo">PASER<span>EXPRESS</span></p><p>WhatsApp <a href="https://wa.me/6281255947557" target="_blank" rel="noopener">0812-5594-7557</a></p><p>Instagram <a href="https://www.instagram.com/paserexpress.id" target="_blank" rel="noopener">paserexpress.id</a></p><p>Travel? Ingatnya Paser Express!</p></footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"saatPesan":{"editor":null},"$preview":{"width":1280,"height":844}}'>
+class Component extends DCLogic {
+  NAMA = [['P','Pelayanan','Layanan yang tulus dan profesional.'],['A','Amanah','Menjaga setiap kepercayaan pelanggan.'],['S','Solutif','Solusi untuk mobilitas dan pengiriman.'],['E','Efisien','Mudah, tepat, dan efektif.'],['R','Reliable','Penghubung perjalanan yang bisa diandalkan.'],['E','Excellence','Kualitas layanan yang terbaik.'],['X','Xperience','Pengalaman perjalanan yang berkesan.'],['P','Precision','Tepat waktu, tepat proses.'],['R','Responsiveness','Cepat tanggap pada kebutuhan pelanggan.'],['E','Empathy','Memahami kebutuhan dan kerinduan pelanggan.'],['S','Safety','Keamanan dan keselamatan nomor satu.'],['S','Service','Melayani dengan sepenuh hati.']];
+  ORANG = [
+  { n: 'Warga Paser', p: 1, k: [['rumah', 'Ke kota tanpa repot', 'Urusan di Balikpapan atau Samarinda, berangkat langsung dari rumah.'], ['serong', 'Travel antar jemput', 'Dijemput di rumah, kursinya bisa pilih sendiri, diantar sampai alamat tujuan.'], ['potret-2', 'Cukup satu chat', 'Kirim tanggal, tujuan, dan titik jemput. Admin bantu pilihkan jadwalnya.'], ['via-darat', 'Diingatkan jadwalnya', 'Admin mengabari lagi menjelang berangkat.']] },
+  { n: 'Penumpang bandara', p: 5, k: [['pesawat', 'Tidak mau telat terbang', 'Jam pesawat sudah pasti, jadi jam sampainya juga harus pas.'], ['koper', 'Antar jemput bandara', 'Turun di bandara, atau dijemput di sana waktu pulang.'], ['potret-2', 'Kirim jam terbangmu', 'Admin mencocokkan jadwal berangkat dengan jam pesawat.'], ['serong', 'Barangnya ikut diurus', 'Koper dimuat dari rumah dan diturunkan di tujuan.']] },
+  { n: 'Perantau', p: 3, k: [['kota-grogot', 'Pulang kampung', 'Kangen rumah, bawaannya juga banyak.'], ['kardus', 'Pulang bareng oleh-oleh', 'Kamu dan bawaanmu sampai di depan pintu rumah.'], ['potret-2', 'Pesan dari perantauan', 'Tanya jadwal pulang lewat WhatsApp, Instagram, atau Facebook.'], ['rumah', 'Dilayani seperti keluarga', 'Titik jemput dan antarnya mengikuti alamatmu.']] },
+  { n: 'Keluarga', p: 4, k: [['koper', 'Berangkat bersama', 'Ada anak, ada orang tua, semua ingin duduk nyaman.'], ['serong', 'Duduk berdekatan', 'Pilih beberapa kursi sekaligus dalam satu mobil.'], ['potret-2', 'Satu orang yang pesan', 'Sebutkan jumlah penumpang dan bawaannya, admin yang atur.'], ['rumah', 'Tidak perlu jalan jauh', 'Naik di depan rumah, turun di depan pintu.']] },
+  { n: 'Pelanggan jastip', p: 6, k: [['kardus', 'Barangnya ada di kota', 'Ingin jajanan atau belanjaan dari Balikpapan tanpa ikut pergi.'], ['serong', 'Jasa titip', 'Belanjaan dibawa dari Balikpapan ke Grogot.'], ['potret-2', 'Kirim daftar titipan', 'Tulis barang yang kamu mau ke admin.'], ['potret-1', 'Dikabari soal titipan', 'Tanya kabar barangnya lewat chat yang sama.']] }
+];
+  JUDUL = ['Yang dibutuhkan', 'Yang kami siapkan', 'Cara pesannya', 'Cara kami melayani'];
+  VIA = [['Speedboat', 'via-speed', 'Mobil mengantar ke Pelabuhan Chevron di Penajam. Kamu menyeberang naik speedboat ke Pelabuhan Semayang, lalu mobil lain sudah menunggu di Balikpapan.'], ['Ferry', 'via-ferry', 'Mobil ikut naik ferry dari Penajam ke Kariangau, jadi kamu dan bawaanmu tetap satu mobil.'], ['Jembatan', 'via-jembatan', 'Lewat Jembatan Pulau Balang. Tidak ada penyeberangan, mobil jalan terus.'], ['Darat', 'via-darat', 'Untuk Penajam dan Banjarmasin, perjalanannya lewat jalur darat.']];
+  LANGKAH = [['Pesan', 'potret-2', 'Chat admin', 'Sebutkan tujuan, tanggal, dan jumlah penumpang. Admin menunjukkan jadwal yang cocok.'], ['Kursi', 'koper', 'Kursimu dikunci', 'Setelah pesanan dikonfirmasi admin, kursinya jadi milikmu. Tinggal siapkan koper.'], ['Jemput', 'rumah', 'Dijemput di rumah', 'Mobil datang ke alamatmu dan bawaanmu dimuat. Tidak ada acara cari terminal.'], ['Jalan', '', 'Pilih jalur yang pas', ''], ['Sampai', 'serong', 'Sampai depan pintu', 'Rumah, kantor, atau bandara. Turun di tempat yang memang kamu tuju.']];
+  KURSI = [['1A', 34.99, 42.8], ['2A', 31.79, 60.09], ['2B', 50, 60.09], ['2C', 68.21, 60.09], ['3A', 32.43, 76.81], ['3B', 50, 76.81], ['3C', 67.57, 76.81]];
+  KOTA = { grogot: ['Tanah Grogot', '#0B7D5C', '#fff'], batukajang: ['Batu Kajang', '#5B35D6', '#fff'], penajam: ['Penajam', '#FF8A3D', '#0B2A5B'], balikpapan: ['Balikpapan', '#1E6FE0', '#fff'], samarinda: ['Samarinda', '#C92F63', '#fff'], banjarmasin: ['Banjarmasin', '#FFC02E', '#0B2A5B'] };
+  JADWAL = [['grogot', ['balikpapan', 'samarinda'], '09.00', '', 'speed'], ['grogot', ['penajam'], '09.00', '', 'darat'], ['grogot', ['banjarmasin'], '20.00', '', 'darat'], ['grogot', ['balikpapan', 'samarinda'], '21.00', '', 'ferry'], ['balikpapan', ['batukajang'], '12.00', '13.00', 'speed'], ['balikpapan', ['grogot'], '13.00', '', 'speed'], ['balikpapan', ['grogot'], '17.00', '', 'ferry'], ['samarinda', ['grogot'], '13.00', '', 'ferry'], ['banjarmasin', ['grogot'], '20.00', '', 'darat'], ['penajam', ['grogot'], '14.00', '', 'darat'], ['batukajang', ['balikpapan', 'samarinda'], '09.00', '', 'speed'], ['batukajang', ['penajam'], '12.00', '13.00', 'darat'], ['batukajang', ['penajam'], '16.00', '17.00', 'darat'], ['batukajang', ['balikpapan', 'samarinda'], '20.00', '21.00', 'darat']];
+  LEWAT = { speed: 'Nyeberang naik speedboat', ferry: 'Nyeberang naik ferry', darat: 'Jalur darat' };
+  PERLU = [['Pesan kursi', 'Halo Paser Express, saya mau pesan kursi. Boleh dibantu jadwal dan titik jemputnya?'], ['Antar jemput bandara', 'Halo Paser Express, saya perlu antar jemput bandara. Boleh dicocokkan dengan jam terbang saya?'], ['Jasa titip', 'Halo Paser Express, saya mau titip belanjaan dari Balikpapan. Bagaimana caranya?'], ['Kerja sama', 'Halo Paser Express, saya sudah lihat profil perusahaannya dan ingin bicara soal kerja sama.']];
+  G = { 'duduk-1': '@@duduk-1@@', 'duduk-2': '@@duduk-2@@', 'duduk-3': '@@duduk-3@@', 'duduk-4': '@@duduk-4@@', 'duduk-5': '@@duduk-5@@', 'duduk-6': '@@duduk-6@@', 'duduk-7': '@@duduk-7@@', 'kardus': '@@kardus@@', 'koper': '@@koper@@', 'kota-grogot': '@@kota-grogot@@', 'pesawat': '@@pesawat@@', 'potret-1': '@@potret-1@@', 'potret-2': '@@potret-2@@', 'potret-3': '@@potret-3@@', 'potret-4': '@@potret-4@@', 'potret-5': '@@potret-5@@', 'potret-6': '@@potret-6@@', 'putar-balikpapan': '@@putar-balikpapan@@', 'putar-banjarmasin': '@@putar-banjarmasin@@', 'putar-batukajang': '@@putar-batukajang@@', 'putar-grogot': '@@putar-grogot@@', 'putar-penajam': '@@putar-penajam@@', 'putar-samarinda': '@@putar-samarinda@@', 'rumah': '@@rumah@@', 'serong': '@@serong@@', 'via-darat': '@@via-darat@@', 'via-ferry': '@@via-ferry@@', 'via-jembatan': '@@via-jembatan@@', 'via-speed': '@@via-speed@@' };
+
+  state = { huruf: 0, orang: 0, v: 0, via: 0, duduk: [0], kota: 'grogot', sudut: 0, perlu: 0, kini: '' };
+
+  tenang() { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  refWeb = (e) => { this.eWeb = e; };
+  refNav = (e) => { this.eNav = e; };
+  refMobil = (e) => { this.eMobil = e; };
+  componentDidMount() { this.gulir(); }
+  componentWillUnmount() { cancelAnimationFrame(this.rMobil); cancelAnimationFrame(this.rPutar); }
+
+  /* mobil di atas ikut jalan saat halaman digulir */
+  gulir = () => {
+    const w = this.eWeb;
+    if (!w || !this.eNav || !w.clientHeight) return;
+    const k = w.scrollHeight > w.clientHeight ? w.scrollTop / (w.scrollHeight - w.clientHeight) : 0, atas = w.getBoundingClientRect().top;
+    this.eNav.style.transform = 'translateX(' + Math.max(0, Math.min(1, k)) * (w.clientWidth - 64) + 'px)';
+    let kini = '';
+    w.querySelectorAll('section[id]').forEach((s) => { if (s.getBoundingClientRect().top - atas < w.clientHeight * .4) kini = s.id; });
+    if (kini !== this.state.kini) this.setState({ kini });
+  };
+  keBagian(e, id) { e.preventDefault(); const w = this.eWeb, s = w && w.querySelector('#' + id); if (s) w.scrollTo({ top: w.scrollTop + s.getBoundingClientRect().top - w.getBoundingClientRect().top - 66, behavior: this.tenang() ? 'auto' : 'smooth' }); }
+  /* di aplikasi gabungan tombol pesan membuka bagian Pesan; di halaman sendiri tautannya biasa */
+  pesan(e, asal, tujuan) { const p = this.props || {}; if (p.saatPesan) { e.preventDefault(); p.saatPesan(asal, tujuan); } }
+
+  menuju(n) {
+    cancelAnimationFrame(this.rMobil);
+    if (this.tenang()) { this.setState({ v: n }); return; }
+    const a = this.state.v, t0 = performance.now(), f = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 450)); this.setState({ v: k < 1 ? a + (n - a) * (1 - Math.pow(1 - k, 3)) : n }); if (k < 1) this.rMobil = requestAnimationFrame(f); };
+    this.rMobil = requestAnimationFrame(f);
+  }
+  ayun(dari) {
+    cancelAnimationFrame(this.rPutar);
+    if (this.tenang()) { this.setState({ sudut: 0 }); return; }
+    const t0 = performance.now(), f = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 700)); this.setState({ sudut: dari * Math.pow(1 - k, 3) }); if (k < 1) this.rPutar = requestAnimationFrame(f); };
+    this.rPutar = requestAnimationFrame(f);
+  }
+  putar(s) { this.setState({ sudut: Math.max(-40, Math.min(40, s)) }); }
+
+  renderVals() {
+    const s = this.state, G = this.G, ubah = (o) => this.setState(o), n = Math.round(s.v), L = this.LANGKAH[n], jalur = n === 3, K = this.KOTA[s.kota], q = Math.round((s.sudut + 40) / 5), terang = K[2] === '#fff', w = 'https://wa.me/6281255947557?text=';
+    const isi = s.duduk.length;
+    return {
+      refWeb: this.refWeb, refNav: this.refNav, refMobil: this.refMobil, gulir: this.gulir, pesanKursi: (e) => this.pesan(e),
+      bagian: [['Profil', 'web-profil'], ['Model', 'web-model'], ['Perjalanan', 'web-perjalanan'], ['Rute', 'web-rute'], ['Kontak', 'web-kontak']].map(([nama, id]) => ({ nama, ke: '#' + id, kini: s.kini === id ? 'true' : null, buka: (e) => this.keBagian(e, id) })),
+      huruf: this.NAMA.map(([a, nama], i) => ({ a, kelas: i === 5 ? 'spasi' : '', ucap: a + ', ' + nama, pilih: s.huruf === i, ambil: () => ubah({ huruf: i }) })), arti: { nama: this.NAMA[s.huruf][1], teks: this.NAMA[s.huruf][2] },
+      orang: this.ORANG.map((o, i) => ({ nama: o.n, gambar: G['potret-' + o.p], pilih: s.orang === i, ambil: () => ubah({ orang: i }) })), papan: this.ORANG[s.orang].k.map(([g, judul, teks], i) => ({ gambar: G[g], judul, teks, ket: this.JUDUL[i] })),
+      mobil: { nilai: s.v, kiri: s.v * 25 + '%', geser: -s.v * 25 + '%', ubah: (e) => { cancelAnimationFrame(this.rMobil); ubah({ v: +e.target.value }); }, lepas: () => this.menuju(Math.round(this.state.v)), tombol: (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); this.menuju(Math.max(0, Math.min(4, n + d))); } } },
+      titik: this.LANGKAH.map((l, i) => ({ nama: l[0], kini: i === n ? 'step' : null, buka: () => this.menuju(i) })),
+      cerita: { gambar: G[jalur ? this.VIA[s.via][1] : L[1]], judul: L[2], teks: jalur ? this.VIA[s.via][2] : L[3], pilih: jalur }, via: this.VIA.map((v, i) => ({ nama: v[0], pilih: s.via === i, ambil: () => ubah({ via: i }) })),
+      kursi: this.KURSI.map(([nama, x, y], i) => { const ada = s.duduk.indexOf(i) >= 0; return { nama, x: x + '%', y: y + '%', isi: ada, gambar: G['duduk-' + (i + 1)], ucap: 'Kursi ' + nama, ambil: () => this.setState((z) => ({ duduk: z.duduk.indexOf(i) >= 0 ? z.duduk.filter((d) => d !== i) : z.duduk.concat([i]) })) }; }),
+      status: isi === 0 ? 'Mobilnya masih kosong. Pilih satu kursi.' : isi === 1 ? 'Baru satu penumpang. Tetap berangkat!' : isi === 7 ? 'Penuh! Jamnya tetap sama.' : isi + ' penumpang. Berangkat di jam yang sama.',
+      kota: Object.keys(this.KOTA).map((k) => { const a = s.kota === k; return { nama: this.KOTA[k][0], pilih: a, latar: a ? '#FFFFFF' : terang ? 'rgba(11,42,91,.28)' : 'rgba(255,255,255,.4)', warna: a ? '#0B2A5B' : K[2], ambil: () => { ubah({ kota: k }); this.ayun(38); } }; }),
+      rute: {
+        nama: K[0], warna: K[1], tinta: K[2], gambar: G['putar-' + s.kota], sudut: Math.round(s.sudut), letak: 'translate(' + -(q % 6) * 16.66667 + '%,' + -Math.floor(q / 6) * 33.33333 + '%)',
+        turun: (e) => { cancelAnimationFrame(this.rPutar); this.tarik = [e.clientX, s.sudut]; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); }, jalan: (e) => { if (this.tarik) this.putar(this.tarik[1] + (e.clientX - this.tarik[0]) * .3); }, lepas: () => { this.tarik = null; }, tombol: (e) => { const d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); this.putar(s.sudut + d); } }
+      },
+      jadwal: this.JADWAL.filter((j) => j[0] === s.kota).map(([asal, ke, jam, jam2, l]) => ({ jam, jam2: jam2 ? 'atau ' + jam2 : '', ke: 'Ke ' + ke.map((k) => this.KOTA[k][0]).join(' dan '), lewat: this.LEWAT[l], gambar: G['via-' + l], pesan: ke.map((k) => ({ nama: 'Pesan ke ' + this.KOTA[k][0], buka: (e) => this.pesan(e, asal, k) })) })),
+      perlu: this.PERLU.map((p, i) => ({ nama: p[0], pilih: s.perlu === i, ambil: () => ubah({ perlu: i }) })), chat: { teks: this.PERLU[s.perlu][1], tautan: w + encodeURIComponent(this.PERLU[s.perlu][1]) }
+    };
+  }
+}
+</script>
+</body>
+</html>

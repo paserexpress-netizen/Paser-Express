@@ -4,7 +4,19 @@
 
 Pilih kota, jam, kursi, titik jemput dan antar, data penumpang, cek dan bayar, lalu tiket dan pantau perjalanan. Langkah terakhir membuka WhatsApp admin dengan rincian pesanan yang sudah terisi; tidak ada pesanan yang tersimpan di server.
 
-Ada dua bentuk dari satu sumber (`ui/sumber/Main.dc.html`):
+## Satu aplikasi: website, pemesanan, finance
+
+Di [kanvas](https://claude.ai/artifact/4CVfvkzCb3zY7dwJ8KLiyw), `Satu` menyatukan tiga bagian dengan pilihan di atas layar:
+
+- **Website** (`ui/sumber/Website.dc.html`): isi profil perusahaan. Tombol "Pesan ke ..." membuka aplikasi dengan rute yang sama.
+- **Pesan** (`ui/sumber/Main.dc.html`): aplikasi pemesanan.
+- **Finance** (`ui/sumber/Keuangan.dc.html`): pesanan yang selesai masuk sendiri ke "Belum lunas". Catatan tersimpan begitu lengkap, tanpa tombol simpan. Untuk COD, kolom biaya diisi nilai barang yang disetor, jadi hanya selisihnya yang dihitung.
+
+Catatan Finance di kanvas tersimpan di perangkat itu saja. Pembukuan utama tetap di [Finance Paser Express](https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu); tombol Salin di bagian Atur memindahkannya. Finance hanya untuk pemilik dan tidak ikut ke folder `situs/`.
+
+Menyusun ulang kanvas dari folder `ui/`: `python3 susun.py terbit`, lalu `python3 gabung.py <canvas.json terbaru>`. Uji: `python3 susun.py lokal`, lalu `node uji-satu.js`.
+
+Aplikasi pemesanannya sendiri ada dua bentuk dari satu sumber (`ui/sumber/Main.dc.html`):
 
 | Bentuk | Isi | Letak |
 |---|---|---|
