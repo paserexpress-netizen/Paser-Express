@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Paser Express Mitra</title>
+<meta name="claude:search" content="Prototipe aplikasi travel antar kota dengan dua layar HP: mitra (sopir) dan penumpang. Mitra mengaktifkan status, membuka kursi, menerima pesanan, dan membagikan lokasi; penumpang memilih kursi dan memantau mobil di peta. Mirip aplikasi taksi online, versi per kursi. Biru dan navy dengan gambar 3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="gaya.css"></head>
+<body data-hp="mitra">
+<header id="atas">
+  <h1>Paser Express Mitra</h1>
+  <p id="arah" role="status"></p>
+  <nav id="pilih" aria-label="Pilih HP"><button data-hp="mitra">HP mitra<i></i></button><button data-hp="tamu">HP penumpang<i></i></button></nav>
+  <div id="alat" role="group" aria-label="Simulasi"><button id="sinyal" aria-pressed="false">Matikan sinyal</button><button id="cepat" aria-pressed="false">Percepat 3x</button><button id="ulang">Ulang dari awal</button></div>
+</header>
+<main>
+  <section id="mitra" class="hp" aria-label="HP mitra"><div class="peta"></div><div class="ui"></div><div class="lapis"></div><div class="kabar" role="status"></div></section>
+  <section id="tamu" class="hp" aria-label="HP penumpang"><div class="peta"></div><div class="ui"></div><div class="lapis"></div><div class="kabar" role="status"></div></section>
+</main>
+<footer>Prototipe dengan data contoh. Lokasi mobil disimulasikan, bukan GPS. Garis jalan di peta hanya perkiraan. Garis pantai: Natural Earth.</footer>
+<script src="pantai.js"></script><script src="peta.js"></script><script src="app.js"></script>
+</body></html>
