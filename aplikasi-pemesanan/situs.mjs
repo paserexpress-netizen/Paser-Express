@@ -197,19 +197,22 @@ salinStat('statistik.js', 'statistik/statistik.js'); salinStat('hitung.py', '_se
 /* ---- Finance: hanya di _server/finance/, dipasang pasang.sh di luar folder situs dan dikunci kata sandi ---- */
 const F = path.join(AKAR, '_server/finance'), tulisFin = (n, b) => { const p = path.join(F, 'halaman', n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); }, gambarFin = {};
 const fin = terjemah(fs.readFileSync(path.join(D, 'ui/sumber/Keuangan.dc.html'), 'utf8').replace(/@@([\w-]+)@@/g, (_, n) => (gambarFin[n] ||= (tulisFin(`aset/${n}.webp`, fs.readFileSync(path.join(D, `ui/aset/${n}.webp`))), `aset/${n}.webp`))));
-const modulFin = (mitra) => `import React from 'react';import { createRoot } from 'react-dom/client';import { awan } from './finance/awan.js';
-const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${fin.tetap}];window.PASER_DARING=window.PASER_SERVER=true;${mitra ? "const ulang=()=>location.reload(),db=awan('',ulang);" : 'const db=awan();'}window.claude={use:async(n)=>n==='db'?db:null};
+/* persentase bagi hasil bawaan tidak ikut di halaman admin dan mitra */
+const tanpaPersen = (k) => { const h = k.replace(/\b(hitam_kas|hitam_mitra|silver_kas|silver_mitra)(\s*:\s*)\d+/g, '$1$20'); if (h === k) throw new Error('persentase bawaan tidak ketemu'); return h; };
+const modulFin = (pintu, mitra = pintu === 'mitra', admin = pintu === 'admin') => `import React from 'react';import { createRoot } from 'react-dom/client';import { awan } from './finance/awan.js';
+const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${fin.tetap}];window.PASER_DARING=window.PASER_SERVER=true;${mitra ? "const ulang=()=>location.reload(),db=awan('',ulang);" : admin ? "const ulang=()=>location.reload(),db=awan('api/',ulang);" : 'const db=awan();'}window.claude={use:async(n)=>n==='db'?db:null};
 const tampil=($v)=>$h($F,null,${fin.isi});
 class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
 const S=${suara};
-${fin.kelas.replace('/*@SUARA@*/null','S')}
+${pintu ? tanpaPersen(fin.kelas.replace('/*@SUARA@*/null','S')) : fin.kelas.replace('/*@SUARA@*/null','S')}
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);}
 render(){return this.state.rusak?$h('p',{className:'tunggu'},'Halamannya sedang gangguan. Muat ulang, catatanmu tetap aman.'):this.props.children;}}
 const tombol=document.querySelector('.bilah [aria-label=Suara]'),gambarSuara=()=>{tombol.setAttribute('aria-pressed',S.nyala());tombol.querySelector('.gel').setAttribute('d',S.nyala()?'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11':'m16 9.5 5 5M21 9.5l-5 5');};
 tombol.addEventListener('click',()=>S.ubah());S.dengar(gambarSuara);gambarSuara();
-${mitra ? `document.getElementById('keluar').addEventListener('click',async()=>{try{await fetch('keluar',{method:'POST',headers:{'X-Mitra':'1'}});}catch(e){}ulang();});
+${admin ? `document.getElementById('keluar').addEventListener('click',async()=>{try{const w=await navigator.serviceWorker.getRegistration(),q=w&&await w.pushManager.getSubscription();if(q){await fetch('api/notif',{method:'POST',headers:{'Content-Type':'application/json','X-Finance':'1'},body:JSON.stringify({aksi:'hapus',alamat:q.endpoint})});await q.unsubscribe();}}catch(e){}try{await fetch('keluar',{method:'POST',headers:{'X-Mitra':'1'}});}catch(e){}ulang();});
+const mulai=async()=>{try{const r=await fetch('api/siapa',{cache:'no-store'});if(r.status===401)return ulang();if(!r.ok)throw 0;const d=await r.json();window.PASER_ADMIN={nama:d.nama};document.getElementById('siapa').textContent=d.nama;createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component)));}catch(e){document.querySelector('.tunggu').textContent='Belum tersambung, mencoba lagi…';setTimeout(mulai,3000);}};mulai();` : mitra ? `document.getElementById('keluar').addEventListener('click',async()=>{try{await fetch('keluar',{method:'POST',headers:{'X-Mitra':'1'}});}catch(e){}ulang();});
 const mulai=async()=>{try{const r=await fetch('data?v=-1',{cache:'no-store'});if(r.status===401)return ulang();if(!r.ok)throw 0;const d=await r.json();window.PASER_TAMU={nama:d.nama,peran:d.peran};document.getElementById('siapa').textContent=d.nama;createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component)));}catch(e){document.querySelector('.tunggu').textContent='Belum tersambung, mencoba lagi…';setTimeout(mulai,3000);}};mulai();` : `createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component)));`}`;
-const rakitFin = async (mitra) => (await esbuild.build({ stdin: { contents: modulFin(mitra), resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents, jsFin = await rakitFin(false), jsMitra = await rakitFin(true);
+const rakitFin = async (pintu) => (await esbuild.build({ stdin: { contents: modulFin(pintu), resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents, [jsFin, jsMitra, jsAdmin] = await Promise.all(['', 'mitra', 'admin'].map(rakitFin));
 const jsBaca = (await esbuild.build({ entryPoints: [path.join(D, 'finance/baca.js')], bundle: true, minify: true, write: false, format: 'iife', globalName: 'PASER_BACA', platform: 'browser', target: ['es2020', 'safari15'], legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
 tulisFin('baca.js', jsBaca); for (const [n, asal] of [['pekerja.js', 'tesseract.js/dist/worker.min.js'], ['inti.js', 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js'], ['ind.traineddata.gz', '@tesseract.js-data/ind/4.0.0_best_int/ind.traineddata.gz'], ['barcode.wasm', 'zxing-wasm/dist/reader/zxing_reader.wasm']]) tulisFin('baca/' + n, fs.readFileSync(path.join(D, 'node_modules', asal)));
 tulisFin('app.js', jsFin); for (const w of [600, 700, 800, 900]) tulisFin(`huruf/montserrat-${w}.woff2`, fs.readFileSync(path.join(D, `studio/huruf/montserrat-latin-${w}-normal.woff2`)));
@@ -265,15 +268,16 @@ tulisFin('mitra/index.html', kepalaFin('Laporan Paser Express', 'Laporan Paser',
 </html>
 `);
 const jsMasuk = fs.readFileSync(path.join(D, 'finance/masuk.js'));
-tulisFin('mitra/masuk.js', jsMasuk);
-tulisFin('mitra/masuk.html', kepalaFin('Masuk ke laporan Paser Express', 'Laporan Paser', '') + fs.readFileSync(path.join(D, 'finance/masuk.css'), 'utf8') + `</style>
+for (const [pintu, judul, nama, ket, minta] of [['mitra', 'Laporan Paser Express', 'Laporan Paser', 'Untuk investor dan mitra. Hanya untuk melihat laporan.', 'Paser Express'], ['admin', 'Admin Paser Express', 'Admin Paser', 'Untuk mengisi order, paket, dan catatan harian.', 'owner']]) {
+tulisFin(pintu + '/masuk.js', jsMasuk);
+tulisFin(pintu + '/masuk.html', kepalaFin('Masuk ke ' + judul, nama, pintu === 'admin' ? '<link rel="manifest" href="manifest.json">\n' : '') + fs.readFileSync(path.join(D, 'finance/masuk.css'), 'utf8') + `</style>
 <script defer src="masuk.js?v=${createHash('sha256').update(jsMasuk).digest('hex').slice(0, 10)}"></script>
 </head>
 <body>
 <main>
 <img src="ikon/ikon-192.png" alt="" width="72" height="72">
-<h1>Laporan Paser Express</h1>
-<p>Untuk investor dan mitra. Hanya untuk melihat laporan.</p>
+<h1>${judul}</h1>
+<p>${ket}</p>
 <form method="post" action="masuk" novalidate>
 <label>Nama akun<input name="nama" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" required></label>
 <label>Sandi<input name="sandi" type="password" autocomplete="current-password" maxlength="80" required></label>
@@ -281,11 +285,15 @@ tulisFin('mitra/masuk.html', kepalaFin('Masuk ke laporan Paser Express', 'Lapora
 <p id="kabar" role="alert"></p>
 <button type="submit">Masuk</button>
 </form>
-<p class="kecil">Belum punya akun atau lupa sandi? Minta ke admin Paser Express.</p>
+<p class="kecil">Belum punya akun atau lupa sandi? Minta ke ${minta}.</p>
 </main>
 </body>
 </html>
 `);
+}
+/* pintu admin input: bisa mengisi, tanpa laba dan pengaturan */
+tulisFin('admin/app.js', jsAdmin); tulisFin('admin/manifest.json', J({ name: 'Admin Paser Express', short_name: 'Admin Paser', lang: 'id', id: '/admin/', start_url: './', scope: './', display: 'standalone', background_color: '#0B2A5B', theme_color: '#0B2A5B', icons: [192, 512].map((u) => ({ src: `ikon/ikon-${u}.png`, sizes: `${u}x${u}`, type: 'image/png' })) }));
+tulisFin('admin/index.html', fs.readFileSync(path.join(F, 'halaman/mitra/index.html'), 'utf8').replace('<title>Laporan Paser Express', '<title>Admin Paser Express').replace('content="Laporan Paser"', 'content="Admin Paser"').replace('<style>', '<link rel="manifest" href="manifest.json">\n<style>').replace('<span>Laporan <span', '<span>Admin <span').replace('Membuka laporan…', 'Membuka catatan…').replace(capMitra, createHash('sha256').update(jsAdmin).digest('hex').slice(0, 10)));
 for (const n of ['layanan.py', 'pasang.sh', 'akun.sh']) fs.copyFileSync(path.join(D, 'finance', n), path.join(F, n));
 
 let jumlah = 0, besar = 0; const jalan = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((f) => { const p = path.join(d, f.name); if (f.isDirectory()) jalan(p); else { jumlah++; besar += fs.statSync(p).size; } }); jalan(AKAR);
