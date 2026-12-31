@@ -59,7 +59,7 @@ npm install
 ```
 
 ```bash
-node situs.mjs https://alamat-situs
+node situs.mjs https://paserexpress.web.id
 ```
 
 Alamatnya dipakai untuk gambar pratinjau saat tautan dibagikan. Zip untuk diunggah:
