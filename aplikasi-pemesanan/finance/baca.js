@@ -31,6 +31,17 @@ export async function foto(berkas, kabar) {
   const kecil = Math.min(1, 640 / W), [q] = kanvas(g, Math.round(W * kecil), Math.round(H * kecil));
   return { teks: r.data.text, kode: kd, gambar: q.toDataURL('image/jpeg', .7) };
 }
+/* gambar QRIS: isi kodenya dan pola kotaknya, supaya bisa digambar ulang dengan tajam. Pola: satu digit hex untuk empat kotak */
+export async function qr(berkas) {
+  const g = await buka(berkas), B = Math.max(g.naturalWidth, g.naturalHeight); await barcode();
+  for (const u of [1400, 800, 2400]) {
+    const k = Math.min(u / B, 3), [, x] = kanvas(g, Math.round(g.naturalWidth * k), Math.round(g.naturalHeight * k)), R = (await readBarcodes(x.getImageData(0, 0, x.canvas.width, x.canvas.height), { tryHarder: true, formats: ['QRCode'], maxNumberOfSymbols: 4 })).filter((r) => r.isValid && r.text), r = R.filter((q) => /^000201/.test(q.text))[0] || R[0];
+    if (!r) continue; const { data, width: w, height: h } = r.symbol, gelap = (i, j) => data[j * w + i] < 128; let a = w, b = h, c = -1; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (gelap(i, j)) { a = Math.min(a, i); b = Math.min(b, j); c = Math.max(c, i); }
+    const sisi = c - a + 1; let bit = ''; for (let n = 0; n < sisi * sisi; n += 4) { let v = 0; for (let m = 0; m < 4; m++) { const q = n + m; v = v * 2 + (q < sisi * sisi && gelap(a + q % sisi, b + Math.floor(q / sisi)) ? 1 : 0); } bit += v.toString(16); }
+    return { teks: r.text.trim(), sisi, bit };
+  }
+  return null;
+}
 export async function video(v) {
   if (!v.videoWidth) return []; await barcode(); const k = Math.min(1, 1280 / v.videoWidth), [, x] = kanvas(v, Math.round(v.videoWidth * k), Math.round(v.videoHeight * k));
   return kode(x.getImageData(0, 0, x.canvas.width, x.canvas.height));
