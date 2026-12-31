@@ -95,6 +95,7 @@ html,body{background:#fff!important}
 <div style="margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 14px; line-height: 1.25">
 <div>Masuk<b style="display: block; font-size: 18px; font-weight: 800">{{ inti.masuk }}</b></div>
 <div>Keluar<b style="display: block; font-size: 18px; font-weight: 800">{{ inti.keluar }}</b></div>
+<sc-if value="{{ inti.adaBelum }}" hint-placeholder-val="{{ false }}"><div>Belum dibayar<b style="display: block; font-size: 18px; font-weight: 800">{{ inti.belum }}</b></div></sc-if>
 </div>
 </div>
 <div style="margin-top: 18px; border-radius: 20px; background: #0B2A5B; padding: 14px 16px 14px">
@@ -105,6 +106,7 @@ html,body{background:#fff!important}
 </div>
 </div>
 </section>
+<sc-if value="{{ nt.ada }}" hint-placeholder-val="{{ false }}"><button onClick="{{ nt.buka }}" style="width: 100%; min-height: 58px; padding: 10px 18px; border-radius: 22px; background: #E4ECFA; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span style="min-width: 0; font-size: 15px; line-height: 1.3; font-weight: 900">{{ nt.teks }}<span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; font-weight: 600; color: #4A5F86">{{ nt.nilai }}</span></span><span style="flex: none; font-size: 14px; font-weight: 800">Lihat</span></button></sc-if>
 <sc-if value="{{ kartu.ada }}" hint-placeholder-val="{{ false }}"><div role="group" aria-label="Bagian usaha" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px"><sc-for list="{{ kartu.bulan }}" as="k" hint-placeholder-count="4"><button onClick="{{ k.buka }}" style="border-radius: 22px; background: #FFFFFF; padding: 14px 14px 13px; text-align: left; display: flex; flex-direction: column; align-items: flex-start"><span style="font-size: 14px; line-height: 1.25; font-weight: 800">{{ k.nama }}</span><span style="margin-top: 5px; font-size: clamp(17px, 5.2cqw, 22px); line-height: 1.15; font-weight: 900; letter-spacing: -.03em; color: {{ k.warna }}">{{ k.nilai }}</span><span style="margin-top: 3px; font-size: 13px; line-height: 1.35; color: #4A5F86">{{ k.ket }}</span></button></sc-for></div></sc-if>
 <sc-if value="{{ contoh }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-radius: 20px; background: #FFF1CC; padding: 8px 8px 8px 16px"><span style="font-size: 14px; line-height: 1.3; font-weight: 700">Angka ini data contoh</span><button onClick="{{ kosongkan }}" style="flex: none; height: 44px; padding: 0 16px; border-radius: 15px; background: #0B2A5B; color: #FFFFFF; font-size: 14px; font-weight: 800">Mulai kosong</button></div>
@@ -281,6 +283,7 @@ html,body{background:#fff!important}
 <div class="isi lapor">
 <div class="penuh cetak"><b style="font-size: 20px; font-weight: 900">Paser Express</b><div style="font-size: 16px; font-weight: 700">{{ lp.nama }}, {{ lp.waktu }}</div></div>
 <sc-if value="{{ lp.ada }}" hint-placeholder-val="{{ false }}"><div class="penuh takcetak"><div role="group" aria-label="Jenis laporan" style="display: flex; flex-wrap: wrap; gap: 6px 5px"><sc-for list="{{ lp.jenis }}" as="k" hint-placeholder-count="5"><button aria-pressed="{{ k.pilih }}" onClick="{{ k.ambil }}" style="min-height: 44px; padding: 0 9px; border-radius: 15px; background: {{ k.latar }}; color: {{ k.tinta }}; font-size: 14px; font-weight: 800">{{ k.nama }}</button></sc-for></div></div></sc-if>
+<sc-if value="{{ ntl.web }}" hint-placeholder-val="{{ false }}"><div class="penuh takcetak"><button onClick="{{ ms.buka }}" style="width: 100%; min-height: 58px; padding: 10px 18px; border-radius: 22px; background: #FFC53D; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 15px; line-height: 1.3; font-weight: 900"><span style="min-width: 0">{{ ntl.web }}</span><span style="flex: none; font-weight: 800">Buka</span></button></div></sc-if>
 <sc-if value="{{ lp.buku }}" hint-placeholder-val="{{ false }}"><div class="penuh takcetak"><h2 style="margin: 0 2px 8px; font-size: 15px; line-height: 1.2; font-weight: 800">Untuk bagian</h2><div role="group" aria-label="Laporan bagian" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ bl.pilihan }}" as="k" hint-placeholder-count="5"><button aria-pressed="{{ k.pilih }}" onClick="{{ k.ambil }}" style="min-height: 44px; padding: 0 14px; border-radius: 15px; background: {{ k.latar }}; color: {{ k.tinta }}; font-size: 14px; font-weight: 800">{{ k.nama }}</button></sc-for></div></div></sc-if>
 <div class="penuh takcetak" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
 <div role="group" aria-label="Jangka waktu" style="flex: 1 1 320px; max-width: 480px; display: flex; padding: 4px; border-radius: 20px; background: #E4ECFA"><sc-for list="{{ jangka }}" as="j" hint-placeholder-count="4"><button aria-pressed="{{ j.pilih }}" onClick="{{ j.ambil }}" style="flex: 1; height: 46px; border-radius: 16px; background: {{ j.latar }}; font-size: 14px; font-weight: 800">{{ j.nama }}</button></sc-for></div>
@@ -288,6 +291,7 @@ html,body{background:#fff!important}
 <sc-if value="{{ lap.pilihTanggal }}" hint-placeholder-val="{{ false }}"><div style="flex: 1 1 280px; max-width: 420px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><label class="kotak" style="display: block; background: #FFFFFF; padding: 7px 14px 5px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Dari</span><input type="date" value="{{ lap.dari }}" onChange="{{ lap.uDari }}" style="display: block; width: 100%; height: 28px; padding: 0; font-size: 15px; font-weight: 700"></label><label class="kotak" style="display: block; background: #FFFFFF; padding: 7px 14px 5px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Sampai</span><input type="date" value="{{ lap.sampai }}" onChange="{{ lap.uSampai }}" style="display: block; width: 100%; height: 28px; padding: 0; font-size: 15px; font-weight: 700"></label></div></sc-if>
 </div>
 
+<sc-if value="{{ ntl.ada }}" hint-placeholder-val="{{ false }}"><div class="penuh takcetak"><button onClick="{{ ntl.buka }}" style="width: 100%; min-height: 58px; padding: 10px 18px; border-radius: 22px; background: #E4ECFA; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span style="min-width: 0; font-size: 15px; line-height: 1.3; font-weight: 900">{{ ntl.teks }}<span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; font-weight: 600; color: #4A5F86">{{ ntl.nilai }}</span></span><span style="flex: none; font-size: 14px; font-weight: 800">Lihat</span></button></div></sc-if>
 <sc-if value="{{ lp.ring }}" hint-placeholder-val="{{ true }}">
 <div class="kol">
 <section style="border-radius: 26px; background: #0B2A5B; color: #FFFFFF; padding: 20px">
@@ -649,6 +653,17 @@ class Component extends DCLogic {
     return +d <= this.akhirBulan(y, +o) ? y + '-' + this.dua(o) + '-' + this.dua(d) : '';
   }
   bersih(r) { return r.amt - r.tax - r.fee; }
+  /* order dan paket dihitung penuh begitu tercatat, walau belum dibayar. bersih = dari uang yang sudah diterima, hasil = dari harga penuhnya */
+  penuh(r) { return r.t === 'in' ? Math.max(r.total || 0, r.amt) : r.amt; }
+  potong(r) { return r.pkt && r.amt < r.total ? Math.max(r.fee, Math.min(r.cod || 0, r.total)) : r.fee; }
+  hasil(r) { return this.penuh(r) - r.tax - this.potong(r); }
+  terima(r) { return r.t === 'out' || r.amt ? this.bersih(r) : 0; }
+  kurang(r) { return r.t === 'in' && r.amt < r.total ? this.hasil(r) - this.terima(r) : 0; }
+  /* order yang berangkat sesudah periode yang sedang dilihat, supaya tidak dikira hilang dari laporan */
+  nanti(b, bk) {
+    const L = b < this.hariIni() ? [] : this.state.rows.filter((r) => !r.kas && r.t === 'in' && r.d > b && r.total && (bk === 'semua' || this.buku(r) === bk)), d = L.reduce((x, r) => (!x || r.d < x ? r.d : x), ''), z = L.reduce((x, r) => (r.d > x ? r.d : x), '');
+    return { ada: L.length > 0, teks: L.length + ' order berangkat ' + (d ? (d.slice(0, 7) === z.slice(0, 7) ? 'di ' : 'mulai ') + this.BULAN[+d.slice(5, 7) - 1] + ' ' + d.slice(0, 4) : ''), nilai: this.rp(L.reduce((x, r) => x + this.hasil(r), 0)) + ', dihitung di bulan berangkatnya', buka: () => this.setState({ y: +d.slice(0, 4), m: +d.slice(5, 7), jangka: 'bulan', sorot: -1 }) };
+  }
 
   /* ---- data contoh: tarif mulai dikali penumpang, tidak pernah ikut disimpan atau disalin ---- */
   buatContoh() {
@@ -807,7 +822,7 @@ class Component extends DCLogic {
     const lama = this.state.rows, r0 = lama.filter((r) => r.id === id)[0];
     if (r0 && r0.pkt && n.amt) n = Object.assign({ fee: Math.min(r0.cod, n.amt) }, n);
     this.setState((s) => ({ rows: s.rows.map((r) => (r.id === id ? Object.assign({}, r, n, n.amt === undefined ? {} : { by: this.catatBy(r, n.amt, this.hariIni()) }) : r)), ketik: Object.assign({}, s.ketik, { [id]: undefined }) }));
-    this.kabari(n.amt ? this.rp(n.amt) + ' masuk ke laporan' : 'Ditandai lunas', () => this.setState({ rows: lama, kabar: '', balik: null }));
+    this.kabari(n.amt ? this.rp(n.amt) + ' tercatat sudah dibayar' : 'Ditandai lunas', () => this.setState({ rows: lama, kabar: '', balik: null }));
   }
   tempelkan = (e) => {
     const teks = e.target.value;
@@ -955,29 +970,30 @@ class Component extends DCLogic {
     return cocok([[/bbm|bensin|solar|pertamax|pertalite|dexlite/, 'BBM'], [/mitra/, 'Mitra Travel'], [/driver|sopir|supir/, 'Driver'], [/tol\b/, 'TOL'], [/pelabuhan|ferry|penyebrangan/, 'Penyebrangan'], [/speed/, 'Speedboat'], [/cuci|wiper|servis|service|\boli\b|\bban\b|mobil/, 'Mobil'], [/admin|kantor|internet|listrik/, 'Kantor'], [/kurir/, 'Kurir'], [/travel bjm/, 'Travel BJM'], [/j&?n?t/, 'JNT']]) || 'Operasional';
   }
   hitungBuku(bk, a, b) {
-    const o = { masuk: 0, keluar: 0, biaya: 0, n: 0, jalan: 0, kas: 0, mitra: 0, saya: 0, pegang: 0, talang: 0, rows: [] };
+    const o = { masuk: 0, keluar: 0, biaya: 0, n: 0, jalan: 0, kas: 0, mitra: 0, saya: 0, pegang: 0, talang: 0, belum: 0, tKas: 0, tMitra: 0, rows: [] };
     this.state.rows.forEach((r) => {
       if (r.kas || r.d < a || r.d > b || this.buku(r) !== bk) return;
-      const v = this.bersih(r), x = r.t === 'in' ? v : -v; o.rows.push(r); o.n++;
-      if (r.t === 'in') { o.jalan++; if (bk === 'fee') { o.masuk += v + r.fee; o.keluar += r.fee; } else o.masuk += v; } else o.keluar += v;
-      if (this.UNIT.indexOf(bk) >= 0) { o.kas += x * r.sk / 100; o.mitra += x * r.sm / 100; o.saya += x * (100 - r.sk - r.sm) / 100; if (r.mt) o[r.t === 'in' ? 'pegang' : 'talang'] += v; }
+      const v = this.hasil(r), x = r.t === 'in' ? v : -v, tb = this.kurang(r); o.rows.push(r); o.n++; o.belum += tb;
+      if (r.t === 'in') { o.jalan++; if (bk === 'fee') { o.masuk += v + this.potong(r); o.keluar += this.potong(r); } else o.masuk += v; } else o.keluar += v;
+      if (this.UNIT.indexOf(bk) >= 0) { o.kas += x * r.sk / 100; o.mitra += x * r.sm / 100; o.saya += x * (100 - r.sk - r.sm) / 100; o.tKas += tb * r.sk / 100; o.tMitra += tb * r.sm / 100; if (r.mt) o[r.t === 'in' ? 'pegang' : 'talang'] += this.terima(r); }
     });
-    o.sisa = o.masuk - o.keluar; o.hak = o.mitra - o.pegang + o.talang; return o;
+    o.sisa = o.masuk - o.keluar; o.hak = o.mitra - o.tMitra - o.pegang + o.talang; return o;
   }
   gerakKas(bk) { return this.state.rows.filter((r) => r.kas && r.bk === bk); }
   arahKas(r) { return r.kas === 'tambah' ? r.amt : r.kas === 'tf' || r.kas === 'tr' ? 0 : -r.amt; }
+  /* saldo kas dan hutang ke mitra hanya dari uang yang sudah diterima */
   saldo(bk, b) {
     const H = this.hitungBuku(bk, '2000-01-01', b || '2099-12-31'), G = this.gerakKas(bk).filter((r) => !b || r.d <= b);
-    return { kas: H.kas + G.reduce((x, r) => x + this.arahKas(r), 0), mitra: H.hak + G.reduce((x, r) => x + (r.kas === 'tf' ? -r.amt : r.kas === 'tr' ? r.amt : 0), 0) };
+    return { kas: H.kas - H.tKas + G.reduce((x, r) => x + this.arahKas(r), 0), mitra: H.hak + G.reduce((x, r) => x + (r.kas === 'tf' ? -r.amt : r.kas === 'tr' ? r.amt : 0), 0) };
   }
   /* isi laporan. "semua": unit dan mitra fee hanya dihitung bagian Paser Express-nya */
   isiLaporan(bk, a, b, pot) {
-    const X = {}, tambah = (k, t, cat, v, r) => { const q = X[k] = X[k] || { in: 0, out: 0, kin: {}, kout: {}, pin: 0, pout: 0, biaya: 0, n: 0 }; if (t === 'net') { q.net = q.net || {}; q.net[cat] = (q.net[cat] || 0) + v; } else { q[t] += v; const K = q['k' + t]; K[cat] = (K[cat] || 0) + v; } if (r) { q['p' + r.t] += r.tax; q.biaya += r.fee; q.n++; } };
+    const X = {}, tambah = (k, t, cat, v, r) => { const q = X[k] = X[k] || { in: 0, out: 0, kin: {}, kout: {}, pin: 0, pout: 0, biaya: 0, n: 0 }; if (t === 'net') { q.net = q.net || {}; q.net[cat] = (q.net[cat] || 0) + v; } else { q[t] += v; const K = q['k' + t]; K[cat] = (K[cat] || 0) + v; } if (r) { q['p' + r.t] += r.tax; q.biaya += this.potong(r); q.n++; } };
     this.state.rows.forEach((r) => {
       if (r.d < a || r.d > b) return;
-      const k = pot ? r.d.slice(0, pot) : 'x', B = this.buku(r), v = this.bersih(r), x = r.t === 'in' ? v : -v;
+      const k = pot ? r.d.slice(0, pot) : 'x', B = this.buku(r), v = this.hasil(r), ft = this.potong(r), x = r.t === 'in' ? v : -v;
       if (r.kas) { if (bk === 'semua' && r.mod === 'susut') tambah(k, 'out', 'Penyusutan aset', r.amt); if (bk === 'semua' && r.kas === 'saya') tambah(k, 'net', B, r.amt); return; }
-      if (bk !== 'semua') { if (B !== bk) return; if (bk === 'fee' && r.t === 'in') { tambah(k, 'in', r.cat, v + r.fee, r); if (r.fee) tambah(k, 'out', 'Mitra Travel', r.fee); } else tambah(k, r.t, r.cat, v, r); }
+      if (bk !== 'semua') { if (B !== bk) return; if (bk === 'fee' && r.t === 'in') { tambah(k, 'in', r.cat, v + ft, r); if (ft) tambah(k, 'out', 'Mitra Travel', ft); } else tambah(k, r.t, r.cat, v, r); }
       else if (B === 'fee') tambah(k, 'net', B, x, null); else if (this.UNIT.indexOf(B) >= 0) tambah(k, 'net', B, x * (100 - r.sk - r.sm) / 100, null);
       else tambah(k, r.t, r.cat, v, r);
       if (bk === 'semua' && (B === 'fee' || this.UNIT.indexOf(B) >= 0)) X[k].n++;
@@ -985,7 +1001,7 @@ class Component extends DCLogic {
     Object.keys(X).forEach((k) => { const q = X[k]; Object.keys(q.net || {}).forEach((B) => { const v = Math.round(q.net[B]), t = v < 0 ? 'out' : 'in'; if (!v) return; q[t] += Math.abs(v); q['k' + t][B === 'fee' ? 'Fee mitra' : 'Bagian ' + this.namaBuku(B)] = Math.abs(v); }); });
     return X;
   }
-  jumlah(a, b, bk) { const o = this.isiLaporan(bk || 'semua', a, b).x || { in: 0, out: 0, pin: 0, pout: 0, biaya: 0, n: 0, kin: {}, kout: {} }; o.laba = o.in - o.out; return o; }
+  jumlah(a, b, bk) { const o = this.isiLaporan(bk || 'semua', a, b).x || { in: 0, out: 0, pin: 0, pout: 0, biaya: 0, n: 0, kin: {}, kout: {} }; o.laba = o.in - o.out; o.belum = this.state.rows.reduce((x, r) => (r.kas || r.d < a || r.d > b || (bk && bk !== 'semua' && this.buku(r) !== bk) ? x : x + this.kurang(r)), 0); return o; }
 
   /* rekap harian WhatsApp: tanggal, lalu bagian pemasukan dan pengeluaran travel atau paket. Baris hitungan hanya dipakai untuk mencocokkan. */
   tempelRekap(teks) {
@@ -1073,9 +1089,9 @@ class Component extends DCLogic {
     this.state.rows.forEach((r) => {
       if (r.d < a || r.d > b || r.kas === 'kontak') return;
       if (r.kas) { if (semua && r.mod === 'susut') isi(q0(r.d).beban, 'Penyusutan aset', r.amt); if (semua && r.kas === 'saya') isi(q0(r.d).net, r.bk, r.amt); return; }
-      const B = this.buku(r); if (!semua && B !== bk) return; const q = q0(r.d), v = this.bersih(r);
+      const B = this.buku(r); if (!semua && B !== bk) return; const q = q0(r.d), v = this.hasil(r);
       if (semua && this.UNIT.indexOf(B) >= 0) { isi(q.net, B, (r.t === 'in' ? v : -v) * (100 - r.sk - r.sm) / 100); return; }
-      if (r.t === 'in') { isi(q.pend, !semua ? r.cat : B === 'paket' ? 'Paket' : B === 'fee' ? 'Perjalanan mitra fee' : 'Travel', r.amt - (B === 'fee' ? 0 : r.fee)); if (B === 'fee') isi(q.hpp, 'Bayar mitra fee', r.fee); q.pajak += r.tax; }
+      if (r.t === 'in') { isi(q.pend, !semua ? r.cat : B === 'paket' ? 'Paket' : B === 'fee' ? 'Perjalanan mitra fee' : 'Travel', this.penuh(r) - (B === 'fee' ? 0 : this.potong(r))); if (B === 'fee') isi(q.hpp, 'Bayar mitra fee', this.potong(r)); q.pajak += r.tax; }
       else isi(this.LANGSUNG.indexOf(r.cat) >= 0 ? q.hpp : q.beban, r.cat, v);
     });
     const jml = (K) => Object.keys(K).reduce((x, k) => x + K[k], 0);
@@ -1083,18 +1099,20 @@ class Component extends DCLogic {
     return X;
   }
   posisi(B) {
-    const o = { kas: 0, unit: {}, hak: {}, piutang: 0, belum: 0, muka: 0, aset: 0, hutang: 0, awal: 0, setor: 0, prive: 0, laba: this.jumlah('2000-01-01', B).laba }, A = this.arus('2000-01-01', B).x; if (A) o.kas = A.in - A.out + A.awal;
+    const o = { kas: 0, unit: {}, hak: {}, piutang: 0, tunda: 0, muka: 0, aset: 0, hutang: 0, awal: 0, setor: 0, prive: 0, laba: this.jumlah('2000-01-01', B).laba }, A = this.arus('2000-01-01', B).x; if (A) o.kas = A.in - A.out + A.awal;
     this.state.rows.forEach((r) => {
       if (r.kas === 'kontak') return;
       if (r.mod) { if (r.d > B) return; const v = r.amt; if (r.mod === 'kasawal') o.awal += v; else if (r.mod === 'asetawal') { o.aset += v; o.awal += v; } else if (r.mod === 'hutangawal') { o.hutang += v; o.awal -= v; } else if (r.mod === 'setor') o.setor += v; else if (r.mod === 'prive') o.prive += v; else if (r.mod === 'aset') o.aset += v; else if (r.mod === 'susut') o.aset -= v; else if (r.mod === 'pinjam') o.hutang += v; else o.hutang -= v; return; }
-      if (r.kas || r.t !== 'in' || (r.mt && this.UNIT.indexOf(this.buku(r)) >= 0)) return;
-      const v = this.bersih(r), c = r.amt ? this.bayaran(r).reduce((x, [d, n]) => x + (d <= B ? n * v / r.amt : 0), 0) : 0;
-      if (r.d <= B) { o.piutang += v - c; if (r.total > r.amt) o.belum += r.total - r.amt; } else o.muka += c;
+      if (r.kas || r.t !== 'in') return; const unit = this.UNIT.indexOf(this.buku(r)) >= 0, tb = this.kurang(r); if (unit && r.d <= B) o.tunda += tb * (r.sk + r.sm) / 100; if (unit && r.mt) { if (r.d <= B) o.piutang += tb; return; }
+      const v = this.terima(r), c = r.amt ? this.bayaran(r).reduce((x, [d, n]) => x + (d <= B ? n * v / r.amt : 0), 0) : 0;
+      if (r.d <= B) o.piutang += v + tb - c; else o.muka += c;
     });
     this.UNIT.forEach((u) => { const S = this.saldo(u, B); o.unit[u] = S.kas; o.hak[u] = S.mitra; });
-    ['kas', 'piutang', 'muka'].forEach((k) => { o[k] = Math.round(o[k]); }); this.UNIT.forEach((u) => { o.unit[u] = Math.round(o.unit[u]); o.hak[u] = Math.round(o.hak[u]); });
+    ['kas', 'piutang', 'tunda', 'muka'].forEach((k) => { o[k] = Math.round(o[k]); }); this.UNIT.forEach((u) => { o.unit[u] = Math.round(o.unit[u]); o.hak[u] = Math.round(o.hak[u]); });
     const U = this.UNIT, jm = (f) => U.reduce((x, u) => x + f(u), 0); o.utama = o.kas - jm((u) => o.unit[u]);
-    o.tAset = o.kas + o.piutang + o.belum + jm((u) => Math.max(0, -o.hak[u])) + o.aset; o.tWajib = o.belum + o.muka + jm((u) => o.unit[u] + Math.max(0, o.hak[u])) + o.hutang; o.tModal = o.awal + o.setor - o.prive + o.laba;
+    const total = () => { o.tAset = o.kas + o.piutang + jm((u) => Math.max(0, -o.hak[u])) + o.aset; o.tWajib = o.tunda + o.muka + jm((u) => o.unit[u] + Math.max(0, o.hak[u])) + o.hutang; o.tModal = o.awal + o.setor - o.prive + o.laba; }; total();
+    /* pembulatan persen unit bisa menyisakan 1 sampai 3 rupiah */
+    const sisa = o.tAset - o.tWajib - o.tModal, u0 = U.filter((u) => o.hak[u])[0]; if (sisa && Math.abs(sisa) <= 3) { if (o.tunda) o.tunda += sisa; else if (u0) o.hak[u0] += sisa; total(); }
     return o;
   }
   jual(bk, a, b, pot) {
@@ -1154,18 +1172,18 @@ class Component extends DCLogic {
     if (k === 'laba') {
       const O = { pend: {}, hpp: {}, beban: {}, pajak: 0, in: 0, out: 0, tHpp: 0, tBeban: 0, laba: 0 }, A = this.rugiLaba(o.lk, o.a, o.b).x || O, Z = this.rugiLaba(o.lk, o.pr[0], o.pr[1]).x || O, bagi = this.UNIT.indexOf(o.lk) >= 0;
       J('Pendapatan'); grup(A.pend, Z.pend); I('Jumlah pendapatan', A.in, Z.in, 's'); J('Biaya langsung'); grup(A.hpp, Z.hpp); I('Jumlah biaya langsung', A.tHpp, Z.tHpp, 's'); I('Laba kotor', A.in - A.tHpp, Z.in - Z.tHpp, 'a'); J('Beban operasional'); grup(A.beban, Z.beban); I('Jumlah beban operasional', A.tBeban, Z.tBeban, 's'); if (A.pajak || Z.pajak) I('Pajak', A.pajak, Z.pajak); I(bagi ? 'Sisa bersih sebelum dibagi' : 'Laba bersih', A.laba, Z.laba, 'a');
-      Object.assign(lp, { sebut: (A.laba < 0 ? 'Rugi bersih' : 'Laba bersih') + judulBuku, besar: this.rp(Math.round(Math.abs(A.laba))), banding: sebutBeda(A.laba, Z.laba, Z !== O), angka: [['Pendapatan', this.rp(Math.round(A.in))], ['Laba kotor', this.rp(Math.round(A.in - A.tHpp))], ['Margin bersih', A.in > 0 ? Math.round(A.laba / A.in * 100) + '%' : '–']], judulAir: 'Dari pendapatan ke laba', air: this.air([['Pendapatan', A.in, 1], ['Biaya langsung', -A.tHpp], ['Beban operasional', -A.tBeban]].concat(A.pajak ? [['Pajak', -A.pajak]] : [], [[A.laba < 0 ? 'Rugi bersih' : 'Laba bersih', A.laba, 1]])), catatan: (bagi ? 'Pembagian kas unit, mitra, dan Paser Express ada di Ringkasan. ' : o.lk === 'semua' ? 'Unit mitra tetap hanya dihitung bagian Paser Express. ' : '') + 'Yang belum dibayar customer belum masuk pendapatan.' });
+      Object.assign(lp, { sebut: (A.laba < 0 ? 'Rugi bersih' : 'Laba bersih') + judulBuku, besar: this.rp(Math.round(Math.abs(A.laba))), banding: sebutBeda(A.laba, Z.laba, Z !== O), angka: [['Pendapatan', this.rp(Math.round(A.in))], ['Laba kotor', this.rp(Math.round(A.in - A.tHpp))], ['Margin bersih', A.in > 0 ? Math.round(A.laba / A.in * 100) + '%' : '–'], ['Belum dibayar', this.rp(this.jumlah(o.a, o.b, o.lk).belum)]], judulAir: 'Dari pendapatan ke laba', air: this.air([['Pendapatan', A.in, 1], ['Biaya langsung', -A.tHpp], ['Beban operasional', -A.tBeban]].concat(A.pajak ? [['Pajak', -A.pajak]] : [], [[A.laba < 0 ? 'Rugi bersih' : 'Laba bersih', A.laba, 1]])), catatan: (bagi ? 'Pembagian kas unit, mitra, dan Paser Express ada di Ringkasan. ' : o.lk === 'semua' ? 'Unit mitra tetap hanya dihitung bagian Paser Express. ' : '') + 'Order yang belum lunas sudah ikut dihitung.' });
     } else if (k === 'kas') {
       const O = { in: 0, out: 0, awal: 0, ops: {}, inv: {}, dana: {} }, A = this.arus(o.a, o.b).x || O, Z = this.arus(o.pr[0], o.pr[1]).x || O, dulu = (d) => { const q = this.arus('2000-01-01', d).x; return q ? q.in - q.out + q.awal : 0; }, aw = dulu(besok) + A.awal, zw = dulu(this.geserHari(o.pr[0], -1)) + Z.awal, G = [['Kegiatan usaha', 'ops'], ['Beli aset', 'inv'], ['Modal dan pinjaman', 'dana']], ak = aw + A.in - A.out;
       I('Kas awal', aw, zw, 's'); G.forEach(([n, q]) => { J(n); grup(A[q], Z[q]); I('Kas bersih ' + n.toLowerCase(), jml(A[q]), jml(Z[q]), 's'); }); I('Perubahan kas', A.in - A.out, Z.in - Z.out, 's'); I('Kas akhir', ak, zw + Z.in - Z.out, 'a');
-      Object.assign(lp, { sebut: 'Kas akhir', besar: this.rp(Math.round(ak)), banding: Math.round(A.in - A.out) ? 'Kas ' + (A.in > A.out ? 'bertambah ' : 'berkurang ') + this.rp(Math.round(Math.abs(A.in - A.out))) : 'Kas tidak berubah', angka: [['Kas awal', this.rp(Math.round(aw))], ['Uang masuk', this.rp(Math.round(A.in))], ['Uang keluar', this.rp(Math.round(A.out))]], judulAir: 'Dari kas awal ke kas akhir', air: this.air([['Kas awal', aw, 1]].concat(G.map(([n, q]) => [n, jml(A[q])]), [['Kas akhir', ak, 1]])), catatan: 'Termasuk kas unit mitra yang kamu pegang. Uang yang dipegang mitra tidak dihitung.', awas: ak < 0 ? 'Kas akhir minus. Biasanya karena kas awal belum diisi, catat di Neraca atau Modal.' : '' });
+      Object.assign(lp, { sebut: 'Kas akhir', besar: this.rp(Math.round(ak)), banding: Math.round(A.in - A.out) ? 'Kas ' + (A.in > A.out ? 'bertambah ' : 'berkurang ') + this.rp(Math.round(Math.abs(A.in - A.out))) : 'Kas tidak berubah', angka: [['Kas awal', this.rp(Math.round(aw))], ['Uang masuk', this.rp(Math.round(A.in))], ['Uang keluar', this.rp(Math.round(A.out))]], judulAir: 'Dari kas awal ke kas akhir', air: this.air([['Kas awal', aw, 1]].concat(G.map(([n, q]) => [n, jml(A[q])]), [['Kas akhir', ak, 1]])), catatan: 'Termasuk kas unit mitra yang kamu pegang. Order yang belum dibayar baru muncul di sini setelah uangnya diterima. Uang yang dipegang mitra tidak dihitung.', awas: ak < 0 ? 'Kas akhir minus. Biasanya karena kas awal belum diisi, catat di Neraca atau Modal.' : '' });
     } else if (k === 'neraca') {
       const A = this.posisi(o.b), Z = this.posisi(besok), U = this.UNIT, B = (nama, p, q, paksa) => { if (paksa || p || q) I(nama, p, q); };
-      J('Aset'); B('Kas dan bank', A.utama, Z.utama, 1); U.forEach((u) => B('Kas ' + this.namaBuku(u), A.unit[u], Z.unit[u])); B('Piutang customer', A.piutang + A.belum, Z.piutang + Z.belum); U.forEach((u) => B('Piutang mitra ' + this.namaBuku(u), Math.max(0, -A.hak[u]), Math.max(0, -Z.hak[u]))); B('Kendaraan dan peralatan', A.aset, Z.aset); I('Jumlah aset', A.tAset, Z.tAset, 'a');
-      J('Kewajiban'); B('Uang muka penumpang', A.muka, Z.muka); U.forEach((u) => B('Titipan kas ' + this.namaBuku(u), A.unit[u], Z.unit[u])); U.forEach((u) => B('Bagi hasil mitra ' + this.namaBuku(u), Math.max(0, A.hak[u]), Math.max(0, Z.hak[u]))); B('Penjualan belum dibayar', A.belum, Z.belum); B('Pinjaman', A.hutang, Z.hutang); I('Jumlah kewajiban', A.tWajib, Z.tWajib, 's');
+      J('Aset'); B('Kas dan bank', A.utama, Z.utama, 1); U.forEach((u) => B('Kas ' + this.namaBuku(u), A.unit[u], Z.unit[u])); B('Piutang customer', A.piutang, Z.piutang); U.forEach((u) => B('Piutang mitra ' + this.namaBuku(u), Math.max(0, -A.hak[u]), Math.max(0, -Z.hak[u]))); B('Kendaraan dan peralatan', A.aset, Z.aset); I('Jumlah aset', A.tAset, Z.tAset, 'a');
+      J('Kewajiban'); B('Uang muka penumpang', A.muka, Z.muka); U.forEach((u) => B('Titipan kas ' + this.namaBuku(u), A.unit[u], Z.unit[u])); U.forEach((u) => B('Bagi hasil mitra ' + this.namaBuku(u), Math.max(0, A.hak[u]), Math.max(0, Z.hak[u]))); B('Hak unit dan mitra dari piutang', A.tunda, Z.tunda); B('Pinjaman', A.hutang, Z.hutang); I('Jumlah kewajiban', A.tWajib, Z.tWajib, 's');
       J('Modal'); B('Modal awal', A.awal, Z.awal, 1); B('Setoran modal', A.setor, Z.setor); B('Diambil pribadi', -A.prive, -Z.prive); B('Laba terkumpul', A.laba, Z.laba, 1); I('Jumlah modal', A.tModal, Z.tModal, 's'); I('Kewajiban dan modal', A.tWajib + A.tModal, Z.tWajib + Z.tModal, 'a');
       const beda = Math.abs(A.tAset - A.tWajib - A.tModal);
-      Object.assign(lp, { kolom: 'Akhir periode', sebut: 'Jumlah aset per ' + this.tgl(o.b) + ' ' + o.b.slice(0, 4), besar: this.rp(A.tAset), banding: beda <= 2 ? 'Seimbang dengan kewajiban dan modal' : 'Belum seimbang, selisih ' + this.rp(beda), angka: [['Kewajiban', this.rp(A.tWajib)], ['Modal', this.rp(A.tModal)], ['Kas dan bank', this.rp(A.utama)]], judulAir: 'Aset, kewajiban, dan modal', air: this.air([['Aset', A.tAset, 1], ['Kewajiban', A.tWajib, 1], ['Modal', A.tModal, 1]]), kini: this.tgl(o.b), lalu: this.tgl(besok), catatan: 'Piutang yang belum dibayar diimbangi "Penjualan belum dibayar", karena belum dihitung sebagai laba. Titipan kas adalah kas unit yang kamu pegang.', awas: A.utama < 0 ? 'Kas dan bank minus. Biasanya karena kas awal belum diisi.' : '' });
+      Object.assign(lp, { kolom: 'Akhir periode', sebut: 'Jumlah aset per ' + this.tgl(o.b) + ' ' + o.b.slice(0, 4), besar: this.rp(A.tAset), banding: beda <= 2 ? 'Seimbang dengan kewajiban dan modal' : 'Belum seimbang, selisih ' + this.rp(beda), angka: [['Kewajiban', this.rp(A.tWajib)], ['Modal', this.rp(A.tModal)], ['Kas dan bank', this.rp(A.utama)]], judulAir: 'Aset, kewajiban, dan modal', air: this.air([['Aset', A.tAset, 1], ['Kewajiban', A.tWajib, 1], ['Modal', A.tModal, 1]]), kini: this.tgl(o.b), lalu: this.tgl(besok), catatan: 'Order yang belum lunas sudah dihitung sebagai laba, dan sisanya ada di piutang customer. Titipan kas adalah kas unit yang kamu pegang.', awas: A.utama < 0 ? 'Kas dan bank minus. Biasanya karena kas awal belum diisi.' : '' });
     } else if (k === 'modal') {
       const hit = (a, b) => { const P = this.posisi(this.geserHari(a, -1)), Q = this.posisi(b); return { a: P.tModal, awal: Q.awal - P.awal, setor: Q.setor - P.setor, laba: Q.laba - P.laba, prive: Q.prive - P.prive, z: Q.tModal }; }, A = hit(o.a, o.b), Z = hit(o.pr[0], o.pr[1]);
       I('Modal di awal periode', A.a, Z.a, 's'); if (A.awal || Z.awal) I('Saldo awal pembukuan', A.awal, Z.awal); I('Setoran modal', A.setor, Z.setor); I('Laba bersih', A.laba, Z.laba); I('Diambil pribadi', -A.prive, -Z.prive); I('Modal di akhir periode', A.z, Z.z, 'a');
@@ -1193,38 +1211,39 @@ class Component extends DCLogic {
   /* satu teks untuk rekap harian dan laporan berkala */
   teksRekap(bk, a, b, judul) {
     const H = this.hitungBuku(bk, a, b), unit = this.UNIT.indexOf(bk) >= 0, hari = a === b, O = ['*' + this.namaBuku(bk) + '*', judul];
-    const grup = (t) => { const A = H.rows.filter((r) => r.t === t && r.amt).sort((x, y) => x.at - y.at), K = {}; if (hari && bk !== 'paket') return A.map((r) => [r.name || r.ref, bk === 'fee' && t === 'in' ? r.amt - r.tax : this.bersih(r)]).concat(bk === 'fee' && t === 'out' ? H.rows.filter((r) => r.t === 'in' && r.fee).map((r) => [r.note ? (/^mitra/i.test(r.note) ? r.note : 'Mitra ' + r.note) : 'Mitra ' + r.name, r.fee]) : []);
-      A.forEach((r) => { const c = r.cat; K[c] = (K[c] || 0) + (bk === 'fee' && t === 'in' ? r.amt - r.tax : this.bersih(r)); }); if (bk === 'fee' && t === 'out') { const f = H.rows.reduce((x, r) => x + (r.t === 'in' ? r.fee : 0), 0); if (f) K['Mitra Travel'] = (K['Mitra Travel'] || 0) + f; } return Object.keys(K).map((k) => [k, K[k]]); };
+    const grup = (t) => { const A = H.rows.filter((r) => r.t === t && this.penuh(r)).sort((x, y) => x.at - y.at), K = {}; if (hari && bk !== 'paket') return A.map((r) => [(r.name || r.ref) + (this.kurang(r) ? (r.amt ? ' (kurang ' + this.titik(r.total - r.amt) + ')' : ' (belum dibayar)') : ''), bk === 'fee' && t === 'in' ? this.penuh(r) - r.tax : this.hasil(r)]).concat(bk === 'fee' && t === 'out' ? H.rows.filter((r) => r.t === 'in' && r.fee).map((r) => [r.note ? (/^mitra/i.test(r.note) ? r.note : 'Mitra ' + r.note) : 'Mitra ' + r.name, r.fee]) : []);
+      A.forEach((r) => { const c = r.cat; K[c] = (K[c] || 0) + (bk === 'fee' && t === 'in' ? this.penuh(r) - r.tax : this.hasil(r)); }); if (bk === 'fee' && t === 'out') { const f = H.rows.reduce((x, r) => x + (r.t === 'in' ? r.fee : 0), 0); if (f) K['Mitra Travel'] = (K['Mitra Travel'] || 0) + f; } return Object.keys(K).map((k) => [k, K[k]]); };
     [['in', 'Pemasukan', H.masuk], ['out', 'Pengeluaran', H.keluar]].forEach(([t, n, x]) => { const A = grup(t); O.push('', '*' + n + '*'); A.forEach(([k, v], i) => O.push(i + 1 + '. ' + k + ' : ' + this.titik(v))); O.push('Total : ' + this.uang(x)); });
-    O.push('', '*' + (bk === 'fee' ? 'Fee' : bk === 'paket' ? 'Laba paket' : 'Sisa') + ' : ' + this.uang(H.sisa) + '*');
-    if (unit) { O.push('Kas unit' + this.persen(H, 'kas', bk) + ' : ' + this.uang(H.kas)); if (H.mitra || H.pegang || H.talang) { O.push('Bagian mitra' + this.persen(H, 'mitra', bk) + ' : ' + this.uang(H.mitra)); if (H.pegang) O.push('Sudah dipegang mitra : −' + this.uang(H.pegang)); if (H.talang) O.push('Dibayar mitra dulu : +' + this.uang(H.talang)); O.push('*' + (H.hak < 0 ? 'Mitra transfer' : 'Transfer ke mitra') + ' : ' + this.uang(Math.abs(H.hak)) + '*'); }
+    O.push('', '*' + (bk === 'fee' ? 'Fee' : bk === 'paket' ? 'Laba paket' : 'Sisa') + ' : ' + this.uang(H.sisa) + '*'); if (H.belum) O.push('Belum dibayar customer : ' + this.uang(H.belum));
+    if (unit) { O.push('Kas unit' + this.persen(H, 'kas', bk) + ' : ' + this.uang(H.kas)); if (H.mitra || H.pegang || H.talang) { O.push('Bagian mitra' + this.persen(H, 'mitra', bk) + ' : ' + this.uang(H.mitra)); if (H.tMitra) O.push('Menunggu dibayar customer : −' + this.uang(H.tMitra)); if (H.pegang) O.push('Sudah dipegang mitra : −' + this.uang(H.pegang)); if (H.talang) O.push('Dibayar mitra dulu : +' + this.uang(H.talang)); O.push('*' + (H.hak < 0 ? 'Mitra transfer' : 'Transfer ke mitra') + ' : ' + this.uang(Math.abs(H.hak)) + '*'); }
       O.push('', 'Saldo kas ' + (hari ? 'sampai hari ini' : 'akhir periode') + ' : ' + this.uang(this.saldo(bk, b).kas)); }
     return O.concat(['', 'Paser Express']).join('\n');
   }
+  sebutKurang(r) { return !this.kurang(r) ? '' : r.amt ? ', kurang ' + this.rp(r.total - r.amt) : ', belum dibayar'; }
   layarBuku(a, b, judul) {
     const s = this.state, N = '#0B2A5B', f = s.f, uji = (q) => this.UNIT.indexOf(q) >= 0, chip = (k, pilih, ambil, nama) => ({ nama: nama || this.namaBuku(k), pilih, latar: pilih ? N : '#E4ECFA', tinta: pilih ? '#FFFFFF' : N, ambil });
     const kartu = (x, y) => ['paket', 'hitam', 'silver', 'fee', 'umum'].map((k) => { const H = this.hitungBuku(k, x, y); return k === 'umum' && !H.n ? null : { nama: this.namaBuku(k), nilai: this.uang(H.sisa), warna: H.sisa < 0 ? '#B3264F' : H.sisa ? '#0A7857' : N, ket: uji(k) ? 'Kas ' + this.uang(this.saldo(k).kas) : k === 'fee' ? H.jalan + ' perjalanan' : 'Keluar ' + this.uang(H.keluar), buka: () => this.setState({ layar: 'laporan', bukuLap: k }) }; }).filter(Boolean);
     const lk = s.bukuLap, unit = uji(lk), HL = lk === 'semua' ? null : this.hitungBuku(lk, a, b), S = unit ? this.saldo(lk) : null, sm = S ? Math.round(S.mitra) : 0, x = (nama, nilai, tebal) => ({ nama, nilai, tebal: tebal || 600 });
     let mutasi = [];
-    if (unit) { const D = {}; HL.rows.forEach((r) => { D[r.d] = (D[r.d] || 0) + (r.t === 'in' ? 1 : -1) * this.bersih(r) * r.sk / 100; }); const G = Object.keys(D).map((d) => ({ d, at: 0, v: D[d], n: 'hasil jalan' })).concat(this.gerakKas(lk).filter((r) => r.d >= a && r.d <= b && this.arahKas(r)).map((r) => ({ d: r.d, at: r.at, v: this.arahKas(r), n: r.note || r.name.toLowerCase() }))).filter((q) => q.v).sort((p, q) => (p.d < q.d ? -1 : p.d > q.d ? 1 : p.at - q.at)); let c = this.saldo(lk, this.geserHari(a, -1)).kas; mutasi = G.map((q) => ({ nama: this.tgl(q.d) + ', ' + q.n, nilai: (q.v > 0 ? '+' : '−') + this.titik(Math.round(Math.abs(q.v))), saldo: this.titik(Math.round(c += q.v)) })); }
+    if (unit) { const D = {}; HL.rows.forEach((r) => { D[r.d] = (D[r.d] || 0) + (r.t === 'in' ? 1 : -1) * this.terima(r) * r.sk / 100; }); const G = Object.keys(D).map((d) => ({ d, at: 0, v: D[d], n: 'hasil jalan' })).concat(this.gerakKas(lk).filter((r) => r.d >= a && r.d <= b && this.arahKas(r)).map((r) => ({ d: r.d, at: r.at, v: this.arahKas(r), n: r.note || r.name.toLowerCase() }))).filter((q) => q.v).sort((p, q) => (p.d < q.d ? -1 : p.d > q.d ? 1 : p.at - q.at)); let c = this.saldo(lk, this.geserHari(a, -1)).kas; mutasi = G.map((q) => ({ nama: this.tgl(q.d) + ', ' + q.n, nilai: (q.v > 0 ? '+' : '−') + this.titik(Math.round(Math.abs(q.v))), saldo: this.titik(Math.round(c += q.v)) })); }
     const kF = s.kasF, kas = uji(f.bk) && !!kF, ubahK = (k) => (e) => { const v = e.target.value; this.setState((z) => ({ kasF: Object.assign({}, z.kasF, { [k]: v }) })); };
     const hb = f.bk, hu = uji(hb), H = hb ? this.hitungBuku(hb, f.d, f.d) : null, KG = hu ? this.gerakKas(hb).filter((r) => r.d === f.d) : [], geser = (n) => () => this.setState((z) => ({ f: Object.assign(this.kosong(z.f.t), { d: this.geserHari(z.f.d, n) }) }));
-    const item = (r) => ({ nama: r.name || r.ref, ket: hb === 'fee' && r.t === 'in' && r.fee ? 'Harga ' + this.titik(r.amt) + ', mitra ' + this.titik(r.fee) : r.kas ? r.note : r.cat + (r.amt ? '' : ', belum dibayar'), nilai: this.titik(this.bersih(r)), ubah: () => this.ubahBaris(r), unit: hu && !r.kas, mt: r.mt ? 'true' : 'false', ucapMt: (r.t === 'in' ? 'Dipegang mitra, ' : 'Dibayar mitra, ') + r.name, sebutMt: r.t === 'in' ? (r.mt ? 'Dipegang mitra ✓' : 'Dipegang mitra?') : r.mt ? 'Dibayar mitra ✓' : 'Dibayar mitra?', latar: r.mt ? N : '#F2F6FD', tinta: r.mt ? '#FFFFFF' : N, ubahMt: () => { this.suara.main(r.mt ? 'kurang' : 'tambah', 2); this.setState((z) => ({ rows: z.rows.map((q) => (q.id === r.id ? Object.assign({}, q, { mt: r.mt ? 0 : 1 }) : q)), f: z.f.id === r.id ? Object.assign({}, z.f, { mt: r.mt ? 0 : 1 }) : z.f })); } });
+    const item = (r) => ({ nama: r.name || r.ref, ket: hb === 'fee' && r.t === 'in' && r.fee ? 'Harga ' + this.titik(this.penuh(r)) + ', mitra ' + this.titik(r.fee) + this.sebutKurang(r) : r.kas ? r.note : r.cat + this.sebutKurang(r), nilai: this.titik(this.hasil(r)), ubah: () => this.ubahBaris(r), unit: hu && !r.kas, mt: r.mt ? 'true' : 'false', ucapMt: (r.t === 'in' ? 'Dipegang mitra, ' : 'Dibayar mitra, ') + r.name, sebutMt: r.t === 'in' ? (r.mt ? 'Dipegang mitra ✓' : 'Dipegang mitra?') : r.mt ? 'Dibayar mitra ✓' : 'Dibayar mitra?', latar: r.mt ? N : '#F2F6FD', tinta: r.mt ? '#FFFFFF' : N, ubahMt: () => { this.suara.main(r.mt ? 'kurang' : 'tambah', 2); this.setState((z) => ({ rows: z.rows.map((q) => (q.id === r.id ? Object.assign({}, q, { mt: r.mt ? 0 : 1 }) : q)), f: z.f.id === r.id ? Object.assign({}, z.f, { mt: r.mt ? 0 : 1 }) : z.f })); } });
     const urut = (L) => L.slice().sort((p, q) => p.at - q.at).map(item);
     return {
       kartu: { ada: this.server, laporan: this.server && lk === 'semua', bulan: this.server ? kartu(...this.rentang('bulan', s.y, s.m)) : [], jangka: this.server ? kartu(a, b) : [] },
       bl: { ada: this.server, pilihan: ['semua', 'paket', 'hitam', 'silver', 'fee'].concat(this.server && s.rows.some((r) => this.buku(r) === 'umum') ? ['umum'] : []).map((k) => chip(k, lk === k, () => this.setState({ bukuLap: k, sorot: -1 }))), unit,
-        bagi: unit ? [x('Kas unit' + this.persen(HL, 'kas', lk), this.uang(HL.kas)), x('Bagian mitra' + this.persen(HL, 'mitra', lk), this.uang(HL.mitra)), x('Paser Express' + this.persen(HL, 'saya', lk), this.uang(HL.saya), 800)] : [],
+        bagi: unit ? [x('Kas unit' + this.persen(HL, 'kas', lk), this.uang(HL.kas)), x('Bagian mitra' + this.persen(HL, 'mitra', lk), this.uang(HL.mitra)), x('Paser Express' + this.persen(HL, 'saya', lk), this.uang(HL.saya), 800)].concat(HL.belum ? [x('Belum dibayar customer', this.uang(HL.belum))] : []) : [],
         mitraKet: !sm ? 'Urusan transfer dengan mitra beres' : sm > 0 ? 'Belum ditransfer ke mitra' : 'Belum disetor mitra ke kamu', mitraNilai: this.uang(Math.abs(sm)), mitraBisa: sm !== 0, mitraAjak: sm > 0 ? 'Sudah kutransfer' : 'Sudah kuterima', mitraCatat: () => this.catatKas(lk, { kas: sm > 0 ? 'tf' : 'tr', amt: String(Math.abs(sm)), d: this.hariIni() }),
         kas: S ? this.uang(S.kas) : '', mutasi, adaMutasi: mutasi.length > 0, isiKas: () => this.setState({ layar: 'catat', kasF: { kas: 'tambah', amt: '', note: '' }, f: Object.assign(this.kosong('in'), { bk: lk }) }),
         wa: HL && HL.n ? this.tautanWa('', this.teksRekap(lk, a, b, judul)) : '', bunyi: () => this.suara.main('kirim'),
-        jalan: lk === 'fee' && HL.jalan > 0, daftarJalan: lk === 'fee' ? HL.rows.filter((r) => r.t === 'in').sort((p, q) => (p.d < q.d ? 1 : -1)).slice(0, 60).map((r) => ({ nama: r.name || r.ref, ket: this.tgl(r.d) + ', harga ' + this.titik(r.amt) + (r.fee ? ', mitra ' + this.titik(r.fee) : ', biaya mitra belum diisi'), nilai: this.rp(this.bersih(r)), ubah: () => this.ubahBaris(r) })) : []
+        jalan: lk === 'fee' && HL.jalan > 0, daftarJalan: lk === 'fee' ? HL.rows.filter((r) => r.t === 'in').sort((p, q) => (p.d < q.d ? 1 : -1)).slice(0, 60).map((r) => ({ nama: r.name || r.ref, ket: this.tgl(r.d) + ', harga ' + this.titik(this.penuh(r)) + (r.fee ? ', mitra ' + this.titik(r.fee) : ', biaya mitra belum diisi') + this.sebutKurang(r), nilai: this.rp(this.hasil(r)), ubah: () => this.ubahBaris(r) })) : []
       },
       bc: { ada: this.server, unit: hu, kas, biasa: !kas, pilihan: ['', 'paket', 'hitam', 'silver', 'fee'].map((k) => chip(k || 'umum', f.bk === k, () => { if (f.bk !== k) this.setState((z) => ({ kasF: null, f: Object.assign({}, z.f.id ? this.kosong(z.f.t) : z.f, { bk: k, mt: 0, cat: '', pilihCat: 0 }, k && !z.f.id && z.f.name.trim() ? { cat: this.tebak(z.f.t, z.f.name, k) } : {}) })); })),
         jenisKas: kF ? Object.keys(this.KAS).map((k) => chip(k, kF.kas === k, () => this.setState((z) => ({ kasF: Object.assign({}, z.kasF, { kas: k }) })), this.KAS[k][0])) : [], ketKas: kF ? this.KAS[kF.kas][2] : '', kAmt: { isi: kF ? kF.amt : '', ubah: ubahK('amt') }, kNote: { isi: kF ? kF.note : '', ubah: ubahK('note') }, kD: { isi: f.d, ubah: (e) => { const v = e.target.value; if (v) this.setState((z) => ({ f: Object.assign({}, z.f, { d: v }) })); } }, ajakKas: kF && kF.id ? 'Simpan perubahan' : 'Simpan', simpanKas: () => this.catatKas(f.bk, Object.assign({ d: f.d }, this.state.kasF)) },
       hr: { ada: !!hb, judul: hb ? 'Rekap ' + this.namaBuku(hb) : '', tgl: f.d ? this.namaTgl(f.d) : '', mundur: geser(-1), maju: geser(1), kosong: hb && !H.n && !KG.length, isi: hb && H.n > 0,
         grup: hb ? [['Pemasukan', urut(H.rows.filter((r) => r.t === 'in'))], ['Pengeluaran', urut(H.rows.filter((r) => r.t === 'out'))], ['Kas dan transfer', urut(KG)]].filter((q) => q[1].length).map(([nama, daftar]) => ({ nama, daftar })) : [],
-        hasil: !hb ? [] : [x(hb === 'fee' ? 'Harga customer' : 'Total masuk', this.uang(H.masuk)), x(hb === 'fee' ? 'Dibayar ke mitra' : 'Total keluar', this.uang(H.keluar)), x(hb === 'fee' ? 'Fee Paser Express' : hb === 'paket' ? 'Laba paket' : 'Sisa', this.uang(H.sisa), 900)].concat(!hu ? [] : [x('Kas unit' + this.persen(H, 'kas', hb), this.uang(H.kas)), x('Bagian mitra' + this.persen(H, 'mitra', hb), this.uang(H.mitra)), x('Paser Express' + this.persen(H, 'saya', hb), this.uang(H.saya))], !hu || !(H.mitra || H.pegang || H.talang) ? [] : [H.pegang ? x('Sudah dipegang mitra', '−' + this.uang(H.pegang)) : null, H.talang ? x('Dibayar mitra dulu', '+' + this.uang(H.talang)) : null, x(H.hak < 0 ? 'Mitra transfer ke kamu' : 'Transfer ke mitra', this.uang(Math.abs(H.hak)), 900)], hu ? [x('Saldo kas sampai tanggal ini', this.uang(this.saldo(hb, f.d).kas), 800)] : []).filter(Boolean),
+        hasil: !hb ? [] : [x(hb === 'fee' ? 'Harga customer' : 'Total masuk', this.uang(H.masuk)), x(hb === 'fee' ? 'Dibayar ke mitra' : 'Total keluar', this.uang(H.keluar)), x(hb === 'fee' ? 'Fee Paser Express' : hb === 'paket' ? 'Laba paket' : 'Sisa', this.uang(H.sisa), 900)].concat(H.belum ? [x('Belum dibayar customer', this.uang(H.belum))] : [], !hu ? [] : [x('Kas unit' + this.persen(H, 'kas', hb), this.uang(H.kas)), x('Bagian mitra' + this.persen(H, 'mitra', hb), this.uang(H.mitra)), x('Paser Express' + this.persen(H, 'saya', hb), this.uang(H.saya))], !hu || !(H.mitra || H.pegang || H.talang) ? [] : [H.tMitra ? x('Menunggu dibayar customer', '−' + this.uang(H.tMitra)) : null, H.pegang ? x('Sudah dipegang mitra', '−' + this.uang(H.pegang)) : null, H.talang ? x('Dibayar mitra dulu', '+' + this.uang(H.talang)) : null, x(H.hak < 0 ? 'Mitra transfer ke kamu' : 'Transfer ke mitra', this.uang(Math.abs(H.hak)), 900)], hu ? [x('Saldo kas sampai tanggal ini', this.uang(this.saldo(hb, f.d).kas), 800)] : []).filter(Boolean),
         wa: hb && H.n ? this.tautanWa('', this.teksRekap(hb, f.d, f.d, this.namaTgl(f.d))) : '', bunyi: () => this.suara.main('kirim') }
     };
   }
@@ -1384,7 +1403,7 @@ class Component extends DCLogic {
   refJudul = (e) => { this.eJudul = e; };
   refVideo = (e) => { this.eVideo = e; };
   geserBulan(n) { this.setState((s) => { const i = s.y * 12 + s.m - 1 + n; return { y: Math.floor(i / 12), m: i % 12 + 1, sorot: -1 }; }); }
-  baris(r, i, A) { return { nama: r.name || r.ref, ket: this.tgl(r.d) + ', ' + r.cat, nilai: r.t === 'in' ? (r.amt ? '+' + this.rp(this.bersih(r)) : 'Belum dibayar') : '−' + this.rp(this.bersih(r)), garis: i < A.length - 1 ? '1px solid #E4ECFA' : 'none', ucapHapus: 'Hapus ' + (r.name || r.ref), ubah: () => this.ubahBaris(r), hapus: () => this.hapusBaris(r) }; }
+  baris(r, i, A) { return { nama: r.name || r.ref, ket: this.tgl(r.d) + ', ' + r.cat + (r.kas ? '' : this.sebutKurang(r)), nilai: r.t === 'in' ? (this.penuh(r) ? '+' + this.rp(this.hasil(r)) : 'Belum dibayar') : '−' + this.rp(this.bersih(r)), garis: i < A.length - 1 ? '1px solid #E4ECFA' : 'none', ucapHapus: 'Hapus ' + (r.name || r.ref), ubah: () => this.ubahBaris(r), hapus: () => this.hapusBaris(r) }; }
 
   renderVals() {
     const s = this.state, N = '#0B2A5B', ubah = (o) => this.setState(o), bl = this.BULAN[s.m - 1];
@@ -1440,7 +1459,7 @@ class Component extends DCLogic {
       di: { ringkas: s.layar === 'ringkas', catat: s.layar === 'catat', order: s.layar === 'order', paket: s.layar === 'paket', laporan: s.layar === 'laporan', atur: s.layar === 'atur' }, refGulir: this.refGulir,
       ...this.layarOrder(urut), ms: this.layarMasuk(), pk, menu: [['ringkas', 'Ringkas'], ['catat', 'Catat']].concat(this.server ? [['order', 'Order'], ['paket', 'Paket']] : [], [['laporan', 'Laporan'], ['atur', 'Atur']]).map(([id, nama]) => { const x = s.layar === id; return { nama, ikon: IKON[id], angka: id === 'order' ? this.masukBaru().length || '' : '', kini: x ? 'page' : 'false', tebal: x ? 900 : 700, warna: x ? N : '#4A5F86', buka: () => ubah({ layar: id }) }; }),
       mundur: () => this.geserBulan(-1), maju: () => this.geserBulan(1),
-      inti: { bulan: bl + ' ' + s.y, latar: B.laba < 0 ? '#B3264F' : '#0A7857', sebut: B.laba < 0 ? 'Rugi bersih' : 'Laba bersih', laba: this.rp(Math.abs(B.laba)), masuk: this.rp(B.in), keluar: this.rp(B.out) },
+      inti: { bulan: bl + ' ' + s.y, latar: B.laba < 0 ? '#B3264F' : '#0A7857', sebut: B.laba < 0 ? 'Rugi bersih' : 'Laba bersih', laba: this.rp(Math.abs(B.laba)), masuk: this.rp(B.in), keluar: this.rp(B.out), adaBelum: B.belum > 0, belum: this.rp(B.belum) }, nt: this.nanti(this.rentang('bulan', s.y, s.m)[1], 'semua'), ntl: Object.assign(this.nanti(b, lk), { ada: ['ring', 'laba', 'jual'].indexOf(lK) >= 0 && this.nanti(b, lk).ada, web: lK !== 'cust' && this.masukBaru().length ? this.masukBaru().length + ' pesanan baru belum diterima, jadi belum dihitung' : '' }),
       target: { isi: pc * 100 + '%', kiri: tj ? (B.laba > 0 ? Math.round(B.laba / tj * 100) + '% dari target' : 'Belum ada laba') : 'Target belum diisi', kanan: tj ? (B.laba >= tj ? 'Target tercapai' : 'Kurang ' + this.rp(tj - Math.max(0, B.laba))) : 'Isi di Atur', ucap: tj ? 'Laba sudah ' + Math.round(pc * 100) + ' persen dari target' : 'Target belum diisi' },
       contoh: s.contoh, kosongkan: gantiContoh, gantiContoh, ajakContoh: s.contoh ? 'Hapus data contoh' : 'Tampilkan data contoh',
       piutang, terakhir: urut.slice(0, 6).map((r, i, A) => this.baris(r, i, A)), tanpaCatatan: !urut.length, keCatat: () => ubah({ layar: 'catat', f: this.kosong('in') }),
@@ -1454,13 +1473,13 @@ class Component extends DCLogic {
         lagi: () => this.setState((z) => { const o = belum && !z.f.id ? this.masukkan(z, z.f, true) : {}; return Object.assign(o, { f: Object.assign(this.kosong(z.f.t), { d: z.f.d }) }); }, () => { const e = document.querySelector('.fin [data-f=amt]'); if (e) e.focus(); })
       }),
       tempel: { judul: this.server ? 'Tempel rekap atau pesanan WhatsApp' : 'Tempel pesanan WhatsApp atau baris Google Sheets', ket: (this.server ? 'Rekap harian masuk ke bagian yang dipilih. Pesanan aplikasi masuk ke Belum lunas.' : 'Pesanan dari aplikasi masuk ke Belum lunas.') + ' Untuk Sheets, urutannya: tanggal, ID, nama, kategori, jumlah, pajak, biaya, bersih, keterangan.', isi: s.tempel, ubah: this.tempelkan, kabar: s.kabarTempel },
-      cari: { isi: s.cari, ubah: (e) => ubah({ cari: e.target.value, banyak: 20 }), jumlah: this.titik(H.length) + (f.t === 'in' ? ' pemasukan' : ' pengeluaran') + ', bersih ' + this.rp(H.reduce((x, r) => x + this.bersih(r), 0)), daftar: H.slice(0, s.banyak).map((r, i, A) => this.baris(r, i, A)), masih: H.length > s.banyak, lagi: () => ubah({ banyak: s.banyak + 40 }) },
+      cari: { isi: s.cari, ubah: (e) => ubah({ cari: e.target.value, banyak: 20 }), jumlah: this.titik(H.length) + (f.t === 'in' ? ' pemasukan' : ' pengeluaran') + ', bersih ' + this.rp(H.reduce((x, r) => x + this.hasil(r), 0)), daftar: H.slice(0, s.banyak).map((r, i, A) => this.baris(r, i, A)), masih: H.length > s.banyak, lagi: () => ubah({ banyak: s.banyak + 40 }) },
       jangka: [['bulan', 'Bulan'], ['tahun', 'Tahun'], ['lima', '5 tahun'], ['rentang', 'Tanggal']].map(([id, nama]) => ({ nama, pilih: j === id, latar: j === id ? '#FFFFFF' : 'transparent', ambil: () => ubah({ jangka: id, sorot: -1 }) })),
       ...this.layarBuku(a, b, judul),
       lap: {
         judul, panah: j !== 'rentang', pilihTanggal: j === 'rentang', mundur: langkah(-1), maju: langkah(1), dari: s.dari, sampai: s.sampai, uDari: (e) => { const v = e.target.value; if (v) this.setState((z) => ({ dari: v, sampai: z.sampai < v ? v : z.sampai, sorot: -1 })); }, uSampai: (e) => { const v = e.target.value; if (v) this.setState((z) => ({ sampai: v, dari: z.dari > v ? v : z.dari, sorot: -1 })); },
         sebut: R.laba < 0 ? 'Rugi ' + (lk === 'semua' ? 'bersih' : this.namaBuku(lk)) : { semua: 'Laba bersih', paket: 'Laba paket', fee: 'Fee Paser Express', umum: 'Laba umum' }[lk] || 'Sisa bersih ' + this.namaBuku(lk), laba: this.rp(Math.abs(R.laba)), banding: !Q.n ? 'Belum ada catatan di ' + sebutLalu + ' untuk dibandingkan' : beda ? (beda > 0 ? 'Naik ' : 'Turun ') + this.rp(Math.abs(beda)) + ' dari ' + sebutLalu : 'Sama dengan ' + sebutLalu,
-        angka: [['Masuk', this.rp(R.in)], ['Keluar', this.rp(R.out)], ['Margin', R.in > 0 ? Math.round(R.laba / R.in * 100) + '%' : '–'], [lk === 'fee' ? 'Dibayar ke mitra' : 'Biaya dan setoran COD', lk !== 'fee' && R.biaya && this.rp(R.biaya)], ['Pajak masuk', R.pin && this.rp(R.pin)], ['Pajak keluar', R.pout && this.rp(R.pout)]].filter((x) => x[1]).map(([nama, nilai]) => ({ nama, nilai }))
+        angka: [['Masuk', this.rp(R.in)], ['Keluar', this.rp(R.out)], ['Margin', R.in > 0 ? Math.round(R.laba / R.in * 100) + '%' : '–'], ['Belum dibayar', R.belum && this.rp(R.belum)], [lk === 'fee' ? 'Dibayar ke mitra' : 'Biaya dan setoran COD', lk !== 'fee' && R.biaya && this.rp(R.biaya)], ['Pajak masuk', R.pin && this.rp(R.pin)], ['Pajak keluar', R.pout && this.rp(R.pout)]].filter((x) => x[1]).map(([nama, nilai]) => ({ nama, nilai }))
       },
       ...this.layarLapor({ lK, lk, a, b, pr, judul, sebutLalu }), grafik: {
         judul: GN[0], dua: GN.length > 2, A: GN[1], B: GN[2] || '', C: GN[3] || '',
