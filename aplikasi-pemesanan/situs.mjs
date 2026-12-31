@@ -42,6 +42,9 @@ ${kelas}
 /* pesanan langsung masuk ke Finance; kalau pintunya tidak menjawab, pemesan diarahkan mengirim lewat WhatsApp seperti biasa */
 window.PASER_KIRIM=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),9000);try{const r=await fetch('../pesan-masuk',{method:'POST',cache:'no-store',credentials:'omit',keepalive:true,signal:b.signal,headers:{'Content-Type':'application/json','X-Pesan':'1'},body:JSON.stringify(o)}),ok=r.ok&&(await r.json()).ok===1;if(ok)catat('pesan');return ok;}catch(e){return false;}finally{clearTimeout(j);}};
 window.PASER_JASTIP=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),30000);try{const r=await fetch('../jastip-masuk',{method:'POST',cache:'no-store',credentials:'omit',signal:b.signal,headers:{'Content-Type':'application/json','X-Pesan':'1'},body:JSON.stringify(o)}),ok=r.ok&&(await r.json()).ok===1;if(ok)catat('pesan');return ok;}catch(e){return false;}finally{clearTimeout(j);}};
+/* charter, private, dan jadwal dadakan. Jawabannya: 1 = masuk, 'habis' = jadwal dadakannya baru saja penuh, 0 = pintunya tidak menjawab */
+window.PASER_SEWA=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),12000);try{const r=await fetch('../sewa-masuk',{method:'POST',cache:'no-store',credentials:'omit',keepalive:true,signal:b.signal,headers:{'Content-Type':'application/json','X-Pesan':'1'},body:JSON.stringify(o)}),d=await r.json();if(r.ok&&d.ok===1){catat('pesan');return 1;}return d.kode==='habis'?'habis':0;}catch(e){return 0;}finally{clearTimeout(j);}};
+window.PASER_DADAKAN=async()=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),9000);try{const r=await fetch('../jadwal-dadakan',{cache:'no-store',credentials:'omit',signal:b.signal});return r.ok?(await r.json()).jadwal||[]:null;}catch(e){return null;}finally{clearTimeout(j);}};
 /* kalau ada gangguan, pemesan tetap bisa menghubungi admin */
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);try{sessionStorage.clear();}catch(x){}}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('div',{className:'merek'},'PASER',$h('span',null,'EXPRESS')),$h('div',{className:'ganti'},$h('p',null,'Halamannya sedang gangguan. Pesan lewat WhatsApp dulu, ya.'),$h('a',{href:${J(WA)}},'Chat admin'))):this.props.children;}}
@@ -270,7 +273,7 @@ tulisFin('mitra/index.html', kepalaFin('Laporan Paser Express', 'Laporan Paser',
 </html>
 `);
 const jsMasuk = fs.readFileSync(path.join(D, 'finance/masuk.js'));
-for (const [pintu, judul, nama, ket, minta] of [['mitra', 'Laporan Paser Express', 'Laporan Paser', 'Untuk investor dan mitra. Hanya untuk melihat laporan.', 'Paser Express'], ['admin', 'Admin Paser Express', 'Admin Paser', 'Untuk mengisi order, paket, dan catatan harian.', 'owner'], ['kurir', 'Kurir Paser Express', 'Kurir Paser', 'Untuk mengantar paket ke alamat customer.', 'kantor']]) {
+for (const [pintu, judul, nama, ket, minta] of [['mitra', 'Laporan Paser Express', 'Laporan Paser', 'Untuk investor dan mitra. Hanya untuk melihat laporan.', 'Paser Express'], ['admin', 'Admin Paser Express', 'Admin Paser', 'Untuk mengisi order, paket, dan catatan harian.', 'owner'], ['kurir', 'Kurir Paser Express', 'Kurir Paser', 'Untuk mengantar paket ke alamat customer.', 'kantor'], ['lepas', 'Mitra Paser Express', 'Mitra Paser', 'Untuk mitra lepas: atur stand by dan terima order.', 'kantor']]) {
 tulisFin(pintu + '/masuk.js', jsMasuk);
 tulisFin(pintu + '/masuk.html', kepalaFin('Masuk ke ' + judul, nama, pintu !== 'mitra' ? '<link rel="manifest" href="manifest.json">\n' : '') + fs.readFileSync(path.join(D, 'finance/masuk.css'), 'utf8') + `</style>
 <script defer src="masuk.js?v=${createHash('sha256').update(jsMasuk).digest('hex').slice(0, 10)}"></script>
@@ -304,6 +307,20 @@ tulisFin('kurir/index.html', kepalaFin('Kurir Paser Express', 'Kurir Paser', '<l
 <nav id="menu" aria-label="Menu kurir" hidden><button type="button" data-t="antar">Antar</button><button type="button" data-t="riwayat">Riwayat dan KPI</button></nav>
 <main id="isi"><p class="tunggu">Membuka daftar antar…</p></main>
 <div id="kabar" role="status" hidden></div>
+</body>
+</html>
+`);
+/* pintu mitra lepas: stand by dan order alihan */
+const jsLepas = (await esbuild.build({ stdin: { contents: `import { lepas } from './finance/lepas.js';window.PASER_SERVER=true;const S=${suara};const t=document.querySelector('.bilah [aria-label=Suara]'),g=()=>{t.setAttribute('aria-pressed',S.nyala());t.querySelector('.gel').setAttribute('d',S.nyala()?'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11':'m16 9.5 5 5M21 9.5l-5 5');};t.addEventListener('click',()=>S.ubah());S.dengar(g);g();lepas(S);`, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
+tulisFin('lepas/app.js', jsLepas); tulisFin('lepas/manifest.json', J({ name: 'Mitra Paser Express', short_name: 'Mitra Paser', lang: 'id', id: '/lepas/', start_url: './', scope: './', display: 'standalone', background_color: '#0B2A5B', theme_color: '#0B2A5B', icons: [192, 512].map((u) => ({ src: `ikon/ikon-${u}.png`, sizes: `${u}x${u}`, type: 'image/png' })) }));
+tulisFin('lepas/index.html', kepalaFin('Mitra Paser Express', 'Mitra Paser', '<link rel="manifest" href="manifest.json">\n') + ['kurir', 'lepas'].map((n) => fs.readFileSync(path.join(D, `finance/${n}.css`), 'utf8')).join('') + `</style>
+<script defer src="app.js?v=${createHash('sha256').update(jsLepas).digest('hex').slice(0, 10)}"></script>
+</head>
+<body>
+<div class="bilah"><span>Mitra <span id="siapa"></span></span><div><button type="button" id="keluar">Keluar</button>${IKON_SUARA}</div></div>
+<main id="isi"><p class="tunggu">Membuka stand by…</p></main>
+<div id="kabar" role="status" hidden></div>
+<div id="kamera" role="dialog" aria-modal="true" aria-label="Kamera foto unit" hidden></div>
 </body>
 </html>
 `);

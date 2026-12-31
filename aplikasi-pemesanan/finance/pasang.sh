@@ -60,6 +60,8 @@ location ^~ /finance/ { auth_basic "Finance Paser Express"; auth_basic_user_file
   add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always; }
 location ^~ /finance/api/ { auth_basic "Finance Paser Express"; auth_basic_user_file /var/lib/paser-finance/kunci; limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 2m; proxy_cache off; proxy_buffering off; proxy_set_header X-Pengguna $remote_user; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/; }
 location = /pesan-masuk { limit_req zone=paserpesan burst=5 nodelay; access_log off; client_max_body_size 8k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/pesan; }
+location = /sewa-masuk { limit_req zone=paserpesan burst=5 nodelay; access_log off; client_max_body_size 8k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/sewa; }
+location = /jadwal-dadakan { limit_req zone=paserbatas burst=30 nodelay; access_log off; client_max_body_size 1k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/dadakan; }
 location = /jastip-masuk { limit_req zone=paserpesan burst=5 nodelay; access_log off; client_max_body_size 1700k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/jastip; }
 location = /kabar-hp { limit_req zone=paserbatas burst=30 nodelay; access_log off; client_max_body_size 2k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/kabar; }
 location ^~ /foto/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 1k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/foto/;
@@ -80,6 +82,11 @@ location = /kurir/masuk { limit_req zone=pasermasuk burst=6 nodelay; access_log 
 location ^~ /kurir/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 2m; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/kurir/;
   add_header Strict-Transport-Security "max-age=31536000" always; add_header X-Content-Type-Options "nosniff" always; add_header Referrer-Policy "no-referrer" always; add_header X-Robots-Tag "noindex, nofollow" always; add_header Permissions-Policy "geolocation=(), camera=(), microphone=()" always;
   add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always; }
+location = /lepas { return 301 /lepas/; }
+location = /lepas/masuk { limit_req zone=pasermasuk burst=6 nodelay; access_log off; client_max_body_size 2k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/lepas/masuk; }
+location ^~ /lepas/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 2m; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/lepas/;
+  add_header Strict-Transport-Security "max-age=31536000" always; add_header X-Content-Type-Options "nosniff" always; add_header Referrer-Policy "no-referrer" always; add_header X-Robots-Tag "noindex, nofollow" always; add_header Permissions-Policy "geolocation=(), camera=(self), microphone=()" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always; }
 # PASER-FINANCE-SELESAI
 X
 if $N -t >/tmp/cek-nginx 2>&1; then $N -s reload 2>/dev/null; sleep 2
@@ -90,11 +97,13 @@ a=$(kode /finance/); b=$(kode /finance/api/data); echo "tanpa kata sandi: $a dan
 dalam=$(curl -s -o /dev/null -w '%{http_code}' --unix-socket /run/paser-finance/api.sock -H 'X-Pengguna: paser' http://x/data); echo "penyimpan data: $dalam (harus 200)"; [ "$dalam" = 200 ] || ok=0
 p=$(curl -s -o /dev/null -w '%{http_code}' -X POST -d x "https://$D/pesan-masuk"); echo "pintu pesanan: $p (harus 403)"; [ "$p" = 403 ] || ok=0
 p=$(curl -s -o /dev/null -w '%{http_code}' -X POST -d x "https://$D/jastip-masuk"); echo "pintu jastip: $p (harus 403)"; [ "$p" = 403 ] || ok=0
+p=$(curl -s -o /dev/null -w '%{http_code}' -X POST -d x "https://$D/sewa-masuk"); q=$(kode /jadwal-dadakan); echo "pintu charter dan dadakan: $p (harus 403), jadwalnya: $q (harus 200)"; [ "$p$q" = 403200 ] || ok=0
 p=$(curl -s -o /dev/null -w '%{http_code}' -X POST -d x "https://$D/kabar-hp"); echo "pintu notifikasi: $p (harus 403)"; [ "$p" = 403 ] || ok=0
 p=$(kode /foto/tidak-ada); echo "pintu foto paket: $p (harus 404)"; [ "$p" = 404 ] || ok=0
 m=$(kode /mitra/); n=$(kode /mitra/data); echo "halaman mitra: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
 m=$(kode /admin/); n=$(kode /admin/api/data); echo "halaman admin: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
 m=$(kode /kurir/); n=$(kode /kurir/api/data); echo "halaman kurir: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
+m=$(kode /lepas/); n=$(kode /lepas/api/data); echo "halaman mitra lepas: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
 q=$(curl -s -m 10 -o /dev/null -w '%{http_code}' https://web.push.apple.com/); [ "$q" != 000 ] && echo "jalur notifikasi HP: terbuka" || echo "jalur notifikasi HP: TERTUTUP, pesanan tetap masuk tapi HP tidak berbunyi"
 if [ -n "$SANDI" ]; then
   c=$(printf 'user = "paser:%s"\n' "$SANDI" | curl -s -K - -o /dev/null -w '%{http_code}' "https://$D/finance/api/data"); echo "dengan kata sandi: $c (harus 200)"; [ "$c" = 200 ] || ok=0

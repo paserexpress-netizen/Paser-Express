@@ -4,7 +4,12 @@ const TEKS = {
   pesanan: ['Pesanan baru masuk', 'Ketuk untuk cek dan kirim tiketnya.', 'order'],
   hapus: ['Admin minta hapus catatan', 'Ketuk untuk menyetujui atau menolaknya.', 'ringkas'],
   antar: ['Ada paket untuk diantar', 'Ketuk untuk melihat alamatnya.', ''],
+  lepas: ['Ada order untuk kamu', 'Ketuk untuk melihat rutenya, lalu jawab Siap atau Tidak bisa.', ''],
+  tarik: ['Ordermu ditarik kantor', 'Ketuk untuk cek sebelum berangkat.', ''],
+  sanggup: ['Mitra lepas siap berangkat', 'Ketuk untuk mengabari penumpangnya.', 'order'],
+  takbisa: ['Mitra lepas tidak bisa', 'Ketuk untuk mencari unit lain.', 'order'],
   gagal: ['Paket belum berhasil diantar', 'Ketuk untuk melihat alasannya.', 'paket'],
+  bukti: ['Paket sudah diantar kurir', 'Ketuk untuk mengirim foto buktinya ke customer.', 'paket'],
   coba: ['Notifikasi HP ini sudah nyala', 'Ini hanya contoh.', ''],
   lain: ['Ada yang perlu dicek', 'Ketuk untuk membuka Paser Express.', '']
 };

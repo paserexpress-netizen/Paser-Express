@@ -1,5 +1,6 @@
 /* Halaman kurir antar. Yang tampil: paket yang menunggu diambil kurir, dan paket yang dibawa akun ini; penyaringan dan pemeriksaannya ada di layanan.py. */
 import { titip } from './titip.js';
+import { notifikasi } from './notif.js';
 export function kurir(S) {
   const $ = (id) => document.getElementById(id), rp = (n) => 'Rp' + Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, '.');
   const WIL = { grogot: 'Tanah Grogot', random: 'Random', longikis: 'Longikis', longkali: 'Longkali', kuaro: 'Kuaro', batuengau: 'Batu Engau', batusopang: 'Batu Sopang' };
@@ -8,7 +9,7 @@ export function kurir(S) {
   const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'], HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], CARA = { tf: 'QRIS atau transfer', belum: 'belum bayar' }, kini = () => new Date(Date.now() + 288e5).toISOString().slice(0, 7);
   /* R = riwayat satu bulan dari server, hariR = tanggal yang dipilih di grafik */
   let menu = 'antar', bln = kini(), R = null, hariR = '', cariR = '', gagalR = false, banyakR = 30, mintaR = 0;
-  let D = null, buka = '', sibuk = false, putus = false, notif = '', jeda, jamKabar;
+  let D = null, buka = '', sibuk = false, putus = false, jeda, jamKabar;
   /* foto bukti antar per tujuan, dipegang di sini sampai terkirim */
   const BUKTI = {}; let T9 = null; const kunciBukti = (t) => t.P.map((p) => p.id).join('|');
   /* isinya selalu dipasang sebagai teks, jadi tulisan customer tidak pernah jadi kode */
@@ -127,6 +128,7 @@ export function kurir(S) {
       h('section', {}, h('div', { class: 'atas' }, h('h2', {}, hariR ? namaHari(hariR) : 'Riwayat pengantaran'), hariR ? tombol('Semua hari', () => { S.main('ketuk'); hariR = ''; gambarRiwayat(); }, 'teks rapat') : ''), cari, wadah));
     if (fok) cari.focus();
   }
+  const N9 = notifikasi({ S, h, tombol, kabari, gambar: () => gambar(), teks: ['HP ini berbunyi tiap ada paket baru untuk kamu, walau halaman ini ditutup.', 'Supaya HP ini berbunyi tiap ada paket baru untuk kamu.'] });
   function pilihMenu(m) { S.main('ketuk'); if (menu === m) return; menu = m; buka = ''; scrollTo(0, 0); if (m === 'riwayat') { bln = kini(); R = null; hariR = cariR = ''; banyakR = 30; muatRiwayat(); } gambar(); }
   $('menu').addEventListener('click', (e) => { const m = e.target.closest('button'); if (m) pilihMenu(m.dataset.t); });
   function gambar() {
@@ -141,29 +143,8 @@ export function kurir(S) {
       ...(T.length ? T.map(kartu) : M.length ? [] : [h('section', { class: 'kosong' }, h('h2', {}, 'Belum ada paket untuk diantar'), h('p', {}, 'Begitu ada customer minta diantar, paketnya muncul di sini sendiri.'))]),
       tunai ? h('section', { class: 'tunai' }, h('div', {}, h('h2', {}, 'Tunai yang kamu pegang'), h('p', {}, 'Setor ke kantor. Angkanya hilang setelah kantor menerimanya.')), h('b', {}, rp(tunai))) : '',
       H.length ? h('section', {}, h('h2', {}, 'Sudah diantar hari ini'), h('ul', { class: 'selesai' }, H.map((p) => h('li', {}, h('b', {}, p.nama || p.resi), h('span', {}, 'Jam ' + jam(p.smp) + (p.tn ? ', tunai ' + rp(p.tn) + (p.tns ? ' sudah disetor' : '') : CARA[p.bcr] ? ', ' + CARA[p.bcr] : '')), p.bukti ? fotoPaket([{ foto: p.bukti, nama: 'bukti antar ' + p.nama }], 'b' + p.id) : '')))) : '',
-      notif && notif !== 'tanpa' ? h('section', {}, h('h2', {}, 'Notifikasi HP'), h('p', {}, { nyala: 'HP ini berbunyi tiap ada paket baru untuk kamu, walau halaman ini ditutup.', mati: 'Supaya HP ini berbunyi tiap ada paket baru untuk kamu.', tunggu: 'Tekan Izinkan di pertanyaan yang muncul.', tolak: 'Notifikasi diblokir di HP ini. Izinkan lewat pengaturan browser, lalu buka ulang halaman ini.', ikon: 'Di iPhone, tekan Bagikan lalu Tambah ke Layar Utama. Setelah itu buka dari ikonnya untuk menyalakan notifikasi.' }[notif]),
-        notif === 'mati' ? tombol('Nyalakan notifikasi', nyalakan, 'utama lebar') : notif === 'nyala' ? h('div', { class: 'baris' }, tombol('Kirim contoh', coba, 'biru'), tombol('Matikan', matikan, 'biru')) : '') : '');
+      N9.panel());
   }
-
-  /* notifikasi memakai jalur yang sama dengan Finance */
-  const langganan = async () => (await navigator.serviceWorker.ready).pushManager.getSubscription(), aturNotif = async (aksi, alamat) => { const r = await fetch('api/notif', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Finance': '1' }, body: JSON.stringify({ aksi, alamat }) }); if (!r.ok) throw 0; return r.json(); };
-  async function siapNotif() {
-    const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), ikon = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-    if (!navigator.serviceWorker || !window.PushManager || !window.Notification) notif = ios && !ikon ? 'ikon' : 'tanpa';
-    else { notif = Notification.permission === 'denied' ? 'tolak' : 'mati'; try { const q = await (await navigator.serviceWorker.register('sw.js')).pushManager.getSubscription(); if (q && Notification.permission === 'granted') { await aturNotif('tambah', q.endpoint); notif = 'nyala'; } } catch (e) { /* belum pernah dinyalakan */ } }
-    gambar();
-  }
-  async function nyalakan() {
-    S.main('ketuk'); notif = 'tunggu'; gambar();
-    try {
-      const boleh = await Notification.requestPermission(); if (boleh !== 'granted') { notif = boleh === 'denied' ? 'tolak' : 'mati'; gambar(); return; }
-      await navigator.serviceWorker.register('sw.js'); const w = await navigator.serviceWorker.ready, { kunci } = await (await fetch('api/notif', { cache: 'no-store' })).json(), b = atob(kunci.replace(/-/g, '+').replace(/_/g, '/')), q = await w.pushManager.getSubscription() || await w.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(b, (c) => c.charCodeAt(0)) });
-      await aturNotif('tambah', q.endpoint); notif = 'nyala'; S.main('lunas'); kabari('Notifikasi HP ini sudah nyala');
-    } catch (e) { notif = 'mati'; S.main('gagal'); kabari('Notifikasi belum bisa dinyalakan, coba lagi'); }
-    gambar();
-  }
-  async function coba() { try { const x = await aturNotif('coba', (await langganan()).endpoint); if (!x.sampai) throw 0; kabari('Contoh notifikasi dikirim ke HP ini'); } catch (e) { S.main('gagal'); kabari('Contohnya belum terkirim, coba lagi'); } }
-  async function matikan(diam) { try { const q = await langganan(); if (q) { await aturNotif('hapus', q.endpoint).catch(() => {}); await q.unsubscribe(); } } catch (e) { /* sudah mati */ } notif = 'mati'; if (diam !== true) { gambar(); kabari('Notifikasi HP ini dimatikan'); } }
 
   /* sendiri = perubahan dari tombolnya sendiri, tidak perlu dikabari lagi */
   async function ambil(sendiri) {
@@ -176,6 +157,6 @@ export function kurir(S) {
     clearTimeout(jeda); if (!document.hidden) jeda = setTimeout(() => ambil(), 5000);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) ambil(); }); addEventListener('online', () => ambil());
-  $('keluar').addEventListener('click', async () => { if (T9 && (await T9.nama()).length && !confirm('Masih ada foto bukti yang belum disimpan. Kalau keluar, fotonya ikut terhapus dari HP ini. Tetap keluar?')) return; if (notif === 'nyala') await matikan(true); if (T9) await T9.kosongkan(); try { await fetch('keluar', { method: 'POST', headers: { 'X-Mitra': '1' } }); } catch (e) { /* sinyal putus */ } location.reload(); });
-  ambil().then(siapNotif);
+  $('keluar').addEventListener('click', async () => { if (T9 && (await T9.nama()).length && !confirm('Masih ada foto bukti yang belum disimpan. Kalau keluar, fotonya ikut terhapus dari HP ini. Tetap keluar?')) return; await N9.keluar(); if (T9) await T9.kosongkan(); try { await fetch('keluar', { method: 'POST', headers: { 'X-Mitra': '1' } }); } catch (e) { /* sinyal putus */ } location.reload(); });
+  ambil().then(N9.siap);
 }
