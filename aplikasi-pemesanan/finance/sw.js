@@ -6,4 +6,3 @@ self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((L) => { const c = L.filter((q) => q.url.indexOf(self.registration.scope) === 0)[0]; if (!c) return self.clients.openWindow('./#order'); c.postMessage('order'); return c.focus(); }));
 });
-E
