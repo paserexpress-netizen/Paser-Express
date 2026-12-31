@@ -58,9 +58,9 @@ input:focus-visible{outline:none;box-shadow:none!important}
 <div style="font-size: 21px; font-weight: 900; letter-spacing: -.01em">PASER</div>
 <div style="margin-top: 3px; font-size: 10px; font-weight: 800; letter-spacing: .345em">EXPRESS</div>
 </div>
-<a href="https://wa.me/6281255947557" target="_blank" rel="noopener" style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 13px; border-radius: 22px; background: #FFFFFF; color: #0B2A5B; font-size: 14px; font-weight: 800; text-decoration: none">
+<div style="display: flex; gap: 8px"><button aria-label="Suara" aria-pressed="{{ suara.nyala }}" onClick="{{ suara.ubah }}" style="flex: none; width: 44px; height: 44px; padding: 0; border-radius: 22px; background: #FFFFFF; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5v5h3.2l4.3 3.7V5.8L7.7 9.5Z"></path><path d="{{ suara.gelombang }}"></path></svg></button><a href="https://wa.me/6281255947557" target="_blank" rel="noopener" onClick="{{ suara.kirim }}" style="display: flex; align-items: center; gap: 8px; height: 44px; white-space: nowrap; padding: 0 16px 0 13px; border-radius: 22px; background: #FFFFFF; color: #0B2A5B; font-size: 14px; font-weight: 800; text-decoration: none">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B8763" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z"></path><path d="M8.7 11.6h.01M12 11.6h.01M15.3 11.6h.01"></path></svg>
-Chat admin</a>
+Chat admin</a></div>
 </div>
 <div style="position: absolute; z-index: 1; left: 0; right: 0; top: 62px; text-align: center; color: {{ kota.tinta }}">
 <div class="ke" style="font-size: 16px; font-weight: 700">Berangkat ke</div>
@@ -412,6 +412,99 @@ class Component extends DCLogic {
   BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
   URUT = ['jadwal', 'kursi', 'jemput', 'data', 'bayar'];
 
+  suara = typeof window === 'undefined' ? { main() {}, nyala: () => false, ubah() {}, dengar: () => () => {} } : (window.PASER_SUARA = window.PASER_SUARA || (() => {
+  const KUNCI = 'paser-express-suara', pendengar = new Set(), akhir = {};
+  let hidup = true, ac = null, keluar, ruang, derau, sentuh = false;
+  try { hidup = localStorage.getItem(KUNCI) !== 'mati'; } catch (e) { /* mode privat */ }
+  const siap = () => {
+    if (ac) return ac;
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return null;
+    /* di iPhone: ikut tombol senyap dan tidak menghentikan musik yang sedang diputar */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* belum didukung */ }
+    ac = new A();
+    const tekan = ac.createDynamicsCompressor(), utama = ac.createGain(), n = Math.floor(ac.sampleRate * .7), gema = ac.createBuffer(2, n, ac.sampleRate);
+    tekan.threshold.value = -14; tekan.ratio.value = 5; tekan.attack.value = .003; tekan.release.value = .12;
+    utama.gain.value = .8; tekan.connect(utama); utama.connect(ac.destination); keluar = tekan;
+    for (let c = 0; c < 2; c++) { const d = gema.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
+    const g = ac.createConvolver(), basah = ac.createGain(); g.buffer = gema; basah.gain.value = .16; g.connect(basah); basah.connect(tekan); ruang = g;
+    derau = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = derau.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return ac;
+  };
+  const buka = () => { sentuh = true; if (hidup && siap() && ac.state !== 'running') ac.resume().catch(() => {}); };
+  ['pointerup', 'touchend', 'keydown', 'click'].forEach((k) => addEventListener(k, buka, { capture: true, passive: true }));
+
+  /* ---- alat musik kecil ---- */
+  const selubung = (t, naik, lama, keras) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(keras, t + naik); g.gain.exponentialRampToValueAtTime(.0001, t + naik + lama); g.connect(keluar); g.connect(ruang); return g; };
+  const gelombang = (t, f, lama, keras, bentuk, f2, naik, saring) => {
+    const o = ac.createOscillator(), g = selubung(t, naik || .004, lama, keras); o.type = bentuk || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + lama * .8);
+    if (saring) { const l = ac.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = saring; o.connect(l); l.connect(g); } else o.connect(g);
+    o.start(t); o.stop(t + lama + .06);
+  };
+  const kayu = (t, f, k) => { gelombang(t, f, .34, .34 * k); gelombang(t, f * 3.93, .07, .1 * k); gelombang(t, f * 9.2, .025, .04 * k); };
+  const lonceng = (t, f, k) => { gelombang(t, f, 1.1, .26 * k); gelombang(t, f * 2.01, .7, .09 * k); gelombang(t, f * 3.01, .35, .05 * k); };
+  const ketuk = (t, f, k) => gelombang(t, f * 1.9, .09, .5 * k, 'sine', f);
+  const desis = (t, f1, f2, lama, keras, naik) => {
+    const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = selubung(t, naik || lama * .35, lama, keras); s.buffer = derau; s.loop = true; b.type = 'bandpass'; b.Q.value = 1.1;
+    b.frequency.setValueAtTime(f1, t); b.frequency.exponentialRampToValueAtTime(f2, t + lama); s.connect(b); b.connect(g); s.start(t, Math.random() * .4); s.stop(t + lama + (naik || lama * .35) + .06);
+  };
+  const klakson = (t, lama, k) => [415, 523].forEach((f) => gelombang(t, f, lama, .12 * k, 'square', 0, .012, 1500));
+  const N = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32], nada = (i) => N[Math.max(0, Math.min(N.length - 1, i | 0))];
+  /* tiap kota punya tiga nada sendiri */
+  const KOTA = { grogot: [0, 2, 4], balikpapan: [2, 4, 7], samarinda: [4, 3, 5], penajam: [1, 3, 2], batukajang: [3, 1, 0], banjarmasin: [5, 4, 6] };
+
+  const B = {
+    ketuk: (t) => ketuk(t, 420, .5),
+    pilih: (t, i) => kayu(t, nada(i), .7),
+    huruf: (t, i) => kayu(t, nada(i), .95),
+    hari: (t, i) => ketuk(t, 560 + (i % 7) * 45, .6),
+    maju: (t, i) => { desis(t, 500, 2100, .16, .1); kayu(t + .05, nada(i), .6); kayu(t + .12, nada(i + 2), .7); },
+    mundur: (t, i) => { desis(t, 1900, 500, .16, .08); kayu(t + .03, nada(i + 1), .5); kayu(t + .1, nada(i), .5); },
+    buka: (t) => { desis(t, 450, 1700, .2, .12); ketuk(t + .08, 520, .3); },
+    tutup: (t) => { desis(t, 1500, 420, .16, .1); ketuk(t + .07, 330, .3); },
+    kota: (t, k) => (KOTA[k] || KOTA.grogot).forEach((i, q) => (q === 2 ? lonceng : kayu)(t + q * .085, nada(i), .75)),
+    tukar: (t) => { desis(t, 600, 1800, .13, .12); desis(t + .13, 1800, 600, .13, .12); ketuk(t + .24, 480, .4); },
+    tambah: (t, i) => gelombang(t, 380 + i * 45, .11, .4, 'sine', 620 + i * 70),
+    kurang: (t, i) => gelombang(t, 560 + i * 60, .11, .34, 'sine', 330 + i * 40),
+    duduk: (t, i) => { ketuk(t, 150, .9); desis(t, 900, 380, .1, .12, .01); kayu(t + .07, nada(i), .9); },
+    bangun: (t, i) => { gelombang(t, 240, .1, .3, 'sine', 420); kayu(t + .04, nada(i), .35); },
+    penuh: (t) => [0, 2, 3, 5].forEach((i, q) => kayu(t + .2 + q * .07, nada(i), .75)),
+    barang: (t, i) => { ketuk(t, [215, 290, 170][i] || 215, 1); desis(t + .02, [1400, 2600, 800][i] || 1200, 500, .09, .14, .008); },
+    angkat: (t, i) => { desis(t, 500, [1400, 2600, 900][i] || 1200, .1, .1, .02); ketuk(t + .05, 300, .25); },
+    pintu: (t) => { ketuk(t, 210, .8); ketuk(t + .13, 235, .9); },
+    bandara: (t) => { lonceng(t, 659.25, .55); lonceng(t + .2, 523.25, .55); },
+    pelabuhan: (t) => [116.5, 146.8, 175].forEach((f) => gelombang(t, f, .6, .17, 'sawtooth', 0, .06, 620)),
+    pin: (t) => { gelombang(t, 1200, .16, .22, 'sine', 420); ketuk(t + .15, 300, .7); },
+    koin: (t) => { lonceng(t, 1318.5, .5); lonceng(t + .075, 1760, .65); },
+    laju: (t) => { gelombang(t, 85, .42, .3, 'sawtooth', 190, .08, 420); desis(t + .05, 320, 1500, .36, .2, .16); },
+    klakson: (t) => { klakson(t, .09, 1); klakson(t + .15, .15, 1); },
+    lewat: (t, i) => kayu(t, nada(i), .75),
+    speed: (t) => { gelombang(t, 95, .5, .2, 'sawtooth', 165, .1, 480); desis(t, 700, 2600, .42, .24, .1); desis(t + .32, 2200, 600, .34, .15, .06); },
+    ferry: (t) => [98, 123.5, 147].forEach((f) => gelombang(t, f, .9, .18, 'sawtooth', 0, .09, 560)),
+    jembatan: (t) => [0, 1, 2, 3, 5].forEach((i, q) => gelombang(t + q * .055, nada(i) / 2, .4, .2, 'triangle')),
+    darat: (t) => B.klakson(t),
+    geser: (t, i) => ketuk(t, 700 + i * 22, .4),
+    gagal: (t) => { gelombang(t, 262, .12, .32, 'triangle'); gelombang(t + .11, 208, .18, .32, 'triangle'); },
+    hapus: (t) => { desis(t, 1600, 260, .22, .18, .02); ketuk(t + .16, 140, .6); },
+    kirim: (t) => { desis(t, 500, 3200, .24, .16); gelombang(t + .06, 660, .16, .22, 'sine', 1320); },
+    sampai: (t) => { [2, 3, 5].forEach((i, q) => lonceng(t + q * .12, nada(i), .6)); },
+    /* pesanan masuk: dentang seperti panggilan di lounge, lalu klakson siap berangkat */
+    berhasil: (t) => { [659.25, 523.25, 587.33, 783.99].forEach((f, q) => lonceng(t + q * .24, f, .85)); klakson(t + 1.35, .09, .8); klakson(t + 1.5, .15, .8); }
+  };
+  const main = (n, i) => {
+    if (!hidup || !sentuh || !B[n] || !siap()) return;
+    const kini = performance.now(); if (kini - (akhir[n] || -99) < 35) return; akhir[n] = kini;
+    const bunyi = () => B[n](ac.currentTime + .005, i || 0);
+    if (ac.state === 'running') bunyi(); else ac.resume().then(() => { if (performance.now() - kini < 400) bunyi(); }).catch(() => {});
+  };
+  return {
+    main, nyala: () => hidup, nama: Object.keys(B),
+    ubah() { hidup = !hidup; try { localStorage.setItem(KUNCI, hidup ? 'nyala' : 'mati'); } catch (e) { /* mode privat */ } if (hidup) { buka(); main('koin'); } else if (ac) ac.suspend(); pendengar.forEach((f) => f()); },
+    dengar(f) { pendengar.add(f); return () => pendengar.delete(f); },
+    /* untuk uji: rekam satu bunyi tanpa pengeras suara */
+    rekam(n, i, detik) { const lama = [ac, keluar, ruang, derau]; const o = new OfflineAudioContext(2, 48000 * detik, 48000), A = window.AudioContext; ac = null; window.AudioContext = function () { return o; }; siap(); window.AudioContext = A; B[n](.5, i || 0); [ac, keluar, ruang, derau] = lama; return o.startRendering(); }
+  };
+})());
   state = this.awal(this.props);
 
   /* prototipe di kanvas memakai isian contoh; versi situs (properti "situs") mulai kosong dan mengingat tiket di HP pemesan */
@@ -748,6 +841,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    this.lalu = this.state; this.lepasSuara = this.suara.dengar(() => this.setState({ suara: this.suara.nyala() }));
     this.detakLama = this.state.detak; this.layarLama = this.state.layar;
     addEventListener('keydown', this.esc);
     if (this.situs) {
@@ -763,6 +857,7 @@ class Component extends DCLogic {
     }
   }
   componentDidUpdate() {
+    if (this.lalu !== this.state) { const a = this.lalu; this.lalu = this.state; this.bunyikan(a, this.state); }
     if (this.setel) { const s = this.setel; this.setel = null; this.setState(s); }
     if (this.detakLama !== this.state.detak) {
       this.detakLama = this.state.detak;
@@ -773,7 +868,44 @@ class Component extends DCLogic {
     if (this.hariLama !== this.state.hari) { this.hariLama = this.state.hari; this.tengahkan(true); }
     if (this.situs) this.ingat();
   }
-  componentWillUnmount() { removeEventListener('keydown', this.esc); removeEventListener('popstate', this.saatMundur); removeEventListener('click', this.tahan, true); cancelAnimationFrame(this.rPutar); cancelAnimationFrame(this.rJalan); clearTimeout(this.jamPesan); clearTimeout(this.tm9); clearTimeout(this.tLaju); clearTimeout(this.tTitik); for (let i = 0; i < 6; i++) clearTimeout(this['tm' + i]); }
+  componentWillUnmount() { this.lepasSuara(); clearTimeout(this.tNada); removeEventListener('keydown', this.esc); removeEventListener('popstate', this.saatMundur); removeEventListener('click', this.tahan, true); cancelAnimationFrame(this.rPutar); cancelAnimationFrame(this.rJalan); clearTimeout(this.jamPesan); clearTimeout(this.tm9); clearTimeout(this.tLaju); clearTimeout(this.tTitik); for (let i = 0; i < 6; i++) clearTimeout(this['tm' + i]); }
+
+  /* bunyi mengikuti perubahan yang benar-benar terjadi di layar, jadi geseran jari dan tombol kembali HP ikut terdengar */
+  bunyikan(a, b) {
+    const m = this.suara.main, U = this.URUT, beda = (k) => a[k] !== b[k];
+    if (beda('pesan2') && b.pesan2 && !beda('ke') && b.pesan2 !== 'Pesanan dihapus.') return m('gagal');
+    if (beda('layar')) {
+      const x = U.indexOf(a.layar), y = U.indexOf(b.layar);
+      if (b.layar === 'berhasil') return m('berhasil');
+      if (y > x) return m('maju', y);
+      if (x >= 0) return m('mundur', Math.max(0, y));
+      return m('pilih', { beranda: 0, tiket: 2, perjalanan: 4 }[b.layar]);
+    }
+    if (b.melaju && !a.melaju) return m('laju');
+    if (beda('sisi')) return b.sisi === 'antar' ? m('maju', 2) : m('mundur', 1);
+    if (beda('tukar')) { if (beda('ke')) { m('tukar'); clearTimeout(this.tNada); this.tNada = setTimeout(() => m('kota', b.ke), 230); } return undefined; }
+    if (beda('ke')) return m('kota', b.ke);
+    if (beda('dari')) return m('kota', b.dari);
+    if (beda('lembar')) return m(b.lembar ? 'buka' : 'tutup');
+    if (beda('orang')) return m(b.orang > a.orang ? 'tambah' : 'kurang', b.orang);
+    if (beda('hari')) return m('hari', b.hari);
+    if (beda('kursi')) {
+      const baru = b.kursi.filter((k) => a.kursi.indexOf(k) < 0)[0], hilang = a.kursi.filter((k) => b.kursi.indexOf(k) < 0)[0], ke = (k) => this.KURSI.findIndex((q) => q[0] === k);
+      if (baru) { m('duduk', ke(baru)); if (b.orang > 1 && b.kursi.length === b.orang && a.kursi.length < b.orang) m('penuh'); } else if (hilang) m('bangun', ke(hilang));
+      return undefined;
+    }
+    if (beda('barang')) { const i = ['koper', 'ransel', 'kardus'].findIndex((k) => a.barang[k] !== b.barang[k]), k = ['koper', 'ransel', 'kardus'][i]; return k && m(b.barang[k] > a.barang[k] ? 'barang' : 'angkat', i); }
+    if (beda('tempat')) { const id = b.tempat[b.sisi]; return m(id === 'bandara' || id === 'pelabuhan' ? id : 'pintu'); }
+    if (beda('lokasi')) return m(b.lokasi ? 'pin' : 'tutup');
+    if (beda('bayar')) return m('koin');
+    if (beda('syarat')) return m(b.syarat ? 'buka' : 'tutup');
+    if (beda('hapus') && b.hapus) return m('ketuk');
+    if (b.tiket.length < a.tiket.length) return m('hapus');
+    if (b.jalan && !a.jalan) return m('klakson');
+    if (beda('titik') && b.layar === 'perjalanan' && b.titik > a.titik) { const T = this.trip.T, t = T[b.titik]; return b.titik === T.length - 1 ? m('sampai') : t && t.laut ? m(this.trip.via) : m('lewat', b.titik); }
+    if (a.jalan && !b.jalan) return m('ketuk');
+    return undefined;
+  }
 
   /* satu pesanan menjadi teks siap tampil */
   rangkum(s) {
@@ -846,7 +978,7 @@ class Component extends DCLogic {
     const dataLengkap = s.nama[0].trim() && s.wa.replace(/\D/g, '').length >= 10, jemputSiap = !!(s.alamat.jemput.trim() || s.lokasi), jemputBuntu = s.sisi === 'jemput' && !jemputSiap, pesan = this.rangkum(s), total = pesan.total;
     const tiket = (L === 'berhasil' ? s.tiket.slice(-1) : L === 'tiket' ? s.tiket.slice().reverse() : []).map((t) => {
       const r = this.rangkum(t), buka = situs && L === 'tiket' && !r.selesai;
-      return Object.assign(r, { status: r.selesai ? 'Perjalanan selesai' : situs && !t.terkirim ? 'Belum dikirim ke admin' : 'Menunggu konfirmasi admin', polos: !buka, tautan: buka ? this.tautan(r.teks) : '', ajak: t.terkirim ? 'Buka chat' : 'Kirim', kirim: () => this.tandaiKirim(t), batal: buka && !t.terkirim, ajakHapus: s.hapus === t ? 'Ketuk lagi untuk menghapus' : 'Hapus pesanan ini', tintaHapus: s.hapus === t ? '#A3341F' : '#4A5F86', hapus: () => { if (s.hapus !== t) this.setState({ hapus: t }); else { this.setState({ hapus: null, tiket: s.tiket.filter((q) => q !== t) }); this.kabari('Pesanan dihapus.'); } } });
+      return Object.assign(r, { status: r.selesai ? 'Perjalanan selesai' : situs && !t.terkirim ? 'Belum dikirim ke admin' : 'Menunggu konfirmasi admin', polos: !buka, tautan: buka ? this.tautan(r.teks) : '', ajak: t.terkirim ? 'Buka chat' : 'Kirim', kirim: () => { this.suara.main('kirim'); this.tandaiKirim(t); }, batal: buka && !t.terkirim, ajakHapus: s.hapus === t ? 'Ketuk lagi untuk menghapus' : 'Hapus pesanan ini', tintaHapus: s.hapus === t ? '#A3341F' : '#4A5F86', hapus: () => { if (s.hapus !== t) this.setState({ hapus: t }); else { this.setState({ hapus: null, tiket: s.tiket.filter((q) => q !== t) }); this.kabari('Pesanan dihapus.'); } } });
     });
     const tiketAkhir = s.tiket[s.tiket.length - 1];
 
@@ -863,7 +995,7 @@ class Component extends DCLogic {
 
     /* perjalanan: tiket terakhir, atau rute yang sedang dipilih */
     const jalanNanti = s.tiket.filter((t) => t.hari >= this.tanggal(0).n), jl = jalanNanti[jalanNanti.length - 1] || s, R = this.rangkum(jl);
-    this.trip = this.rute(jl.dari, jl.ke, R.via);
+    this.trip = this.rute(jl.dari, jl.ke, R.via); this.trip.via = R.via;
     const TT = this.trip.T, ti = Math.min(s.titik, TT.length - 1), naik = { speed: 'Naik speedboat', ferry: 'Naik ferry', jembatan: 'Pulau Balang' }[R.via] || 'Menyeberang';
     const namaT = (t) => (t.laut ? naik : t.kota ? t.kota.nama : t.kunci), utama = { speed: { penajam: 'Pelabuhan Chevron', balikpapan: 'Pelabuhan Semayang' }, ferry: { penajam: 'Pelabuhan ferry', balikpapan: 'Pelabuhan Kariangau' } }[R.via] || {};
     const trip = Object.assign({}, this.trip, {
@@ -889,6 +1021,7 @@ class Component extends DCLogic {
     }[L] || ['', ''];
     return {
       di: { beranda: L === 'beranda', langkah, jadwal: L === 'jadwal', kursi: L === 'kursi', jemput: L === 'jemput', data: L === 'data', bayar: L === 'bayar', tiket: dt, berhasil: L === 'berhasil', daftarTiket: L === 'tiket', kosong: L === 'tiket' && !s.tiket.length, promo: L === 'tiket' && (!situs || this.tanggal(0).n <= 20270131), perjalanan: L === 'perjalanan', tab: L === 'beranda' || L === 'tiket' || L === 'perjalanan' },
+      suara: { nyala: this.suara.nyala() ? 'true' : 'false', gelombang: this.suara.nyala() ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11' : 'm16 9.5 5 5M21 9.5l-5 5', ubah: this.suara.ubah, kirim: () => this.suara.main('kirim') },
       bidang: { tinggi: L === 'beranda' ? 'var(--bid)' : langkah ? '138px' : L === 'berhasil' ? '100%' : '0px', lama: s.lama },
       mini: L === 'beranda' ? { kiri: 'calc(50cqw - var(--mini) / 2)', atas: 'calc(var(--bid) - 6px - var(--mini) * ' + (.87 - kota.turun) + ')', lebar: 'var(--mini)', tampak: 1 } : { kiri: 'calc(100cqw - 116px)', atas: 112 * kota.turun - 1 + 'px', lebar: '112px', tampak: langkah ? 1 : 0 },
       latarLayar: L === 'berhasil' ? kota.warna : '#F2F6FD',
@@ -912,14 +1045,14 @@ class Component extends DCLogic {
       lokasi: { tampak: situs && s.sisi === 'jemput', ada: !!s.lokasi, tekan: this.ambilLokasi, teks: s.cari ? 'Mencari lokasimu…' : s.lokasi ? 'Titik lokasimu ikut dikirim' : 'Pakai lokasi saya sekarang', latar: s.lokasi ? '#D6F2E4' : '#E4ECFA', tinta: s.lokasi ? '#07573D' : N },
       ajakanJemput: jemputBuntu ? 'Isi alamat jemput' : s.sisi === 'jemput' ? 'Lanjut, atur titik antar' : 'Lanjut ke data penumpang', latarJemput: jemputBuntu ? '#D3DFF2' : N, tintaJemput: jemputBuntu ? N : '#FFFFFF',
       lanjutJemput: () => {
-        if (jemputBuntu) this.fokus('alamat');
+        if (jemputBuntu) { this.suara.main('gagal'); this.fokus('alamat'); }
         else if (s.sisi === 'jemput') this.setState((z) => ({ sisi: 'antar', alamat: Object.assign({}, z.alamat, { antar: z.alamat.antar || this.isiTempat(z.tempat.antar, 'antar', z.ke) }) }));
         else this.pindah('data');
       },
-      penumpang, catatanData: situs, wa: s.wa, ubahWa: (e) => ubah({ wa: e.target.value }), barang, latarData: dataLengkap ? N : '#D3DFF2', tintaData: dataLengkap ? '#FFFFFF' : N, ajakanData: dataLengkap ? 'Lanjut ke pembayaran' : 'Isi nama dan WhatsApp pemesan', keBayar: () => { if (dataLengkap) this.pindah('bayar'); else this.fokus(s.nama[0].trim() ? 'wa' : 'nama'); },
+      penumpang, catatanData: situs, wa: s.wa, ubahWa: (e) => ubah({ wa: e.target.value }), barang, latarData: dataLengkap ? N : '#D3DFF2', tintaData: dataLengkap ? '#FFFFFF' : N, ajakanData: dataLengkap ? 'Lanjut ke pembayaran' : 'Isi nama dan WhatsApp pemesan', keBayar: () => { if (dataLengkap) this.pindah('bayar'); else { this.suara.main('gagal'); this.fokus(s.nama[0].trim() ? 'wa' : 'nama'); } },
       pesan, bayar: [['lunas', 'Lunas', total], ['dp', 'DP dulu', 'Nominal DP dari admin']].map(([id, nama, ket]) => { const a = s.bayar === id; return { nama, ket, pilih: a, latar: a ? N : '#FFFFFF', tinta: a ? '#FFFFFF' : N, bingkai: a ? 'inset 0 0 0 3px #FFC53D' : 'none', ambil: () => ubah({ bayar: id }) }; }),
       kirimPesanan: () => { const t = this.salin(s); this.pindah('berhasil', { tiket: s.tiket.concat([t]), jadwal: null, kursi: [], jauh: 0 }); if (p.saatPesan) p.saatPesan(this.untukFinance(t)); }, tiket, tautanWa: this.tautan(L === 'berhasil' && tiket.length ? tiket[0].teks : pesan.teks),
-      sukses: Object.assign({ tandai: () => { if (tiketAkhir) this.tandaiKirim(tiketAkhir); }, ajak: 'Kirim ke WhatsApp admin' }, !situs ? { judul: 'Pesanan masuk!', ket: 'Satu langkah lagi: kirim ke admin supaya kursimu dikunci.' } : tiketAkhir && tiketAkhir.terkirim ? { judul: 'Tunggu kabar admin', ket: 'Kursi dan cara bayarnya dikonfirmasi lewat WhatsApp.', ajak: 'Buka WhatsApp lagi' } : { judul: 'Satu langkah lagi!', ket: 'Kirim pesananmu ke admin lewat WhatsApp. Kursinya dikunci setelah admin konfirmasi.' }), keTiket: this.keTiket, keBeranda: this.keBeranda, kePerjalanan: this.kePerjalanan,
+      sukses: Object.assign({ tandai: () => { this.suara.main('kirim'); if (tiketAkhir) this.tandaiKirim(tiketAkhir); }, ajak: 'Kirim ke WhatsApp admin' }, !situs ? { judul: 'Pesanan masuk!', ket: 'Satu langkah lagi: kirim ke admin supaya kursimu dikunci.' } : tiketAkhir && tiketAkhir.terkirim ? { judul: 'Tunggu kabar admin', ket: 'Kursi dan cara bayarnya dikonfirmasi lewat WhatsApp.', ajak: 'Buka WhatsApp lagi' } : { judul: 'Satu langkah lagi!', ket: 'Kirim pesananmu ke admin lewat WhatsApp. Kursinya dikunci setelah admin konfirmasi.' }), keTiket: this.keTiket, keBeranda: this.keBeranda, kePerjalanan: this.kePerjalanan,
       cap: [1, 2, 3, 4, 5].map((n) => { const isi = !situs && n <= 3; return { n, isi, kosong: !isi, latar: isi ? '#FFC53D' : N, bingkai: isi ? 'none' : 'inset 0 0 0 3px #6F8BC0' }; }),
       promo: situs ? { judul: 'Kumpulkan 5 tiket', ket: 'Tiket gratisnya diklaim lewat admin.' } : { judul: '3 dari 5 tiket terkumpul', ket: 'Grogot ke Balikpapan, jam 09.00' }, syaratBuka: s.syarat, ubahSyarat: () => ubah({ syarat: !s.syarat }), putarSyarat: s.syarat ? '180deg' : '0deg',
       trip, status, jalankan: this.jalankan, berjalan: s.jalan, berhenti: !s.jalan, refRute: this.refRute, refHari: this.refHari, refMobil: this.refMobil, refPerahu: this.refPerahu,

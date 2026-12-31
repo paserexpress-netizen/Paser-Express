@@ -19,10 +19,11 @@ const satuan = (t) => t.replace(/(\d*\.?\d+)cqw\b/g, 'calc($1 * var(--l))').repl
 const gambar = {};
 const token = (t) => t.replace(/@@([\w-]+)@@/g, (_, n) => (gambar[n] ||= salin(`ui/aset/${n}.webp`, `aset/${n}.webp`)));
 
+const suara = fs.readFileSync(path.join(D, 'ui/sumber/suara.js'), 'utf8').split('const SUARA = ')[1].trim().replace(/;$/, ''), pasangSuara = (t) => t.replace('/*@SUARA@*/null', () => suara);
 const mentah = fs.readFileSync(path.join(D, 'ui/sumber/Main.dc.html'), 'utf8').replace(/calc\(([\d.]+) \* var\(--v, 1vh\)\)/g, '$1vh').replace('<div style="height: 100vh; min-height: 480px;', '<div style="height: var(--layar); min-height: 480px;');
 const { gaya: gayaAsal, kelas: kelasAsal, isi, tetap } = terjemah(token(satuan(mentah)));
 /* "situs" dijadikan nilai tetap, jadi isian contoh milik prototipe tersapu habis oleh esbuild */
-const kelas = kelasAsal
+const kelas = pasangSuara(kelasAsal)
   .replace('situs = this.situs = !!p.situs, ', '').replace('situs = this.situs, ', '').replace(/\bthis\.situs\b/g, 'situs');
 if (/\bsitus\s*=[^=]/.test(kelas)) throw new Error('penanda situs berubah, sesuaikan penggantinya');
 

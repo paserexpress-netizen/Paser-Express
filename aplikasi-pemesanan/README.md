@@ -96,6 +96,15 @@ python3 -c "import shutil; shutil.make_archive('paser-express-situs', 'zip', 'si
 
 Jadwal dan tarif ada di `ui/sumber/Main.dc.html`: `JADWAL` (reguler) dan `LIBUR` (18 Desember 2026 sampai 5 Januari 2027). Tanggalnya mengikuti hari saat aplikasi dibuka.
 
+## Bunyi interaktif
+
+Semua bunyi ada di `ui/sumber/suara.js` dan dibuat langsung oleh browser, jadi tidak ada berkas suara dan tidak menambah kuota selain skripnya. `susun.py`, `situs.mjs`, dan `daring.mjs` menyisipkannya sendiri ke website dan aplikasi.
+
+- Tiap kota punya tiga nada sendiri. Kursi, bagasi, tempat jemput, jalur speedboat/ferry/jembatan, isian yang kurang, dan pesanan jadi juga punya bunyi masing-masing.
+- Di aplikasi, bunyi mengikuti perubahan layar (`bunyikan` di `Main.dc.html`). Di website, bunyi dipanggil di tombolnya.
+- Belum ada bunyi sebelum layar disentuh, dan mengetik tidak berbunyi. Tombol pengeras suara mematikan semuanya; pilihannya diingat di HP itu.
+- Uji: `node ui/uji-suara.js ukur`, `pesan`, `web`.
+
 ## Mengubah tampilan
 
 ```bash

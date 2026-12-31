@@ -119,7 +119,7 @@ body{margin:0}
 .web .perlu button[aria-pressed=true]{background:#fff;color:var(--tua)}
 .web .chat #pesan{background:#fff;color:var(--tua);border-radius:28px 28px 8px 28px;padding:26px 28px;font-size:19px;line-height:1.45;min-height:138px;margin:0 0 16px;max-width:none}
 .web .chat .tbl{width:100%}
-.web footer.isi{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-block:26px 48px;border-top:2px solid #24437D}
+.web footer.isi{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-block:26px 88px;border-top:2px solid #24437D}
 .web footer p{margin:0;font-weight:700}
 @media(max-width:760px){
 .web .dua,.web .kursiku,.web .buka .isi{grid-template-columns:minmax(0,1fr)}
@@ -139,6 +139,7 @@ body{margin:0}
 .web .papan b{margin-bottom:4px}
 .web .lintas img{width:104px}
 .web .kabin{width:min(330px,88%)}
+.web .chat .tbl{width:calc(100% - 62px)}
 .web .putar{width:min(340px,100%);margin-block:-10px}
 .web #jadwal li{grid-template-columns:auto minmax(0,1fr) 62px;gap:6px 14px;padding:13px 14px}
 }
@@ -169,11 +170,13 @@ body{margin:0}
 .web .papan .ket{font-size:14px;font-weight:700;margin-bottom:2px}
 .web #jadwal .ke{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .web #jadwal .ke a{flex:1 1 auto;min-height:44px;padding:0 14px;border-radius:14px;background:#FFC53D;color:#0B2A5B;display:grid;place-items:center;font-weight:800;font-size:15px;text-decoration:none}
+.web .bunyi{position:fixed;right:16px;bottom:16px;z-index:10;width:52px;height:52px;padding:0;border-radius:50%;background:#fff;box-shadow:0 4px 16px rgba(11,42,91,.34);display:grid;place-items:center}
 .web .kursi-huruf{visibility:visible}
 @media(prefers-reduced-motion:reduce){.web{scroll-behavior:auto!important}}
 </style>
 </helmet>
 <div class="web" ref="{{ refWeb }}" onScroll="{{ gulir }}">
+<button class="bunyi" aria-label="Suara" aria-pressed="{{ suara.nyala }}" onClick="{{ suara.ubah }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5v5h3.2l4.3 3.7V5.8L7.7 9.5Z"></path><path d="{{ suara.gelombang }}"></path></svg></button>
 <header>
 <nav aria-label="Bagian halaman"><sc-for list="{{ bagian }}" as="b" hint-placeholder-count="5"><a href="{{ b.ke }}" onClick="{{ b.buka }}" aria-current="{{ b.kini }}">{{ b.nama }}</a></sc-for></nav>
 <div class="jalan" aria-hidden="true"><img ref="{{ refNav }}" src="/_blob/fd5502dc65a1aded8559af01a3ff618e" alt=""></div>
@@ -184,7 +187,7 @@ body{margin:0}
 <p class="logo">PASER<span>EXPRESS</span></p>
 <h1>Terminalnya di depan rumahmu</h1>
 <p class="besar">Paser Express adalah travel antar jemput dari Tanah Grogot. Kamu dijemput di rumah dan diantar sampai depan pintu tujuan.</p>
-<p class="aksi"><a class="tbl kuning" href="Main.dc.html" onClick="{{ pesanKursi }}">Pesan kursi</a><a class="tbl garis" href="https://wa.me/6281255947557" target="_blank" rel="noopener">Chat admin</a></p>
+<p class="aksi"><a class="tbl kuning" href="Main.dc.html" onClick="{{ pesanKursi }}">Pesan kursi</a><a class="tbl garis" href="https://wa.me/6281255947557" target="_blank" rel="noopener" onClick="{{ suara.kirim }}">Chat admin</a></p>
 </div>
 <img src="/_blob/e519ad1d04e6262bc73205c454543989" alt="Innova putih Paser Express siap berangkat bersama dua penumpang, koper, ransel, dan kardus oleh-oleh">
 </div>
@@ -254,7 +257,7 @@ body{margin:0}
 <p class="besar">Pilih keperluanmu, pesannya langsung tersusun.</p>
 <div class="perlu" role="group" aria-label="Pilih keperluan"><sc-for list="{{ perlu }}" as="p" hint-placeholder-count="4"><button aria-pressed="{{ p.pilih }}" onClick="{{ p.ambil }}">{{ p.nama }}</button></sc-for></div>
 </div>
-<div class="chat"><p id="pesan" aria-live="polite">{{ chat.teks }}</p><a class="tbl kuning" href="{{ chat.tautan }}" target="_blank" rel="noopener">Buka WhatsApp</a></div>
+<div class="chat"><p id="pesan" aria-live="polite">{{ chat.teks }}</p><a class="tbl kuning" href="{{ chat.tautan }}" target="_blank" rel="noopener" onClick="{{ suara.kirim }}">Buka WhatsApp</a></div>
 </div>
 <footer class="isi"><p class="logo">PASER<span>EXPRESS</span></p><p>WhatsApp <a href="https://wa.me/6281255947557" target="_blank" rel="noopener">0812-5594-7557</a></p><p>Instagram <a href="https://www.instagram.com/paserexpress.id" target="_blank" rel="noopener">paserexpress.id</a></p><p>Travel? Ingatnya Paser Express!</p></footer>
 </section>
@@ -280,14 +283,113 @@ class Component extends DCLogic {
   PERLU = [['Pesan kursi', 'Halo Paser Express, saya mau pesan kursi. Boleh dibantu jadwal dan titik jemputnya?'], ['Antar jemput bandara', 'Halo Paser Express, saya perlu antar jemput bandara. Boleh dicocokkan dengan jam terbang saya?'], ['Jasa titip', 'Halo Paser Express, saya mau titip belanjaan dari Balikpapan. Bagaimana caranya?'], ['Kerja sama', 'Halo Paser Express, saya sudah lihat profil perusahaannya dan ingin bicara soal kerja sama.']];
   G = { 'duduk-1': '/_blob/7a34fd1649b7cb91413058d4a8a26b77', 'duduk-2': '/_blob/ebf648b8d789c859db4ac43f0d07ffa6', 'duduk-3': '/_blob/97fa3c1c0d6f4767b851d7a3540efec3', 'duduk-4': '/_blob/55e0e960536f4b2f94c0bd4269b7c949', 'duduk-5': '/_blob/04bd8220a32d14f15b4febfaca66a2de', 'duduk-6': '/_blob/53396dbccb1a870d6745a7f0f0904329', 'duduk-7': '/_blob/129bca220823f5edffa36ac6fffa6d2b', 'kardus': '/_blob/7febf29b5e4be91b65a2910b2b88621c', 'koper': '/_blob/0bdc406fbbf5e554666c0c1ca13fa269', 'kota-grogot': '/_blob/7d373236083e6ffdc036a8c76c92732f', 'pesawat': '/_blob/2ccc0045f6ce945532dee8199942ac30', 'potret-1': '/_blob/cc04cf946958e321836958ddc9b184cf', 'potret-2': '/_blob/6ca7d27f56fda334387a31de00f5b165', 'potret-3': '/_blob/6e77ed38a1941e44c784a2b8e73922f3', 'potret-4': '/_blob/4cf16b1de5581f7b8105de55e72952ea', 'potret-5': '/_blob/1e80997811ae1fb5c2549db6d3ed56b3', 'potret-6': '/_blob/689b7e062206da76fbd997a75c33a6d7', 'putar-balikpapan': '/_blob/a3f3e8ccf28ee2b21afaeb3716846dde', 'putar-banjarmasin': '/_blob/7de40ae0bb0d0aadf47c24ddff712848', 'putar-batukajang': '/_blob/de2e36170248e10d94d6f69ef70fc956', 'putar-grogot': '/_blob/231c268cb63ad3f55435218855105edb', 'putar-penajam': '/_blob/0f1e3c756612e7bc45a5fc2746aaf102', 'putar-samarinda': '/_blob/83fb5834bdecc83f0c45764e9e669523', 'rumah': '/_blob/79ca768d129a110e15eaf74f870980b5', 'serong': '/_blob/e91c6d481c256fc92f7a8423c55afa3e', 'via-darat': '/_blob/a4534dbeacda8fdc850160f8ba198ec7', 'via-ferry': '/_blob/c893f09a0c21028395bbe49988df2de1', 'via-jembatan': '/_blob/ebe705a7b4899069ad613d07eba05ef5', 'via-speed': '/_blob/10bb8e8be7e906fd1d095eefbb77b5f4' };
 
+  suara = typeof window === 'undefined' ? { main() {}, nyala: () => false, ubah() {}, dengar: () => () => {} } : (window.PASER_SUARA = window.PASER_SUARA || (() => {
+  const KUNCI = 'paser-express-suara', pendengar = new Set(), akhir = {};
+  let hidup = true, ac = null, keluar, ruang, derau, sentuh = false;
+  try { hidup = localStorage.getItem(KUNCI) !== 'mati'; } catch (e) { /* mode privat */ }
+  const siap = () => {
+    if (ac) return ac;
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return null;
+    /* di iPhone: ikut tombol senyap dan tidak menghentikan musik yang sedang diputar */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* belum didukung */ }
+    ac = new A();
+    const tekan = ac.createDynamicsCompressor(), utama = ac.createGain(), n = Math.floor(ac.sampleRate * .7), gema = ac.createBuffer(2, n, ac.sampleRate);
+    tekan.threshold.value = -14; tekan.ratio.value = 5; tekan.attack.value = .003; tekan.release.value = .12;
+    utama.gain.value = .8; tekan.connect(utama); utama.connect(ac.destination); keluar = tekan;
+    for (let c = 0; c < 2; c++) { const d = gema.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
+    const g = ac.createConvolver(), basah = ac.createGain(); g.buffer = gema; basah.gain.value = .16; g.connect(basah); basah.connect(tekan); ruang = g;
+    derau = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = derau.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return ac;
+  };
+  const buka = () => { sentuh = true; if (hidup && siap() && ac.state !== 'running') ac.resume().catch(() => {}); };
+  ['pointerup', 'touchend', 'keydown', 'click'].forEach((k) => addEventListener(k, buka, { capture: true, passive: true }));
+
+  /* ---- alat musik kecil ---- */
+  const selubung = (t, naik, lama, keras) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(keras, t + naik); g.gain.exponentialRampToValueAtTime(.0001, t + naik + lama); g.connect(keluar); g.connect(ruang); return g; };
+  const gelombang = (t, f, lama, keras, bentuk, f2, naik, saring) => {
+    const o = ac.createOscillator(), g = selubung(t, naik || .004, lama, keras); o.type = bentuk || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + lama * .8);
+    if (saring) { const l = ac.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = saring; o.connect(l); l.connect(g); } else o.connect(g);
+    o.start(t); o.stop(t + lama + .06);
+  };
+  const kayu = (t, f, k) => { gelombang(t, f, .34, .34 * k); gelombang(t, f * 3.93, .07, .1 * k); gelombang(t, f * 9.2, .025, .04 * k); };
+  const lonceng = (t, f, k) => { gelombang(t, f, 1.1, .26 * k); gelombang(t, f * 2.01, .7, .09 * k); gelombang(t, f * 3.01, .35, .05 * k); };
+  const ketuk = (t, f, k) => gelombang(t, f * 1.9, .09, .5 * k, 'sine', f);
+  const desis = (t, f1, f2, lama, keras, naik) => {
+    const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = selubung(t, naik || lama * .35, lama, keras); s.buffer = derau; s.loop = true; b.type = 'bandpass'; b.Q.value = 1.1;
+    b.frequency.setValueAtTime(f1, t); b.frequency.exponentialRampToValueAtTime(f2, t + lama); s.connect(b); b.connect(g); s.start(t, Math.random() * .4); s.stop(t + lama + (naik || lama * .35) + .06);
+  };
+  const klakson = (t, lama, k) => [415, 523].forEach((f) => gelombang(t, f, lama, .12 * k, 'square', 0, .012, 1500));
+  const N = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32], nada = (i) => N[Math.max(0, Math.min(N.length - 1, i | 0))];
+  /* tiap kota punya tiga nada sendiri */
+  const KOTA = { grogot: [0, 2, 4], balikpapan: [2, 4, 7], samarinda: [4, 3, 5], penajam: [1, 3, 2], batukajang: [3, 1, 0], banjarmasin: [5, 4, 6] };
+
+  const B = {
+    ketuk: (t) => ketuk(t, 420, .5),
+    pilih: (t, i) => kayu(t, nada(i), .7),
+    huruf: (t, i) => kayu(t, nada(i), .95),
+    hari: (t, i) => ketuk(t, 560 + (i % 7) * 45, .6),
+    maju: (t, i) => { desis(t, 500, 2100, .16, .1); kayu(t + .05, nada(i), .6); kayu(t + .12, nada(i + 2), .7); },
+    mundur: (t, i) => { desis(t, 1900, 500, .16, .08); kayu(t + .03, nada(i + 1), .5); kayu(t + .1, nada(i), .5); },
+    buka: (t) => { desis(t, 450, 1700, .2, .12); ketuk(t + .08, 520, .3); },
+    tutup: (t) => { desis(t, 1500, 420, .16, .1); ketuk(t + .07, 330, .3); },
+    kota: (t, k) => (KOTA[k] || KOTA.grogot).forEach((i, q) => (q === 2 ? lonceng : kayu)(t + q * .085, nada(i), .75)),
+    tukar: (t) => { desis(t, 600, 1800, .13, .12); desis(t + .13, 1800, 600, .13, .12); ketuk(t + .24, 480, .4); },
+    tambah: (t, i) => gelombang(t, 380 + i * 45, .11, .4, 'sine', 620 + i * 70),
+    kurang: (t, i) => gelombang(t, 560 + i * 60, .11, .34, 'sine', 330 + i * 40),
+    duduk: (t, i) => { ketuk(t, 150, .9); desis(t, 900, 380, .1, .12, .01); kayu(t + .07, nada(i), .9); },
+    bangun: (t, i) => { gelombang(t, 240, .1, .3, 'sine', 420); kayu(t + .04, nada(i), .35); },
+    penuh: (t) => [0, 2, 3, 5].forEach((i, q) => kayu(t + .2 + q * .07, nada(i), .75)),
+    barang: (t, i) => { ketuk(t, [215, 290, 170][i] || 215, 1); desis(t + .02, [1400, 2600, 800][i] || 1200, 500, .09, .14, .008); },
+    angkat: (t, i) => { desis(t, 500, [1400, 2600, 900][i] || 1200, .1, .1, .02); ketuk(t + .05, 300, .25); },
+    pintu: (t) => { ketuk(t, 210, .8); ketuk(t + .13, 235, .9); },
+    bandara: (t) => { lonceng(t, 659.25, .55); lonceng(t + .2, 523.25, .55); },
+    pelabuhan: (t) => [116.5, 146.8, 175].forEach((f) => gelombang(t, f, .6, .17, 'sawtooth', 0, .06, 620)),
+    pin: (t) => { gelombang(t, 1200, .16, .22, 'sine', 420); ketuk(t + .15, 300, .7); },
+    koin: (t) => { lonceng(t, 1318.5, .5); lonceng(t + .075, 1760, .65); },
+    laju: (t) => { gelombang(t, 85, .42, .3, 'sawtooth', 190, .08, 420); desis(t + .05, 320, 1500, .36, .2, .16); },
+    klakson: (t) => { klakson(t, .09, 1); klakson(t + .15, .15, 1); },
+    lewat: (t, i) => kayu(t, nada(i), .75),
+    speed: (t) => { gelombang(t, 95, .5, .2, 'sawtooth', 165, .1, 480); desis(t, 700, 2600, .42, .24, .1); desis(t + .32, 2200, 600, .34, .15, .06); },
+    ferry: (t) => [98, 123.5, 147].forEach((f) => gelombang(t, f, .9, .18, 'sawtooth', 0, .09, 560)),
+    jembatan: (t) => [0, 1, 2, 3, 5].forEach((i, q) => gelombang(t + q * .055, nada(i) / 2, .4, .2, 'triangle')),
+    darat: (t) => B.klakson(t),
+    geser: (t, i) => ketuk(t, 700 + i * 22, .4),
+    gagal: (t) => { gelombang(t, 262, .12, .32, 'triangle'); gelombang(t + .11, 208, .18, .32, 'triangle'); },
+    hapus: (t) => { desis(t, 1600, 260, .22, .18, .02); ketuk(t + .16, 140, .6); },
+    kirim: (t) => { desis(t, 500, 3200, .24, .16); gelombang(t + .06, 660, .16, .22, 'sine', 1320); },
+    sampai: (t) => { [2, 3, 5].forEach((i, q) => lonceng(t + q * .12, nada(i), .6)); },
+    /* pesanan masuk: dentang seperti panggilan di lounge, lalu klakson siap berangkat */
+    berhasil: (t) => { [659.25, 523.25, 587.33, 783.99].forEach((f, q) => lonceng(t + q * .24, f, .85)); klakson(t + 1.35, .09, .8); klakson(t + 1.5, .15, .8); }
+  };
+  const main = (n, i) => {
+    if (!hidup || !sentuh || !B[n] || !siap()) return;
+    const kini = performance.now(); if (kini - (akhir[n] || -99) < 35) return; akhir[n] = kini;
+    const bunyi = () => B[n](ac.currentTime + .005, i || 0);
+    if (ac.state === 'running') bunyi(); else ac.resume().then(() => { if (performance.now() - kini < 400) bunyi(); }).catch(() => {});
+  };
+  return {
+    main, nyala: () => hidup, nama: Object.keys(B),
+    ubah() { hidup = !hidup; try { localStorage.setItem(KUNCI, hidup ? 'nyala' : 'mati'); } catch (e) { /* mode privat */ } if (hidup) { buka(); main('koin'); } else if (ac) ac.suspend(); pendengar.forEach((f) => f()); },
+    dengar(f) { pendengar.add(f); return () => pendengar.delete(f); },
+    /* untuk uji: rekam satu bunyi tanpa pengeras suara */
+    rekam(n, i, detik) { const lama = [ac, keluar, ruang, derau]; const o = new OfflineAudioContext(2, 48000 * detik, 48000), A = window.AudioContext; ac = null; window.AudioContext = function () { return o; }; siap(); window.AudioContext = A; B[n](.5, i || 0); [ac, keluar, ruang, derau] = lama; return o.startRendering(); }
+  };
+})());
   state = { huruf: 0, orang: 0, v: 0, via: 0, duduk: [0], kota: 'grogot', sudut: 0, perlu: 0, kini: '' };
 
   tenang() { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; }
   refWeb = (e) => { this.eWeb = e; };
   refNav = (e) => { this.eNav = e; };
   refMobil = (e) => { this.eMobil = e; };
-  componentDidMount() { this.gulir(); }
-  componentWillUnmount() { cancelAnimationFrame(this.rMobil); cancelAnimationFrame(this.rPutar); }
+  componentDidMount() { this.lalu = this.state; this.lepasSuara = this.suara.dengar(() => this.setState({ suara: this.suara.nyala() })); this.gulir(); }
+  /* mobil yang digeser melewati lima titik, dan miniatur yang diputar, berbunyi saat berpindah langkah */
+  componentDidUpdate() {
+    const a = this.lalu, b = this.state, r = (s) => Math.round((s.sudut + 40) / 5); this.lalu = b;
+    const v = Math.round(b.v); if (Math.round(a.v) !== v) this.suara.main(v === 4 ? 'sampai' : 'lewat', v * 2);
+    if (this.tarik && r(a) !== r(b)) this.suara.main('geser', r(b));
+  }
+  componentWillUnmount() { this.lepasSuara(); cancelAnimationFrame(this.rMobil); cancelAnimationFrame(this.rPutar); }
 
   /* mobil di atas ikut jalan saat halaman digulir */
   gulir = () => {
@@ -299,9 +401,9 @@ class Component extends DCLogic {
     w.querySelectorAll('section[id]').forEach((s) => { if (s.getBoundingClientRect().top - atas < w.clientHeight * .4) kini = s.id; });
     if (kini !== this.state.kini) this.setState({ kini });
   };
-  keBagian(e, id) { e.preventDefault(); const w = this.eWeb, s = w && w.querySelector('#' + id); if (s) w.scrollTo({ top: w.scrollTop + s.getBoundingClientRect().top - w.getBoundingClientRect().top - 66, behavior: this.tenang() ? 'auto' : 'smooth' }); }
+  keBagian(e, id) { e.preventDefault(); this.suara.main('buka'); const w = this.eWeb, s = w && w.querySelector('#' + id); if (s) w.scrollTo({ top: w.scrollTop + s.getBoundingClientRect().top - w.getBoundingClientRect().top - 66, behavior: this.tenang() ? 'auto' : 'smooth' }); }
   /* di aplikasi gabungan tombol pesan membuka bagian Pesan; di halaman sendiri tautannya biasa */
-  pesan(e, asal, tujuan) { const p = this.props || {}; if (p.saatPesan) { e.preventDefault(); p.saatPesan(asal, tujuan); } }
+  pesan(e, asal, tujuan) { this.suara.main('maju', 0); const p = this.props || {}; if (p.saatPesan) { e.preventDefault(); p.saatPesan(asal, tujuan); } }
 
   menuju(n) {
     cancelAnimationFrame(this.rMobil);
@@ -321,22 +423,23 @@ class Component extends DCLogic {
     const s = this.state, G = this.G, ubah = (o) => this.setState(o), n = Math.round(s.v), L = this.LANGKAH[n], jalur = n === 3, K = this.KOTA[s.kota], q = Math.round((s.sudut + 40) / 5), terang = K[2] === '#fff', w = 'https://wa.me/6281255947557?text=';
     const isi = s.duduk.length;
     return {
+      suara: { nyala: this.suara.nyala() ? 'true' : 'false', gelombang: this.suara.nyala() ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11' : 'm16 9.5 5 5M21 9.5l-5 5', ubah: this.suara.ubah, kirim: () => this.suara.main('kirim') },
       refWeb: this.refWeb, refNav: this.refNav, refMobil: this.refMobil, gulir: this.gulir, pesanKursi: (e) => this.pesan(e),
       bagian: [['Profil', 'web-profil'], ['Model', 'web-model'], ['Perjalanan', 'web-perjalanan'], ['Rute', 'web-rute'], ['Kontak', 'web-kontak']].map(([nama, id]) => ({ nama, ke: '#' + id, kini: s.kini === id ? 'true' : null, buka: (e) => this.keBagian(e, id) })),
-      huruf: this.NAMA.map(([a, nama], i) => ({ a, kelas: i === 5 ? 'spasi' : '', ucap: a + ', ' + nama, pilih: s.huruf === i, ambil: () => ubah({ huruf: i }) })), arti: { nama: this.NAMA[s.huruf][1], teks: this.NAMA[s.huruf][2] },
-      orang: this.ORANG.map((o, i) => ({ nama: o.n, gambar: G['potret-' + o.p], pilih: s.orang === i, ambil: () => ubah({ orang: i }) })), papan: this.ORANG[s.orang].k.map(([g, judul, teks], i) => ({ gambar: G[g], judul, teks, ket: this.JUDUL[i] })),
+      huruf: this.NAMA.map(([a, nama], i) => ({ a, kelas: i === 5 ? 'spasi' : '', ucap: a + ', ' + nama, pilih: s.huruf === i, ambil: () => { this.suara.main('huruf', i); ubah({ huruf: i }); } })), arti: { nama: this.NAMA[s.huruf][1], teks: this.NAMA[s.huruf][2] },
+      orang: this.ORANG.map((o, i) => ({ nama: o.n, gambar: G['potret-' + o.p], pilih: s.orang === i, ambil: () => { this.suara.main('pilih', i * 2); ubah({ orang: i }); } })), papan: this.ORANG[s.orang].k.map(([g, judul, teks], i) => ({ gambar: G[g], judul, teks, ket: this.JUDUL[i] })),
       mobil: { nilai: s.v, kiri: s.v * 25 + '%', geser: -s.v * 25 + '%', ubah: (e) => { cancelAnimationFrame(this.rMobil); ubah({ v: +e.target.value }); }, lepas: () => this.menuju(Math.round(this.state.v)), tombol: (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); this.menuju(Math.max(0, Math.min(4, n + d))); } } },
       titik: this.LANGKAH.map((l, i) => ({ nama: l[0], kini: i === n ? 'step' : null, buka: () => this.menuju(i) })),
-      cerita: { gambar: G[jalur ? this.VIA[s.via][1] : L[1]], judul: L[2], teks: jalur ? this.VIA[s.via][2] : L[3], pilih: jalur }, via: this.VIA.map((v, i) => ({ nama: v[0], pilih: s.via === i, ambil: () => ubah({ via: i }) })),
-      kursi: this.KURSI.map(([nama, x, y], i) => { const ada = s.duduk.indexOf(i) >= 0; return { nama, x: x + '%', y: y + '%', isi: ada, gambar: G['duduk-' + (i + 1)], ucap: 'Kursi ' + nama, ambil: () => this.setState((z) => ({ duduk: z.duduk.indexOf(i) >= 0 ? z.duduk.filter((d) => d !== i) : z.duduk.concat([i]) })) }; }),
+      cerita: { gambar: G[jalur ? this.VIA[s.via][1] : L[1]], judul: L[2], teks: jalur ? this.VIA[s.via][2] : L[3], pilih: jalur }, via: this.VIA.map((v, i) => ({ nama: v[0], pilih: s.via === i, ambil: () => { this.suara.main(['speed', 'ferry', 'jembatan', 'darat'][i]); ubah({ via: i }); } })),
+      kursi: this.KURSI.map(([nama, x, y], i) => { const ada = s.duduk.indexOf(i) >= 0; return { nama, x: x + '%', y: y + '%', isi: ada, gambar: G['duduk-' + (i + 1)], ucap: 'Kursi ' + nama, ambil: () => { this.suara.main(ada ? 'bangun' : 'duduk', i); if (!ada && isi === 6) this.suara.main('penuh'); this.setState((z) => ({ duduk: z.duduk.indexOf(i) >= 0 ? z.duduk.filter((d) => d !== i) : z.duduk.concat([i]) })); } }; }),
       status: isi === 0 ? 'Mobilnya masih kosong. Pilih satu kursi.' : isi === 1 ? 'Baru satu penumpang. Tetap berangkat!' : isi === 7 ? 'Penuh! Jamnya tetap sama.' : isi + ' penumpang. Berangkat di jam yang sama.',
-      kota: Object.keys(this.KOTA).map((k) => { const a = s.kota === k; return { nama: this.KOTA[k][0], pilih: a, latar: a ? '#FFFFFF' : terang ? 'rgba(11,42,91,.28)' : 'rgba(255,255,255,.4)', warna: a ? '#0B2A5B' : K[2], ambil: () => { ubah({ kota: k }); this.ayun(38); } }; }),
+      kota: Object.keys(this.KOTA).map((k) => { const a = s.kota === k; return { nama: this.KOTA[k][0], pilih: a, latar: a ? '#FFFFFF' : terang ? 'rgba(11,42,91,.28)' : 'rgba(255,255,255,.4)', warna: a ? '#0B2A5B' : K[2], ambil: () => { this.suara.main('kota', k); ubah({ kota: k }); this.ayun(38); } }; }),
       rute: {
         nama: K[0], warna: K[1], tinta: K[2], gambar: G['putar-' + s.kota], sudut: Math.round(s.sudut), letak: 'translate(' + -(q % 6) * 16.66667 + '%,' + -Math.floor(q / 6) * 33.33333 + '%)',
-        turun: (e) => { cancelAnimationFrame(this.rPutar); this.tarik = [e.clientX, s.sudut]; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); }, jalan: (e) => { if (this.tarik) this.putar(this.tarik[1] + (e.clientX - this.tarik[0]) * .3); }, lepas: () => { this.tarik = null; }, tombol: (e) => { const d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); this.putar(s.sudut + d); } }
+        turun: (e) => { cancelAnimationFrame(this.rPutar); this.tarik = [e.clientX, s.sudut]; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); }, jalan: (e) => { if (this.tarik) this.putar(this.tarik[1] + (e.clientX - this.tarik[0]) * .3); }, lepas: () => { this.tarik = null; }, tombol: (e) => { const d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); this.suara.main('geser', q); this.putar(s.sudut + d); } }
       },
       jadwal: this.JADWAL.filter((j) => j[0] === s.kota).map(([asal, ke, jam, jam2, l]) => ({ jam, jam2: jam2 ? 'atau ' + jam2 : '', ke: 'Ke ' + ke.map((k) => this.KOTA[k][0]).join(' dan '), lewat: this.LEWAT[l], gambar: G['via-' + l], pesan: ke.map((k) => ({ nama: 'Pesan ke ' + this.KOTA[k][0], buka: (e) => this.pesan(e, asal, k) })) })),
-      perlu: this.PERLU.map((p, i) => ({ nama: p[0], pilih: s.perlu === i, ambil: () => ubah({ perlu: i }) })), chat: { teks: this.PERLU[s.perlu][1], tautan: w + encodeURIComponent(this.PERLU[s.perlu][1]) }
+      perlu: this.PERLU.map((p, i) => ({ nama: p[0], pilih: s.perlu === i, ambil: () => { this.suara.main('pilih', i * 2); ubah({ perlu: i }); } })), chat: { teks: this.PERLU[s.perlu][1], tautan: w + encodeURIComponent(this.PERLU[s.perlu][1]) }
     };
   }
 }

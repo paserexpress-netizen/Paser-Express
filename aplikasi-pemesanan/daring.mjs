@@ -13,11 +13,12 @@ const tulis = (n, b) => { const p = path.join(KE, n); fs.mkdirSync(path.dirname(
 fs.rmSync(KE, { recursive: true, force: true });
 const gambar = {}, token = (t) => t.replace(/@@([\w-]+)@@/g, (_, n) => { if (!gambar[n]) { const b = fs.readFileSync(path.join(D, `ui/aset/${n}.webp`)); tulis(gambar[n] = `aset/${n}.${sidik(b)}.webp`, b); } return gambar[n]; });
 
+const suara = fs.readFileSync(path.join(D, 'ui/sumber/suara.js'), 'utf8').split('const SUARA = ')[1].trim().replace(/;$/, ''), pasangSuara = (t) => t.replace('/*@SUARA@*/null', () => suara);
 const css = [], bagian = ['Main', 'Website', 'Keuangan', 'Satu'].map((nama) => {
   const { gaya, kelas, isi, tetap } = terjemah(token(fs.readFileSync(path.join(D, `ui/sumber/${nama}.dc.html`), 'utf8')).replaceAll('"Main.dc.html"', '"#pesan"').replace('Data ini hanya tersimpan di perangkatmu dan dikirim ke admin lewat WhatsApp.', 'Nama, rute, dan totalnya masuk ke Finance. Nomor WhatsApp dan alamat tidak ikut.'));
   css.push(gaya.trim());
   return `const ${nama}=(()=>{const $S=[${tetap}];const tampil=($v)=>$h($F,null,${isi});class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
-${kelas}
+${pasangSuara(kelas)}
 return Component;})();`;
 });
 const modul = `import React from 'react';import { createRoot } from 'react-dom/client';

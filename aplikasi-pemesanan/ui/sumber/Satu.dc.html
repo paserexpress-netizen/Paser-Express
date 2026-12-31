@@ -43,7 +43,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, ada = (k) => (s.buka === k ? 'block' : 'none');
     return {
-      bagian: [['website', 'Website'], ['pesan', 'Pesan'], ['finance', 'Finance']].map(([id, nama]) => ({ nama, pilih: s.buka === id, latar: s.buka === id ? '#FFFFFF' : 'transparent', tinta: s.buka === id ? '#0B2A5B' : '#FFFFFF', baru: id === 'finance' && s.baru ? s.baru : '', ucap: s.baru + ' pesanan baru', buka: () => this.pindah(id) })),
+      bagian: [['website', 'Website'], ['pesan', 'Pesan'], ['finance', 'Finance']].map(([id, nama], i) => ({ nama, pilih: s.buka === id, latar: s.buka === id ? '#FFFFFF' : 'transparent', tinta: s.buka === id ? '#0B2A5B' : '#FFFFFF', baru: id === 'finance' && s.baru ? s.baru : '', ucap: s.baru + ' pesanan baru', buka: () => { if (window.PASER_SUARA) window.PASER_SUARA.main('pilih', i * 2); this.pindah(id); } })),
       tampak: { website: ada('website'), pesan: ada('pesan'), finance: ada('finance') }, keRute: this.keRute, terima: this.terima, keFinance: this.keFinance, pesanan: s.pesanan, asal: s.asal, tujuan: s.tujuan, kabar: s.kabar, ulang: s.ulang, situs: typeof window !== 'undefined' && !!window.PASER_DARING
     };
   }
