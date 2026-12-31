@@ -13,7 +13,7 @@ if ! grep -q ssl_certificate "$C"; then
   mkdir -p $V/cert/$D
   [ "$F" = $V/cert/$D/fullchain.pem ] || { cp "$F" $V/cert/$D/fullchain.pem; cp "$(dirname "$F")/privkey.pem" $V/cert/$D/privkey.pem; }
   chmod 600 $V/cert/$D/*
-  sed -i "s|#error_page 404/404.html;|&\n    ssl_certificate    $V/cert/$D/fullchain.pem;\n    ssl_certificate_key    $V/cert/$D/privkey.pem;\n    ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_ciphers EECDH+CHACHA20:EECDH+AES128:EECDH+AES256:!MD5;\n    ssl_prefer_server_ciphers on;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 10m;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n    error_page 497  https://\$host\$request_uri;|" "$C"
+  sed -i "s|#error_page 404/404.html;|&\n    ssl_certificate    $V/cert/$D/fullchain.pem;\n    ssl_certificate_key    $V/cert/$D/privkey.pem;\n    ssl_protocols TLSv1.2 TLSv1.3;\n    ssl_ciphers EECDH+CHACHA20:EECDH+AES128:EECDH+AES256;\n    ssl_prefer_server_ciphers on;\n    ssl_session_cache shared:SSL:10m;\n    ssl_session_timeout 10m;\n    add_header Strict-Transport-Security \"max-age=31536000\";\n    error_page 497  https://\$host\$request_uri;|" "$C"
   grep -q 'listen 443' "$C" || sed -i '0,/listen 80;/s//listen 80;\n    listen 443 ssl http2;/' "$C"
 fi
 grep -q HTTP_TO_HTTPS_START "$C" || sed -i 's|#error_page 404/404.html;|&\n    #HTTP_TO_HTTPS_START\n    if ($server_port !~ 443){\n        rewrite ^(/.*)$ https://$host$1 permanent;\n    }\n    #HTTP_TO_HTTPS_END|' "$C"
