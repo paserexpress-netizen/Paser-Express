@@ -10,7 +10,7 @@ export function pasangJejak(halaman, akar, tuan) {
   catat('buka', { h: halaman, d: dari.slice(0, 60) });
   addEventListener('click', (k) => {
     const a = k.target.closest && k.target.closest('a[href^="https://wa.me/6281255947557"]');
-    if (a) catat(/[?&]text=.*Kursi%3A/.test(a.href) ? 'pesan' : 'chat');
+    if (a) catat(/[?&]text=.*Kursi%3A/.test(a.href) && !/sudah%20masuk/.test(a.href) ? 'pesan' : 'chat');
   }, true);
   return catat;
 }

@@ -38,6 +38,8 @@ const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${tetap}
 const tampil=($v)=>$h($F,null,${isi});
 class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
 ${kelas}
+/* pesanan langsung masuk ke Finance; kalau pintunya tidak menjawab, pemesan diarahkan mengirim lewat WhatsApp seperti biasa */
+window.PASER_KIRIM=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),9000);try{const r=await fetch('../pesan-masuk',{method:'POST',cache:'no-store',credentials:'omit',keepalive:true,signal:b.signal,headers:{'Content-Type':'application/json','X-Pesan':'1'},body:JSON.stringify(o)}),ok=r.ok&&(await r.json()).ok===1;if(ok)catat('pesan');return ok;}catch(e){return false;}finally{clearTimeout(j);}};
 /* kalau ada gangguan, pemesan tetap bisa menghubungi admin */
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);try{sessionStorage.clear();}catch(x){}}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('div',{className:'merek'},'PASER',$h('span',null,'EXPRESS')),$h('div',{className:'ganti'},$h('p',null,'Halamannya sedang gangguan. Pesan lewat WhatsApp dulu, ya.'),$h('a',{href:${J(WA)}},'Chat admin'))):this.props.children;}}
@@ -210,7 +212,8 @@ const jsFin = (await esbuild.build({ stdin: { contents: modulFin, resolveDir: D,
 const jsBaca = (await esbuild.build({ entryPoints: [path.join(D, 'finance/baca.js')], bundle: true, minify: true, write: false, format: 'iife', globalName: 'PASER_BACA', platform: 'browser', target: ['es2020', 'safari15'], legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
 tulisFin('baca.js', jsBaca); for (const [n, asal] of [['pekerja.js', 'tesseract.js/dist/worker.min.js'], ['inti.js', 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js'], ['ind.traineddata.gz', '@tesseract.js-data/ind/4.0.0_best_int/ind.traineddata.gz'], ['barcode.wasm', 'zxing-wasm/dist/reader/zxing_reader.wasm']]) tulisFin('baca/' + n, fs.readFileSync(path.join(D, 'node_modules', asal)));
 tulisFin('app.js', jsFin); for (const w of [600, 700, 800, 900]) tulisFin(`huruf/montserrat-${w}.woff2`, fs.readFileSync(path.join(D, `studio/huruf/montserrat-latin-${w}-normal.woff2`)));
-for (const n of ['favicon-48.png', 'apple-touch-icon.png']) tulisFin('ikon/' + n, fs.readFileSync(path.join(D, 'ui/ikon', n)));
+tulisFin('sw.js', fs.readFileSync(path.join(D, 'finance/sw.js'))); tulisFin('manifest.json', J({ name: 'Finance Paser Express', short_name: 'Finance Paser', lang: 'id', id: '/finance/', start_url: './', scope: './', display: 'standalone', background_color: '#0B2A5B', theme_color: '#0B2A5B', icons: [192, 512].map((u) => ({ src: `ikon/ikon-${u}.png`, sizes: `${u}x${u}`, type: 'image/png' })) }));
+for (const n of ['favicon-48.png', 'apple-touch-icon.png', 'ikon-192.png', 'ikon-512.png']) tulisFin('ikon/' + n, fs.readFileSync(path.join(D, 'ui/ikon', n)));
 tulisFin('index.html', `<!doctype html>
 <html lang="id">
 <head>
@@ -222,6 +225,7 @@ tulisFin('index.html', `<!doctype html>
 <link rel="icon" type="image/png" sizes="48x48" href="ikon/favicon-48.png">
 <link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="Finance Paser">
+<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
 <style>
 ${[600, 700, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};font-display:swap;src:url(huruf/montserrat-${w}.woff2) format("woff2")}`).join('\n')}
 ${fin.gaya.trim()}

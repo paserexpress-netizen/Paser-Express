@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Penyimpan catatan Finance Paser Express. Hanya bisa dihubungi Nginx lewat soket di server ini; login diperiksa Nginx.
 Pakai: layanan.py <folder data> <soket>"""
-import csv, io, json, os, re, socketserver, sqlite3, sys, threading, time
-from datetime import datetime, timedelta, timezone
+import base64, csv, http.client, io, json, os, re, socketserver, sqlite3, subprocess, sys, threading, time
+from datetime import date, datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import parse_qs, urlsplit
 
 DATA, SOKET = sys.argv[1], sys.argv[2]
-WITA, KUNCI = timezone(timedelta(hours=8)), threading.Lock()
+WITA, KUNCI = timezone(timedelta(hours=8)), threading.RLock()
 JALUR = re.compile(r'^(catatan/[a-z0-9-]{1,60}|atur/utama)$')
 MAKS_KIRIM, MAKS_BERKAS, MAKS_SEMUA = 1_500_000, 3_000_000, 300_000_000
 
@@ -16,7 +16,8 @@ db = sqlite3.connect(os.path.join(DATA, 'buku.db'), check_same_thread=False, iso
 db.executescript('''PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
 CREATE TABLE IF NOT EXISTS dok(jalur TEXT PRIMARY KEY, isi TEXT NOT NULL, v INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS riwayat(v INTEGER PRIMARY KEY, waktu TEXT NOT NULL, siapa TEXT NOT NULL, jalur TEXT NOT NULL, isi TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS tanda(k TEXT PRIMARY KEY, n TEXT NOT NULL);''')
+CREATE TABLE IF NOT EXISTS tanda(k TEXT PRIMARY KEY, n TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS notif(alamat TEXT PRIMARY KEY, siapa TEXT NOT NULL, waktu TEXT NOT NULL);''')
 db.execute('INSERT OR IGNORE INTO tanda VALUES("lahir", ?)', (os.urandom(6).hex(),))
 LAHIR = db.execute('SELECT n FROM tanda WHERE k="lahir"').fetchone()[0]
 
@@ -78,6 +79,146 @@ def tulis(siapa, m):
     return {'v': v, 'isi': json.loads(baru)}
 
 
+# ---- pesanan dari aplikasi umum. Pengirimnya tidak login, jadi tiap isian diperiksa, jumlahnya dibatasi, dan jawabannya tidak pernah memuat catatan.
+KOTA = {'grogot': 'Grogot', 'balikpapan': 'Balikpapan', 'samarinda': 'Samarinda', 'penajam': 'Penajam', 'batukajang': 'Batu Kajang', 'banjarmasin': 'Banjarmasin'}
+MAKS_HARI, MAKS_NOMOR = 200, 6
+
+
+def pesan(m):
+    def teks(k, n, wajib=False):
+        x = m.get(k, '')
+        if not isinstance(x, str) or len(x) > n or (wajib and not x.strip()):
+            raise Salah('invalid_argument')
+        return ' '.join(''.join(c if c.isprintable() else ' ' for c in x).split())
+
+    def cocok(k, pola):
+        x = m.get(k, '')
+        if not isinstance(x, str) or not re.fullmatch(pola, x):
+            raise Salah('invalid_argument')
+        return x
+
+    def angka(k, a, b):
+        x = m.get(k)
+        if type(x) is not int or not a <= x <= b:
+            raise Salah('invalid_argument')
+        return x
+    dari, ke = m.get('dari'), m.get('ke')
+    if not isinstance(dari, str) or not isinstance(ke, str) or dari not in KOTA or ke not in KOTA or dari == ke:
+        raise Salah('invalid_argument')
+    try:
+        d = date.fromisoformat(cocok('d', r'20\d\d-\d\d-\d\d'))
+    except ValueError:
+        raise Salah('invalid_argument')
+    kini = datetime.now(WITA)
+    if not -1 <= (d - kini.date()).days <= 400:
+        raise Salah('invalid_argument')
+    jam, krs, org, total = cocok('jam', r'[\d./]{4,11}'), cocok('krs', r'Menyusul|[1-3][A-C](, [1-3][A-C]){0,8}'), angka('org', 1, 9), angka('total', 1000, 20_000_000)
+    nama, wa = teks('nama', 240, True), re.sub(r'\D', '', teks('wa', 24, True))
+    hp = '0' + wa[2:] if wa.startswith('62') else '0' + wa if wa.startswith('8') else wa
+    if not re.fullmatch(r'08\d{7,12}', hp):
+        raise Salah('invalid_argument')
+    # pengenalnya sama dengan pesan WhatsApp yang ditempel di Finance (tempelPesanan), jadi satu pesanan tidak masuk dua kali
+    h = 5381
+    u = '|'.join([dari, ke, d.isoformat(), jam, krs, m['nama'].strip(), wa]).encode('utf-16-le', 'surrogatepass')
+    for i in range(0, len(u), 2):
+        h = ((h * 33) ^ (u[i] | u[i + 1] << 8)) & 0xffffffff
+    b36 = ''
+    while h:
+        h, s = divmod(h, 36); b36 = '0123456789abcdefghijklmnopqrstuvwxyz'[s] + b36
+    r = {'id': 'wa' + b36, 't': 'in', 'kas': 'web', 'ord': 1, 'd': d.isoformat(), 'ref': 'WA-' + b36[-5:].upper(), 'name': nama, 'cat': '', 'amt': 0, 'tax': 0, 'fee': 0,
+         'note': '%s ke %s, jam %s, kursi %s' % (KOTA[dari], KOTA[ke], jam, krs), 'total': total, 'dari': dari, 'ke': ke, 'via': 'speed' if m.get('via') == 'speed' else '', 'hp': hp,
+         'cara': 'dp' if m.get('cara') == 'dp' else '', 'at': int(time.time() * 1000), 'asal': KOTA[dari], 'tuj': KOTA[ke], 'jam': jam, 'krs': krs, 'org': org,
+         'lwt': teks('lwt', 80), 'jpt': teks('jpt', 400), 'trn': teks('trn', 400), 'bwn': teks('bwn', 120), 'peta': cocok('peta', r'(-?\d{1,3}\.\d{1,8},-?\d{1,3}\.\d{1,8})?')}
+    with KUNCI:
+        for (i,) in db.execute("SELECT isi FROM dok WHERE jalur LIKE 'catatan/%' AND instr(isi, ?)", ('"%s":{' % r['id'],)):
+            if json.loads(i).get('rows', {}).get(r['id']):
+                return False
+        jalur = 'catatan/pesan-' + kini.strftime('%Y-%m-%d')
+        ada = db.execute('SELECT isi FROM dok WHERE jalur=?', (jalur,)).fetchone()
+        L = list(json.loads(ada[0]).get('rows', {}).values()) if ada else []
+        if len(L) >= MAKS_HARI or sum(1 for q in L if q and q.get('hp') == hp) >= MAKS_NOMOR:
+            raise Salah('quota_exceeded')
+        tulis('aplikasi', {'jalur': jalur, 'jenis': 'set', 'isi': {'rows': {r['id']: r}}})
+    return True
+
+
+# ---- notifikasi HP (Web Push). Isinya kosong: HP hanya diberi tahu ada pesanan, data pemesan tidak lewat Google atau Apple.
+KIRIM_KE = re.compile(r'https://((?:fcm|jmt17)\.googleapis\.com|(?:[a-z0-9-]+\.)*push\.apple\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)(/[\x21-\x7e]{1,900})')
+PEM, ALAMAT = os.path.join(DATA, 'notif.pem'), 'https://paserexpress.web.id'
+b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'=').decode()
+terakhir = [0.0]
+
+
+def openssl(*a, masuk=None):
+    return subprocess.run(['openssl', *a], input=masuk, capture_output=True, check=True, timeout=10).stdout
+
+
+def kunci_notif():
+    with KUNCI:
+        if not os.path.exists(PEM):
+            openssl('ecparam', '-name', 'prime256v1', '-genkey', '-noout', '-out', PEM + '.baru'); os.chmod(PEM + '.baru', 0o600); os.replace(PEM + '.baru', PEM)
+    return b64(openssl('ec', '-in', PEM, '-pubout', '-outform', 'DER')[-65:])
+
+
+def izin(tuan):
+    kunci = kunci_notif()
+    isi = b64(b'{"typ":"JWT","alg":"ES256"}') + '.' + b64(json.dumps({'aud': 'https://' + tuan, 'exp': int(time.time()) + 43200, 'sub': ALAMAT}).encode())
+    s = openssl('dgst', '-sha256', '-sign', PEM, masuk=isi.encode()); p = 2; o = b''
+    for _ in range(2):  # tanda tangan DER jadi dua angka 32 byte
+        n = s[p + 1]; o += s[p + 2:p + 2 + n].lstrip(b'\0').rjust(32, b'\0'); p += 2 + n
+    return 'vapid t=%s.%s, k=%s' % (isi, b64(o), kunci)
+
+
+def dorong(alamat):
+    tuan, jalan = KIRIM_KE.fullmatch(alamat).groups()
+    c = http.client.HTTPSConnection(tuan, timeout=10)
+    try:
+        c.request('POST', jalan, b'', {'Authorization': izin(tuan), 'TTL': '43200', 'Urgency': 'high', 'Content-Length': '0'})
+        return c.getresponse().status
+    finally:
+        c.close()
+
+
+def beri_tahu(hanya=None):
+    """hasil: berapa HP yang menerima, berapa yang gagal"""
+    with KUNCI:
+        L = [a for (a,) in db.execute('SELECT alamat FROM notif')] if hanya is None else [hanya]
+    ya = 0
+    for a in L:
+        try:
+            k = dorong(a)
+        except Exception as e:
+            k = type(e).__name__
+        if k in (404, 410):  # izinnya sudah dicabut di HP itu
+            with KUNCI:
+                db.execute('DELETE FROM notif WHERE alamat=?', (a,))
+        elif k not in (200, 201, 202, 204):
+            print('notifikasi gagal:', k, file=sys.stderr, flush=True)
+        else:
+            ya += 1
+    return {'sampai': ya, 'gagal': len(L) - ya}
+
+
+def kabarkan():
+    # pesanan yang datang berdekatan cukup satu notifikasi
+    if time.monotonic() - terakhir[0] > 8:
+        terakhir[0] = time.monotonic(); threading.Thread(target=beri_tahu, daemon=True).start()
+
+
+def atur_notif(siapa, m):
+    a, aksi = m.get('alamat'), m.get('aksi')
+    if not isinstance(a, str) or not KIRIM_KE.fullmatch(a) or aksi not in ('tambah', 'hapus', 'coba'):
+        raise Salah('invalid_argument')
+    if aksi == 'coba':
+        return beri_tahu(a)
+    with KUNCI:
+        db.execute('DELETE FROM notif WHERE alamat=?', (a,))
+        if aksi == 'tambah':
+            db.execute('INSERT INTO notif VALUES(?,?,?)', (a, siapa, datetime.now(WITA).isoformat(timespec='seconds')))
+            db.execute('DELETE FROM notif WHERE alamat NOT IN (SELECT alamat FROM notif ORDER BY waktu DESC, rowid DESC LIMIT 20)')
+    return {'ok': 1}
+
+
 def baca(sejak, lahir):
     with KUNCI:
         v = versi()
@@ -96,7 +237,7 @@ def unduhan():
     o = io.StringIO(); w = csv.writer(o, delimiter=';')
     w.writerow(['Tanggal', 'Jenis', 'ID', 'Nama', 'Kategori', 'Jumlah', 'Pajak', 'Biaya', 'Bersih', 'Tagihan', 'Keterangan', 'WhatsApp', 'Bagian', 'Lewat mitra', 'Kas persen', 'Mitra persen', 'Gerakan kas'])
     # daftar customer diunduh sendiri dari Laporan, Customer
-    for r in sorted((r for r in R.values() if r.get('kas') != 'kontak'), key=lambda r: (str(r.get('d')), r.get('at') or 0)):
+    for r in sorted((r for r in R.values() if r.get('kas') not in ('kontak', 'web')), key=lambda r: (str(r.get('d')), r.get('at') or 0)):
         a, p, b = (r.get(k) or 0 for k in ('amt', 'tax', 'fee'))
         w.writerow([r.get('d'), 'Masuk' if r.get('t') == 'in' else 'Keluar', aman(r.get('ref')), aman(r.get('name')), aman(r.get('cat')), a, p, b, a - p - b, r.get('total') or 0, aman(r.get('note')), aman(r.get('hp')), aman(r.get('bk')), 'ya' if r.get('mt') else '', r.get('sk') or 0, r.get('sm') or 0, aman(r.get('mod') or r.get('kas'))])
     return ('\ufeff' + o.getvalue()).encode()
@@ -133,25 +274,40 @@ class Layan(BaseHTTPRequestHandler):
             except ValueError:
                 sejak = -1
             return self.kirim(200, baca(sejak, q.get('lahir', [''])[0]))
+        if u.path == '/notif':
+            try:
+                return self.kirim(200, {'kunci': kunci_notif()})
+            except (OSError, subprocess.SubprocessError):
+                return self.kirim(503, {'kode': 'unavailable'})
         if u.path == '/cadangan.csv':
             return self.kirim(200, unduhan(), 'text/csv; charset=utf-8', Content_Disposition='attachment; filename="finance-paser-express-%s.csv"' % datetime.now(WITA).strftime('%Y-%m-%d'))
         self.kirim(404, {'kode': 'not_found'})
 
+    def isi(self, maks):
+        n = int(self.headers.get('Content-Length') or 0)
+        m = json.loads(self.rfile.read(n)) if 0 < n <= maks else None
+        if not isinstance(m, dict):
+            raise Salah('invalid_argument')
+        return m
+
     def do_POST(self):
         siapa = self.siapa()
         # kepala khusus ini tidak bisa dikirim situs lain, jadi halaman luar tidak bisa menulis memakai login yang masih terbuka
-        if not siapa or self.headers.get('X-Finance') != '1' or self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin':
+        if self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin' or (self.headers.get('X-Pesan') != '1' if self.path == '/pesan' else not siapa or self.headers.get('X-Finance') != '1'):
             return self.kirim(403, {'kode': 'not_granted'})
         try:
-            n = int(self.headers.get('Content-Length') or 0)
-            if self.path != '/tulis' or not 0 < n <= MAKS_KIRIM:
+            if self.path == '/pesan':
+                baru = pesan(self.isi(8000)); self.kirim(200, {'ok': 1})
+                if baru:
+                    kabarkan()
+            elif self.path == '/tulis':
+                self.kirim(200, tulis(siapa, self.isi(MAKS_KIRIM)))
+            elif self.path == '/notif':
+                self.kirim(200, atur_notif(siapa, self.isi(8000)))
+            else:
                 raise Salah('invalid_argument')
-            m = json.loads(self.rfile.read(n))
-            if not isinstance(m, dict):
-                raise Salah('invalid_argument')
-            self.kirim(200, tulis(siapa, m))
         except Salah as e:
-            self.kirim(400, {'kode': str(e)})
+            self.kirim(429 if self.path == '/pesan' and str(e) == 'quota_exceeded' else 400, {'kode': str(e)})
         except (ValueError, RecursionError):
             self.kirim(400, {'kode': 'invalid_argument'})
         except (sqlite3.Error, OSError) as e:
