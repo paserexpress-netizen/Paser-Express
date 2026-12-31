@@ -1,6 +1,6 @@
 # Menayangkan website pemesanan di Sumopod dengan aman
 
-Berlaku untuk isi `paser-express-situs.zip` (aplikasi pemesanan untuk pelanggan). Finance tidak termasuk dan jangan diunggah ke tempat umum.
+Berlaku untuk isi `paser-express-domain.zip` (website profil di alamat utama dan aplikasi pemesanan di `/pesan`). Finance tidak termasuk dan jangan diunggah ke tempat umum.
 Menu Sumopod di bawah mengikuti dokumentasi resminya per 24 Desember 2026. Nama menu aaPanel bisa sedikit beda antar versi.
 
 ## 1. Amankan akun
@@ -42,6 +42,11 @@ IP internet rumah atau HP bisa berganti. Kalau tidak bisa masuk, ubah aturan ini
 - Kalau server bermasalah: Reset VPS, lalu unggah zip lagi. Tidak ada data pelanggan yang tersimpan di server.
 
 Sumber: docs.sumopod.com (vps/buy, vps/manage-firewall, vps/web-console, vps/monitor-bandwidth, domain/use-domain), aapanel.com/docs/Function/Settings.html
+
+## Memperbarui website
+1. Unggah zip terbaru ke folder situs lewat aaPanel > Files. Tidak perlu di-Unzip.
+2. Tempel isi `perbarui-website.sh` di Termius. Versi lama dipindah ke `/root/situs-lama-<tanggal>` dan dikembalikan otomatis kalau versi baru tidak terbuka.
+3. Hapus lagi aturan port panel di Firewall.
 
 ## Perintah siap tempel
 

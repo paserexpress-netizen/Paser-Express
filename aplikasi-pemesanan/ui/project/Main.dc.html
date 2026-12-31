@@ -54,10 +54,10 @@ input:focus-visible{outline:none;box-shadow:none!important}
 <sc-if value="{{ di.beranda }}" hint-placeholder-val="{{ true }}">
 <section style="position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column">
 <div style="position: relative; z-index: 4; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px 0 20px; color: {{ kota.tinta }}">
-<div style="line-height: 1">
+<a href="{{ keWebsite }}" style="display: block; line-height: 1; color: inherit; text-decoration: none; padding: 6px 10px 6px 0; margin: -6px 0">
 <div style="font-size: 21px; font-weight: 900; letter-spacing: -.01em">PASER</div>
 <div style="margin-top: 3px; font-size: 10px; font-weight: 800; letter-spacing: .345em">EXPRESS</div>
-</div>
+</a>
 <div style="display: flex; gap: 8px"><button aria-label="Suara" aria-pressed="{{ suara.nyala }}" onClick="{{ suara.ubah }}" style="flex: none; width: 44px; height: 44px; padding: 0; border-radius: 22px; background: #FFFFFF; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5v5h3.2l4.3 3.7V5.8L7.7 9.5Z"></path><path d="{{ suara.gelombang }}"></path></svg></button><a href="https://wa.me/6281255947557" target="_blank" rel="noopener" onClick="{{ suara.kirim }}" style="display: flex; align-items: center; gap: 8px; height: 44px; white-space: nowrap; padding: 0 16px 0 13px; border-radius: 22px; background: #FFFFFF; color: #0B2A5B; font-size: 14px; font-weight: 800; text-decoration: none">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B8763" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.4 7.4L3.5 20.5l1.5-4.5a8.4 8.4 0 1 1 15.5-4.4Z"></path><path d="M8.7 11.6h.01M12 11.6h.01M15.3 11.6h.01"></path></svg>
 Chat admin</a></div>
@@ -1053,6 +1053,8 @@ class Component extends DCLogic {
       langkah: this.URUT.map((id, i) => ({ nama: ['Jam', 'Kursi', 'Jemput', 'Data', 'Bayar'][i], tebal: i === iL ? 900 : 700, kini: i === iL ? 'step' : 'false', kunci: i > s.jauh || (i > 1 && kurang > 0), buka: () => this.pindah(id) })),
       jadwal, libur: hasil.libur, tgl: { panjang: T.panjang, sedang: T.sedang }, hariMundur: () => ubah({ hari: Math.max(0, s.hari - 1), jadwal: null, kursi: [], jauh: 0 }), hariMaju: () => ubah({ hari: Math.min(29, s.hari + 1), jadwal: null, kursi: [], jauh: 0 }), hariAwal: s.hari === 0, hariAkhir: s.hari >= 29, tintaHariAwal: s.hari === 0 ? '#8FA3C4' : N,
       kursi, kursiTeks: urutKursi.join(', ') || 'Belum ada', total, kursiKurang: kurang > 0, latarKursi: kurang > 0 ? '#D3DFF2' : N, tintaKursi: kurang > 0 ? N : '#FFFFFF', ajakanKursi: kurang > 0 ? 'Pilih ' + kurang + ' kursi' + (s.kursi.length ? ' lagi' : '') : 'Lanjut ke titik jemput', keJemput: this.keJemput, lajuMobil: s.melaju ? 'translateY(-125%)' : 'none', contohPatokan: { rumah: 'Pagar biru, seberang masjid', kantor: 'Lantai atau pintu masuk', mes: 'Nomor kamar, dekat pos jaga', bandara: 'Nomor penerbangan, jam tiba', pelabuhan: 'Nama kapal, jam tiba' }[tp],
+      /* di domain sendiri logo kembali ke website profil; di aplikasi gabungan sudah ada tabnya */
+      keWebsite: situs && !window.PASER_DARING ? '../' : null,
       refPeta: this.refPeta, refKotakPeta: this.refKotakPeta, refPin: this.refPin, petaTurun: situs ? this.diam : this.petaTurun, petaJalan: situs ? this.diam : this.petaJalan, petaLepas: situs ? this.diam : this.petaLepas, peta: { kursor: situs ? 'default' : 'grab', ucap: situs ? 'Gambar suasana kampung' : 'Peta kampung, geser untuk memindah titik' }, tempat: { udara: tp === 'bandara', laut: tp === 'pelabuhan' },
       sisi: [['jemput', 'Dijemput'], ['antar', 'Diantar']].map(([id, n]) => ({ nama: n, pilih: s.sisi === id, latar: s.sisi === id ? '#FFFFFF' : 'transparent', ambil: () => ubah({ sisi: id }) })),
       kolomJenis: 'repeat(' + KT.length + ', minmax(0, 1fr))', jenis: this.JENIS.filter((j) => KT.indexOf(j.id) >= 0).map((j) => ({ nama: j.nama, gambar: j.gambar, pilih: tp === j.id, latar: tp === j.id ? '#FFF1CC' : '#F2F6FD', bingkai: tp === j.id ? 'inset 0 0 0 3px #FFC53D' : 'none', ambil: () => this.pilihJenis(j.id) })),

@@ -1,6 +1,6 @@
 /* node uji-situs.js [A B C …] : memakai situs jadi seperti pemesan sungguhan, dari alamat subfolder */
 const {chromium}=require('playwright'),path=require('path'),{layani}=require('./banding-situs.js');
-const D=path.join(__dirname,'../situs'),pilih=process.argv.slice(2),hasil=[];let b,S;
+const D=path.join(__dirname,'../situs/pesan'),pilih=process.argv.slice(2),hasil=[];let b,S;
 const cek=(n,ok,k)=>{hasil.push(ok);console.log((ok?'ok    ':'SALAH ')+n+(ok?'':' → '+JSON.stringify(k)));};
 const buka=async(o={})=>{const cx=o.cx||await b.newContext({viewport:{width:o.w||390,height:o.h||844},deviceScaleFactor:o.s||1,hasTouch:true,isMobile:o.hp!==false,locale:'id-ID',timezoneId:o.tz||'Asia/Makassar',...(o.opsi||{})}),p=await cx.newPage(),er=[],minta=[];
  p.on('pageerror',e=>er.push(e.message.slice(0,200)));p.on('console',m=>{if(m.type()==='error')er.push(m.text().slice(0,200));});p.on('request',r=>minta.push(r.url()));

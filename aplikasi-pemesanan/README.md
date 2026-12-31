@@ -28,12 +28,14 @@ Aplikasi pemesanannya sendiri ada dua bentuk dari satu sumber (`ui/sumber/Main.d
 
 | Bentuk | Isi | Letak |
 |---|---|---|
-| Website | untuk pelanggan, tanpa isian contoh | folder `situs/` |
+| Aplikasi pemesanan | untuk pelanggan, tanpa isian contoh | folder `situs/pesan/` |
 | Prototipe | untuk melihat rancangan, dengan isian contoh | [kanvas](https://claude.ai/artifact/4CVfvkzCb3zY7dwJ8KLiyw) |
 
 ## Menayangkan website
 
 ![Website di laptop dan HP](pratinjau-website.jpg)
+
+Dua halaman di satu domain: website profil di `paserexpress.web.id`, aplikasi pemesanan di `paserexpress.web.id/pesan`. Tombol pesan di website membawa rute yang dipilih, dan logo di aplikasi kembali ke website.
 
 Isi folder `situs/` sudah lengkap: HTML, skrip, gambar, dan huruf. Tidak perlu server, database, atau perintah build. Paling cepat lewat Cloudflare Pages (gratis, jumlah kunjungan ke halaman statis tidak dibatasi):
 
@@ -48,7 +50,7 @@ Hosting sendiri (cPanel dan sejenisnya): unggah isi `situs/` ke `public_html` at
 
 Domain sendiri dipasang dari proyeknya: **Custom domains**, **Set up a custom domain**.
 
-Tautan bisa langsung menuju satu rute, misalnya `?asal=samarinda&tujuan=grogot`. Nama kotanya: `grogot`, `balikpapan`, `samarinda`, `penajam`, `batukajang`, `banjarmasin`.
+Tautan bisa langsung menuju satu rute, misalnya `/pesan/?asal=samarinda&tujuan=grogot`. Nama kotanya: `grogot`, `balikpapan`, `samarinda`, `penajam`, `batukajang`, `banjarmasin`.
 
 Di VPS sendiri (misalnya Sumopod dengan aaPanel): langkahnya di `hosting/PANDUAN-SUMOPOD.md`, pengaman nginx-nya di `hosting/keamanan-nginx.txt`.
 
@@ -65,7 +67,7 @@ node situs.mjs https://paserexpress.web.id
 Alamatnya dipakai untuk gambar pratinjau saat tautan dibagikan. Zip untuk diunggah:
 
 ```bash
-python3 -c "import shutil; shutil.make_archive('paser-express-situs', 'zip', 'situs')"
+python3 -c "import shutil; shutil.make_archive('paser-express-domain', 'zip', 'situs')"
 ```
 
 ### Beda website dengan prototipe
@@ -124,8 +126,9 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `node kontras.js 'layar=bayar'` | memeriksa keterbacaan teks |
 | `node ukur.js` | jarak tombol utama di 18 ukuran layar |
 | `python3 susun.py terbit` | menulis `project/Main.dc.html` untuk kanvas |
-| `node banding-situs.js` | membandingkan `situs/` dengan prototipe, 14 layar |
-| `node uji-situs.js` | memakai `situs/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
+| `node banding-situs.js` | membandingkan `situs/pesan/` dengan prototipe, 14 layar |
+| `node uji-domain.js` | website dan pemesanan di satu domain, dengan pengaman yang sama seperti di server |
+| `node uji-situs.js` | memakai `situs/pesan/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
 | `node kuota.js` | kuota dan waktu buka pertama di 4G lambat |
 | `node ikon.js`, `node pratinjau-situs.js` | ikon aplikasi, gambar pratinjau tautan, dan gambar tampilan website |
 

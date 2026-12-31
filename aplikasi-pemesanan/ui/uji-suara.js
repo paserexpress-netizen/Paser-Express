@@ -4,7 +4,7 @@ const cek=(n,ok,k)=>{console.log((ok?'ok    ':'SALAH ')+n+(ok?'':' → '+JSON.st
 /* catat bunyi yang sungguh dibuat: jumlah sumber suara per ketukan, dan namanya */
 const sadap=()=>{window.__n=0;for(const K of ['OscillatorNode','AudioBufferSourceNode']){const a=window[K].prototype,s=(K==='OscillatorNode'?AudioScheduledSourceNode.prototype:a).start;a.start=function(...q){window.__n++;return s.apply(this,q);};}
  let v;Object.defineProperty(window,'PASER_SUARA',{configurable:true,get:()=>v,set:(x)=>{if(x===v)return;const m=x.main;window.__b=[];x.main=(n,i)=>{const a=window.__n;m(n,i);window.__b.push(n+(window.__n>a?'':'(bisu)'));};v=x;}});};
-(async()=>{const S=await layani(path.join(__dirname,process.argv[2]==='web'||process.argv[2]==='gabung'?'../daring':'../situs'),'/'),b=await chromium.launch({args:['--autoplay-policy=user-gesture-required']});
+(async()=>{const S=await layani(path.join(__dirname,process.argv[2]==='web'||process.argv[2]==='gabung'?'../daring':'../situs/pesan'),'/'),b=await chromium.launch({args:['--autoplay-policy=user-gesture-required']});
  const buka=async(w=390,h=844)=>{const cx=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:w<700,locale:'id-ID'}),p=await cx.newPage(),er=[];p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text()));await cx.route('https://wa.me/**',r=>r.fulfill({body:'wa'}));await p.addInitScript(sadap);await p.goto(S.url);await p.waitForTimeout(1300);
   return{p,cx,er,b:async()=>{const r=await p.evaluate(()=>window.__b.splice(0));return r.join(' ');}};};
  const jenis=process.argv[2]||'semua';

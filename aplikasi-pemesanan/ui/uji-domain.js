@@ -1,0 +1,24 @@
+/* node uji-domain.js [folder-foto] : website dan pemesanan di satu domain, dengan pengaman (CSP) yang sama seperti di server */
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),D=path.join(__dirname,'../situs'),foto=process.argv[2];
+const M={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.webmanifest':'application/manifest+json','.txt':'text/plain'};
+const csp=fs.readFileSync(path.join(__dirname,'../hosting/keamanan-nginx.txt'),'utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
+const s=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);const f=path.join(D,u);if(!u.endsWith('/')&&fs.existsSync(f)&&fs.statSync(f).isDirectory()){r.writeHead(301,{location:u+'/'});return r.end();}fs.readFile(u.endsWith('/')?f+'index.html':f,(e,b)=>{r.writeHead(e?404:200,{'content-type':e?'text/html':M[path.extname(f)]||'text/html; charset=utf-8','content-security-policy':csp});r.end(e?'':b);});});
+let salah=0;const cek=(n,ok,k)=>{if(!ok)salah++;console.log((ok?'ok    ':'SALAH ')+n+(ok?'':' → '+JSON.stringify(k)));};
+s.listen(0,async()=>{const U='http://127.0.0.1:'+s.address().port+'/',b=await chromium.launch();
+ await Promise.all([['hp',390,844,true],['kecil',320,568,true],['laptop',1440,900,false]].map(async([n,w,h,hp])=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:hp,isMobile:hp,locale:'id-ID',timezoneId:'Asia/Makassar'}),p=await c.newPage(),er=[];
+  p.on('pageerror',e=>er.push(e.message));p.on('console',m=>m.type()==='error'&&er.push(m.text().slice(0,200)));p.on('response',r=>r.status()>=400&&er.push(r.status()+' '+r.url()));p.on('request',r=>{if(!r.url().startsWith(U)&&!/^(data|blob):/.test(r.url()))er.push('keluar '+r.url());});
+  await p.goto(U);await p.waitForSelector('.web');await p.waitForTimeout(1300);if(foto)await p.screenshot({path:foto+'/domain-'+n+'.png'});
+  cek(n+' website tampil di alamat utama',/Terminalnya di depan rumahmu/.test(await p.innerText('h1')),0);
+  const lebar=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,document.querySelector('.web').scrollWidth,document.querySelector('.web').clientWidth]);cek(n+' tidak melebar',lebar[0]<=lebar[1]&&lebar[2]<=lebar[3],lebar);
+  await p.evaluate(async()=>{const w=document.querySelector('.web');for(let y=0;y<w.scrollHeight;y+=600){w.scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,60));}});
+  const rusak=await p.evaluate(()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src));cek(n+' semua gambar termuat',!rusak.length,rusak);
+  await p.evaluate(()=>document.querySelector('.web').scrollTo({top:0,behavior:'instant'}));await p.getByRole('link',{name:'Pesan kursi'}).first().click();await p.waitForSelector('main.app');cek(n+' tombol Pesan kursi membuka /pesan/',new URL(p.url()).pathname==='/pesan/',p.url());
+  await p.waitForTimeout(700);if(foto)await p.screenshot({path:foto+'/domain-'+n+'-pesan.png'});
+  const l=p.locator('main.app a[href="../"]').first(),k=await l.boundingBox();cek(n+' logo cukup besar untuk jari',k.height>=40&&k.width>=44,k);
+  await l.click();await p.waitForSelector('.web');cek(n+' logo kembali ke website',new URL(p.url()).pathname==='/',p.url());
+  await p.locator('#web-rute').getByRole('button',{name:'Samarinda'}).first().click();await p.locator('#jadwal .ke a').first().click();await p.waitForSelector('main.app');await p.waitForTimeout(500);
+  cek(n+' rute dari website ikut terpilih',/asal=samarinda/.test(p.url())&&/Dijemput dari\s*Samarinda/.test(await p.innerText('main.app')),p.url());
+  await p.goBack();await p.waitForSelector('.web');cek(n+' tombol kembali HP ke website',new URL(p.url()).pathname==='/',p.url());
+  await p.goto(U+'pesan');cek(n+' /pesan tanpa garis miring',new URL(p.url()).pathname==='/pesan/',p.url());
+  cek(n+' tanpa error',!er.length,er);await c.close();}));
+ await b.close();s.close();console.log(salah?salah+' SALAH':'semua ok');process.exit(salah?1:0);});

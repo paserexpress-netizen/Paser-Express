@@ -1,6 +1,6 @@
 /* node pratinjau-situs.js : satu gambar tampilan situs di laptop dan HP, dari folder situs/ */
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),{layani}=require('./banding-situs.js');
-(async()=>{const S=await layani(path.join(__dirname,'../situs'),'/'),b=await chromium.launch(),P=path.join(__dirname,'potret');
+(async()=>{const S=await layani(path.join(__dirname,'../situs/pesan'),'/'),b=await chromium.launch(),P=path.join(__dirname,'potret');
  const buka=async(w,h,m)=>{const p=await(await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:2,isMobile:m,hasTouch:m})).newPage();await p.goto(S.url);await p.waitForSelector('main.app');await p.waitForTimeout(1500);return p;};
  const [l,a,c]=await Promise.all([buka(1366,768,false),buka(390,844,true),buka(390,844,true)]),k=(p,n,e)=>p.getByRole('button',{name:n,exact:!!e}).first().click();
  await l.screenshot({path:P+'/w-laptop.png'});await k(a,/Lihat \d/);await a.waitForTimeout(1200);await a.screenshot({path:P+'/w-hp1.png'});
