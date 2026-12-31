@@ -61,6 +61,9 @@ location ^~ /finance/ { auth_basic "Finance Paser Express"; auth_basic_user_file
 location ^~ /finance/api/ { auth_basic "Finance Paser Express"; auth_basic_user_file /var/lib/paser-finance/kunci; limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 2m; proxy_cache off; proxy_buffering off; proxy_set_header X-Pengguna $remote_user; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/; }
 location = /pesan-masuk { limit_req zone=paserpesan burst=5 nodelay; access_log off; client_max_body_size 8k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/pesan; }
 location = /kabar-hp { limit_req zone=paserbatas burst=30 nodelay; access_log off; client_max_body_size 2k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/kabar; }
+location ^~ /foto/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 1k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_set_header Cookie ""; proxy_pass http://unix:/run/paser-finance/api.sock:/foto/;
+  add_header Strict-Transport-Security "max-age=31536000" always; add_header X-Content-Type-Options "nosniff" always; add_header Referrer-Policy "no-referrer" always; add_header X-Robots-Tag "noindex, nofollow" always;
+  add_header Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'" always; }
 location = /mitra { return 301 /mitra/; }
 location = /mitra/masuk { limit_req zone=pasermasuk burst=6 nodelay; access_log off; client_max_body_size 2k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/mitra/masuk; }
 location ^~ /mitra/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 2k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/mitra/;
@@ -86,6 +89,7 @@ a=$(kode /finance/); b=$(kode /finance/api/data); echo "tanpa kata sandi: $a dan
 dalam=$(curl -s -o /dev/null -w '%{http_code}' --unix-socket /run/paser-finance/api.sock -H 'X-Pengguna: paser' http://x/data); echo "penyimpan data: $dalam (harus 200)"; [ "$dalam" = 200 ] || ok=0
 p=$(curl -s -o /dev/null -w '%{http_code}' -X POST -d x "https://$D/pesan-masuk"); echo "pintu pesanan: $p (harus 403)"; [ "$p" = 403 ] || ok=0
 p=$(curl -s -o /dev/null -w '%{http_code}' -X POST -d x "https://$D/kabar-hp"); echo "pintu notifikasi: $p (harus 403)"; [ "$p" = 403 ] || ok=0
+p=$(kode /foto/tidak-ada); echo "pintu foto paket: $p (harus 404)"; [ "$p" = 404 ] || ok=0
 m=$(kode /mitra/); n=$(kode /mitra/data); echo "halaman mitra: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
 m=$(kode /admin/); n=$(kode /admin/api/data); echo "halaman admin: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
 m=$(kode /kurir/); n=$(kode /kurir/api/data); echo "halaman kurir: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0

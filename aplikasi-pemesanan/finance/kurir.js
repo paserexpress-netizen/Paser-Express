@@ -1,4 +1,4 @@
-/* Halaman kurir antar. Yang tampil hanya paket yang diserahkan ke akun ini; penyaringan dan pemeriksaannya ada di layanan.py. */
+/* Halaman kurir antar. Yang tampil: paket yang menunggu diambil kurir, dan paket yang dibawa akun ini; penyaringan dan pemeriksaannya ada di layanan.py. */
 export function kurir(S) {
   const $ = (id) => document.getElementById(id), rp = (n) => 'Rp' + Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, '.');
   const WIL = { grogot: 'Tanah Grogot', random: 'Random', longikis: 'Longikis', longkali: 'Longkali', kuaro: 'Kuaro', batuengau: 'Batu Engau', batusopang: 'Batu Sopang' };
@@ -14,9 +14,16 @@ export function kurir(S) {
 
   /* paket untuk nomor dan alamat yang sama jadi satu tujuan */
   const tujuan = () => { const T = {}, L = []; D.antar.forEach((p) => { const k = (p.hp || p.id) + '|' + p.alm; if (!T[k]) L.push(T[k] = { k, P: [] }); T[k].P.push(p); }); L.forEach((t) => { t.sisa = t.P.reduce((a, p) => a + p.sisa, 0); t.gagal = (t.P.filter((p) => p.gga)[0] || {}).gga || ''; }); return L.sort((a, b) => !!a.gagal - !!b.gagal); };
+  /* minta diantar tapi belum dibawa siapa pun: tampil di semua kurir sampai ada yang mengambil */
+  const menunggu = () => { const T = {}, L = []; (D.tunggu || []).forEach((p) => { const k = p.grup + p.siap; if (!T[k]) L.push(T[k] = { k, P: [], siap: p.siap }); T[k].P.push(p); }); return L.sort((a, b) => b.siap - a.siap); };
+  const kartuTunggu = (t) => { const p = t.P[0], alm = (t.P.filter((q) => q.alm)[0] || {}).alm || '', ids = t.P.map((q) => q.id), sisa = t.P.reduce((a, q) => a + q.sisa, 0);
+    return h('article', { 'aria-label': 'Menunggu diambil, ' + p.nama }, h('div', { class: 'atas' }, h('h2', {}, p.nama || 'Tanpa nama'), h('span', {}, WIL[p.wil] || '')),
+      h('p', { class: 'alamat' }, alm.replace(TAUTAN, '').trim() || (alm ? 'Lokasinya ada di peta.' : 'Alamat belum ada. Setelah diambil, tanya customer lewat Chat.')),
+      h('ul', {}, t.P.map((q) => h('li', {}, (q.resi || 'Tanpa resi') + (q.kg > 1 ? ', ' + String(q.kg).replace('.', ',') + ' kg' : ''))), sisa ? h('li', {}, 'Tagih ke customer ' + rp(sisa)) : h('li', {}, 'Sudah lunas')),
+      t.siap ? tombol('Ambil, saya yang antar', () => kirim({ ids, aksi: 'ambil' }, 'Masuk ke daftar antarmu', 'sampai', () => kirim({ ids, aksi: 'lepas' }, 'Dilepas, kurir lain bisa mengambil', 'mundur')), 'utama lebar') : h('p', { class: 'awas' }, 'Belum tiba di kantor. Bisa diambil setelah tiba.')); };
   const peta = (p) => { const m = (p.alm || '').match(TAUTAN); return m ? m[0] : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([p.alm.replace(/\s+/g, ' ').trim(), p.wil === 'random' ? '' : WIL[p.wil], 'Kabupaten Paser'].filter(Boolean).join(', ')); };
   const nomor = (hp) => hp.replace(/\D/g, '').replace(/^0/, '62');
-  const chat = (t) => { const p = t.P[0], n = t.P.length; return 'https://wa.me/' + nomor(p.hp) + '?text=' + encodeURIComponent(['Halo Kak ' + p.nama + ',', 'Saya kurir Paser Express. ' + (n > 1 ? n + ' paket' : 'Paket') + ' Kakak saya antar sekarang.', '', t.P.map((q) => (n > 1 ? '- ' : 'Nomor resi: ') + (q.resi || 'tanpa resi')).join('\n')].concat(t.sisa ? ['', 'Yang belum dibayar: *' + rp(t.sisa) + '*. Bisa tunai atau QRIS.'] : [], ['', 'Mohon ditunggu ya Kak.']).join('\n')); };
+  const chat = (t) => { const p = t.P[0], n = t.P.length; return 'https://wa.me/' + nomor(p.hp) + '?text=' + encodeURIComponent(['Halo Kak ' + p.nama + ',', 'Saya kurir Paser Express. ' + (n > 1 ? n + ' paket' : 'Paket') + (p.alm ? ' Kakak saya antar sekarang.' : ' Kakak akan saya antar. Boleh kirim alamat lengkap dan lokasi Google Maps-nya, Kak?'), '', t.P.map((q) => (n > 1 ? '- ' : 'Nomor resi: ') + (q.resi || 'tanpa resi')).join('\n')].concat(t.sisa ? ['', 'Yang belum dibayar: *' + rp(t.sisa) + '*. Bisa tunai atau QRIS.'] : [], ['', p.alm ? 'Mohon ditunggu ya Kak.' : 'Terima kasih Kak.']).join('\n')); };
 
   async function kirim(isi, teks, bunyi, batal) {
     if (sibuk) return; sibuk = true; document.body.classList.add('sibuk');
@@ -25,7 +32,7 @@ export function kurir(S) {
       if (r.status === 401) { location.reload(); return; }
       if (r.status === 409) { S.main('gagal'); kabari(isi.aksi === 'batal' ? 'Sudah tidak bisa diurungkan. Hubungi kantor.' : 'Data paket ini baru berubah. Cek lagi, lalu ulangi.'); } else if (!r.ok) throw 0; else { buka = ''; S.main(bunyi); kabari(teks, batal); }
     } catch (e) { S.main('gagal'); kabari('Belum terkirim, sinyalnya putus. Tekan sekali lagi.'); } finally { sibuk = false; document.body.classList.remove('sibuk'); }
-    await ambil();
+    await ambil(true);
   }
   const sampai = (t, bayar) => { const ids = t.P.map((p) => p.id); kirim({ ids, aksi: 'sampai', bayar, sisa: t.sisa }, 'Paket ' + t.P[0].nama + ' sudah sampai' + (bayar === 'tunai' ? ', tunai ' + rp(t.sisa) : ''), 'sampai', () => kirim({ ids, aksi: 'batal' }, 'Diurungkan, paketnya kembali ke daftar', 'mundur')); };
   const ganti = (k) => { S.main('ketuk'); buka = buka === k ? '' : k; gambar(); };
@@ -42,7 +49,7 @@ export function kurir(S) {
     return h('article', { 'aria-label': 'Antar ke ' + p.nama },
       h('div', { class: 'atas' }, h('h2', {}, p.nama || 'Tanpa nama'), h('span', {}, WIL[p.wil] || '')),
       t.gagal && h('p', { class: 'awas' }, 'Tadi belum berhasil: ' + t.gagal),
-      h('p', { class: 'alamat' }, teks || (TAUTAN.test(p.alm) ? 'Buka peta untuk melihat lokasinya.' : 'Alamat belum diisi. Tanya kantor.')),
+      h('p', { class: 'alamat' }, teks || (TAUTAN.test(p.alm) ? 'Buka peta untuk melihat lokasinya.' : 'Alamat belum ada. Tanya customer lewat Chat.')),
       h('ul', {}, t.P.map((q) => h('li', {}, (q.resi || 'Tanpa resi') + (q.kg > 1 ? ', ' + String(q.kg).replace('.', ',') + ' kg' : '')))),
       h('div', { class: t.sisa ? 'tagih' : 'lunas' }, t.sisa ? [h('span', {}, 'Tagih ke customer'), h('b', {}, rp(t.sisa))] : h('span', {}, 'Sudah lunas, jangan ditagih lagi')),
       h('div', { class: 'baris' }, p.alm && tautan('Buka peta', peta(p), 'biru', { target: '_blank', rel: 'noopener' }), p.hp && tautan('Chat', chat(t), 'biru', { target: '_blank', rel: 'noopener' }), p.hp && tautan('Telepon', 'tel:+' + nomor(p.hp), 'biru')),
@@ -53,12 +60,13 @@ export function kurir(S) {
   }
   function gambar() {
     if (!D) return;
-    const T = tujuan(), tunai = D.selesai.reduce((a, p) => a + (p.tns ? 0 : p.tn), 0), H = D.selesai.filter((p) => hariIni(p.smp)), tagih = T.reduce((a, t) => a + t.sisa, 0);
+    const T = tujuan(), M = menunggu(), tunai = D.selesai.reduce((a, p) => a + (p.tns ? 0 : p.tn), 0), H = D.selesai.filter((p) => hariIni(p.smp)), tagih = T.reduce((a, t) => a + t.sisa, 0);
     const CARA = { tf: 'lewat QRIS atau transfer, menunggu dicek kantor', belum: 'belum bayar' };
     $('isi').replaceChildren(
       putus ? h('p', { class: 'putus', role: 'status' }, 'Sinyal putus. Daftar ini yang terakhir kebuka.') : '',
       h('section', { class: 'ringkas' }, h('div', {}, h('b', {}, T.length), h('span', {}, 'alamat')), h('div', {}, h('b', {}, D.antar.length), h('span', {}, 'paket')), h('div', {}, h('b', {}, rp(tagih)), h('span', {}, 'ditagih di jalan'))),
-      ...(T.length ? T.map(kartu) : [h('section', { class: 'kosong' }, h('h2', {}, 'Belum ada paket untuk diantar'), h('p', {}, 'Begitu kantor menyerahkan paket ke kamu, alamatnya muncul di sini sendiri.'))]),
+      M.length ? h('h2', { class: 'judul' }, 'Menunggu diambil') : '', ...M.map(kartuTunggu), M.length && T.length ? h('h2', { class: 'judul' }, 'Kamu bawa') : '',
+      ...(T.length ? T.map(kartu) : M.length ? [] : [h('section', { class: 'kosong' }, h('h2', {}, 'Belum ada paket untuk diantar'), h('p', {}, 'Begitu ada customer minta diantar, paketnya muncul di sini sendiri.'))]),
       tunai ? h('section', { class: 'tunai' }, h('div', {}, h('h2', {}, 'Tunai yang kamu pegang'), h('p', {}, 'Setor ke kantor. Angkanya hilang setelah kantor menerimanya.')), h('b', {}, rp(tunai))) : '',
       H.length ? h('section', {}, h('h2', {}, 'Sudah diantar hari ini'), h('ul', { class: 'selesai' }, H.map((p) => h('li', {}, h('b', {}, p.nama || p.resi), h('span', {}, 'Jam ' + jam(p.smp) + (p.tn ? ', tunai ' + rp(p.tn) + (p.tns ? ' sudah disetor' : '') : CARA[p.bcr] ? ', ' + CARA[p.bcr] : '')))))) : '',
       notif && notif !== 'tanpa' ? h('section', {}, h('h2', {}, 'Notifikasi HP'), h('p', {}, { nyala: 'HP ini berbunyi tiap ada paket baru untuk kamu, walau halaman ini ditutup.', mati: 'Supaya HP ini berbunyi tiap ada paket baru untuk kamu.', tunggu: 'Tekan Izinkan di pertanyaan yang muncul.', tolak: 'Notifikasi diblokir di HP ini. Izinkan lewat pengaturan browser, lalu buka ulang halaman ini.', ikon: 'Di iPhone, tekan Bagikan lalu Tambah ke Layar Utama. Setelah itu buka dari ikonnya untuk menyalakan notifikasi.' }[notif]),
@@ -85,16 +93,17 @@ export function kurir(S) {
   async function coba() { try { const x = await aturNotif('coba', (await langganan()).endpoint); if (!x.sampai) throw 0; kabari('Contoh notifikasi dikirim ke HP ini'); } catch (e) { S.main('gagal'); kabari('Contohnya belum terkirim, coba lagi'); } }
   async function matikan(diam) { try { const q = await langganan(); if (q) { await aturNotif('hapus', q.endpoint).catch(() => {}); await q.unsubscribe(); } } catch (e) { /* sudah mati */ } notif = 'mati'; if (diam !== true) { gambar(); kabari('Notifikasi HP ini dimatikan'); } }
 
-  async function ambil() {
+  /* sendiri = perubahan dari tombolnya sendiri, tidak perlu dikabari lagi */
+  async function ambil(sendiri) {
     clearTimeout(jeda);
     try {
       const r = await fetch('api/data?v=' + (D ? D.v : -1) + '&lahir=' + (D ? D.lahir : ''), { cache: 'no-store' }); if (r.status === 401) { location.reload(); return; } if (!r.ok) throw 0;
       const d = await r.json(), dulu = putus; putus = false;
-      if (d.antar) { const lama = D && D.antar.map((p) => p.id + p.srh); D = d; $('siapa').textContent = d.nama; if (lama && d.antar.some((p) => lama.indexOf(p.id + p.srh) < 0)) { S.main('sampai'); kabari('Ada paket baru untuk diantar'); } gambar(); } else if (dulu) gambar();
+      if (d.antar) { const tanda = (x) => x.antar.map((p) => p.id + p.srh).concat((x.tunggu || []).map((p) => p.id + 't' + p.siap)), lama = D && (sendiri ? tanda(d) : tanda(D)); D = d; $('siapa').textContent = d.nama; if (lama && tanda(d).some((k) => lama.indexOf(k) < 0)) { S.main('sampai'); kabari('Ada paket baru untuk diantar'); } gambar(); } else if (dulu) gambar();
     } catch (e) { if (D && !putus) { putus = true; gambar(); } else if (!D) document.querySelector('.tunggu').textContent = 'Belum tersambung, mencoba lagi…'; }
-    clearTimeout(jeda); if (!document.hidden) jeda = setTimeout(ambil, 5000);
+    clearTimeout(jeda); if (!document.hidden) jeda = setTimeout(() => ambil(), 5000);
   }
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) ambil(); }); addEventListener('online', ambil);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) ambil(); }); addEventListener('online', () => ambil());
   $('keluar').addEventListener('click', async () => { if (notif === 'nyala') await matikan(true); try { await fetch('keluar', { method: 'POST', headers: { 'X-Mitra': '1' } }); } catch (e) { /* sinyal putus */ } location.reload(); });
   ambil().then(siapNotif);
 }
