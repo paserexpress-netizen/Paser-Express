@@ -122,6 +122,9 @@ body{margin:0}
 .web .perlu button[aria-pressed=true]{background:#fff;color:var(--tua)}
 .web .chat #pesan{background:#fff;color:var(--tua);border-radius:28px 28px 8px 28px;padding:26px 28px;font-size:19px;line-height:1.45;min-height:138px;margin:0 0 16px;max-width:none}
 .web .chat .tbl{width:100%}
+.web .main{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-block:0 34px}
+.web .main img{width:min(210px,46vw);margin:-10px 0}
+.web .main p{flex:1 1 210px;margin:0;font-size:clamp(22px,2.6vw,32px);line-height:1.08;font-weight:900;letter-spacing:-.03em}
 .web footer.isi{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-block:26px 88px;border-top:2px solid #24437D}
 .web footer p{margin:0;font-weight:700}
 @media(max-width:760px){
@@ -262,6 +265,7 @@ body{margin:0}
 </div>
 <div class="chat"><p id="pesan" aria-live="polite">{{ chat.teks }}</p><a class="tbl kuning" href="{{ chat.tautan }}" target="_blank" rel="noopener" onClick="{{ suara.kirim }}">Buka WhatsApp</a></div>
 </div>
+<div class="isi main"><img src="/_blob/e91c6d481c256fc92f7a8423c55afa3e" alt=""><p>Sambil nunggu, main dulu</p><a class="tbl kuning" href="Main.dc.html" onClick="{{ keGame }}">Buka game</a></div>
 <footer class="isi"><p class="logo">PASER<span>EXPRESS</span></p><p>WhatsApp <a href="https://wa.me/6281255947557" target="_blank" rel="noopener">0812-5594-7557</a></p><p>Instagram <a href="https://www.instagram.com/paserexpress.id" target="_blank" rel="noopener">paserexpress.id</a></p><p>Travel? Ingatnya Paser Express!</p></footer>
 </section>
 </div>
@@ -425,7 +429,7 @@ class Component extends DCLogic {
   };
   keBagian(e, id) { e.preventDefault(); this.suara.main('buka'); const w = this.eWeb, s = w && w.querySelector('#' + id); if (s) w.scrollTo({ top: w.scrollTop + s.getBoundingClientRect().top - w.getBoundingClientRect().top - 66, behavior: this.tenang() ? 'auto' : 'smooth' }); }
   /* di aplikasi gabungan tombol pesan membuka bagian Pesan; di halaman sendiri tautannya biasa */
-  pesan(e, asal, tujuan, tgl) { this.suara.main('maju', 0); const p = this.props || {}; if (p.saatPesan) { e.preventDefault(); p.saatPesan(asal, tujuan, tgl); } }
+  pesan(e, asal, tujuan, tgl, main) { this.suara.main('maju', 0); const p = this.props || {}; if (p.saatPesan) { e.preventDefault(); p.saatPesan(asal, tujuan, tgl, main); } }
 
   menuju(n) {
     cancelAnimationFrame(this.rMobil);
@@ -442,17 +446,12 @@ class Component extends DCLogic {
   /* tanggal WITA sebagai angka, geser = selisih hari */
   angka(d) { return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); }
   hariIni(geser) { return this.angka(new Date(Date.now() + 288e5 + (geser || 0) * 864e5)); }
-  geser(n, hari) { return this.angka(new Date(Date.UTC(Math.floor(n / 1e4), Math.floor(n / 100) % 100 - 1, n % 100 + hari))); }
   sebut(n, tahun) { return n % 100 + ' ' + ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][Math.floor(n / 100) % 100 - 1] + (tahun ? ' ' + Math.floor(n / 1e4) : ''); }
-  /* jadwal yang ditampilkan: khusus selama masanya, rutin di luar itu, dan pengunjung bisa menukar sendiri sampai masa khususnya lewat */
+  /* jadwal rutin berangkat setiap hari; jadwal khusus tambahannya selama MASA, dan pilihannya hilang sendiri setelah lewat */
   papanJadwal() {
-    const s = this.state, [a, b] = this.MASA, kini = this.hariIni(), besok = this.hariIni(1), ada = kini <= b, sedang = kini >= a && ada, khusus = ada && (s.jenis ? s.jenis === 'khusus' : sedang);
-    const rutin = this.JADWAL.filter((j) => j[0] === s.kota), libur = this.LIBUR.filter((j) => j[0] === s.kota), punya = (k) => libur.some((j) => j[1].indexOf(k) >= 0);
-    /* rute tanpa jadwal khusus tetap berangkat dengan jadwal rutin */
-    const sisa = rutin.map((j) => [j[0], j[1].filter((k) => !punya(k))].concat(j.slice(2))).filter((j) => j[1].length), campur = khusus && libur.length > 0 && sisa.length > 0;
-    const tgl = khusus ? (besok < a ? a : besok > b ? kini : 0) : besok >= a && besok <= b ? this.geser(b, 1) : 0;
-    const ket = khusus ? (libur.length ? 'Berlaku ' + this.sebut(a, 1) + ' sampai ' + this.sebut(b, 1) + '.' : 'Dari ' + this.KOTA[s.kota][0] + ' tidak ada jadwal khusus, jadi tetap memakai jadwal rutin.') : sedang ? 'Berlaku lagi mulai ' + this.sebut(this.geser(b, 1), 1) + '.' : ada ? 'Berlaku setiap hari, kecuali ' + this.sebut(a) + ' sampai ' + this.sebut(b, 1) + '.' : 'Berlaku setiap hari.';
-    return { ada, khusus, ket, baris: (khusus ? libur.map((j) => [j, 0]).concat(sisa.map((j) => [j, campur])) : rutin.map((j) => [j, 0])).map(([j, tanda]) => [j, tanda, tgl]) };
+    const s = this.state, [a, b] = this.MASA, kini = this.hariIni(), besok = this.hariIni(1), pas = (L) => L.filter((j) => j[0] === s.kota), libur = pas(this.LIBUR), ada = kini <= b && libur.length > 0, khusus = ada && (s.jenis ? s.jenis === 'khusus' : kini >= a);
+    const tgl = khusus ? (besok < a ? a : besok > b ? kini : 0) : 0;
+    return { ada, khusus, ket: khusus ? 'Tambahan ' + this.sebut(a, 1) + ' sampai ' + this.sebut(b, 1) + '. Jadwal rutin tetap ada.' : 'Berlaku setiap hari.', baris: (khusus ? libur : pas(this.JADWAL)).map((j) => [j, tgl]) };
   }
   putar(s) { this.setState({ sudut: Math.max(-40, Math.min(40, s)) }); }
 
@@ -461,7 +460,7 @@ class Component extends DCLogic {
     const isi = s.duduk.length, J = this.papanJadwal();
     return {
       suara: { nyala: this.suara.nyala() ? 'true' : 'false', gelombang: this.suara.nyala() ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11' : 'm16 9.5 5 5M21 9.5l-5 5', ubah: this.suara.ubah, kirim: () => this.suara.main('kirim') },
-      refWeb: this.refWeb, refNav: this.refNav, refMobil: this.refMobil, gulir: this.gulir, pesanKursi: (e) => this.pesan(e),
+      refWeb: this.refWeb, refNav: this.refNav, refMobil: this.refMobil, gulir: this.gulir, pesanKursi: (e) => this.pesan(e), keGame: (e) => this.pesan(e, '', '', 0, 'menu'),
       bagian: [['Profil', 'web-profil'], ['Model', 'web-model'], ['Perjalanan', 'web-perjalanan'], ['Rute', 'web-rute'], ['Kontak', 'web-kontak']].map(([nama, id]) => ({ nama, ke: '#' + id, kini: s.kini === id ? 'true' : null, buka: (e) => this.keBagian(e, id) })),
       huruf: this.NAMA.map(([a, nama], i) => ({ a, kelas: i === 5 ? 'spasi' : '', ucap: a + ', ' + nama, pilih: s.huruf === i, ambil: () => { this.suara.main('huruf', i); ubah({ huruf: i }); } })), arti: { nama: this.NAMA[s.huruf][1], teks: this.NAMA[s.huruf][2] },
       orang: this.ORANG.map((o, i) => ({ nama: o.n, gambar: G['potret-' + o.p], pilih: s.orang === i, ambil: () => { this.suara.main('pilih', i * 2); ubah({ orang: i }); } })), papan: this.ORANG[s.orang].k.map(([g, judul, teks], i) => ({ gambar: G[g], judul, teks, ket: this.JUDUL[i] })),
@@ -476,7 +475,7 @@ class Component extends DCLogic {
         turun: (e) => { cancelAnimationFrame(this.rPutar); this.tarik = [e.clientX, s.sudut]; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); }, jalan: (e) => { if (this.tarik) this.putar(this.tarik[1] + (e.clientX - this.tarik[0]) * .3); }, lepas: () => { this.tarik = null; }, tombol: (e) => { const d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); this.suara.main('geser', q); this.putar(s.sudut + d); } }
       },
 jenis: { ada: J.ada, ket: J.ket, pilihan: [['khusus', 'Jadwal khusus'], ['rutin', 'Jadwal rutin']].map(([id, nama], i) => { const a = J.khusus === (id === 'khusus'); return { nama, pilih: a, latar: a ? '#FFFFFF' : terang ? 'rgba(11,42,91,.28)' : 'rgba(255,255,255,.4)', warna: a ? '#0B2A5B' : K[2], ambil: () => { this.suara.main('pilih', i * 2); ubah({ jenis: id }); } }; }) },
-      jadwal: J.baris.map(([[asal, ke, jam, jam2, l, khas], tanda, tgl]) => ({ jam, jam2: jam2 ? 'atau ' + jam2 : '', ke: 'Ke ' + ke.map((k) => this.KOTA[k][0]).join(' dan '), lewat: (khas || this.LEWAT[l]) + (tanda ? '. Tetap jadwal rutin' : ''), gambar: G['via-' + l], pesan: ke.map((k) => ({ nama: 'Pesan ke ' + this.KOTA[k][0], buka: (e) => this.pesan(e, asal, k, tgl) })) })),
+      jadwal: J.baris.map(([[asal, ke, jam, jam2, l, khas], tgl]) => ({ jam, jam2: jam2 ? 'atau ' + jam2 : '', ke: 'Ke ' + ke.map((k) => this.KOTA[k][0]).join(' dan '), lewat: khas || this.LEWAT[l], gambar: G['via-' + l], pesan: ke.map((k) => ({ nama: 'Pesan ke ' + this.KOTA[k][0], buka: (e) => this.pesan(e, asal, k, tgl) })) })),
       perlu: this.PERLU.map((p, i) => ({ nama: p[0], pilih: s.perlu === i, ambil: () => { this.suara.main('pilih', i * 2); ubah({ perlu: i }); } })), chat: { teks: this.PERLU[s.perlu][1], tautan: w + encodeURIComponent(this.PERLU[s.perlu][1]) }
     };
   }

@@ -98,7 +98,7 @@ python3 -c "import shutil; shutil.make_archive('paser-express-domain', 'zip', 's
 | Nominal DP dan rekening | "dikirim admin lewat WhatsApp" |
 | Peta dan posisi mobil | gambar dan simulasi, bukan GPS |
 
-Jadwal dan tarif ada di `ui/sumber/Main.dc.html`: `JADWAL` (rutin) dan `LIBUR` (khusus, hanya di tanggal `MASA`, sekarang 18 Desember 2026 sampai 5 Januari 2027). `Website.dc.html` punya daftar yang sama tanpa tarif, jadi ubah keduanya. Tanggalnya mengikuti hari saat aplikasi dibuka.
+Jadwal dan tarif ada di `ui/sumber/Main.dc.html`: `JADWAL` (rutin) dan `LIBUR` (khusus, hanya di tanggal `MASA`, sekarang 18 Desember 2026 sampai 5 Januari 2027). Selama `MASA` keduanya tampil bersama; kalau jam dan jalurnya sama, yang dipakai tarif khusus. Tambahan kursi depan ada di `DEPAN` (50 = Rp50.000). `Website.dc.html` punya daftar yang sama tanpa tarif, jadi ubah keduanya. Tanggalnya mengikuti hari saat aplikasi dibuka.
 
 ## Bunyi interaktif
 
@@ -128,6 +128,8 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `python3 susun.py terbit` | menulis `project/Main.dc.html` untuk kanvas |
 | `node banding-situs.js` | membandingkan `situs/pesan/` dengan prototipe, 14 layar |
 | `node uji-domain.js` | website dan pemesanan di satu domain, dengan pengaman yang sama seperti di server |
+| `node uji-jadwal.js` | mencocokkan semua rute, jam, tarif, dan tambahan kursi depan dengan dua poster |
+| `node uji-game.js` | memainkan ketiga game sampai selesai; mesinnya di `sumber/game.js`, tautan langsung `/pesan/?main=menu` |
 | `node uji-situs.js` | memakai `situs/pesan/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
 | `node kuota.js` | kuota dan waktu buka pertama di 4G lambat |
 | `node ikon.js`, `node pratinjau-situs.js` | ikon aplikasi, gambar pratinjau tautan, dan gambar tampilan website |

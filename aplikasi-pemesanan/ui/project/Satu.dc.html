@@ -21,7 +21,7 @@ body{margin:0;background:#0B2A5B}
 </div>
 <div style="--v: calc((max(100vh, 520px) - 56px) / 100); flex: 1; min-height: 0; position: relative; overflow: hidden">
 <div style="display: {{ tampak.website }}"><dc-import name="Website" saat-pesan="{{ keRute }}" hint-size="100%,788px"></dc-import></div>
-<div style="display: {{ tampak.pesan }}"><dc-import name="Main" situs="{{ situs }}" asal="{{ asal }}" tujuan="{{ tujuan }}" tgl="{{ tgl }}" ulang="{{ ulang }}" saat-pesan="{{ terima }}" hint-size="100%,788px"></dc-import></div>
+<div style="display: {{ tampak.pesan }}"><dc-import name="Main" situs="{{ situs }}" asal="{{ asal }}" tujuan="{{ tujuan }}" tgl="{{ tgl }}" main="{{ main }}" ulang="{{ ulang }}" saat-pesan="{{ terima }}" hint-size="100%,788px"></dc-import></div>
 <div style="display: {{ tampak.finance }}"><dc-import name="Keuangan" pesanan="{{ pesanan }}" hint-size="100%,788px"></dc-import></div>
 <sc-if value="{{ kabar }}" hint-placeholder-val="{{ false }}"><button onClick="{{ keFinance }}" style="position: absolute; z-index: 40; left: 12px; right: 12px; top: 10px; max-width: 406px; margin: 0 auto; min-height: 56px; box-sizing: border-box; border: 0; border-radius: 20px; background: #FFFFFF; color: #0B2A5B; padding: 8px 18px; font-family: inherit; font-size: 15px; line-height: 1.3; font-weight: 800; text-align: left; cursor: pointer; box-shadow: 0 8px 24px rgba(11,42,91,.3); animation: masukKabar .3s cubic-bezier(.2,.7,.2,1); display: flex; align-items: center; justify-content: space-between; gap: 12px"><span>{{ kabar }}</span><span style="color: #1546A8">Buka</span></button></sc-if>
 </div>
@@ -29,12 +29,12 @@ body{margin:0;background:#0B2A5B}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"buka":{"editor":"enum","default":"website","options":["website","pesan","finance"],"section":"Pratinjau"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { buka: (this.props && this.props.buka) || 'website', pesanan: [], baru: 0, asal: 'grogot', tujuan: 'balikpapan', tgl: 0, kabar: '', ulang: 0 };
+  state = { buka: (this.props && this.props.buka) || 'website', pesanan: [], baru: 0, asal: 'grogot', tujuan: 'balikpapan', tgl: 0, main: '', kabar: '', ulang: 0 };
   componentWillUnmount() { clearTimeout(this.jam); }
   pindah(buka) { this.setState((s) => ({ buka, baru: buka === 'finance' ? 0 : s.baru, kabar: '' })); }
   keFinance = () => this.pindah('finance');
   /* tombol pesan di website membuka aplikasi dengan rute yang sama */
-  keRute = (asal, tujuan, tgl) => { if (asal) this.setState((s) => ({ asal, tujuan, tgl: tgl || 0, ulang: s.ulang + 1 })); this.pindah('pesan'); };
+  keRute = (asal, tujuan, tgl, main) => { if (asal || main) this.setState((s) => ({ asal: asal || s.asal, tujuan: tujuan || s.tujuan, tgl: tgl || 0, main: main || '', ulang: s.ulang + 1 })); this.pindah('pesan'); };
   /* pesanan yang selesai langsung diteruskan ke Finance */
   terima = (o) => {
     this.setState((s) => ({ pesanan: s.pesanan.concat([o]), baru: s.baru + 1, kabar: 'Pesanan ' + o.name + ' masuk ke Finance' }));
@@ -44,7 +44,7 @@ class Component extends DCLogic {
     const s = this.state, ada = (k) => (s.buka === k ? 'block' : 'none');
     return {
       bagian: [['website', 'Website'], ['pesan', 'Pesan'], ['finance', 'Finance']].map(([id, nama], i) => ({ nama, pilih: s.buka === id, latar: s.buka === id ? '#FFFFFF' : 'transparent', tinta: s.buka === id ? '#0B2A5B' : '#FFFFFF', baru: id === 'finance' && s.baru ? s.baru : '', ucap: s.baru + ' pesanan baru', buka: () => { if (window.PASER_SUARA) window.PASER_SUARA.main('pilih', i * 2); this.pindah(id); } })),
-      tampak: { website: ada('website'), pesan: ada('pesan'), finance: ada('finance') }, keRute: this.keRute, terima: this.terima, keFinance: this.keFinance, pesanan: s.pesanan, asal: s.asal, tujuan: s.tujuan, tgl: s.tgl, kabar: s.kabar, ulang: s.ulang, situs: typeof window !== 'undefined' && !!window.PASER_DARING
+      tampak: { website: ada('website'), pesan: ada('pesan'), finance: ada('finance') }, keRute: this.keRute, terima: this.terima, keFinance: this.keFinance, pesanan: s.pesanan, asal: s.asal, tujuan: s.tujuan, tgl: s.tgl, main: s.main, kabar: s.kabar, ulang: s.ulang, situs: typeof window !== 'undefined' && !!window.PASER_DARING
     };
   }
 }

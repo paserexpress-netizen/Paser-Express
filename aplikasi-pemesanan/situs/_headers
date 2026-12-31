@@ -7,5 +7,5 @@
   Cache-Control: public, max-age=31536000, immutable
 /pesan/huruf/*
   Cache-Control: public, max-age=31536000, immutable
-/pesan/app.506fd380.js
+/pesan/app.b9e1ce93.js
   Cache-Control: public, max-age=31536000, immutable
