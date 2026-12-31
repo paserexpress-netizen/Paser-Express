@@ -2,7 +2,7 @@
 const {buka}=require('./uji.js');
 (async()=>{const t=await buka(),{pg,foto}=t,jeda=ms=>pg.waitForTimeout(ms),tekan=async(n,x)=>{await pg.getByRole('button',{name:n,exact:!!x}).first().click({timeout:4000});};
  try{await jeda(1500);await foto('01-beranda');
- await tekan(/Lihat \d keberangkatan/);await jeda(1300);await foto('02-jadwal');
+ await tekan(/Lihat \d/);await jeda(1300);await foto('02-jadwal');
  await tekan('Pilih kursi',true);await jeda(700);await foto('03a-kursi');await jeda(900);
  const kosong=await pg.locator('button[aria-label^="Kursi"]:not([disabled])').all();await kosong[0].click();await jeda(300);await kosong[2].click();await jeda(700);await foto('03b-kursi');
  await tekan(/Lanjut ke titik jemput/);await jeda(1300);await foto('04a-jemput');

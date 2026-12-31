@@ -91,14 +91,14 @@ python3 -c "import shutil; shutil.make_archive('paser-express-domain', 'zip', 's
 
 | Bagian | Isi sekarang |
 |---|---|
-| Susunan kursi (juga di website) | 1A, 2A sampai 2C, 3A sampai 3C (7 penumpang) |
+| Susunan kursi (juga di website) | 1A, 2A sampai 2C, 3A dan 3B (6 penumpang, belakang hanya berdua) |
 | Kursi yang sudah terisi | contoh |
 | Nama, nomor, alamat | Alvar, Citra, 0812 0000 0000, "Jl. Contoh" |
 | Promo Januari | "3 dari 5 tiket terkumpul" |
 | Nominal DP dan rekening | "dikirim admin lewat WhatsApp" |
 | Peta dan posisi mobil | gambar dan simulasi, bukan GPS |
 
-Jadwal dan tarif ada di `ui/sumber/Main.dc.html`: `JADWAL` (reguler) dan `LIBUR` (18 Desember 2026 sampai 5 Januari 2027). Tanggalnya mengikuti hari saat aplikasi dibuka.
+Jadwal dan tarif ada di `ui/sumber/Main.dc.html`: `JADWAL` (rutin) dan `LIBUR` (khusus, hanya di tanggal `MASA`, sekarang 18 Desember 2026 sampai 5 Januari 2027). `Website.dc.html` punya daftar yang sama tanpa tarif, jadi ubah keduanya. Tanggalnya mengikuti hari saat aplikasi dibuka.
 
 ## Bunyi interaktif
 

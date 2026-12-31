@@ -6,7 +6,7 @@ const luap=pg=>pg.evaluate(()=>{const o=[];document.querySelectorAll('.satu *,.f
   await p.waitForTimeout(900);await t.foto('s-web');console.log('web',await luap(p));
   await p.locator('.web #jadwal a',{hasText:'Pesan ke Samarinda'}).first().click();await p.waitForTimeout(1500);await t.foto('s-pesan');
   cek('rute terbawa',await p.locator('main.app h1[aria-label=Samarinda]').isVisible());
-  await p.locator('main.app button',{hasText:'keberangkatan'}).click();await p.waitForTimeout(600);await p.locator('main.app button:not([disabled])',{hasText:'Pilih kursi'}).first().click();await p.waitForTimeout(600);
+  await p.locator('main.app button',{hasText:/Lihat \d/}).click();await p.waitForTimeout(600);await p.locator('main.app button:not([disabled])',{hasText:'Pilih kursi'}).first().click();await p.waitForTimeout(600);
   for(let i=0;i<2;i++){await p.locator('main.app button[aria-label*="kosong"]').first().click();await p.waitForTimeout(200);}
   await p.locator('main.app button',{hasText:'Lanjut ke titik jemput'}).click();await p.waitForTimeout(900);await p.locator('main.app button',{hasText:'Lanjut, atur'}).click();await p.waitForTimeout(500);await p.locator('main.app button',{hasText:'Lanjut ke data'}).click();await p.waitForTimeout(500);await p.locator('main.app button',{hasText:'Lanjut ke pembayaran'}).click();await p.waitForTimeout(500);await p.locator('main.app button',{hasText:'Pesan sekarang'}).click();await p.waitForTimeout(900);await t.foto('s-berhasil');cek('tiket ke Samarinda',await p.locator('main.app article',{hasText:'Grogot ke Samarinda'}).first().isVisible());
   await p.getByText('masuk ke Finance').click();await p.waitForTimeout(900);await t.foto('s-finance');console.log('finance',await luap(p));

@@ -41,7 +41,7 @@ const tiruan=()=>{const L=[];let G=null;const snap=(id,d)=>({id,exists:!!d,data:
  const n=tulis;await a2.T(1500);cek('diam saat tidak ada perubahan',tulis===n);
  /* pesanan */
  await a2.locator('.pilihan button').nth(1).click();const m=a2.locator('main.app');await a2.T(600);await foto(a2,'d-pesan');
- await m.locator('button',{hasText:'keberangkatan'}).click();await a2.T(600);await m.locator('button:not([disabled])',{hasText:'Pilih kursi'}).first().click();await a2.T(600);await m.locator('button[aria-label*="kosong"]').first().click();await a2.T(300);
+ await m.locator('button',{hasText:/Lihat \d/}).click();await a2.T(600);await m.locator('button:not([disabled])',{hasText:'Pilih kursi'}).first().click();await a2.T(600);await m.locator('button[aria-label*="kosong"]').first().click();await a2.T(300);
  await m.locator('button',{hasText:'Lanjut ke titik jemput'}).click();await a2.T(900);cek('tanpa alamat contoh',!/Contoh/.test(await m.innerText()));
  for(let i=0;i<2;i++){for(const e of await m.locator('input[type=text]:visible').all())if(!await e.inputValue())await e.fill('Jl. Uji 1');await m.locator('button',{hasText:/^Lanjut/}).filter({visible:true}).first().click();await a2.T(600);}
  const I=await m.locator('input:visible').all();for(const e of I){const t=(await e.getAttribute('type'))+(await e.getAttribute('inputmode'));await e.fill(/tel|numeric/.test(t)?'081200001111':'Penumpang Uji');}await foto(a2,'d-data');

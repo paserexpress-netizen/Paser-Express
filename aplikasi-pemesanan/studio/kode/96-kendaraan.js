@@ -1,13 +1,13 @@
 /* == INNOVA UNTUK APLIKASI =============================================================== */
 const PUTIHM='#F4F7FC';
 function innova(h=PUTIHM){const M=buatMobil(h,1);M.sorot.forEach(k=>k.visible=false);bersih(M.g);S3.add(M.g);return M;}
-/* tujuh kursi penumpang: 1A di depan kiri, sopir kanan, 2A-2C, 3A-3C */
-const KURSI={'1A':[.24,-.47],'2A':[-.66,-.57],'2B':[-.66,0],'2C':[-.66,.57],'3A':[-1.53,-.55],'3B':[-1.53,0],'3C':[-1.53,.55]};
+/* enam kursi penumpang: 1A di depan kiri, sopir kanan, 2A-2C, 3A-3B (belakang hanya berdua) */
+const KURSI={'1A':[.24,-.47],'2A':[-.66,-.57],'2B':[-.66,0],'2C':[-.66,.57],'3A':[-1.53,-.34],'3B':[-1.53,.34]};
 const jokA=bhn('#F6E9CF',{roughness:.72}),jokB=bhn('#2B63B8',{roughness:.6});
 function kursiPas(par,x,z,l=.53){const k=grup(par,x,.6,z);mesh(rbox(.6,.18,l,.075,4),jokA,k,.02,0,0);mesh(rbox(.17,.56,l,.075,4),jokA,k,-.3,.27,0,{rot:[0,0,.16]});mesh(rbox(.05,.4,l*.62,.02),jokB,k,-.2,.3,0,{rot:[0,0,.16],tb:1});mesh(rbox(.46,.03,l*.62,.012),jokB,k,.03,.09,0,{tb:1});mesh(rbox(.14,.17,l*.56,.055),jokA,k,-.385,.62,0,{rot:[0,0,.16]});return k;}
 const tanpaKap=M=>{M.bd.children.forEach(o=>{if(o.geometry&&o.geometry.parameters&&o.geometry.parameters.heightSegments===14)o.visible=false;});return M;};
 function kabin(h=PUTIHM){const M=tanpaKap(innova(h));M.atap.visible=false;M.bd.children.forEach(o=>{if(o.isMesh&&Math.abs(o.position.x+1.32)<.001&&Math.abs(o.position.y-.58)<.001)o.visible=false;});M.kursi.forEach(k=>k.visible=false);const b=M.bd,lt=bhn('#33425F',{roughness:.9});mesh(rbox(2.72,.05,1.66,.02),lt,b,-.56,.475,0);
- Object.entries(KURSI).forEach(([n,[x,z]])=>kursiPas(b,x,z,n[0]==='1'?.6:.53));kursiPas(b,.24,.47,.6);
+ Object.entries(KURSI).forEach(([n,[x,z]])=>kursiPas(b,x,z,n[0]==='2'?.53:.6));kursiPas(b,.24,.47,.6);
  mesh(rbox(.62,.3,.2,.06),bhn('#24304E',{roughness:.7}),b,.3,.66,0);mesh(tabung(.05,.05,.05,18),B.krom,b,.42,.83,0);
  /* bibir pintu dan pilar rendah supaya siluet atap terbuka rapi */
  [-1,1].forEach(s=>{mesh(rbox(2.95,.07,.1,.03),bhn(h,{roughness:.3,metalness:.2,envMapIntensity:.9}),b,-.52,1.085,s*.9);mesh(rbox(2.7,.05,.05,.02),bhn('#24304E'),b,-.5,1.1,s*.835);});mesh(rbox(.1,.07,1.84,.03),bhn(h,{roughness:.3,metalness:.2,envMapIntensity:.9}),b,-2.0,1.085,0);

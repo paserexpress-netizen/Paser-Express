@@ -40,7 +40,7 @@ ${kelas}
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);try{sessionStorage.clear();}catch(x){}}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('div',{className:'merek'},'PASER',$h('span',null,'EXPRESS')),$h('div',{className:'ganti'},$h('p',null,'Halamannya sedang gangguan. Pesan lewat WhatsApp dulu, ya.'),$h('a',{href:${J(WA)}},'Chat admin'))):this.props.children;}}
 const q=new URLSearchParams(location.search);
-createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component,{asal:q.get('asal')||undefined,tujuan:q.get('tujuan')||undefined})));`;
+createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component,{asal:q.get('asal')||undefined,tujuan:q.get('tujuan')||undefined,tgl:q.get('tgl')||undefined})));`;
 const hasil = await esbuild.build({ stdin: { contents: modul, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"', situs: 'true' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' });
 const js = hasil.outputFiles[0].contents, skrip = `app.${sidik(js)}.js`;
 tulis(skrip, js);
@@ -132,7 +132,7 @@ ${pasangSuara(web.kelas)}
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('p',null,'Halamannya sedang gangguan. Kamu tetap bisa pesan.'),$h('a',{href:'pesan/'},'Pesan kursi')):this.props.children;}}
 /* tombol pesan membawa kota yang dipilih ke aplikasi pemesanan */
-const saatPesan=(asal,tujuan)=>{const q=new URLSearchParams();if(asal)q.set('asal',asal);if(tujuan)q.set('tujuan',tujuan);const s=q.toString();location.href='pesan/'+(s?'?'+s:'');};
+const saatPesan=(asal,tujuan,tgl)=>{const q=new URLSearchParams();if(asal)q.set('asal',asal);if(tujuan)q.set('tujuan',tujuan);if(tgl)q.set('tgl',tgl);const s=q.toString();location.href='pesan/'+(s?'?'+s:'');};
 createRoot(document.getElementById('website')).render($h(Penjaga,null,$h(Component,{saatPesan})));`;
 const hasilWeb = await esbuild.build({ stdin: { contents: modulWeb, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' });
 const jsWeb = hasilWeb.outputFiles[0].contents, skripWeb = `website.${sidik(jsWeb)}.js`;
