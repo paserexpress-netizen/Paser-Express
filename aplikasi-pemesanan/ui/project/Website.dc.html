@@ -113,6 +113,9 @@ body{margin:0}
 .web #jadwal b{display:block;font-weight:800;line-height:1.25}
 .web #jadwal span{font-size:15px}
 .web .kecil{font-size:15px}
+.web .jenis{gap:8px}
+.web .jenis button{flex:1 1 0;min-width:0;padding:0 8px;white-space:nowrap}
+.web #berlaku{margin:10px 0 14px;font-weight:700}
 .web .tua{background:var(--tua);color:#fff}
 .web .perlu{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .web .perlu button{min-height:52px;padding:0 20px;border-radius:17px;background:#24437D;font-weight:800;font-size:16px}
@@ -235,7 +238,7 @@ body{margin:0}
 <p class="status" aria-live="polite">{{ status }}</p>
 <dl><dt>Simple</dt><dd>Pesan, konfirmasi, berangkat.</dd><dt>On time</dt><dd>Jadwalnya pasti, jadi rencanamu ikut pasti.</dd><dt>Professional</dt><dd>Ramah, aman, bersih, dan nyaman.</dd></dl>
 </div>
-<div class="kabin"><img src="/_blob/5f83c6ac8479ce86b097ca8b71cf0463" alt="Bagian dalam mobil dilihat dari atas"><sc-for list="{{ kursi }}" as="k" hint-placeholder-count="7"><button aria-label="{{ k.ucap }}" aria-pressed="{{ k.isi }}" onClick="{{ k.ambil }}" style="left: {{ k.x }}; top: {{ k.y }}"><span>{{ k.nama }}</span><sc-if value="{{ k.isi }}" hint-placeholder-val="{{ false }}"><img src="{{ k.gambar }}" alt=""></sc-if></button></sc-for></div>
+<div class="kabin"><img src="/_blob/c5847cc9f218ff206a642b40d29feef5" alt="Bagian dalam mobil dilihat dari atas"><sc-for list="{{ kursi }}" as="k" hint-placeholder-count="6"><button aria-label="{{ k.ucap }}" aria-pressed="{{ k.isi }}" onClick="{{ k.ambil }}" style="left: {{ k.x }}; top: {{ k.y }}"><span>{{ k.nama }}</span><sc-if value="{{ k.isi }}" hint-placeholder-val="{{ false }}"><img src="{{ k.gambar }}" alt=""></sc-if></button></sc-for></div>
 </div>
 </section>
 
@@ -245,7 +248,7 @@ body{margin:0}
 <div class="kota" role="group" aria-label="Pilih kota asal"><sc-for list="{{ kota }}" as="k" hint-placeholder-count="6"><button aria-pressed="{{ k.pilih }}" onClick="{{ k.ambil }}" style="background: {{ k.latar }}; color: {{ k.warna }}">{{ k.nama }}</button></sc-for></div>
 <div class="dua rute">
 <div class="mini"><div class="putar" role="slider" tabindex="0" aria-label="Putar miniatur kota" aria-valuemin="-40" aria-valuemax="40" aria-valuenow="{{ rute.sudut }}" onPointerDown="{{ rute.turun }}" onPointerMove="{{ rute.jalan }}" onPointerUp="{{ rute.lepas }}" onPointerCancel="{{ rute.lepas }}" onKeyDown="{{ rute.tombol }}"><img src="{{ rute.gambar }}" alt="" draggable="false" style="transform: {{ rute.letak }}"></div><p>Geser miniaturnya untuk memutar</p></div>
-<div><p class="nama">{{ rute.nama }}</p><ul id="jadwal" aria-live="polite"><sc-for list="{{ jadwal }}" as="j" hint-placeholder-count="3"><li><time>{{ j.jam }}<sc-if value="{{ j.jam2 }}" hint-placeholder-val="{{ false }}"><small>{{ j.jam2 }}</small></sc-if></time><div><b>{{ j.ke }}</b><span>{{ j.lewat }}</span></div><img src="{{ j.gambar }}" alt=""><div class="ke"><sc-for list="{{ j.pesan }}" as="p" hint-placeholder-count="2"><a href="Main.dc.html" onClick="{{ p.buka }}">{{ p.nama }}</a></sc-for></div></li></sc-for></ul><p class="kecil">Ini jadwal reguler. Tanggal 18 Desember 2026 sampai 5 Januari 2027 memakai jadwal liburan, dan aplikasinya sudah menyesuaikan.</p></div>
+<div><p class="nama">{{ rute.nama }}</p><sc-if value="{{ jenis.ada }}" hint-placeholder-val="{{ true }}"><div class="kota jenis" role="group" aria-label="Pilih jenis jadwal"><sc-for list="{{ jenis.pilihan }}" as="q" hint-placeholder-count="2"><button aria-pressed="{{ q.pilih }}" onClick="{{ q.ambil }}" style="background: {{ q.latar }}; color: {{ q.warna }}">{{ q.nama }}</button></sc-for></div></sc-if><p class="kecil" id="berlaku">{{ jenis.ket }}</p><ul id="jadwal" aria-live="polite"><sc-for list="{{ jadwal }}" as="j" hint-placeholder-count="3"><li><time>{{ j.jam }}<sc-if value="{{ j.jam2 }}" hint-placeholder-val="{{ false }}"><small>{{ j.jam2 }}</small></sc-if></time><div><b>{{ j.ke }}</b><span>{{ j.lewat }}</span></div><img src="{{ j.gambar }}" alt=""><div class="ke"><sc-for list="{{ j.pesan }}" as="p" hint-placeholder-count="2"><a href="Main.dc.html" onClick="{{ p.buka }}">{{ p.nama }}</a></sc-for></div></li></sc-for></ul></div>
 </div>
 </div>
 </section>
@@ -276,12 +279,15 @@ class Component extends DCLogic {
   JUDUL = ['Yang dibutuhkan', 'Yang kami siapkan', 'Cara pesannya', 'Cara kami melayani'];
   VIA = [['Speedboat', 'via-speed', 'Mobil mengantar ke Pelabuhan Chevron di Penajam. Kamu menyeberang naik speedboat ke Pelabuhan Semayang, lalu mobil lain sudah menunggu di Balikpapan.'], ['Ferry', 'via-ferry', 'Mobil ikut naik ferry dari Penajam ke Kariangau, jadi kamu dan bawaanmu tetap satu mobil.'], ['Jembatan', 'via-jembatan', 'Lewat Jembatan Pulau Balang. Tidak ada penyeberangan, mobil jalan terus.'], ['Darat', 'via-darat', 'Untuk Penajam dan Banjarmasin, perjalanannya lewat jalur darat.']];
   LANGKAH = [['Pesan', 'potret-2', 'Chat admin', 'Sebutkan tujuan, tanggal, dan jumlah penumpang. Admin menunjukkan jadwal yang cocok.'], ['Kursi', 'koper', 'Kursimu dikunci', 'Setelah pesanan dikonfirmasi admin, kursinya jadi milikmu. Tinggal siapkan koper.'], ['Jemput', 'rumah', 'Dijemput di rumah', 'Mobil datang ke alamatmu dan bawaanmu dimuat. Tidak ada acara cari terminal.'], ['Jalan', '', 'Pilih jalur yang pas', ''], ['Sampai', 'serong', 'Sampai depan pintu', 'Rumah, kantor, atau bandara. Turun di tempat yang memang kamu tuju.']];
-  KURSI = [['1A', 34.99, 42.8], ['2A', 31.79, 60.09], ['2B', 50, 60.09], ['2C', 68.21, 60.09], ['3A', 32.43, 76.81], ['3B', 50, 76.81], ['3C', 67.57, 76.81]];
+  KURSI = [['1A', 34.99, 42.8], ['2A', 31.79, 60.09], ['2B', 50, 60.09], ['2C', 68.21, 60.09], ['3A', 39.14, 76.81], ['3B', 60.86, 76.81]];
   KOTA = { grogot: ['Tanah Grogot', '#0B7D5C', '#fff'], batukajang: ['Batu Kajang', '#5B35D6', '#fff'], penajam: ['Penajam', '#FF8A3D', '#0B2A5B'], balikpapan: ['Balikpapan', '#1E6FE0', '#fff'], samarinda: ['Samarinda', '#C92F63', '#fff'], banjarmasin: ['Banjarmasin', '#FFC02E', '#0B2A5B'] };
-  JADWAL = [['grogot', ['balikpapan', 'samarinda'], '09.00', '', 'speed'], ['grogot', ['penajam'], '09.00', '', 'darat'], ['grogot', ['banjarmasin'], '20.00', '', 'darat'], ['grogot', ['balikpapan', 'samarinda'], '21.00', '', 'ferry'], ['balikpapan', ['batukajang'], '12.00', '13.00', 'speed'], ['balikpapan', ['grogot'], '13.00', '', 'speed'], ['balikpapan', ['grogot'], '17.00', '', 'ferry'], ['samarinda', ['grogot'], '13.00', '', 'ferry'], ['banjarmasin', ['grogot'], '20.00', '', 'darat'], ['penajam', ['grogot'], '14.00', '', 'darat'], ['batukajang', ['balikpapan', 'samarinda'], '09.00', '', 'speed'], ['batukajang', ['penajam'], '12.00', '13.00', 'darat'], ['batukajang', ['penajam'], '16.00', '17.00', 'darat'], ['batukajang', ['balikpapan', 'samarinda'], '20.00', '21.00', 'darat']];
-  LEWAT = { speed: 'Nyeberang naik speedboat', ferry: 'Nyeberang naik ferry', darat: 'Jalur darat' };
+  /* jadwal rutin, lalu jadwal khusus yang hanya berlaku di MASA; isinya sama dengan Main.dc.html. Kolom akhir: lewat tol */
+  JADWAL = [['grogot', ['balikpapan', 'samarinda'], '09.00', '', 'speed'], ['grogot', ['penajam'], '09.00', '', 'darat'], ['grogot', ['banjarmasin'], '20.00', '', 'darat'], ['grogot', ['balikpapan', 'samarinda'], '21.00', '', 'ferry', 'Nyeberang naik ferry, ke Samarinda lewat tol'], ['balikpapan', ['batukajang'], '12.00', '13.00', 'speed'], ['balikpapan', ['grogot'], '13.00', '', 'speed'], ['balikpapan', ['grogot'], '17.00', '', 'ferry'], ['samarinda', ['grogot'], '13.00', '', 'ferry', 'Nyeberang naik ferry, lewat tol'], ['banjarmasin', ['grogot'], '20.00', '', 'darat'], ['penajam', ['grogot'], '14.00', '', 'darat'], ['batukajang', ['balikpapan', 'samarinda'], '09.00', '', 'speed'], ['batukajang', ['penajam'], '12.00', '13.00', 'darat'], ['batukajang', ['penajam'], '16.00', '17.00', 'darat'], ['batukajang', ['balikpapan', 'samarinda'], '20.00', '21.00', 'darat']];
+  MASA = [20261218, 20270105];
+  LIBUR = [['grogot', ['balikpapan', 'samarinda'], '09.00', '', 'jembatan'], ['grogot', ['balikpapan'], '09.00', '', 'speed'], ['grogot', ['penajam'], '09.00', '', 'darat'], ['samarinda', ['grogot'], '13.00', '', 'jembatan', 'Jembatan Pulau Balang, lewat tol'], ['balikpapan', ['grogot'], '13.00', '', 'speed'], ['balikpapan', ['grogot'], '15.00', '16.00', 'jembatan'], ['penajam', ['grogot'], '14.00', '', 'darat']];
+  LEWAT = { speed: 'Nyeberang naik speedboat', ferry: 'Nyeberang naik ferry', jembatan: 'Jembatan Pulau Balang', darat: 'Jalur darat' };
   PERLU = [['Pesan kursi', 'Halo Paser Express, saya mau pesan kursi. Boleh dibantu jadwal dan titik jemputnya?'], ['Antar jemput bandara', 'Halo Paser Express, saya perlu antar jemput bandara. Boleh dicocokkan dengan jam terbang saya?'], ['Jasa titip', 'Halo Paser Express, saya mau titip belanjaan dari Balikpapan. Bagaimana caranya?'], ['Kerja sama', 'Halo Paser Express, saya sudah lihat profil perusahaannya dan ingin bicara soal kerja sama.']];
-  G = { 'duduk-1': '/_blob/7a34fd1649b7cb91413058d4a8a26b77', 'duduk-2': '/_blob/ebf648b8d789c859db4ac43f0d07ffa6', 'duduk-3': '/_blob/97fa3c1c0d6f4767b851d7a3540efec3', 'duduk-4': '/_blob/55e0e960536f4b2f94c0bd4269b7c949', 'duduk-5': '/_blob/04bd8220a32d14f15b4febfaca66a2de', 'duduk-6': '/_blob/53396dbccb1a870d6745a7f0f0904329', 'duduk-7': '/_blob/129bca220823f5edffa36ac6fffa6d2b', 'kardus': '/_blob/7febf29b5e4be91b65a2910b2b88621c', 'koper': '/_blob/0bdc406fbbf5e554666c0c1ca13fa269', 'kota-grogot': '/_blob/7d373236083e6ffdc036a8c76c92732f', 'pesawat': '/_blob/2ccc0045f6ce945532dee8199942ac30', 'potret-1': '/_blob/cc04cf946958e321836958ddc9b184cf', 'potret-2': '/_blob/6ca7d27f56fda334387a31de00f5b165', 'potret-3': '/_blob/6e77ed38a1941e44c784a2b8e73922f3', 'potret-4': '/_blob/4cf16b1de5581f7b8105de55e72952ea', 'potret-5': '/_blob/1e80997811ae1fb5c2549db6d3ed56b3', 'potret-6': '/_blob/689b7e062206da76fbd997a75c33a6d7', 'putar-balikpapan': '/_blob/a3f3e8ccf28ee2b21afaeb3716846dde', 'putar-banjarmasin': '/_blob/7de40ae0bb0d0aadf47c24ddff712848', 'putar-batukajang': '/_blob/de2e36170248e10d94d6f69ef70fc956', 'putar-grogot': '/_blob/231c268cb63ad3f55435218855105edb', 'putar-penajam': '/_blob/0f1e3c756612e7bc45a5fc2746aaf102', 'putar-samarinda': '/_blob/83fb5834bdecc83f0c45764e9e669523', 'rumah': '/_blob/79ca768d129a110e15eaf74f870980b5', 'serong': '/_blob/e91c6d481c256fc92f7a8423c55afa3e', 'via-darat': '/_blob/a4534dbeacda8fdc850160f8ba198ec7', 'via-ferry': '/_blob/c893f09a0c21028395bbe49988df2de1', 'via-jembatan': '/_blob/ebe705a7b4899069ad613d07eba05ef5', 'via-speed': '/_blob/10bb8e8be7e906fd1d095eefbb77b5f4' };
+  G = { 'duduk-1': '/_blob/7a34fd1649b7cb91413058d4a8a26b77', 'duduk-2': '/_blob/ebf648b8d789c859db4ac43f0d07ffa6', 'duduk-3': '/_blob/97fa3c1c0d6f4767b851d7a3540efec3', 'duduk-4': '/_blob/55e0e960536f4b2f94c0bd4269b7c949', 'duduk-5': '/_blob/04bd8220a32d14f15b4febfaca66a2de', 'duduk-6': '/_blob/53396dbccb1a870d6745a7f0f0904329', 'kardus': '/_blob/7febf29b5e4be91b65a2910b2b88621c', 'koper': '/_blob/0bdc406fbbf5e554666c0c1ca13fa269', 'kota-grogot': '/_blob/7d373236083e6ffdc036a8c76c92732f', 'pesawat': '/_blob/2ccc0045f6ce945532dee8199942ac30', 'potret-1': '/_blob/cc04cf946958e321836958ddc9b184cf', 'potret-2': '/_blob/6ca7d27f56fda334387a31de00f5b165', 'potret-3': '/_blob/6e77ed38a1941e44c784a2b8e73922f3', 'potret-4': '/_blob/4cf16b1de5581f7b8105de55e72952ea', 'potret-5': '/_blob/1e80997811ae1fb5c2549db6d3ed56b3', 'potret-6': '/_blob/689b7e062206da76fbd997a75c33a6d7', 'putar-balikpapan': '/_blob/a3f3e8ccf28ee2b21afaeb3716846dde', 'putar-banjarmasin': '/_blob/7de40ae0bb0d0aadf47c24ddff712848', 'putar-batukajang': '/_blob/de2e36170248e10d94d6f69ef70fc956', 'putar-grogot': '/_blob/231c268cb63ad3f55435218855105edb', 'putar-penajam': '/_blob/0f1e3c756612e7bc45a5fc2746aaf102', 'putar-samarinda': '/_blob/83fb5834bdecc83f0c45764e9e669523', 'rumah': '/_blob/79ca768d129a110e15eaf74f870980b5', 'serong': '/_blob/e91c6d481c256fc92f7a8423c55afa3e', 'via-darat': '/_blob/a4534dbeacda8fdc850160f8ba198ec7', 'via-ferry': '/_blob/c893f09a0c21028395bbe49988df2de1', 'via-jembatan': '/_blob/ebe705a7b4899069ad613d07eba05ef5', 'via-speed': '/_blob/10bb8e8be7e906fd1d095eefbb77b5f4' };
 
   suara = typeof window === 'undefined' ? { main() {}, nyala: () => false, ubah() {}, dengar: () => () => {} } : (window.PASER_SUARA = window.PASER_SUARA || (() => {
   const KUNCI = 'paser-express-suara', pendengar = new Set(), akhir = {};
@@ -392,7 +398,7 @@ class Component extends DCLogic {
     rekam(n, i, detik) { const lama = [ac, keluar, ruang, derau]; const o = new OfflineAudioContext(2, 48000 * detik, 48000), A = window.AudioContext; ac = null; window.AudioContext = function () { return o; }; siap(); window.AudioContext = A; B[n](.5, i || 0); [ac, keluar, ruang, derau] = lama; return o.startRendering(); }
   };
 })());
-  state = { huruf: 0, orang: 0, v: 0, via: 0, duduk: [0], kota: 'grogot', sudut: 0, perlu: 0, kini: '' };
+  state = { huruf: 0, orang: 0, v: 0, via: 0, duduk: [0], kota: 'grogot', sudut: 0, perlu: 0, kini: '', jenis: '' };
 
   tenang() { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; }
   refWeb = (e) => { this.eWeb = e; };
@@ -419,7 +425,7 @@ class Component extends DCLogic {
   };
   keBagian(e, id) { e.preventDefault(); this.suara.main('buka'); const w = this.eWeb, s = w && w.querySelector('#' + id); if (s) w.scrollTo({ top: w.scrollTop + s.getBoundingClientRect().top - w.getBoundingClientRect().top - 66, behavior: this.tenang() ? 'auto' : 'smooth' }); }
   /* di aplikasi gabungan tombol pesan membuka bagian Pesan; di halaman sendiri tautannya biasa */
-  pesan(e, asal, tujuan) { this.suara.main('maju', 0); const p = this.props || {}; if (p.saatPesan) { e.preventDefault(); p.saatPesan(asal, tujuan); } }
+  pesan(e, asal, tujuan, tgl) { this.suara.main('maju', 0); const p = this.props || {}; if (p.saatPesan) { e.preventDefault(); p.saatPesan(asal, tujuan, tgl); } }
 
   menuju(n) {
     cancelAnimationFrame(this.rMobil);
@@ -433,11 +439,26 @@ class Component extends DCLogic {
     const t0 = performance.now(), f = (t) => { const k = Math.max(0, Math.min(1, (t - t0) / 700)); this.setState({ sudut: dari * Math.pow(1 - k, 3) }); if (k < 1) this.rPutar = requestAnimationFrame(f); };
     this.rPutar = requestAnimationFrame(f);
   }
+  /* tanggal WITA sebagai angka, geser = selisih hari */
+  angka(d) { return d.getUTCFullYear() * 10000 + (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); }
+  hariIni(geser) { return this.angka(new Date(Date.now() + 288e5 + (geser || 0) * 864e5)); }
+  geser(n, hari) { return this.angka(new Date(Date.UTC(Math.floor(n / 1e4), Math.floor(n / 100) % 100 - 1, n % 100 + hari))); }
+  sebut(n, tahun) { return n % 100 + ' ' + ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][Math.floor(n / 100) % 100 - 1] + (tahun ? ' ' + Math.floor(n / 1e4) : ''); }
+  /* jadwal yang ditampilkan: khusus selama masanya, rutin di luar itu, dan pengunjung bisa menukar sendiri sampai masa khususnya lewat */
+  papanJadwal() {
+    const s = this.state, [a, b] = this.MASA, kini = this.hariIni(), besok = this.hariIni(1), ada = kini <= b, sedang = kini >= a && ada, khusus = ada && (s.jenis ? s.jenis === 'khusus' : sedang);
+    const rutin = this.JADWAL.filter((j) => j[0] === s.kota), libur = this.LIBUR.filter((j) => j[0] === s.kota), punya = (k) => libur.some((j) => j[1].indexOf(k) >= 0);
+    /* rute tanpa jadwal khusus tetap berangkat dengan jadwal rutin */
+    const sisa = rutin.map((j) => [j[0], j[1].filter((k) => !punya(k))].concat(j.slice(2))).filter((j) => j[1].length), campur = khusus && libur.length > 0 && sisa.length > 0;
+    const tgl = khusus ? (besok < a ? a : besok > b ? kini : 0) : besok >= a && besok <= b ? this.geser(b, 1) : 0;
+    const ket = khusus ? (libur.length ? 'Berlaku ' + this.sebut(a, 1) + ' sampai ' + this.sebut(b, 1) + '.' : 'Dari ' + this.KOTA[s.kota][0] + ' tidak ada jadwal khusus, jadi tetap memakai jadwal rutin.') : sedang ? 'Berlaku lagi mulai ' + this.sebut(this.geser(b, 1), 1) + '.' : ada ? 'Berlaku setiap hari, kecuali ' + this.sebut(a) + ' sampai ' + this.sebut(b, 1) + '.' : 'Berlaku setiap hari.';
+    return { ada, khusus, ket, baris: (khusus ? libur.map((j) => [j, 0]).concat(sisa.map((j) => [j, campur])) : rutin.map((j) => [j, 0])).map(([j, tanda]) => [j, tanda, tgl]) };
+  }
   putar(s) { this.setState({ sudut: Math.max(-40, Math.min(40, s)) }); }
 
   renderVals() {
     const s = this.state, G = this.G, ubah = (o) => this.setState(o), n = Math.round(s.v), L = this.LANGKAH[n], jalur = n === 3, K = this.KOTA[s.kota], q = Math.round((s.sudut + 40) / 5), terang = K[2] === '#fff', w = 'https://wa.me/6281255947557?text=';
-    const isi = s.duduk.length;
+    const isi = s.duduk.length, J = this.papanJadwal();
     return {
       suara: { nyala: this.suara.nyala() ? 'true' : 'false', gelombang: this.suara.nyala() ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11' : 'm16 9.5 5 5M21 9.5l-5 5', ubah: this.suara.ubah, kirim: () => this.suara.main('kirim') },
       refWeb: this.refWeb, refNav: this.refNav, refMobil: this.refMobil, gulir: this.gulir, pesanKursi: (e) => this.pesan(e),
@@ -447,14 +468,15 @@ class Component extends DCLogic {
       mobil: { nilai: s.v, kiri: s.v * 25 + '%', geser: -s.v * 25 + '%', ubah: (e) => { cancelAnimationFrame(this.rMobil); ubah({ v: +e.target.value }); }, lepas: () => this.menuju(Math.round(this.state.v)), tombol: (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); this.menuju(Math.max(0, Math.min(4, n + d))); } } },
       titik: this.LANGKAH.map((l, i) => ({ nama: l[0], kini: i === n ? 'step' : null, buka: () => this.menuju(i) })),
       cerita: { gambar: G[jalur ? this.VIA[s.via][1] : L[1]], judul: L[2], teks: jalur ? this.VIA[s.via][2] : L[3], pilih: jalur }, via: this.VIA.map((v, i) => ({ nama: v[0], pilih: s.via === i, ambil: () => { this.suara.main(['speed', 'ferry', 'jembatan', 'darat'][i]); ubah({ via: i }); } })),
-      kursi: this.KURSI.map(([nama, x, y], i) => { const ada = s.duduk.indexOf(i) >= 0; return { nama, x: x + '%', y: y + '%', isi: ada, gambar: G['duduk-' + (i + 1)], ucap: 'Kursi ' + nama, ambil: () => { this.suara.main(ada ? 'bangun' : 'duduk', i); if (!ada && isi === 6) this.suara.main('penuh'); this.setState((z) => ({ duduk: z.duduk.indexOf(i) >= 0 ? z.duduk.filter((d) => d !== i) : z.duduk.concat([i]) })); } }; }),
-      status: isi === 0 ? 'Mobilnya masih kosong. Pilih satu kursi.' : isi === 1 ? 'Baru satu penumpang. Tetap berangkat!' : isi === 7 ? 'Penuh! Jamnya tetap sama.' : isi + ' penumpang. Berangkat di jam yang sama.',
+      kursi: this.KURSI.map(([nama, x, y], i) => { const ada = s.duduk.indexOf(i) >= 0; return { nama, x: x + '%', y: y + '%', isi: ada, gambar: G['duduk-' + (i + 1)], ucap: 'Kursi ' + nama, ambil: () => { this.suara.main(ada ? 'bangun' : 'duduk', i); if (!ada && isi === 5) this.suara.main('penuh'); this.setState((z) => ({ duduk: z.duduk.indexOf(i) >= 0 ? z.duduk.filter((d) => d !== i) : z.duduk.concat([i]) })); } }; }),
+      status: isi === 0 ? 'Mobilnya masih kosong. Pilih satu kursi.' : isi === 1 ? 'Baru satu penumpang. Tetap berangkat!' : isi === 6 ? 'Penuh! Jamnya tetap sama.' : isi + ' penumpang. Berangkat di jam yang sama.',
       kota: Object.keys(this.KOTA).map((k) => { const a = s.kota === k; return { nama: this.KOTA[k][0], pilih: a, latar: a ? '#FFFFFF' : terang ? 'rgba(11,42,91,.28)' : 'rgba(255,255,255,.4)', warna: a ? '#0B2A5B' : K[2], ambil: () => { this.suara.main('kota', k); ubah({ kota: k }); this.ayun(38); } }; }),
       rute: {
         nama: K[0], warna: K[1], tinta: K[2], gambar: G['putar-' + s.kota], sudut: Math.round(s.sudut), letak: 'translate(' + -(q % 6) * 16.66667 + '%,' + -Math.floor(q / 6) * 33.33333 + '%)',
         turun: (e) => { cancelAnimationFrame(this.rPutar); this.tarik = [e.clientX, s.sudut]; if (e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); }, jalan: (e) => { if (this.tarik) this.putar(this.tarik[1] + (e.clientX - this.tarik[0]) * .3); }, lepas: () => { this.tarik = null; }, tombol: (e) => { const d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (d) { e.preventDefault(); this.suara.main('geser', q); this.putar(s.sudut + d); } }
       },
-      jadwal: this.JADWAL.filter((j) => j[0] === s.kota).map(([asal, ke, jam, jam2, l]) => ({ jam, jam2: jam2 ? 'atau ' + jam2 : '', ke: 'Ke ' + ke.map((k) => this.KOTA[k][0]).join(' dan '), lewat: this.LEWAT[l], gambar: G['via-' + l], pesan: ke.map((k) => ({ nama: 'Pesan ke ' + this.KOTA[k][0], buka: (e) => this.pesan(e, asal, k) })) })),
+jenis: { ada: J.ada, ket: J.ket, pilihan: [['khusus', 'Jadwal khusus'], ['rutin', 'Jadwal rutin']].map(([id, nama], i) => { const a = J.khusus === (id === 'khusus'); return { nama, pilih: a, latar: a ? '#FFFFFF' : terang ? 'rgba(11,42,91,.28)' : 'rgba(255,255,255,.4)', warna: a ? '#0B2A5B' : K[2], ambil: () => { this.suara.main('pilih', i * 2); ubah({ jenis: id }); } }; }) },
+      jadwal: J.baris.map(([[asal, ke, jam, jam2, l, khas], tanda, tgl]) => ({ jam, jam2: jam2 ? 'atau ' + jam2 : '', ke: 'Ke ' + ke.map((k) => this.KOTA[k][0]).join(' dan '), lewat: (khas || this.LEWAT[l]) + (tanda ? '. Tetap jadwal rutin' : ''), gambar: G['via-' + l], pesan: ke.map((k) => ({ nama: 'Pesan ke ' + this.KOTA[k][0], buka: (e) => this.pesan(e, asal, k, tgl) })) })),
       perlu: this.PERLU.map((p, i) => ({ nama: p[0], pilih: s.perlu === i, ambil: () => { this.suara.main('pilih', i * 2); ubah({ perlu: i }); } })), chat: { teks: this.PERLU[s.perlu][1], tautan: w + encodeURIComponent(this.PERLU[s.perlu][1]) }
     };
   }
