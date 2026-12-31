@@ -156,7 +156,8 @@ def pesan(m):
 KIRIM_KE = re.compile(r'https://((?:fcm|jmt17)\.googleapis\.com|(?:[a-z0-9-]+\.)*push\.apple\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)(/[\x21-\x7e]{1,900})')
 PEM, ALAMAT = os.path.join(DATA, 'notif.pem'), 'https://paserexpress.web.id'
 b64 = lambda b: base64.urlsafe_b64encode(b).rstrip(b'=').decode()
-terakhir = [0.0]
+terakhir = {}  # jenis -> kapan terakhir didorong
+KABAR = {}  # alamat HP -> {'baru': {jenis: waktu}, 'akhir': jenis}; dibaca HP itu sendiri lewat /kabar
 
 
 def openssl(*a, masuk=None):
@@ -189,10 +190,13 @@ def dorong(alamat):
         c.close()
 
 
-def beri_tahu(hanya=None):
+def beri_tahu(hanya=None, jenis='pesanan'):
     """hasil: berapa HP yang menerima, berapa yang gagal"""
     with KUNCI:
-        L = [a for (a,) in db.execute('SELECT alamat FROM notif')] if hanya is None else [hanya]
+        # permintaan hapus hanya urusan owner, jadi HP admin tidak ikut berbunyi
+        L = [a for (a,) in db.execute('SELECT alamat FROM notif' + (" WHERE siapa NOT LIKE 'admin-%'" if jenis == 'hapus' else ''))] if hanya is None else [hanya]
+        for a in L:
+            q = KABAR.setdefault(a, {'baru': {}}); q['baru'][jenis] = time.time(); q['akhir'] = jenis
     ya = 0
     for a in L:
         try:
@@ -201,7 +205,7 @@ def beri_tahu(hanya=None):
             k = type(e).__name__
         if k in (404, 410):  # izinnya sudah dicabut di HP itu
             with KUNCI:
-                db.execute('DELETE FROM notif WHERE alamat=?', (a,))
+                db.execute('DELETE FROM notif WHERE alamat=?', (a,)); KABAR.pop(a, None)
         elif k not in (200, 201, 202, 204):
             print('notifikasi gagal:', k, file=sys.stderr, flush=True)
         else:
@@ -209,10 +213,21 @@ def beri_tahu(hanya=None):
     return {'sampai': ya, 'gagal': len(L) - ya}
 
 
-def kabarkan():
-    # pesanan yang datang berdekatan cukup satu notifikasi
-    if time.monotonic() - terakhir[0] > 8:
-        terakhir[0] = time.monotonic(); threading.Thread(target=beri_tahu, daemon=True).start()
+def kabarkan(jenis='pesanan'):
+    # yang sejenis dan datang berdekatan cukup satu notifikasi
+    if time.monotonic() - terakhir.get(jenis, -9e9) > 8:
+        terakhir[jenis] = time.monotonic(); threading.Thread(target=beri_tahu, args=(None, jenis), daemon=True).start()
+
+
+def jenis_kabar(m):
+    """HP bertanya dorongan tadi soal apa. Pintunya tanpa login karena halamannya sedang tertutup; kuncinya alamat HP itu sendiri, dan jawabannya hanya jenis."""
+    a = m.get('alamat')
+    with KUNCI:
+        q = KABAR.get(a) if isinstance(a, str) else None
+        if not q:
+            return {'jenis': []}
+        L = [j for j, t in q['baru'].items() if time.time() - t < 43200]; q['baru'] = {}
+        return {'jenis': L or [q['akhir']]}
 
 
 def atur_notif(siapa, m):
@@ -220,9 +235,11 @@ def atur_notif(siapa, m):
     if not isinstance(a, str) or not KIRIM_KE.fullmatch(a) or aksi not in ('tambah', 'hapus', 'coba'):
         raise Salah('invalid_argument')
     if aksi == 'coba':
-        return beri_tahu(a)
+        return beri_tahu(a, 'coba')
     with KUNCI:
         db.execute('DELETE FROM notif WHERE alamat=?', (a,))
+        if aksi == 'hapus':
+            KABAR.pop(a, None)
         if aksi == 'tambah':
             db.execute('INSERT INTO notif VALUES(?,?,?)', (a, siapa, datetime.now(WITA).isoformat(timespec='seconds')))
             db.execute('DELETE FROM notif WHERE alamat NOT IN (SELECT alamat FROM notif ORDER BY waktu DESC, rowid DESC LIMIT 20)')
@@ -522,6 +539,8 @@ def tulis_admin(nama, m):
                 if jenis == 'batal-tolak':
                     db.execute("DELETE FROM kerja WHERE siapa=? AND id=? AND jenis='tolak'", (nama, id)); continue
                 db.execute('INSERT INTO kerja(waktu, siapa, jenis, id, nilai) VALUES(?,?,?,?,?)', (kini.isoformat(timespec='seconds'), nama, jenis, id, nilai))
+    if any(jenis == 'minta' for _, _, kerja in K for jenis, _ in kerja):
+        kabarkan('hapus')
     return {'v': h['v'], 'isi': isi_admin(jalur, h['isi'], nama)}
 
 
@@ -723,13 +742,15 @@ class Layan(BaseHTTPRequestHandler):
                 return self.kirim_tamu(pintu)
         siapa = self.siapa()
         # kepala khusus ini tidak bisa dikirim situs lain, jadi halaman luar tidak bisa menulis memakai login yang masih terbuka
-        if self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin' or (self.headers.get('X-Pesan') != '1' if self.path == '/pesan' else not siapa or self.headers.get('X-Finance') != '1'):
+        if self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin' or (self.headers.get('X-Pesan') != '1' if self.path == '/pesan' else self.headers.get('X-Kabar') != '1' if self.path == '/kabar' else not siapa or self.headers.get('X-Finance') != '1'):
             return self.kirim(403, {'kode': 'not_granted'})
         try:
             if self.path == '/pesan':
                 baru = pesan(self.isi(8000)); self.kirim(200, {'ok': 1})
                 if baru:
                     kabarkan()
+            elif self.path == '/kabar':
+                self.kirim(200, jenis_kabar(self.isi(2000)))
             elif self.path == '/tulis':
                 self.kirim(200, tulis(siapa, self.isi(MAKS_KIRIM)))
             elif self.path == '/akun':
