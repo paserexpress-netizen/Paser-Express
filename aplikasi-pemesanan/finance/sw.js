@@ -3,6 +3,8 @@
 const TEKS = {
   pesanan: ['Pesanan baru masuk', 'Ketuk untuk cek dan kirim tiketnya.', 'order'],
   hapus: ['Admin minta hapus catatan', 'Ketuk untuk menyetujui atau menolaknya.', 'ringkas'],
+  antar: ['Ada paket untuk diantar', 'Ketuk untuk melihat alamatnya.', ''],
+  gagal: ['Paket belum berhasil diantar', 'Ketuk untuk melihat alasannya.', 'paket'],
   coba: ['Notifikasi HP ini sudah nyala', 'Ini hanya contoh.', ''],
   lain: ['Ada yang perlu dicek', 'Ketuk untuk membuka Paser Express.', '']
 };

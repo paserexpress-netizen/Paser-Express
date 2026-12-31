@@ -269,9 +269,9 @@ tulisFin('mitra/index.html', kepalaFin('Laporan Paser Express', 'Laporan Paser',
 </html>
 `);
 const jsMasuk = fs.readFileSync(path.join(D, 'finance/masuk.js'));
-for (const [pintu, judul, nama, ket, minta] of [['mitra', 'Laporan Paser Express', 'Laporan Paser', 'Untuk investor dan mitra. Hanya untuk melihat laporan.', 'Paser Express'], ['admin', 'Admin Paser Express', 'Admin Paser', 'Untuk mengisi order, paket, dan catatan harian.', 'owner']]) {
+for (const [pintu, judul, nama, ket, minta] of [['mitra', 'Laporan Paser Express', 'Laporan Paser', 'Untuk investor dan mitra. Hanya untuk melihat laporan.', 'Paser Express'], ['admin', 'Admin Paser Express', 'Admin Paser', 'Untuk mengisi order, paket, dan catatan harian.', 'owner'], ['kurir', 'Kurir Paser Express', 'Kurir Paser', 'Untuk mengantar paket ke alamat customer.', 'kantor']]) {
 tulisFin(pintu + '/masuk.js', jsMasuk);
-tulisFin(pintu + '/masuk.html', kepalaFin('Masuk ke ' + judul, nama, pintu === 'admin' ? '<link rel="manifest" href="manifest.json">\n' : '') + fs.readFileSync(path.join(D, 'finance/masuk.css'), 'utf8') + `</style>
+tulisFin(pintu + '/masuk.html', kepalaFin('Masuk ke ' + judul, nama, pintu !== 'mitra' ? '<link rel="manifest" href="manifest.json">\n' : '') + fs.readFileSync(path.join(D, 'finance/masuk.css'), 'utf8') + `</style>
 <script defer src="masuk.js?v=${createHash('sha256').update(jsMasuk).digest('hex').slice(0, 10)}"></script>
 </head>
 <body>
@@ -292,6 +292,19 @@ tulisFin(pintu + '/masuk.html', kepalaFin('Masuk ke ' + judul, nama, pintu === '
 </html>
 `);
 }
+/* pintu kurir antar: halaman kecil sendiri, bukan salinan Finance */
+const jsKurir = (await esbuild.build({ stdin: { contents: `import { kurir } from './finance/kurir.js';window.PASER_SERVER=true;const S=${suara};const t=document.querySelector('.bilah [aria-label=Suara]'),g=()=>{t.setAttribute('aria-pressed',S.nyala());t.querySelector('.gel').setAttribute('d',S.nyala()?'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11':'m16 9.5 5 5M21 9.5l-5 5');};t.addEventListener('click',()=>S.ubah());S.dengar(g);g();kurir(S);`, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
+tulisFin('kurir/app.js', jsKurir); tulisFin('kurir/manifest.json', J({ name: 'Kurir Paser Express', short_name: 'Kurir Paser', lang: 'id', id: '/kurir/', start_url: './', scope: './', display: 'standalone', background_color: '#0B2A5B', theme_color: '#0B2A5B', icons: [192, 512].map((u) => ({ src: `ikon/ikon-${u}.png`, sizes: `${u}x${u}`, type: 'image/png' })) }));
+tulisFin('kurir/index.html', kepalaFin('Kurir Paser Express', 'Kurir Paser', '<link rel="manifest" href="manifest.json">\n') + fs.readFileSync(path.join(D, 'finance/kurir.css'), 'utf8') + `</style>
+<script defer src="app.js?v=${createHash('sha256').update(jsKurir).digest('hex').slice(0, 10)}"></script>
+</head>
+<body>
+<div class="bilah"><span>Kurir <span id="siapa"></span></span><div><button type="button" id="keluar">Keluar</button>${IKON_SUARA}</div></div>
+<main id="isi"><p class="tunggu">Membuka daftar antar…</p></main>
+<div id="kabar" role="status" hidden></div>
+</body>
+</html>
+`);
 /* pintu admin input: bisa mengisi, tanpa laba dan pengaturan */
 tulisFin('admin/app.js', jsAdmin); tulisFin('admin/manifest.json', J({ name: 'Admin Paser Express', short_name: 'Admin Paser', lang: 'id', id: '/admin/', start_url: './', scope: './', display: 'standalone', background_color: '#0B2A5B', theme_color: '#0B2A5B', icons: [192, 512].map((u) => ({ src: `ikon/ikon-${u}.png`, sizes: `${u}x${u}`, type: 'image/png' })) }));
 tulisFin('admin/index.html', fs.readFileSync(path.join(F, 'halaman/mitra/index.html'), 'utf8').replace('<title>Laporan Paser Express', '<title>Admin Paser Express').replace('content="Laporan Paser"', 'content="Admin Paser"').replace('<style>', '<link rel="manifest" href="manifest.json">\n<style>').replace('<span>Laporan <span', '<span>Admin <span').replace('Membuka laporan…', 'Membuka catatan…').replace(capMitra, createHash('sha256').update(jsAdmin).digest('hex').slice(0, 10)));

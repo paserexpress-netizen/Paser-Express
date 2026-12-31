@@ -75,7 +75,8 @@ def tulis(siapa, m):
             if jenis == 'update' and not ada:
                 raise Salah('invalid_argument')
             # "set" pada berkas yang sudah ada tetap digabung, supaya kiriman ulang tidak menghapus apa pun
-            baru = json.dumps(gabung(json.loads(ada[0]), isi) if ada else isi, ensure_ascii=False, separators=(',', ':'))
+            lama = json.loads(ada[0]) if ada else {}
+            baru = json.dumps(gabung(lama, isi) if ada else isi, ensure_ascii=False, separators=(',', ':'))
             if len(baru) > MAKS_BERKAS:
                 raise Salah('quota_exceeded')
             v = versi() + 1
@@ -84,7 +85,10 @@ def tulis(siapa, m):
             db.execute('COMMIT')
         except BaseException:
             db.execute('ROLLBACK'); raise
-    return {'v': v, 'isi': json.loads(baru)}
+    baru = json.loads(baru); L = lama.get('rows') or {}
+    for k in {r['kra'] for id, r in (baru.get('rows') or {}).items() if r and r.get('srh') and isinstance(r.get('kra'), str) and r['kra'] and r['srh'] != (L.get(id) or {}).get('srh')}:
+        kabarkan('antar', k)
+    return {'v': v, 'isi': baru}
 
 
 # ---- pesanan dari aplikasi umum. Pengirimnya tidak login, jadi tiap isian diperiksa, jumlahnya dibatasi, dan jawabannya tidak pernah memuat catatan.
@@ -190,11 +194,11 @@ def dorong(alamat):
         c.close()
 
 
-def beri_tahu(hanya=None, jenis='pesanan'):
+def beri_tahu(hanya=None, jenis='pesanan', kurir=''):
     """hasil: berapa HP yang menerima, berapa yang gagal"""
     with KUNCI:
-        # permintaan hapus hanya urusan owner, jadi HP admin tidak ikut berbunyi
-        L = [a for (a,) in db.execute('SELECT alamat FROM notif' + (" WHERE siapa NOT LIKE 'admin-%'" if jenis == 'hapus' else ''))] if hanya is None else [hanya]
+        # permintaan hapus hanya untuk owner, paket antar hanya untuk kurir yang membawanya, sisanya untuk owner dan admin
+        L = [a for a, n in db.execute('SELECT alamat, siapa FROM notif').fetchall() if (n == 'kurir-' + kurir if jenis == 'antar' else not n.startswith(('kurir-', 'admin-') if jenis == 'hapus' else 'kurir-'))] if hanya is None else [hanya]
         for a in L:
             q = KABAR.setdefault(a, {'baru': {}}); q['baru'][jenis] = time.time(); q['akhir'] = jenis
     ya = 0
@@ -213,10 +217,10 @@ def beri_tahu(hanya=None, jenis='pesanan'):
     return {'sampai': ya, 'gagal': len(L) - ya}
 
 
-def kabarkan(jenis='pesanan'):
+def kabarkan(jenis='pesanan', kurir=''):
     # yang sejenis dan datang berdekatan cukup satu notifikasi
-    if time.monotonic() - terakhir.get(jenis, -9e9) > 8:
-        terakhir[jenis] = time.monotonic(); threading.Thread(target=beri_tahu, args=(None, jenis), daemon=True).start()
+    if time.monotonic() - terakhir.get(jenis + kurir, -9e9) > 8:
+        terakhir[jenis + kurir] = time.monotonic(); threading.Thread(target=beri_tahu, args=(None, jenis, kurir), daemon=True).start()
 
 
 def jenis_kabar(m):
@@ -242,7 +246,7 @@ def atur_notif(siapa, m):
             KABAR.pop(a, None)
         if aksi == 'tambah':
             db.execute('INSERT INTO notif VALUES(?,?,?)', (a, siapa, datetime.now(WITA).isoformat(timespec='seconds')))
-            db.execute('DELETE FROM notif WHERE alamat NOT IN (SELECT alamat FROM notif ORDER BY waktu DESC, rowid DESC LIMIT 20)')
+            db.execute('DELETE FROM notif WHERE alamat NOT IN (SELECT alamat FROM notif ORDER BY waktu DESC, rowid DESC LIMIT 40)')
     return {'ok': 1}
 
 
@@ -272,7 +276,8 @@ def unduhan():
 
 # ---- akun investor dan mitra. Pintunya terpisah (/mitra/) dan hanya bisa membaca: tidak ada jalur tulis di sana.
 # Yang dikirim disaring di sini, jadi nama, nomor, dan alamat penumpang tidak pernah sampai ke HP mereka.
-PERAN = ('admin', 'investor', 'hitam', 'silver')
+PERAN = ('admin', 'kurir', 'investor', 'hitam', 'silver')
+pintu_untuk = lambda peran: peran if peran in ('admin', 'kurir') else 'mitra'
 SESI_HARI = 30
 acak_kunci = threading.Lock()
 sekarang = lambda: datetime.now(WITA).isoformat(timespec='seconds')
@@ -306,7 +311,7 @@ def atur_tamu(m):
         elif not ada:
             raise Salah('invalid_argument')
         else:  # ganti sandi dan hapus sama-sama mengeluarkan HP yang masih masuk
-            db.execute('DELETE FROM sesi WHERE nama=?', (nama,)); db.execute('DELETE FROM notif WHERE siapa=?', ('admin-' + nama,))
+            db.execute('DELETE FROM sesi WHERE nama=?', (nama,)); db.execute('DELETE FROM notif WHERE siapa IN (?,?)', ('admin-' + nama, 'kurir-' + nama))
             if aksi == 'hapus':
                 db.execute('DELETE FROM tamu WHERE nama=?', (nama,))
             else:
@@ -325,8 +330,8 @@ def masuk_tamu(m, pintu):
     cocok = hmac.compare_digest(peras(sandi, a[0] if a else b'0' * 16), a[1] if a else b'0' * 32)
     if not a or not cocok:
         raise Salah('not_granted')
-    if (a[2] == 'admin') != (pintu == 'admin'):  # sandinya benar, pintunya yang lain
-        raise Salah('pintu_lain')
+    if pintu_untuk(a[2]) != pintu:  # sandinya benar, pintunya yang lain
+        e = Salah('pintu_lain'); e.pintu = pintu_untuk(a[2]); raise e
     t = secrets.token_urlsafe(32)
     with KUNCI:
         if not db.execute('SELECT 1 FROM tamu WHERE nama=? AND kunci=?', (nama, a[1])).fetchone():
@@ -395,8 +400,8 @@ def baca_tamu(nama, peran, sejak, lahir):
 # Tiap pekerjaan dicatat di tabel kerja, jadi KPI dihitung server dan tidak bisa diisi sendiri.
 PAKET = {'ong': 10000, 'ant': 5000, 'rek': '', 'batas': '', 'hitam_nama': 'Reborn Hitam', 'hitam_kas': 100, 'hitam_mitra': 0, 'silver_nama': 'Reborn Silver', 'silver_kas': 10, 'silver_mitra': 45}
 PAKET_ADMIN = ('ong', 'ant', 'ong_random', 'ong_kec', 'rek', 'rek_pe', 'qris', 'kurir', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
-BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80}
-BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh')
+BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80, 'alm': 400, 'kra': 20}
+BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh', 'srh', 'tns')
 MULAI_JAM = 7  # pesanan yang datang jam 21.00 sampai 07.00 dihitung menunggu sejak 07.00
 
 
@@ -439,7 +444,7 @@ def rapikan(b):
             o[k] = b[k]
     for k in BOLEH_ANGKA:
         if k in b:
-            if type(b[k]) not in (int, float) or not math.isfinite(b[k]) or not 0 <= b[k] <= (1e13 if k in ('at', 'tagih', 'tiba', 'beres', 'setor', 'mh') else 1e9):
+            if type(b[k]) not in (int, float) or not math.isfinite(b[k]) or not 0 <= b[k] <= (1e13 if k in ('at', 'tagih', 'tiba', 'beres', 'setor', 'mh', 'srh', 'tns') else 1e9):
                 raise Salah('invalid_argument')
             o[k] = b[k]
     for k in ('ord', 'pkt'):
@@ -544,6 +549,108 @@ def tulis_admin(nama, m):
     return {'v': h['v'], 'isi': isi_admin(jalur, h['isi'], nama)}
 
 
+# ---- kurir antar. Pintunya /kurir/: hanya paket yang diserahkan ke akunnya, tanpa harga COD, laba, atau paket orang lain.
+# Di baris paket: alm = alamat, kra = akun kurir, srh = waktu diserahkan. Yang diisi kurir: smp = waktu sampai, bcr = cara bayar,
+# tn = tunai yang dia terima (tns = waktu disetor ke kantor), ggt dan gga = waktu dan alasan belum berhasil.
+BATAL_MENIT = 15
+
+
+def daftar_kurir():
+    with KUNCI:
+        return {'kurir': [n for (n,) in db.execute("SELECT nama FROM tamu WHERE peran='kurir' ORDER BY nama")]}
+
+
+def angka_baris(r, *K):
+    return [r.get(k) if type(r.get(k)) in (int, float) else 0 for k in K]
+
+
+def paket_kurir(nama):
+    """(jalur, id, baris) semua paket yang diserahkan ke kurir ini"""
+    for j, i in db.execute("SELECT jalur, isi FROM dok WHERE jalur LIKE 'catatan/%' AND instr(isi, ?)", ('"kra":"%s"' % nama,)).fetchall():
+        for id, r in (json.loads(i).get('rows') or {}).items():
+            if r and r.get('pkt') and r.get('kra') == nama and r.get('srh'):
+                yield j, id, r
+
+
+def baca_kurir(nama, sejak, lahir):
+    with KUNCI:
+        v = versi(); o = {'lahir': LAHIR, 'v': v, 'nama': nama}
+        if lahir == LAHIR and sejak == v:
+            return o
+        L, P = list(paket_kurir(nama)), aturan()[1]
+    hari = datetime.now(WITA).replace(hour=0, minute=0, second=0, microsecond=0).timestamp() * 1000
+    teks, A, B = lambda x: x if isinstance(x, str) else '', [], []
+    for _, id, r in L:
+        amt, total, srh, smp, tn, tns, ggt, kg = angka_baris(r, 'amt', 'total', 'srh', 'smp', 'tn', 'tns', 'ggt', 'kg')
+        q = {'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref'))}
+        if smp:
+            if smp >= hari or (tn and not tns):  # yang sudah selesai tidak membawa nomor dan alamat lagi
+                B.append(dict(q, smp=smp, bcr=teks(r.get('bcr')), tn=tn, tns=tns))
+        elif not r.get('beres'):
+            A.append(dict(q, hp=teks(r.get('hp')), alm=teks(r.get('alm')), wil=teks(r.get('wil')) or ('random' if 'RANDOM' in teks(r.get('cat')).upper() else 'grogot'), kg=kg, sisa=max(0, total - amt), srh=srh, gga=teks(r.get('gga')) if ggt > srh else ''))
+    q = P.get('qris')
+    return dict(o, antar=sorted(A, key=lambda x: x['srh']), selesai=sorted(B, key=lambda x: -x['smp']), qris=q if q is False else {k: q[k] for k in ('nama', 'sisi', 'bit') if k in q} if isinstance(q, dict) else None)
+
+
+def tulis_kurir(nama, m):
+    I, aksi, cara = m.get('ids'), m.get('aksi'), m.get('bayar', '')
+    if not isinstance(I, list) or not 1 <= len(I) <= 40 or not all(isinstance(i, str) for i in I) or aksi not in ('sampai', 'gagal', 'batal') or cara not in ('', 'tunai', 'tf', 'belum'):
+        raise Salah('invalid_argument')
+    kini, hari, W = int(time.time() * 1000), datetime.now(WITA).strftime('%Y-%m-%d'), {}
+    with KUNCI:
+        R = [(j, id, r) for j, id, r in paket_kurir(nama) if id in I]
+        if len(R) != len(set(I)):  # sudah ditarik kembali atau dipindah ke kurir lain
+            raise Salah('berubah')
+        if aksi == 'gagal':
+            ket = ' '.join(str(m.get('ket') or '').split())
+            if not 1 <= len(ket) <= 80:
+                raise Salah('invalid_argument')
+            if any(r.get('smp') or r.get('beres') for _, _, r in R):
+                raise Salah('berubah')
+            U = [(j, id, {'ggt': kini, 'gga': ket}) for j, id, r in R]
+        elif aksi == 'sampai':
+            if all(r.get('smp') for _, _, r in R):  # kiriman ulang saat sinyal jelek
+                return {'ok': 1}
+            U, jumlah = [], 0
+            for j, id, r in R:
+                amt, total, cod, ant = angka_baris(r, 'amt', 'total', 'cod', 'ant'); sisa = max(0, total - amt); jumlah += sisa
+                if r.get('smp') or r.get('beres'):
+                    raise Salah('berubah')
+                u = {'smp': kini, 'bcr': cara if sisa else '', 'tn': 0, 'tns': 0}
+                if sisa and cara == 'tunai':  # sama dengan bayar() di halaman Finance untuk paket yang sudah tiba
+                    L = (r['by'] if isinstance(r.get('by'), list) and r['by'] else [[min(str(r.get('d')), datetime.fromtimestamp((r.get('at') or kini) / 1000, WITA).strftime('%Y-%m-%d')), amt]]) if amt else []
+                    u.update(tn=sisa, amt=total, by=L + [[hari, sisa]], fee=min(cod, total))
+                    if cod and not amt:
+                        u['kur'] = 'kantor'
+                if not sisa or cara == 'tunai':
+                    u['beres'] = kini
+                U.append((j, id, u))
+            # tagihannya berubah sejak dilihat kurir, misalnya customer baru saja transfer
+            if jumlah != m.get('sisa') or (jumlah and not cara):
+                raise Salah('berubah')
+        else:
+            U = []
+            for j, id, r in R:
+                amt, total, cod, tn, smp = angka_baris(r, 'amt', 'total', 'cod', 'tn', 'smp')
+                if not smp:
+                    continue
+                if kini - smp > BATAL_MENIT * 60000 or r.get('tns') or (tn and amt != total):
+                    raise Salah('berubah')
+                u = {'smp': 0, 'bcr': '', 'tn': 0, 'beres': 0}
+                if tn:
+                    u.update(amt=amt - tn, by=(r.get('by') or [])[:-1], fee=min(cod, amt - tn))
+                    if cod and amt == tn:
+                        u['kur'] = ''
+                U.append((j, id, u))
+        for j, id, u in U:
+            W.setdefault(j, {})[id] = u
+        for j, rows in W.items():
+            tulis('kurir-' + nama, {'jalur': j, 'jenis': 'update', 'isi': {'rows': rows}})
+    if aksi == 'gagal':
+        kabarkan('gagal')
+    return {'ok': 1}
+
+
 def bagi(bk, P):
     return {'sk': P[bk + '_kas'], 'sm': P[bk + '_mitra']} if bk in ('hitam', 'silver') else {'sk': 0, 'sm': 0}
 
@@ -590,6 +697,7 @@ def kpi(hari, hanya=None):
 JENIS = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.json': 'application/manifest+json', '.gz': 'application/gzip', '.wasm': 'application/wasm'}
 UMUM = re.compile(r'(masuk\.js|(?:huruf|ikon)/[\w-]+\.(?:woff2|png))')
 KHUSUS = re.compile(r'(app\.js|aset/[\w-]+\.webp)')
+KHUSUS_KURIR = re.compile(r'(app\.js|sw\.js)')
 KHUSUS_ADMIN = re.compile(r'(app\.js|sw\.js|baca\.js|aset/[\w-]+\.webp|baca/[\w.-]+)')
 
 
@@ -626,14 +734,15 @@ class Layan(BaseHTTPRequestHandler):
         if not t:
             return None
         with KUNCI:
-            return db.execute("SELECT t.nama, t.peran FROM sesi s JOIN tamu t ON t.nama=s.nama WHERE s.k=? AND s.sampai>? AND (t.peran='admin')=?", (sidik(t), int(time.time()), pintu == 'admin')).fetchone()
+            a = db.execute('SELECT t.nama, t.peran FROM sesi s JOIN tamu t ON t.nama=s.nama WHERE s.k=? AND s.sampai>?', (sidik(t), int(time.time()))).fetchone()
+        return a if a and pintu_untuk(a[1]) == pintu else None
 
     def kue(self, pintu, t, umur):
         return 'paser_%s=%s; Path=/%s/; Max-Age=%d; HttpOnly; Secure; SameSite=Lax' % (pintu, t, pintu, umur)
 
     def lihat_tamu(self, pintu, u):
-        jalan, siapa = u.path[len(pintu) + 2:], self.tamu(pintu); admin = pintu == 'admin'
-        if jalan == 'data' and not admin or jalan.startswith('api/') and admin:
+        jalan, siapa = u.path[len(pintu) + 2:], self.tamu(pintu); admin = pintu == 'admin'; api = pintu != 'mitra'
+        if jalan == 'data' and not api or jalan.startswith('api/') and api:
             if not siapa:
                 return self.kirim(401, {'kode': 'not_granted'})
             q = parse_qs(u.query)
@@ -642,19 +751,23 @@ class Layan(BaseHTTPRequestHandler):
             except ValueError:
                 sejak = -1
             lahir = q.get('lahir', [''])[0]
-            if not admin:
+            if not api:
                 return self.kirim(200, baca_tamu(*siapa, sejak, lahir))
+            if jalan == 'api/notif':
+                return self.lihat_notif()
+            if not admin:
+                return self.kirim(200, baca_kurir(siapa[0], sejak, lahir)) if jalan == 'api/data' else self.kirim(404, {'kode': 'not_found'})
+            if jalan == 'api/pengantar':
+                return self.kirim(200, daftar_kurir())
             if jalan == 'api/data':
                 return self.kirim(200, baca_admin(siapa[0], sejak, lahir))
             if jalan == 'api/siapa':
                 return self.kirim(200, {'nama': siapa[0]})
             if jalan == 'api/kpi':
                 return self.lihat_kpi(q, siapa[0])
-            if jalan == 'api/notif':
-                return self.lihat_notif()
             return self.kirim(404, {'kode': 'not_found'})
         berkas = pintu + ('/index.html' if siapa else '/masuk.html') if not jalan else pintu + '/' + jalan if jalan in ('app.js', 'masuk.js', 'manifest.json') else jalan
-        if jalan and not UMUM.fullmatch(jalan) and not (admin and jalan == 'manifest.json') and not (siapa and (KHUSUS_ADMIN if admin else KHUSUS).fullmatch(jalan)):
+        if jalan and not UMUM.fullmatch(jalan) and not (api and jalan == 'manifest.json') and not (siapa and {'admin': KHUSUS_ADMIN, 'kurir': KHUSUS_KURIR, 'mitra': KHUSUS}[pintu].fullmatch(jalan)):
             return self.kirim(404, {'kode': 'not_found'})
         try:
             with open(os.path.join(HALAMAN, berkas), 'rb') as f:
@@ -677,7 +790,7 @@ class Layan(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlsplit(self.path)
-        for pintu in ('mitra', 'admin'):
+        for pintu in ('mitra', 'admin', 'kurir'):
             if u.path.startswith('/' + pintu + '/'):
                 return self.lihat_tamu(pintu, u)
         if not self.siapa():
@@ -691,6 +804,8 @@ class Layan(BaseHTTPRequestHandler):
             return self.kirim(200, baca(sejak, q.get('lahir', [''])[0]))
         if u.path == '/akun':
             return self.kirim(200, daftar_tamu())
+        if u.path == '/pengantar':
+            return self.kirim(200, daftar_kurir())
         if u.path == '/kpi':
             return self.lihat_kpi(parse_qs(u.query))
         if u.path == '/notif':
@@ -707,8 +822,8 @@ class Layan(BaseHTTPRequestHandler):
         return m
 
     def kirim_tamu(self, pintu):
-        """mitra: hanya masuk dan keluar. admin: ditambah menulis dan notifikasi"""
-        jalan = self.path[len(pintu) + 2:]; api = pintu == 'admin' and jalan in ('api/tulis', 'api/notif')
+        """mitra: hanya masuk dan keluar. admin dan kurir: ditambah menulis dan notifikasi"""
+        jalan = self.path[len(pintu) + 2:]; api = (pintu, jalan) in (('admin', 'api/tulis'), ('admin', 'api/notif'), ('kurir', 'api/antar'), ('kurir', 'api/notif'))
         if self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin' or self.headers.get('X-Finance' if api else 'X-Mitra') != '1':
             return self.kirim(403, {'kode': 'not_granted'})
         try:
@@ -718,7 +833,9 @@ class Layan(BaseHTTPRequestHandler):
                     raise Salah('not_granted')
                 if jalan == 'api/tulis':
                     return self.kirim(200, tulis_admin(siapa[0], self.isi(MAKS_KIRIM)))
-                return self.kirim(200, atur_notif('admin-' + siapa[0], self.isi(8000)))
+                if jalan == 'api/antar':
+                    return self.kirim(200, tulis_kurir(siapa[0], self.isi(8000)))
+                return self.kirim(200, atur_notif(pintu + '-' + siapa[0], self.isi(8000)))
             if jalan == 'masuk':
                 t = masuk_tamu(self.isi(1000), pintu); return self.kirim(200, {'ok': 1}, Set_Cookie=self.kue(pintu, t, SESI_HARI * 86400))
             if jalan == 'keluar':
@@ -729,7 +846,7 @@ class Layan(BaseHTTPRequestHandler):
                 return self.kirim(200, {'ok': 1}, Set_Cookie=self.kue(pintu, '', 0))
             self.kirim(404, {'kode': 'not_found'})
         except Salah as e:
-            self.kirim(401 if str(e) == 'not_granted' else 409 if str(e) == 'pintu_lain' else 400, {'kode': str(e)})
+            self.kirim({'not_granted': 401, 'pintu_lain': 409, 'berubah': 409}.get(str(e), 400), dict({'kode': str(e)}, **({'pintu': e.pintu} if hasattr(e, 'pintu') else {})))
         except (ValueError, RecursionError):
             self.kirim(400, {'kode': 'invalid_argument'})
         except (sqlite3.Error, OSError) as e:
@@ -737,7 +854,7 @@ class Layan(BaseHTTPRequestHandler):
             self.kirim(503, {'kode': 'unavailable'})
 
     def do_POST(self):
-        for pintu in ('mitra', 'admin'):
+        for pintu in ('mitra', 'admin', 'kurir'):
             if self.path.startswith('/' + pintu + '/'):
                 return self.kirim_tamu(pintu)
         siapa = self.siapa()
