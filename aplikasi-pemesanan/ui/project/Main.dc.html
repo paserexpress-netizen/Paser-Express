@@ -420,18 +420,34 @@ class Component extends DCLogic {
     if (ac) return ac;
     const A = window.AudioContext || window.webkitAudioContext;
     if (!A) return null;
-    /* di iPhone: ikut tombol senyap dan tidak menghentikan musik yang sedang diputar */
-    try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) { /* belum didukung */ }
+    /* di iPhone: tetap terdengar walau tombol senyapnya aktif */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* belum didukung */ }
     ac = new A();
     const tekan = ac.createDynamicsCompressor(), utama = ac.createGain(), n = Math.floor(ac.sampleRate * .7), gema = ac.createBuffer(2, n, ac.sampleRate);
     tekan.threshold.value = -14; tekan.ratio.value = 5; tekan.attack.value = .003; tekan.release.value = .12;
-    utama.gain.value = .8; tekan.connect(utama); utama.connect(ac.destination); keluar = tekan;
+    utama.gain.value = 1.4; tekan.connect(utama); utama.connect(ac.destination); keluar = tekan;
     for (let c = 0; c < 2; c++) { const d = gema.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
     const g = ac.createConvolver(), basah = ac.createGain(); g.buffer = gema; basah.gain.value = .16; g.connect(basah); basah.connect(tekan); ruang = g;
     derau = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = derau.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     return ac;
   };
-  const buka = () => { sentuh = true; if (hidup && siap() && ac.state !== 'running') ac.resume().catch(() => {}); };
+  /* iPhone membisukan Web Audio saat mode senyap, kecuali ada pemutar media yang jalan: satu putaran hening, berhenti sendiri setelah 20 detik tanpa sentuhan */
+  const iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let hening = null, jamHening = 0;
+  const diamkan = () => { clearTimeout(jamHening); if (hening) hening.pause(); };
+  const pancing = () => {
+    if (!iPhone) return;
+    if (!hening) {
+      const n = 8000, w = new DataView(new ArrayBuffer(44 + n)), t = (p, q) => { for (let i = 0; i < q.length; i++) w.setUint8(p + i, q.charCodeAt(i)); };
+      t(0, 'RIFF'); w.setUint32(4, 36 + n, true); t(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true); w.setUint32(24, 8000, true); w.setUint32(28, 8000, true); w.setUint16(32, 1, true); w.setUint16(34, 8, true); t(36, 'data'); w.setUint32(40, n, true);
+      for (let i = 0; i < n; i++) w.setUint8(44 + i, 128);
+      hening = new Audio(URL.createObjectURL(new Blob([w.buffer], { type: 'audio/wav' }))); hening.loop = true; hening.setAttribute('playsinline', ''); hening.setAttribute('x-webkit-airplay', 'deny');
+    }
+    if (hening.paused) { const j = hening.play(); if (j && j.catch) j.catch(() => {}); }
+    clearTimeout(jamHening); jamHening = setTimeout(diamkan, 20000);
+  };
+  const buka = () => { sentuh = true; if (!hidup || !siap()) return; pancing(); if (ac.state !== 'running') ac.resume().catch(() => {}); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) diamkan(); });
   ['pointerup', 'touchend', 'keydown', 'click'].forEach((k) => addEventListener(k, buka, { capture: true, passive: true }));
 
   /* ---- alat musik kecil ---- */
@@ -495,11 +511,11 @@ class Component extends DCLogic {
     if (!hidup || !sentuh || !B[n] || !siap()) return;
     const kini = performance.now(); if (kini - (akhir[n] || -99) < 35) return; akhir[n] = kini;
     const bunyi = () => B[n](ac.currentTime + .005, i || 0);
-    if (ac.state === 'running') bunyi(); else ac.resume().then(() => { if (performance.now() - kini < 400) bunyi(); }).catch(() => {});
+    if (ac.state === 'running') bunyi(); else ac.resume().then(() => { if (performance.now() - kini < 1500) bunyi(); }).catch(() => {});
   };
   return {
     main, nyala: () => hidup, nama: Object.keys(B),
-    ubah() { hidup = !hidup; try { localStorage.setItem(KUNCI, hidup ? 'nyala' : 'mati'); } catch (e) { /* mode privat */ } if (hidup) { buka(); main('koin'); } else if (ac) ac.suspend(); pendengar.forEach((f) => f()); },
+    ubah() { hidup = !hidup; try { localStorage.setItem(KUNCI, hidup ? 'nyala' : 'mati'); } catch (e) { /* mode privat */ } if (hidup) { buka(); main('koin'); } else { diamkan(); if (ac) ac.suspend(); } pendengar.forEach((f) => f()); },
     dengar(f) { pendengar.add(f); return () => pendengar.delete(f); },
     /* untuk uji: rekam satu bunyi tanpa pengeras suara */
     rekam(n, i, detik) { const lama = [ac, keluar, ruang, derau]; const o = new OfflineAudioContext(2, 48000 * detik, 48000), A = window.AudioContext; ac = null; window.AudioContext = function () { return o; }; siap(); window.AudioContext = A; B[n](.5, i || 0); [ac, keluar, ruang, derau] = lama; return o.startRendering(); }

@@ -103,6 +103,7 @@ Semua bunyi ada di `ui/sumber/suara.js` dan dibuat langsung oleh browser, jadi t
 - Tiap kota punya tiga nada sendiri. Kursi, bagasi, tempat jemput, jalur speedboat/ferry/jembatan, isian yang kurang, dan pesanan jadi juga punya bunyi masing-masing.
 - Di aplikasi, bunyi mengikuti perubahan layar (`bunyikan` di `Main.dc.html`). Di website, bunyi dipanggil di tombolnya.
 - Belum ada bunyi sebelum layar disentuh, dan mengetik tidak berbunyi. Tombol pengeras suara mematikan semuanya; pilihannya diingat di HP itu.
+- Di iPhone, bunyi dibuat tetap terdengar walau mode senyap aktif (sesi audio `playback` dan satu putaran hening yang berhenti sendiri). Musik lain yang sedang diputar bisa ikut berhenti.
 - Uji: `node ui/uji-suara.js ukur`, `pesan`, `web`.
 
 ## Mengubah tampilan
