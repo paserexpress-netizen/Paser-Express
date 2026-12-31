@@ -42,3 +42,8 @@ IP internet rumah atau HP bisa berganti. Kalau tidak bisa masuk, ubah aturan ini
 - Kalau server bermasalah: Reset VPS, lalu unggah zip lagi. Tidak ada data pelanggan yang tersimpan di server.
 
 Sumber: docs.sumopod.com (vps/buy, vps/manage-firewall, vps/web-console, vps/monitor-bandwidth, domain/use-domain), aapanel.com/docs/Function/Settings.html
+
+## Perintah siap tempel
+
+- `kunci-panel.sh`: ganti username dan password panel, HTTPS panel, alamat masuk rahasia.
+- `pengaman-website.sh`: paksa HTTPS dan pasang pengaman website, setelah sertifikat jadi. Konfigurasi lama disimpan di `/root` dan dikembalikan kalau gagal. Dengan ini, `keamanan-nginx.txt` tidak perlu ditempel lagi.
