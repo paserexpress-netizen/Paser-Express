@@ -129,6 +129,8 @@ def pesan(m):
          'note': '%s ke %s, jam %s, kursi %s' % (KOTA[dari], KOTA[ke], jam, krs), 'total': total, 'dari': dari, 'ke': ke, 'via': 'speed' if m.get('via') == 'speed' else '', 'hp': hp,
          'cara': 'dp' if m.get('cara') == 'dp' else '', 'at': int(time.time() * 1000), 'asal': KOTA[dari], 'tuj': KOTA[ke], 'jam': jam, 'krs': krs, 'org': org,
          'lwt': teks('lwt', 80), 'jpt': teks('jpt', 400), 'trn': teks('trn', 400), 'bwn': teks('bwn', 120), 'peta': cocok('peta', r'(-?\d{1,3}\.\d{1,8},-?\d{1,3}\.\d{1,8})?')}
+    if 'promo' in m:  # izin dikirimi info promo; halaman lama yang belum mengirimnya dianggap belum ditanya
+        r['promo'] = 1 if m['promo'] == 1 else 0
     with KUNCI:
         for (i,) in db.execute("SELECT isi FROM dok WHERE jalur LIKE 'catatan/%' AND instr(isi, ?)", ('"%s":{' % r['id'],)):
             if json.loads(i).get('rows', {}).get(r['id']):

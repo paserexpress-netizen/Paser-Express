@@ -210,11 +210,13 @@ Chat admin</a></div>
 <img src="{{ p.potret }}" alt="" style="flex: none; width: 74px; height: 74px; border-radius: 20px; background: {{ p.latar }}; display: block">
 <label style="flex: 1; min-width: 0; display: block"><span style="display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.2; color: #4A5F86"><span style="padding: 3px 8px; border-radius: 9px; background: #FFC53D; color: #0B2A5B; font-size: 14px; line-height: 1.15; font-weight: 900">{{ p.kursi }}</span>{{ p.peran }}</span><input class="garis" type="text" data-isi="{{ p.isi }}" autocomplete="{{ p.otomatis }}" value="{{ p.nama }}" onChange="{{ p.ubah }}" placeholder="Nama lengkap" aria-label="{{ p.ucap }}" style="display: block; width: 100%; height: 40px; border: 0; border-bottom: 2px solid #D3DFF2; padding: 0; background: transparent; box-sizing: border-box; font-size: 19px; font-weight: 800"></label>
 </div>
-<sc-if value="{{ p.utama }}" hint-placeholder-val="{{ true }}"><label class="isian" style="display: block; margin-top: 10px; border-radius: 16px; background: #F2F6FD; padding: 8px 14px 6px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Nomor WhatsApp untuk konfirmasi</span><input type="tel" inputmode="tel" data-isi="wa" autocomplete="tel" value="{{ wa }}" onChange="{{ ubahWa }}" placeholder="08xx xxxx xxxx" style="display: block; width: 100%; height: 30px; border: 0; padding: 0; background: transparent; font-size: 17px; font-weight: 800; letter-spacing: .01em"></label></sc-if>
+<sc-if value="{{ p.utama }}" hint-placeholder-val="{{ true }}"><label class="isian" style="display: block; margin-top: 10px; border-radius: 16px; background: #F2F6FD; padding: 8px 14px 6px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Nomor WhatsApp untuk konfirmasi</span><input type="tel" inputmode="tel" data-isi="wa" autocomplete="tel" value="{{ wa }}" onChange="{{ ubahWa }}" placeholder="08xx xxxx xxxx" style="display: block; width: 100%; height: 30px; border: 0; padding: 0; background: transparent; font-size: 17px; font-weight: 800; letter-spacing: .01em"></label>
+<button role="checkbox" aria-checked="{{ izin.ada }}" onClick="{{ izin.ubah }}" style="margin-top: 6px; width: 100%; min-height: 52px; padding: 6px 4px; display: flex; align-items: center; gap: 12px; text-align: left"><span aria-hidden="true" style="flex: none; width: 26px; height: 26px; border-radius: 9px; background: {{ izin.latar }}; box-shadow: {{ izin.bingkai }}; color: #FFFFFF; display: grid; place-items: center"><sc-if value="{{ izin.ada }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if></span><span style="min-width: 0; font-size: 15px; line-height: 1.25; font-weight: 800">Kabari aku kalau ada promo<span style="display: block; margin-top: 1px; font-size: 13px; line-height: 1.35; font-weight: 600; color: #4A5F86">Lewat WhatsApp, bisa berhenti kapan saja</span></span></button>
+<sc-if value="{{ izin.lupa }}" hint-placeholder-val="{{ false }}"><button onClick="{{ izin.lupakan }}" style="width: 100%; min-height: 44px; padding: 4px; text-align: left; font-size: 14px; line-height: 1.3; font-weight: 700; color: #1546A8">Terisi dari pesanan terakhir. Bukan kamu? Kosongkan</button></sc-if></sc-if>
 </div></sc-for>
 <h2 style="flex: none; margin: 8px 4px 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.015em">Bawa apa saja?</h2>
 <div style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ barang }}" as="b" hint-placeholder-count="3"><div style="border-radius: 22px; background: #FFFFFF; padding: 12px 2px 8px; text-align: center"><img src="{{ b.gambar }}" alt="" style="width: 84px; height: 76px; object-fit: contain; display: block; margin: 0 auto; transform: scale({{ b.besar }}); transition: transform .25s cubic-bezier(.3,1.6,.5,1)"><div style="margin-top: 4px; font-size: 14px; line-height: 1.2; font-weight: 800">{{ b.nama }}</div><div style="margin-top: 4px; display: flex; align-items: center; justify-content: space-between"><button aria-label="{{ b.kurangUcap }}" onClick="{{ b.kurang }}" disabled="{{ b.nol }}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; color: {{ b.tintaKurang }}; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button><span style="font-size: 20px; font-weight: 900">{{ b.n }}</span><button aria-label="{{ b.tambahUcap }}" onClick="{{ b.tambah }}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></button></div></div></sc-for></div>
-<sc-if value="{{ catatanData }}" hint-placeholder-val="{{ false }}"><p style="flex: none; margin: 0 4px; font-size: 14px; line-height: 1.4; color: #4A5F86">Data ini dikirim ke admin Paser Express untuk mengurus perjalananmu.</p></sc-if>
+<sc-if value="{{ catatanData }}" hint-placeholder-val="{{ false }}"><p style="flex: none; margin: 0 4px; font-size: 14px; line-height: 1.4; color: #4A5F86">Data ini dikirim ke admin Paser Express untuk mengurus perjalananmu, dan diingat di HP ini supaya pesan lagi lebih cepat.</p></sc-if>
 </div>
 <div style="flex: none; background: #FFFFFF; padding: 12px 16px 16px; border-radius: 28px 28px 0 0"><button onClick="{{ keBayar }}" style="width: 100%; height: 58px; border-radius: 20px; background: {{ latarData }}; color: {{ tintaData }}; font-size: 17px; font-weight: 800">{{ ajakanData }}</button></div>
 </section>
@@ -576,12 +578,12 @@ class Component extends DCLogic {
     this.kunciAwal = [p.layar, p.asal, p.tujuan, p.ulang, p.main].join();
     /* satu mobil 6 kursi, belakang hanya berdua; di prototipe selalu ada kursi contoh yang terisi, jadi paling banyak 5 */
     this.MUAT = situs ? 6 : 5;
-    const simpanan = situs ? this.baca('tiket') : null, tiket = Array.isArray(simpanan) ? simpanan.filter((t) => this.utuh(t)) : [], akhir = tiket[tiket.length - 1];
+    const d0 = situs && this.baca('data'), data = this.data = d0 && typeof d0 === 'object' ? d0 : {}, pernah = situs && (data.nama || data.kosong), simpanan = situs ? this.baca('tiket') : null, tiket = Array.isArray(simpanan) ? simpanan.filter((t) => this.utuh(t)) : [], akhir = tiket[tiket.length - 1];
     const s = {
       layar, dari, ke, lama: K[ke].warna, detak: 0, arah: 1, hari: 1, orang: situs ? 1 : 2, jadwal: null, kursi: [],
       sisi: 'jemput', tempat: { jemput: 'rumah', antar: 'rumah' }, lokasi: null, cari: false, hapus: null,
       alamat: { jemput: this.isiTempat('rumah', 'jemput', dari), antar: '' }, patokan: { jemput: situs ? '' : 'Pagar biru, seberang masjid', antar: '' },
-      nama: situs ? [akhir ? akhir.nama[0] : '', '', '', '', '', ''] : ['Alvar', 'Citra', '', '', '', ''], wa: situs ? (akhir ? akhir.wa : '') : '0812 0000 0000', barang: { koper: situs ? 0 : 1, ransel: 0, kardus: 0 },
+      promo: !!data.promo, nama: situs ? [pernah ? String(data.nama || '') : akhir ? akhir.nama[0] : '', '', '', '', '', ''] : ['Alvar', 'Citra', '', '', '', ''], wa: situs ? (pernah ? String(data.wa || '') : akhir ? akhir.wa : '') : '0812 0000 0000', barang: { koper: situs ? 0 : 1, ransel: 0, kardus: 0 },
       bayar: 'lunas', tiket, lembar: asli === 'kota' ? 'ke' : null, syarat: false, jalan: false, titik: 0, pesan2: '', tukar: 0, jauh: 0, melaju: false, gm: this.gmBaru(layar), rekor: (situs && this.baca('game')) || {}
     };
     /* tombol pesan di website bisa membawa tanggal, supaya jadwal yang dilihat sama dengan yang dibuka */
@@ -601,12 +603,19 @@ class Component extends DCLogic {
   /* tiket adalah salinan saat dipesan: tanggalnya tetap dan baris jadwalnya ikut tersimpan, jadi tidak berubah besok atau saat jadwal berganti */
   salin(s) {
     const L = this.daftar(s.dari, s.ke, s.hari).L;
-    return { dari: s.dari, ke: s.ke, hari: this.tanggal(s.hari).n, orang: s.orang, jadwal: s.jadwal, baris: L.filter((j) => j[0] === s.jadwal)[0] || L[0], depan: this.DEPAN, kursi: s.kursi, nama: s.nama, wa: s.wa, alamat: s.alamat, patokan: s.patokan, tempat: s.tempat, lokasi: s.lokasi, barang: s.barang, bayar: s.bayar, terkirim: false, no: Date.now().toString(36) };
+    return { dari: s.dari, ke: s.ke, hari: this.tanggal(s.hari).n, orang: s.orang, jadwal: s.jadwal, baris: L.filter((j) => j[0] === s.jadwal)[0] || L[0], depan: this.DEPAN, kursi: s.kursi, nama: s.nama, wa: s.wa, alamat: s.alamat, patokan: s.patokan, tempat: s.tempat, lokasi: s.lokasi, barang: s.barang, bayar: s.bayar, promo: s.promo ? 1 : 0, terkirim: false, no: Date.now().toString(36) };
   }
 
   /* ---- hanya situs: ingatan di HP pemesan dan tombol kembali ---- */
   baca(k, sesi) { try { return JSON.parse((sesi ? sessionStorage : localStorage).getItem('paser-express-' + k)); } catch (e) { return null; } }
   tulis(k, v, sesi) { try { const g = sesi ? sessionStorage : localStorage; if (v == null) g.removeItem('paser-express-' + k); else g.setItem('paser-express-' + k, JSON.stringify(v)); } catch (e) { /* mode privat: cukup di layar */ } }
+  /* nama, nomor, izin promo, dan alamat tiap kota diingat di HP ini saja, supaya pesan berikutnya tinggal cek */
+  ingatData(s) {
+    const A = Object.assign({}, this.data.alamat);
+    [['jemput', s.dari], ['antar', s.ke]].forEach(([q, kota]) => { const a = s.alamat[q].trim(), k = s.patokan[q].trim(); if (a && s.tempat[q] !== 'bandara') A[kota] = { t: s.tempat[q], a: a + (k ? ' (' + k + ')' : '') }; });
+    this.tulis('data', this.data = { nama: s.nama[0].trim(), wa: s.wa.trim(), promo: s.promo ? 1 : 0, alamat: A });
+  }
+  lupakanData() { this.tulis('data', this.data = { kosong: 1 }); this.setState((s) => ({ nama: s.nama.map(() => ''), wa: '', promo: false })); this.fokus('nama'); }
   /* tiket yang rusak, atau yang berangkatnya sudah lewat sebulan, tidak ikut dimuat */
   utuh(t) { try { return t.baris.length > 6 && t.hari >= this.tanggal(-30).n && !!this.rangkum(t).teks; } catch (e) { return false; } }
   /* pesanan yang belum selesai dilanjutkan kalau halaman termuat ulang */
@@ -651,7 +660,7 @@ class Component extends DCLogic {
     if (this.tiketLama !== s.tiket) { this.tiketLama = s.tiket; this.tulis('tiket', s.tiket); }
     if (this.URUT.indexOf(s.layar) < 0) { this.tulis('draf', null, true); return; }
     const isi = {};
-    ['layar', 'sisi', 'dari', 'ke', 'orang', 'jadwal', 'kursi', 'tempat', 'alamat', 'patokan', 'lokasi', 'nama', 'wa', 'barang', 'bayar', 'jauh'].forEach((q) => { isi[q] = s[q]; });
+    ['layar', 'sisi', 'dari', 'ke', 'orang', 'jadwal', 'kursi', 'tempat', 'alamat', 'patokan', 'lokasi', 'nama', 'wa', 'promo', 'barang', 'bayar', 'jauh'].forEach((q) => { isi[q] = s[q]; });
     this.tulis('draf', { kunci: this.kunci(s), hari: this.tanggal(s.hari).n, isi }, true);
   }
   tandaiKirim(t) { if (this.situs && !t.terkirim) this.setState((s) => ({ tiket: s.tiket.map((q) => (q === t ? Object.assign({}, t, { terkirim: true }) : q)) })); }
@@ -804,14 +813,15 @@ class Component extends DCLogic {
 
   isiTempat(id, sisi, kota) {
     const pintu = 'Bandara, pintu ' + (sisi === 'jemput' ? 'kedatangan' : 'keberangkatan');
-    return this.situs ? (id === 'bandara' ? pintu : '') : { rumah: 'Jl. Contoh No. ' + (sisi === 'jemput' ? 12 : 8) + ', ' + this.KOTA[kota].nama, kantor: 'Kantor, Jl. Contoh No. 45', mes: 'Mes karyawan, blok C nomor 7', bandara: pintu, pelabuhan: 'Pelabuhan, pintu masuk' }[id];
+    const ku = this.situs && ((this.data || {}).alamat || {})[kota];
+    return this.situs ? (id === 'bandara' ? pintu : ku && ku.t === id ? String(ku.a) : '') : { rumah: 'Jl. Contoh No. ' + (sisi === 'jemput' ? 12 : 8) + ', ' + this.KOTA[kota].nama, kantor: 'Kantor, Jl. Contoh No. 45', mes: 'Mes karyawan, blok C nomor 7', bandara: pintu, pelabuhan: 'Pelabuhan, pintu masuk' }[id];
   }
   /* titik kembali ke awal hanya di sisi yang kotanya berganti */
   titikUntuk(s, dari, ke) {
     const d = dari !== s.dari, k = ke !== s.ke;
     return {
       tempat: { jemput: d ? 'rumah' : s.tempat.jemput, antar: k ? 'rumah' : s.tempat.antar },
-      alamat: { jemput: d ? this.isiTempat('rumah', 'jemput', dari) : s.alamat.jemput, antar: k ? '' : s.alamat.antar },
+      alamat: { jemput: d ? this.isiTempat('rumah', 'jemput', dari) : s.alamat.jemput, antar: k ? this.isiTempat('rumah', 'antar', ke) : s.alamat.antar },
       patokan: { jemput: d ? '' : s.patokan.jemput, antar: k ? '' : s.patokan.antar }, lokasi: d ? null : s.lokasi
     };
   }
@@ -972,6 +982,7 @@ class Component extends DCLogic {
     if (beda('tempat')) { const id = b.tempat[b.sisi]; return m(id === 'bandara' || id === 'pelabuhan' ? id : 'pintu'); }
     if (beda('lokasi')) return m(b.lokasi ? 'pin' : 'tutup');
     if (beda('bayar')) return m('koin');
+    if (beda('promo')) return m(b.promo ? 'tambah' : 'kurang', 1);
     if (beda('syarat')) return m(b.syarat ? 'buka' : 'tutup');
     if (beda('hapus') && b.hapus) return m('ketuk');
     if (b.tiket.length < a.tiket.length) return m('hapus');
@@ -986,7 +997,7 @@ class Component extends DCLogic {
     const asal = this.KOTA[s.dari], kota = this.KOTA[s.ke], T = this.tanggal(s.hari), L = s.baris ? [s.baris] : this.daftar(s.dari, s.ke, s.hari).L, j = L.filter((q) => q[0] === s.jadwal)[0] || L[0], v = this.LEWAT[j[5]];
     const K = s.kursi.slice().sort(), kursi = K.join(', ') || 'Menyusul', nama = s.nama.slice(0, s.orang).map((n) => n.trim()).filter(Boolean).join(', ') || 'Nama menyusul', depan = this.tambahDepan(s), total = this.rupiah(j[6] * s.orang + depan);
     const bawaan = ['koper', 'ransel', 'kardus'].filter((b) => s.barang[b]).map((b) => s.barang[b] + ' ' + b).join(', ') || 'tanpa bagasi', jemput = s.alamat.jemput.trim() || (s.lokasi ? 'Sesuai titik lokasi' : 'Alamat menyusul'), antar = s.alamat.antar.trim() || 'Alamat menyusul', cara = s.bayar === 'lunas' ? 'Bayar lunas' : 'Bayar DP dulu';
-    const teks = ['Halo Admin Paser Express, saya mau pesan:', 'Rute: ' + asal.nama + ' ke ' + kota.nama, 'Berangkat: ' + T.sedang + ', jam ' + j[3] + (j[4] ? '/' + j[4] : '') + ' WITA', 'Lewat: ' + v.singkat + (/tol$/.test(this.lewat(j, s.ke)) ? ' dan tol' : '') + (j[0][0] === 'L' ? ' (jadwal khusus)' : ''), 'Kursi: ' + kursi + ' (' + s.orang + ' orang)', 'Nama: ' + nama, 'WhatsApp: ' + s.wa, 'Jemput: ' + jemput + (s.patokan.jemput ? ' (' + s.patokan.jemput + ')' : ''), s.lokasi ? 'Peta jemput: https://maps.google.com/?q=' + s.lokasi : '', 'Antar: ' + antar + (s.patokan.antar ? ' (' + s.patokan.antar + ')' : ''), 'Bawaan: ' + bawaan, 'Pembayaran: ' + cara, 'Perkiraan total: ' + total + (depan ? ' (sudah termasuk kursi depan +' + this.rupiah(depan) + ')' : '')].filter(Boolean).join('\n');
+    const teks = ['Halo Admin Paser Express, saya mau pesan:', 'Rute: ' + asal.nama + ' ke ' + kota.nama, 'Berangkat: ' + T.sedang + ', jam ' + j[3] + (j[4] ? '/' + j[4] : '') + ' WITA', 'Lewat: ' + v.singkat + (/tol$/.test(this.lewat(j, s.ke)) ? ' dan tol' : '') + (j[0][0] === 'L' ? ' (jadwal khusus)' : ''), 'Kursi: ' + kursi + ' (' + s.orang + ' orang)', 'Nama: ' + nama, 'WhatsApp: ' + s.wa, 'Jemput: ' + jemput + (s.patokan.jemput ? ' (' + s.patokan.jemput + ')' : ''), s.lokasi ? 'Peta jemput: https://maps.google.com/?q=' + s.lokasi : '', 'Antar: ' + antar + (s.patokan.antar ? ' (' + s.patokan.antar + ')' : ''), 'Bawaan: ' + bawaan, 'Pembayaran: ' + cara, s.promo ? 'Info promo: Boleh' : '', 'Perkiraan total: ' + total + (depan ? ' (sudah termasuk kursi depan +' + this.rupiah(depan) + ')' : '')].filter(Boolean).join('\n');
     return { jam: j[3], tgl: T.sedang, tglPanjang: T.panjang, via: j[5], lewat: this.lewat(j, s.ke) + (j[4] ? ', atau jam ' + j[4] : ''), gambar: v.gambar, rute: asal.pendek + ' ke ' + kota.pendek, diam: kota.diam, atas: 140 * kota.turun - 24 + 'px', jemput, antar, nama, kursi, ukKursi: K.length > 3 ? '19px' : '27px', rinci: 'Kursi ' + kursi + ', ' + bawaan, hitung: s.orang + ' orang, mulai ' + this.rupiah(j[6]) + (depan ? ', kursi depan +' + this.rupiah(depan) : ''), cara, total, teks, selesai: s.hari > 1e6 && s.hari < this.tanggal(0).n };
   }
 
@@ -1000,7 +1011,7 @@ class Component extends DCLogic {
   async kirimMasuk(t) {
     const r = this.rangkum(t), L = {}, h = String(t.hari); r.teks.split('\n').forEach((b) => { const i = b.indexOf(': '); if (i > 0) L[b.slice(0, i)] = b.slice(i + 2).trim(); });
     this.setState({ mengirim: t.no });
-    const ok = await window.PASER_KIRIM({ dari: t.dari, ke: t.ke, via: r.via === 'speed' ? 'speed' : '', d: h.slice(0, 4) + '-' + h.slice(4, 6) + '-' + h.slice(6), jam: (L.Berangkat.match(/jam ([\d./]+)/) || [])[1], krs: L.Kursi.replace(/ \(.*/, ''), org: t.orang, nama: L.Nama, wa: t.wa, lwt: L.Lewat.replace(/ \(jadwal khusus\)/, ''), jpt: L.Jemput, trn: L.Antar, bwn: L.Bawaan, peta: t.lokasi || '', cara: t.bayar, total: (t.baris[6] * t.orang + this.tambahDepan(t)) * 1000 });
+    const ok = await window.PASER_KIRIM({ dari: t.dari, ke: t.ke, via: r.via === 'speed' ? 'speed' : '', d: h.slice(0, 4) + '-' + h.slice(4, 6) + '-' + h.slice(6), jam: (L.Berangkat.match(/jam ([\d./]+)/) || [])[1], krs: L.Kursi.replace(/ \(.*/, ''), org: t.orang, nama: L.Nama, wa: t.wa, lwt: L.Lewat.replace(/ \(jadwal khusus\)/, ''), jpt: L.Jemput, trn: L.Antar, bwn: L.Bawaan, peta: t.lokasi || '', cara: t.bayar, promo: t.promo ? 1 : 0, total: (t.baris[6] * t.orang + this.tambahDepan(t)) * 1000 });
     this.setState((s) => ({ mengirim: '', tiket: ok ? s.tiket.map((q) => (q.no === t.no ? Object.assign({}, q, { masuk: true }) : q)) : s.tiket }));
   }
   teksAdmin(t, teks) { return t && t.masuk ? teks.replace('saya mau pesan:', 'pesanan saya sudah masuk lewat aplikasi:') : teks; }
@@ -1136,9 +1147,9 @@ class Component extends DCLogic {
         else if (s.sisi === 'jemput') this.setState((z) => ({ sisi: 'antar', alamat: Object.assign({}, z.alamat, { antar: z.alamat.antar || this.isiTempat(z.tempat.antar, 'antar', z.ke) }) }));
         else this.pindah('data');
       },
-      penumpang, catatanData: situs, wa: s.wa, ubahWa: (e) => ubah({ wa: e.target.value }), barang, latarData: dataLengkap ? N : '#D3DFF2', tintaData: dataLengkap ? '#FFFFFF' : N, ajakanData: dataLengkap ? 'Lanjut ke pembayaran' : 'Isi nama dan WhatsApp pemesan', keBayar: () => { if (dataLengkap) this.pindah('bayar'); else { this.suara.main('gagal'); this.fokus(s.nama[0].trim() ? 'wa' : 'nama'); } },
+      penumpang, catatanData: situs, izin: { ada: s.promo, ubah: () => ubah({ promo: !s.promo }), latar: s.promo ? N : '#FFFFFF', bingkai: s.promo ? 'none' : 'inset 0 0 0 2px #8FA3C4', lupa: situs && !!this.data.nama && s.nama[0].trim() === this.data.nama, lupakan: () => this.lupakanData() }, wa: s.wa, ubahWa: (e) => ubah({ wa: e.target.value }), barang, latarData: dataLengkap ? N : '#D3DFF2', tintaData: dataLengkap ? '#FFFFFF' : N, ajakanData: dataLengkap ? 'Lanjut ke pembayaran' : 'Isi nama dan WhatsApp pemesan', keBayar: () => { if (dataLengkap) this.pindah('bayar'); else { this.suara.main('gagal'); this.fokus(s.nama[0].trim() ? 'wa' : 'nama'); } },
       pesan, bayar: [['lunas', 'Lunas', total], ['dp', 'DP dulu', 'Nominal DP dari admin']].map(([id, nama, ket]) => { const a = s.bayar === id; return { nama, ket, pilih: a, latar: a ? N : '#FFFFFF', tinta: a ? '#FFFFFF' : N, bingkai: a ? 'inset 0 0 0 3px #FFC53D' : 'none', ambil: () => ubah({ bayar: id }) }; }),
-      kirimPesanan: () => { const t = this.salin(s); this.pindah('berhasil', { tiket: s.tiket.concat([t]), jadwal: null, kursi: [], jauh: 0 }); if (p.saatPesan) p.saatPesan(this.untukFinance(t)); else if (situs && window.PASER_KIRIM) this.kirimMasuk(t); }, tiket, tautanWa: this.tautan(L === 'berhasil' && tiket.length ? this.teksAdmin(tiketAkhir, tiket[0].teks) : pesan.teks),
+      kirimPesanan: () => { const t = this.salin(s); if (situs) this.ingatData(s); this.pindah('berhasil', { tiket: s.tiket.concat([t]), jadwal: null, kursi: [], jauh: 0 }); if (p.saatPesan) p.saatPesan(this.untukFinance(t)); else if (situs && window.PASER_KIRIM) this.kirimMasuk(t); }, tiket, tautanWa: this.tautan(L === 'berhasil' && tiket.length ? this.teksAdmin(tiketAkhir, tiket[0].teks) : pesan.teks),
       sukses: Object.assign({ tandai: () => { this.suara.main('kirim'); if (tiketAkhir) this.tandaiKirim(tiketAkhir); }, ajak: 'Kirim ke WhatsApp admin' }, !situs ? { judul: 'Pesanan masuk!', ket: 'Satu langkah lagi: kirim ke admin supaya kursimu dikunci.' } : tiketAkhir && s.mengirim === tiketAkhir.no ? { judul: 'Mengirim pesanan…', ket: 'Sebentar, halamannya jangan ditutup dulu.' } : tiketAkhir && tiketAkhir.masuk ? { judul: 'Pesanan masuk!', ket: 'Admin cek kursinya dulu, lalu tiketnya dikirim ke WhatsApp ' + tiketAkhir.wa + '.', ajak: 'Chat admin di WhatsApp' } : tiketAkhir && tiketAkhir.terkirim ? { judul: 'Tunggu kabar admin', ket: 'Kursi dan cara bayarnya dikonfirmasi lewat WhatsApp.', ajak: 'Buka WhatsApp lagi' } : { judul: 'Satu langkah lagi!', ket: 'Kirim pesananmu ke admin lewat WhatsApp. Kursinya dikunci setelah admin konfirmasi.' }), keTiket: this.keTiket, keBeranda: this.keBeranda, kePerjalanan: this.kePerjalanan,
       cap: [1, 2, 3, 4, 5].map((n) => { const isi = !situs && n <= 3; return { n, isi, kosong: !isi, latar: isi ? '#FFC53D' : N, bingkai: isi ? 'none' : 'inset 0 0 0 3px #6F8BC0' }; }),
       promo: situs ? { judul: 'Kumpulkan 5 tiket', ket: 'Tiket gratisnya diklaim lewat admin.' } : { judul: '3 dari 5 tiket terkumpul', ket: 'Grogot ke Balikpapan, jam 09.00' }, syaratBuka: s.syarat, ubahSyarat: () => ubah({ syarat: !s.syarat }), putarSyarat: s.syarat ? '180deg' : '0deg',
