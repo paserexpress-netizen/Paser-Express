@@ -5,7 +5,11 @@ import { createWorker } from 'tesseract.js';
 import { prepareZXingModule, readBarcodes } from 'zxing-wasm/reader';
 const D = new URL('baca/', document.baseURI).href; let mesin, lapor = () => {}, siap;
 const barcode = () => siap || (siap = fetch(D + 'barcode.wasm').then((r) => { if (!r.ok) throw Error('barcode ' + r.status); return r.arrayBuffer(); }).then((wasmBinary) => prepareZXingModule({ overrides: { wasmBinary }, fireImmediately: true })).catch((e) => { siap = null; throw e; }));
-const tulisan = () => mesin || (mesin = createWorker('ind', 1, { workerPath: D + 'pekerja.js', corePath: D + 'inti.js', langPath: D.replace(/\/$/, ''), workerBlobURL: false, logger: (m) => { if (m.status === 'recognizing text') lapor(m.progress); } }).then(async (w) => { await w.setParameters({ tessedit_pageseg_mode: '4', preserve_interword_spaces: '1' }); return w; }).catch((e) => { mesin = null; throw e; }));
+/* Tesseract diam selamanya kalau berkasnya gagal dimuat, jadi berkasnya dipastikan ada dulu dan tiap tahap diberi batas waktu */
+const batas = (p, ms) => { let j; return Promise.race([p, new Promise((_, tidak) => { j = setTimeout(() => tidak(Error('terlalu lama')), ms); })]).finally(() => clearTimeout(j)); };
+const adaBerkas = () => Promise.all(['pekerja.js', 'inti.js', 'ind.traineddata.gz'].map(async (n) => { const r = await fetch(D + n); if (!r.ok) throw Error(n + ' ' + r.status); await r.arrayBuffer(); }));
+const tulisan = () => mesin || (mesin = batas(adaBerkas().then(() => mulaiTulisan()), 9e4).catch((e) => { mesin = null; throw e; }));
+const mulaiTulisan = () => (createWorker('ind', 1, { workerPath: D + 'pekerja.js', corePath: D + 'inti.js', langPath: D.replace(/\/$/, ''), workerBlobURL: false, logger: (m) => { if (m.status === 'recognizing text') lapor(m.progress); } }).then(async (w) => { await w.setParameters({ tessedit_pageseg_mode: '4', preserve_interword_spaces: '1' }); return w; }));
 const buka = (f) => new Promise((ya, tidak) => { const u = URL.createObjectURL(f), g = new Image(); g.onload = () => { URL.revokeObjectURL(u); ya(g); }; g.onerror = () => { URL.revokeObjectURL(u); tidak(Error('bukan gambar')); }; g.src = u; });
 /* kanvas dilepas sesudah tiap foto; HP cepat kehabisan memori kalau fotonya puluhan */
 const PAKAI = [], lepas = () => { PAKAI.splice(0).forEach((c) => { c.width = c.height = 0; }); };
@@ -41,7 +45,7 @@ async function bacaSatu(berkas, kabar, cukup) {
   /* hitam putih lembut; layar gelap dibalik supaya tulisannya terbaca */
   const p = d.data; let jml = 0; for (let i = 0; i < p.length; i += 4) { const v = p[i] * .3 + p[i + 1] * .59 + p[i + 2] * .11; p[i] = p[i + 1] = p[i + 2] = v; jml += v; }
   if (jml / (p.length / 4) < 105) for (let i = 0; i < p.length; i += 4) p[i] = p[i + 1] = p[i + 2] = 255 - p[i];
-  x.putImageData(d, 0, 0); lapor = kabar || lapor; const w = await tulisan(), r = await w.recognize(c);
+  x.putImageData(d, 0, 0); lapor = kabar || lapor; const w = await tulisan(), r = await batas(w.recognize(c), 6e4).catch((e) => { mesin = null; w.terminate(); throw e; });
   return Object.assign({ teks: r.data.text, kode: kd }, await kecilkan(g));
 }
 /* gambar QRIS: isi kodenya dan pola kotaknya, supaya bisa digambar ulang dengan tajam. Pola: satu digit hex untuk empat kotak */

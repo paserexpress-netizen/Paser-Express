@@ -1,4 +1,5 @@
 /* Halaman kurir antar. Yang tampil: paket yang menunggu diambil kurir, dan paket yang dibawa akun ini; penyaringan dan pemeriksaannya ada di layanan.py. */
+import { titip } from './titip.js';
 export function kurir(S) {
   const $ = (id) => document.getElementById(id), rp = (n) => 'Rp' + Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, '.');
   const WIL = { grogot: 'Tanah Grogot', random: 'Random', longikis: 'Longikis', longkali: 'Longkali', kuaro: 'Kuaro', batuengau: 'Batu Engau', batusopang: 'Batu Sopang' };
@@ -9,7 +10,7 @@ export function kurir(S) {
   let menu = 'antar', bln = kini(), R = null, hariR = '', cariR = '', gagalR = false, banyakR = 30, mintaR = 0;
   let D = null, buka = '', sibuk = false, putus = false, notif = '', jeda, jamKabar;
   /* foto bukti antar per tujuan, dipegang di sini sampai terkirim */
-  const BUKTI = {}, kunciBukti = (t) => t.P.map((p) => p.id).join('|');
+  const BUKTI = {}; let T9 = null; const kunciBukti = (t) => t.P.map((p) => p.id).join('|');
   /* isinya selalu dipasang sebagai teks, jadi tulisan customer tidak pernah jadi kode */
   const h = (n, a, ...isi) => { const e = document.createElement(n); Object.keys(a || {}).forEach((k) => { if (k.startsWith('on')) e.addEventListener(k.slice(2), a[k]); else if (a[k] !== false && a[k] != null) e.setAttribute(k, a[k]); }); isi.flat(9).forEach((x) => { if (x || x === 0) e.append(x.nodeType ? x : document.createTextNode(x)); }); return e; };
   const tombol = (nama, f, kelas, a) => h('button', Object.assign({ type: 'button', class: kelas || '', onclick: f }, a), nama);
@@ -38,7 +39,7 @@ export function kurir(S) {
   const kecilkan = (f) => new Promise((ya, tidak) => { const u = URL.createObjectURL(f), g = new Image(); g.onerror = () => { URL.revokeObjectURL(u); tidak(Error('gambar')); }; g.onload = () => {
     const k = Math.min(1, 1400 / Math.max(g.naturalWidth, g.naturalHeight)), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.round(g.naturalWidth * k); c.height = Math.round(g.naturalHeight * k); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(g, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
     const coba = (m) => c.toBlob((b) => { if (!b) tidak(Error('gambar')); else if (b.size > 9e5 && m > .4) coba(m - .18); else ya(b); }, 'image/jpeg', m); coba(.78); }; g.src = u; });
-  berkas.addEventListener('change', async () => { const f = berkas.files[0], k = untuk; if (!f) return; try { const b = await kecilkan(f); if (BUKTI[k]) URL.revokeObjectURL(BUKTI[k].url); BUKTI[k] = { b, url: URL.createObjectURL(b), kode: '' }; S.main('tambah'); gambar(); } catch (e) { S.main('gagal'); kabari('Fotonya tidak bisa dibuka. Coba foto lagi.'); } });
+  berkas.addEventListener('change', async () => { const f = berkas.files[0], k = untuk; if (!f) return; try { const b = await kecilkan(f); if (BUKTI[k]) URL.revokeObjectURL(BUKTI[k].url); BUKTI[k] = { b, url: URL.createObjectURL(b), kode: '' }; T9.simpan('b:' + k, b); S.main('tambah'); gambar(); } catch (e) { S.main('gagal'); kabari('Fotonya tidak bisa dibuka. Coba foto lagi.'); } });
   /* foto dikirim dulu, baru paketnya ditandai sampai; kalau sinyal putus, fotonya masih dipegang */
   async function kirimBukti(q) {
     if (q.kode) return true; kabari('Mengirim foto bukti…');
@@ -62,8 +63,14 @@ export function kurir(S) {
     const ids = t.P.map((p) => p.id), k = kunciBukti(t), q = BUKTI[k]; if (!q || sibuk) return;
     sibuk = true; document.body.classList.add('sibuk'); const ada = await kirimBukti(q); sibuk = false; document.body.classList.remove('sibuk'); if (!ada) return;
     await kirim({ ids, aksi: 'sampai', bayar, sisa: t.sisa, foto: q.kode }, 'Paket ' + t.P[0].nama + ' sudah sampai' + (bayar === 'tunai' ? ', tunai ' + rp(t.sisa) : ''), 'sampai', () => kirim({ ids, aksi: 'batal' }, 'Diurungkan, paketnya kembali ke daftar', 'mundur'));
-    if (D && !D.antar.some((p) => ids.indexOf(p.id) >= 0)) { URL.revokeObjectURL(q.url); delete BUKTI[k]; }
+    if (D && !D.antar.some((p) => ids.indexOf(p.id) >= 0)) { URL.revokeObjectURL(q.url); delete BUKTI[k]; T9.hapus('b:' + k); }
   };
+  /* foto bukti yang belum terkirim saat halaman termuat ulang dipasang lagi ke tujuannya; yang paketnya sudah tidak ada dibuang */
+  async function pulihkan() {
+    T9 = titip('kurir-' + D.nama); await T9.rapikan(); let ada = '';
+    for (const n of await T9.nama()) { const k = n.slice(2), t = tujuan().filter((x) => kunciBukti(x) === k)[0], b = t && !BUKTI[k] && await T9.baca(n); if (b) { BUKTI[k] = { b, url: URL.createObjectURL(b), kode: '' }; ada = 's' + t.k; } else if (!t) T9.hapus(n); }
+    if (ada) { buka = ada; if (menu === 'antar') gambar(); kabari('Foto buktinya masih ada, tinggal disimpan'); }
+  }
   const ganti = (k) => { S.main('ketuk'); buka = buka === k ? '' : k; gambar(); };
 
   /* foto paket dari kantor: kecil dulu, ditekan jadi besar */
@@ -164,11 +171,11 @@ export function kurir(S) {
     try {
       const r = await fetch('api/data?v=' + (D ? D.v : -1) + '&lahir=' + (D ? D.lahir : ''), { cache: 'no-store' }); if (r.status === 401) { location.reload(); return; } if (!r.ok) throw 0;
       const d = await r.json(), dulu = putus; putus = false;
-      if (d.antar) { const tanda = (x) => x.antar.map((p) => p.id + p.srh).concat((x.tunggu || []).map((p) => p.id + 't' + p.siap)), lama = D && (sendiri ? tanda(d) : tanda(D)); D = d; if (menu === 'riwayat') muatRiwayat(); $('siapa').textContent = d.nama; if (lama && tanda(d).some((k) => lama.indexOf(k) < 0)) { S.main('sampai'); kabari('Ada paket baru untuk diantar'); } if (menu !== 'riwayat') gambar(); } else if (dulu) gambar();
+      if (d.antar) { const pertama = !D; const tanda = (x) => x.antar.map((p) => p.id + p.srh).concat((x.tunggu || []).map((p) => p.id + 't' + p.siap)), lama = D && (sendiri ? tanda(d) : tanda(D)); D = d; if (menu === 'riwayat') muatRiwayat(); $('siapa').textContent = d.nama; if (lama && tanda(d).some((k) => lama.indexOf(k) < 0)) { S.main('sampai'); kabari('Ada paket baru untuk diantar'); } if (pertama) await pulihkan(); if (menu !== 'riwayat') gambar(); } else if (dulu) gambar();
     } catch (e) { if (D && !putus) { putus = true; gambar(); } else if (!D) document.querySelector('.tunggu').textContent = 'Belum tersambung, mencoba lagi…'; }
     clearTimeout(jeda); if (!document.hidden) jeda = setTimeout(() => ambil(), 5000);
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) ambil(); }); addEventListener('online', () => ambil());
-  $('keluar').addEventListener('click', async () => { if (notif === 'nyala') await matikan(true); try { await fetch('keluar', { method: 'POST', headers: { 'X-Mitra': '1' } }); } catch (e) { /* sinyal putus */ } location.reload(); });
+  $('keluar').addEventListener('click', async () => { if (T9 && (await T9.nama()).length && !confirm('Masih ada foto bukti yang belum disimpan. Kalau keluar, fotonya ikut terhapus dari HP ini. Tetap keluar?')) return; if (notif === 'nyala') await matikan(true); if (T9) await T9.kosongkan(); try { await fetch('keluar', { method: 'POST', headers: { 'X-Mitra': '1' } }); } catch (e) { /* sinyal putus */ } location.reload(); });
   ambil().then(siapNotif);
 }

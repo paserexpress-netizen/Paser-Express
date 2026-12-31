@@ -679,13 +679,14 @@ class Component extends DCLogic {
   utuh(t) { try { return t.baris.length > 6 && t.hari >= this.tanggal(-30).n && !!this.rangkum(t).teks; } catch (e) { return false; } }
   /* pesanan yang belum selesai dilanjutkan kalau halaman termuat ulang */
   pulihkan(s) {
-    const r = history.state, k = r && r.k ? r.k.split('|') : [], d = this.baca('draf', true);
+    const r = history.state, k = r && r.k ? r.k.split('|') : [], d = this.baca('draf', true), j = this.baca('jastip', true), jf = this.baca('jastip-foto', true);
+    /* isian dan foto jastip dilanjutkan; tersimpan selama tab ini belum ditutup */
+    if (j && typeof j === 'object') { Object.keys(s.js).forEach((q) => { if (typeof j[q] === 'string') s.js[q] = j[q].slice(0, 400); }); if (!this.KOTA[s.js.dari] || !this.KOTA[s.js.ke] || s.js.dari === s.js.ke) Object.assign(s.js, { dari: 'grogot', ke: 'balikpapan' }); if (!(+s.js.d >= this.tanggal(0).n)) s.js.d = String(this.tanggal(1).n); s.js.salah = ''; s.js.tahap = ''; s.js.foto = typeof jf === 'string' && /^data:image\/jpeg;base64,/.test(jf) ? jf : ''; }
+    if (k[0] === 'jastip') { s.layar = 'jastip'; return; }
     /* tautan ?main= hanya berlaku saat pertama dibuka; sesudahnya mengikuti layar terakhir */
     if (k[0] && s.layar.indexOf('game') === 0) s.layar = 'beranda';
     if (/^game/.test(k[0])) { s.layar = k[0]; s.gm = this.gmBaru(k[0]); return; }
     if (k[0] === 'tiket' || k[0] === 'perjalanan') { s.layar = k[0]; return; }
-    /* isian jastip dilanjutkan; fotonya tidak disimpan, jadi dipilih lagi */
-    if (k[0] === 'jastip') { const j = this.baca('jastip', true); s.layar = 'jastip'; if (j && typeof j === 'object') { Object.keys(s.js).forEach((q) => { if (typeof j[q] === 'string') s.js[q] = j[q].slice(0, 400); }); if (!this.KOTA[s.js.dari] || !this.KOTA[s.js.ke] || s.js.dari === s.js.ke) Object.assign(s.js, { dari: 'grogot', ke: 'balikpapan' }); if (!(+s.js.d >= this.tanggal(0).n)) s.js.d = String(this.tanggal(1).n); s.js.salah = ''; s.js.tahap = ''; s.js.foto = ''; } return; }
     if (!d || !r || d.kunci !== r.k || !this.KOTA[d.isi.dari] || !this.KOTA[d.isi.ke] || d.isi.orang > this.MUAT || d.isi.kursi.some((k) => !this.KURSI.some((q) => q[0] === k))) return;
     for (let i = 0; i < 30; i++) if (this.tanggal(i).n === d.hari) { Object.assign(s, d.isi, { hari: i, lama: this.KOTA[d.isi.ke].warna }); return; }
   }
@@ -719,7 +720,7 @@ class Component extends DCLogic {
     if (m && m.content !== warna) m.content = warna;
     this.riwayat();
     if (this.tiketLama !== s.tiket) { this.tiketLama = s.tiket; this.tulis('tiket', s.tiket); }
-    if (this.jsLama !== s.js) { this.jsLama = s.js; this.tulis('jastip', s.js.tahap ? null : Object.assign({}, s.js, { foto: '' }), true); }
+    if (this.jsLama !== s.js) { this.jsLama = s.js; const x = s.js.tahap === 'masuk' || s.js.tahap === 'wa'; this.tulis('jastip', x ? null : Object.assign({}, s.js, { foto: '', tahap: '' }), true); if (x || this.jsFoto !== s.js.foto) { this.jsFoto = s.js.foto; this.tulis('jastip-foto', x ? null : s.js.foto || null, true); } }
     if (this.URUT.indexOf(s.layar) < 0) { this.tulis('draf', null, true); return; }
     const isi = {};
     ['layar', 'sisi', 'dari', 'ke', 'orang', 'jadwal', 'kursi', 'tempat', 'alamat', 'patokan', 'lokasi', 'nama', 'wa', 'promo', 'barang', 'bayar', 'jauh'].forEach((q) => { isi[q] = s[q]; });
