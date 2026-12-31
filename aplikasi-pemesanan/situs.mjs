@@ -21,6 +21,7 @@ const satuan = (t) => t.replace(/(\d*\.?\d+)cqw\b/g, 'calc($1 * var(--l))').repl
 const gambar = {};
 const token = (t) => t.replace(/@@([\w-]+)@@/g, (_, n) => (gambar[n] ||= salin(`ui/aset/${n}.webp`, `aset/${n}.webp`)));
 
+tulis('qris-paser-express.jpg', fs.readFileSync(path.join(D, 'ui/qris-paser-express.jpg'))); /* alamat tetap: dipakai tombol simpan dan pesan tagihan */
 const suara = fs.readFileSync(path.join(D, 'ui/sumber/suara.js'), 'utf8').split('const SUARA = ')[1].trim().replace(/;$/, ''), game = fs.readFileSync(path.join(D, 'ui/sumber/game.js'), 'utf8').split('const GAME = ')[1].trim().replace(/;$/, ''), pasangSuara = (t) => t.replace('/*@SUARA@*/null', () => suara).replace('/*@GAME@*/null', () => game);
 const mentah = fs.readFileSync(path.join(D, 'ui/sumber/Main.dc.html'), 'utf8').replace(/calc\(([\d.]+) \* var\(--v, 1vh\)\)/g, '$1vh').replace('<div style="height: 100vh; min-height: 480px;', '<div style="height: var(--layar); min-height: 480px;');
 const { gaya: gayaAsal, kelas: kelasAsal, isi, tetap } = terjemah(token(satuan(mentah)));
