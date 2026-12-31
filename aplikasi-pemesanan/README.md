@@ -130,6 +130,7 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `node uji-domain.js` | website dan pemesanan di satu domain, dengan pengaman yang sama seperti di server |
 | `node uji-jadwal.js` | mencocokkan semua rute, jam, tarif, dan tambahan kursi depan dengan dua poster |
 | `node uji-game.js` | memainkan ketiga game sampai selesai; mesinnya di `sumber/game.js`, tautan langsung `/pesan/?main=menu` |
+| `node uji-statistik.js [folder]` | penghitung pengunjung, pencatat di website dan aplikasi, dan halaman `/statistik/` |
 | `node uji-situs.js` | memakai `situs/pesan/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
 | `node kuota.js` | kuota dan waktu buka pertama di 4G lambat |
 | `node ikon.js`, `node pratinjau-situs.js` | ikon aplikasi, gambar pratinjau tautan, dan gambar tampilan website |
@@ -141,3 +142,11 @@ Gambar 3D dibuat di `studio/` dengan three.js. Contoh merender ulang satu benda 
 ```bash
 node render.js hasil 440 400 48 '[{"a":"mes"}]'
 ```
+
+## Statistik pengunjung
+
+- `statistik/jejak.js` masuk ke skrip website dan aplikasi. Ia mengambil `/jejak.txt?e=...` di server sendiri, hanya kalau alamatnya sama dengan domain yang dipakai saat merakit. Yang dikirim: buka halaman, rute yang jadwalnya dibuka, game, tekan chat, dan kirim pesanan. Data pemesan tidak ikut.
+- `statistik/hitung.py` membaca catatan Nginx tiap 5 menit dan menulis angka per hari ke `/var/lib/paser-statistik/data.json`. Alamat IP tidak disimpan di sana. Hari dihitung menurut WITA.
+- `statistik/index.html` dan `statistik.js` jadi halaman `/statistik/`, dikunci kata sandi (nama: `paser`).
+- `statistik/pasang.sh` ikut di zip dalam `_server/` dan dijalankan sendiri oleh `hosting/perbarui-website.sh`. Lupa kata sandi: `bash /root/paser-statistik/pasang.sh sandi`.
+- Tautan di bio bisa diberi tanda asal: `https://paserexpress.web.id/?dari=tiktok`.

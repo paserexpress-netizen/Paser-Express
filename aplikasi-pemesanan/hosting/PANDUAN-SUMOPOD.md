@@ -52,3 +52,4 @@ Sumber: docs.sumopod.com (vps/buy, vps/manage-firewall, vps/web-console, vps/mon
 
 - `kunci-panel.sh`: ganti username dan password panel, HTTPS panel, alamat masuk rahasia.
 - `pengaman-website.sh`: paksa HTTPS dan pasang pengaman website, setelah sertifikat jadi. Konfigurasi lama disimpan di `/root` dan dikembalikan kalau gagal. Dengan ini, `keamanan-nginx.txt` tidak perlu ditempel lagi.
+- Statistik pengunjung ikut terpasang lewat `perbarui-website.sh`. Halamannya di `/statistik/`; kata sandinya muncul sekali di Termius. Kata sandi baru: `bash /root/paser-statistik/pasang.sh sandi`.

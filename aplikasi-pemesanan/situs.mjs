@@ -31,7 +31,9 @@ if (/\bsitus\s*=[^=]/.test(kelas)) throw new Error('penanda situs berubah, sesua
 
 
 const J = JSON.stringify, WA = 'https://wa.me/6281255947557';
-const modul = `import React from 'react';import { createRoot } from 'react-dom/client';
+const TUAN = J(alamat ? new URL(alamat).hostname : '');
+const modul = `import React from 'react';import { createRoot } from 'react-dom/client';import { pasangJejak } from './statistik/jejak.js';
+const catat=pasangJejak('app','../',${TUAN});
 const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${tetap}];
 const tampil=($v)=>$h($F,null,${isi});
 class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
@@ -39,8 +41,10 @@ ${kelas}
 /* kalau ada gangguan, pemesan tetap bisa menghubungi admin */
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);try{sessionStorage.clear();}catch(x){}}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('div',{className:'merek'},'PASER',$h('span',null,'EXPRESS')),$h('div',{className:'ganti'},$h('p',null,'Halamannya sedang gangguan. Pesan lewat WhatsApp dulu, ya.'),$h('a',{href:${J(WA)}},'Chat admin'))):this.props.children;}}
+/* statistik: rute yang jadwalnya dibuka dan game yang dimainkan, tanpa data pemesan */
+class Tercatat extends Component{componentDidUpdate(p,l){super.componentDidUpdate();const s=this.state;if(l.layar!==s.layar){if(s.layar==='jadwal'&&l.layar==='beranda')catat('cari',{r:s.dari+'-'+s.ke});else if(/^game-/.test(s.layar))catat('game',{r:s.layar.slice(5)});}}}
 const q=new URLSearchParams(location.search);
-createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component,{asal:q.get('asal')||undefined,tujuan:q.get('tujuan')||undefined,tgl:q.get('tgl')||undefined,main:q.get('main')||undefined})));`;
+createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Tercatat,{asal:q.get('asal')||undefined,tujuan:q.get('tujuan')||undefined,tgl:q.get('tgl')||undefined,main:q.get('main')||undefined})));`;
 const hasil = await esbuild.build({ stdin: { contents: modul, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"', situs: 'true' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' });
 const js = hasil.outputFiles[0].contents, skrip = `app.${sidik(js)}.js`;
 tulis(skrip, js);
@@ -124,7 +128,8 @@ tulisAkar('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy:
 /* ---- website profil di alamat utama ---- */
 const tokenWeb = (t) => t.replace(/@@([\w-]+)@@/g, (_, n) => 'pesan/' + (gambar[n] ||= salin(`ui/aset/${n}.webp`, `aset/${n}.webp`)));
 const web = terjemah(tokenWeb(fs.readFileSync(path.join(D, 'ui/sumber/Website.dc.html'), 'utf8')).replaceAll('"Main.dc.html"', '"pesan/"'));
-const modulWeb = `import React from 'react';import { createRoot } from 'react-dom/client';
+const modulWeb = `import React from 'react';import { createRoot } from 'react-dom/client';import { pasangJejak } from './statistik/jejak.js';
+pasangJejak('web','',${TUAN});
 const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${web.tetap}];
 const tampil=($v)=>$h($F,null,${web.isi});
 class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
@@ -181,6 +186,11 @@ ${web.gaya.trim()}
 </body>
 </html>
 `);
+
+/* ---- statistik pengunjung: halaman di /statistik/ (dikunci kata sandi oleh pasang.sh), penghitungnya di _server/ (tidak ikut ditayangkan) ---- */
+const S = path.join(D, 'statistik'), salinStat = (n, ke, ubah = (x) => x) => { fs.mkdirSync(path.dirname(path.join(AKAR, ke)), { recursive: true }); tulisAkar(ke, ubah(fs.readFileSync(path.join(S, n), 'utf8'))); };
+salinStat('index.html', 'statistik/index.html', (h) => h.replace('/*HURUF*/', [600, 700, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};font-display:swap;src:url(../pesan/${huruf[w]}) format("woff2")}`).join('\n')));
+salinStat('statistik.js', 'statistik/statistik.js'); salinStat('hitung.py', '_server/hitung.py'); salinStat('pasang.sh', '_server/pasang.sh'); tulisAkar('jejak.txt', 'ok\n');
 
 let jumlah = 0, besar = 0; const jalan = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((f) => { const p = path.join(d, f.name); if (f.isDirectory()) jalan(p); else { jumlah++; besar += fs.statSync(p).size; } }); jalan(AKAR);
 console.log(`situs/ jadi: ${jumlah} berkas, ${(besar / 1048576).toFixed(2)} MB; skrip pesan ${(js.length / 1024).toFixed(0)} KB, website ${(jsWeb.length / 1024).toFixed(0)} KB${alamat ? '; alamat ' + alamat : ''}`);
