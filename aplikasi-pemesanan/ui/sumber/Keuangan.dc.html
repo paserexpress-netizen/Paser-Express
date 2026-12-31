@@ -72,9 +72,9 @@ html,body{background:#fff!important}
 </style>
 </helmet>
 <div class="fin" style="height: calc(100 * var(--v, 1vh)); min-height: 420px; position: relative; display: flex; flex-direction: column; overflow: hidden; background: #F2F6FD; color: #0B2A5B; font-family: Montserrat, system-ui, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.4; -webkit-tap-highlight-color: transparent">
-<nav class="menu" aria-label="Bagian Finance" style="flex: none; height: 64px; background: #FFFFFF; display: flex">
+<sc-if value="{{ adaMenu }}" hint-placeholder-val="{{ true }}"><nav class="menu" aria-label="Bagian Finance" style="flex: none; height: 64px; background: #FFFFFF; display: flex">
 <sc-for list="{{ menu }}" as="m" hint-placeholder-count="4"><button aria-current="{{ m.kini }}" onClick="{{ m.buka }}" style="display: flex; align-items: center; justify-content: center; line-height: 1.2; font-weight: {{ m.tebal }}; color: {{ m.warna }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ m.ikon }}"></path></svg>{{ m.nama }}<sc-if value="{{ m.angka }}" hint-placeholder-val="{{ false }}"><span class="lencana">{{ m.angka }}</span></sc-if></button></sc-for>
-</nav>
+</nav></sc-if>
 
 <sc-if value="{{ awan.teks }}" hint-placeholder-val="{{ false }}"><div role="status" style="order: 1; flex: none; padding: 10px 16px; background: {{ awan.latar }}; color: #0B2A5B; font-size: 14px; line-height: 1.35; font-weight: 700; text-align: center">{{ awan.teks }}</div></sc-if>
 <div class="geser" ref="{{ refGulir }}" style="order: 1; flex: 1; min-height: 0; overflow-y: auto">
@@ -310,7 +310,7 @@ html,body{background:#fff!important}
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">Kas unit</h2><span style="font-size: 18px; font-weight: 900; letter-spacing: -.02em; white-space: nowrap">{{ bl.kas }}</span></div>
 <p style="margin: 4px 0 0; font-size: 13px; line-height: 1.35; color: #4A5F86">Saldo sampai hari ini, termasuk kas awal.</p>
 <sc-if value="{{ bl.adaMutasi }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 8px; overflow-x: auto"><table class="tabel"><thead><tr><th scope="col">Tanggal</th><th scope="col">Masuk atau keluar</th><th scope="col">Saldo</th></tr></thead><tbody><sc-for list="{{ bl.mutasi }}" as="b" hint-placeholder-count="4"><tr><th scope="row">{{ b.nama }}</th><td>{{ b.nilai }}</td><td>{{ b.saldo }}</td></tr></sc-for></tbody></table></div></sc-if>
-<button onClick="{{ bl.isiKas }}" style="margin-top: 12px; width: 100%; min-height: 48px; border-radius: 16px; background: #E4ECFA; font-size: 14px; font-weight: 800">Catat kas atau transfer</button>
+<sc-if value="{{ bl.bisaKas }}" hint-placeholder-val="{{ true }}"><button onClick="{{ bl.isiKas }}" style="margin-top: 12px; width: 100%; min-height: 48px; border-radius: 16px; background: #E4ECFA; font-size: 14px; font-weight: 800">Catat kas atau transfer</button></sc-if>
 </section></sc-if>
 <sc-if value="{{ bl.wa }}" hint-placeholder-val="{{ false }}"><a href="{{ bl.wa }}" target="_blank" rel="noopener" onClick="{{ bl.bunyi }}" style="display: grid; place-items: center; min-height: 50px; border-radius: 17px; background: #0B2A5B; color: #FFFFFF; font-size: 15px; font-weight: 800; text-decoration: none">Kirim laporan ke WhatsApp</a></sc-if>
 <section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 16px">
@@ -329,7 +329,7 @@ html,body{background:#fff!important}
 
 <div class="kol">
 <sc-if value="{{ bl.jalan }}" hint-placeholder-val="{{ false }}"><section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 16px">
-<h2 style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">Fee per perjalanan</h2>
+<h2 style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">{{ bl.judulJalan }}</h2>
 <sc-for list="{{ bl.daftarJalan }}" as="r" hint-placeholder-count="4"><button onClick="{{ r.ubah }}" style="width: 100%; min-height: 56px; padding: 9px 0; border-bottom: 1px solid #E4ECFA; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span style="min-width: 0"><span style="display: block; font-size: 15px; line-height: 1.25; font-weight: 800">{{ r.nama }}</span><span style="display: block; font-size: 13px; line-height: 1.35; color: #4A5F86">{{ r.ket }}</span></span><span style="flex: none; font-size: 15px; font-weight: 800; white-space: nowrap">{{ r.nilai }}</span></button></sc-for>
 </section></sc-if>
 <sc-for list="{{ rincian }}" as="q" hint-placeholder-count="2"><section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 14px">
@@ -412,6 +412,15 @@ html,body{background:#fff!important}
 </section>
 </div>
 <div class="kol">
+<sc-if value="{{ ak.ada }}" hint-placeholder-val="{{ false }}"><section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 16px">
+<h2 style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">Akun investor dan mitra</h2>
+<p style="margin: 6px 0 12px; font-size: 14px; line-height: 1.4; color: #4A5F86">Mereka masuk lewat paserexpress.web.id/mitra dan hanya bisa melihat laporan. Nama dan nomor penumpang tidak ikut tampil.</p>
+<div role="group" aria-label="Jenis akun" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ ak.peran }}" as="k" hint-placeholder-count="3"><button aria-pressed="{{ k.pilih }}" onClick="{{ k.ambil }}" style="min-height: 44px; padding: 0 14px; border-radius: 15px; background: {{ k.latar }}; color: {{ k.tinta }}; font-size: 14px; font-weight: 800">{{ k.nama }}</button></sc-for></div>
+<p style="margin: 8px 2px 0; font-size: 13px; line-height: 1.4; color: #4A5F86">{{ ak.ket }}</p>
+<div style="margin-top: 10px; display: flex; gap: 8px"><label class="kotak" style="flex: 1; min-width: 0; display: block; padding: 7px 14px 5px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Nama akun</span><input type="text" autocapitalize="none" autocomplete="off" maxlength="20" value="{{ ak.isi }}" onChange="{{ ak.ubah }}" onKeyDown="{{ ak.enter }}" placeholder="Misalnya budi" style="display: block; width: 100%; height: 28px; padding: 0; font-size: 16px; font-weight: 700"></label><button onClick="{{ ak.buat }}" style="flex: none; padding: 0 18px; border-radius: 17px; background: #FFC53D; font-size: 14px; font-weight: 800">Buat akun</button></div>
+<sc-if value="{{ ak.adaBaru }}" hint-placeholder-val="{{ false }}"><div role="status" style="margin-top: 12px; border-radius: 20px; background: #FFF1CC; padding: 14px 16px"><div style="font-size: 14px; line-height: 1.35; font-weight: 800">Sandinya hanya tampil sekali, kirim sekarang.</div><div style="margin-top: 8px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; font-size: 15px; line-height: 1.35"><span>Nama</span><b style="font-weight: 900">{{ ak.baru.nama }}</b><span>Sandi</span><b style="font-weight: 900; letter-spacing: .03em; user-select: all; -webkit-user-select: all">{{ ak.baru.sandi }}</b></div><div style="margin-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px"><a href="{{ ak.wa }}" target="_blank" rel="noopener" onClick="{{ ak.bunyi }}" style="min-height: 48px; border-radius: 16px; background: #0B2A5B; color: #FFFFFF; display: grid; place-items: center; font-size: 14px; font-weight: 800; text-decoration: none">Kirim lewat WhatsApp</a><button onClick="{{ ak.tutup }}" style="min-height: 48px; padding: 0 16px; font-size: 14px; font-weight: 800">Selesai</button></div></div></sc-if>
+<sc-for list="{{ ak.daftar }}" as="a" hint-placeholder-count="0"><div style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #E4ECFA"><div style="font-size: 15px; line-height: 1.3; font-weight: 800; overflow-wrap: anywhere">{{ a.nama }}</div><div style="font-size: 13px; line-height: 1.4; color: #4A5F86">{{ a.ket }}</div><div style="margin-top: 6px; display: flex; gap: 8px"><button aria-label="{{ a.ucapSandi }}" onClick="{{ a.sandi }}" style="min-height: 44px; padding: 0 14px; border-radius: 15px; background: #E4ECFA; font-size: 13px; font-weight: 800">{{ a.sebutSandi }}</button><button aria-label="{{ a.ucapHapus }}" onClick="{{ a.hapus }}" style="min-height: 44px; padding: 0 14px; border-radius: 15px; background: #F2F6FD; color: #B3264F; font-size: 13px; font-weight: 800">{{ a.sebutHapus }}</button></div></div></sc-for>
+</section></sc-if>
 <sc-if value="{{ atur.adaPaket }}" hint-placeholder-val="{{ false }}"><section style="border-radius: 26px; background: #FFFFFF; padding: 16px">
 <h2 style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">Paket dan tagihan</h2>
 <p style="margin: 6px 0 12px; font-size: 14px; line-height: 1.4; color: #4A5F86">Dipakai untuk mengisi pesan WhatsApp ke customer.</p>
@@ -479,14 +488,17 @@ class Component extends DCLogic {
     const p = this.props || {}, h = this.hariIni();
     this.server = typeof window !== 'undefined' && !!window.PASER_SERVER;
     this.daring = !p.layar && typeof window !== 'undefined' && !!window.PASER_DARING;
+    /* halaman investor dan mitra: hanya Laporan, tidak menyimpan apa pun. Batas sebenarnya ada di layanan.py */
+    this.tamu = this.server && window.PASER_TAMU || null;
     const d = p.layar ? null : this.daring ? this.bacaTunda() : this.baca(), ada = d && Array.isArray(d.rows);
     const s = {
       layar: p.layar || 'ringkas', rows: ada ? d.rows.filter((r) => r && r.id && r.d) : [], lihat: ada && d.lihat || [], contoh: ada ? !!d.contoh : true,
-      masuk: ada && d.masuk || this.MASUK, keluar: ada && d.keluar || this.KELUAR, target: ada && d.target || {}, paket: this.PAKET, notif: '', kasF: null, bukuLap: 'semua', lapK: 'ring', cariCs: '', urutCs: 'baru', banyakCs: 20, csId: '', cek: [], lembar: '', tiketId: '', gambarTiket: '', bacaKabar: '', scanKabar: '', tempelOr: '', kabarOr: '', cariOr: '', lewatOr: false, banyakOr: 20, salahCek: '', saring: 'semua', cariPaket: '', banyakPaket: 20, tempelPk: '', kabarPk: '', tulisPk: false, baruPk: {}, bukaPk: '',
+      masuk: ada && d.masuk || this.MASUK, keluar: ada && d.keluar || this.KELUAR, target: ada && d.target || {}, paket: this.PAKET, notif: '', kasF: null, bukuLap: 'semua', lapK: 'ring', cariCs: '', urutCs: 'baru', banyakCs: 20, csId: '', ak: { daftar: [], peran: 'investor', isi: '', baru: null, yakin: '' }, cek: [], lembar: '', tiketId: '', gambarTiket: '', bacaKabar: '', scanKabar: '', tempelOr: '', kabarOr: '', cariOr: '', lewatOr: false, banyakOr: 20, salahCek: '', saring: 'semua', cariPaket: '', banyakPaket: 20, tempelPk: '', kabarPk: '', tulisPk: false, baruPk: {}, bukaPk: '',
       y: +h.slice(0, 4), m: +h.slice(5, 7), jangka: 'bulan', dari: h.slice(0, 8) + '01', sampai: h, ty: +h.slice(0, 4),
       f: this.kosong('in'), ketik: {}, cari: '', banyak: 20, sorot: -1, tabel: false, tempel: '', kabarTempel: '', baru: { masuk: '', keluar: '' }, teksSalin: '', kabar: '', balik: null,
       sambung: this.daring ? 'muat' : 'ok', antre: false, tolak: ''
     };
+    if (this.tamu) Object.assign(s, { rows: [], layar: 'laporan', bukuLap: this.tamu.peran === 'investor' ? 'semua' : this.tamu.peran });
     if (this.daring && window.PASER_PULIH) Object.assign(s, window.PASER_PULIH);
     if (s.contoh) s.rows = s.rows.concat(this.buatContoh());
     return s;
@@ -494,7 +506,7 @@ class Component extends DCLogic {
   kosong(t) { return { bk: this.state && this.state.f ? this.state.f.bk : '', mt: 0, id: null, t, d: this.hariIni(), ref: '', name: '', cat: '', amt: '', tax: '', fee: '', note: '' }; }
   baca() { try { return JSON.parse(localStorage.getItem(this.KUNCI)); } catch (e) { return null; } }
   simpan() {
-    if (this.props && this.props.layar) return;
+    if (this.tamu || (this.props && this.props.layar)) return;
     if (this.daring) { this.antrekan(); return; }
     const s = this.state;
     try { localStorage.setItem(this.KUNCI, JSON.stringify({ rows: s.rows.filter((r) => !r.contoh), lihat: s.lihat, contoh: s.contoh, masuk: s.masuk, keluar: s.keluar, target: s.target })); } catch (e) { /* perangkat menolak menyimpan: catatan tetap ada selama halaman terbuka */ }
@@ -529,6 +541,7 @@ class Component extends DCLogic {
     try { if (B.length) localStorage.setItem(this.KUNCI_TUNDA, JSON.stringify(B.map((q) => ({ id: q.id, r: q.r, w: this.wadah[q.id] })))); else localStorage.removeItem(this.KUNCI_TUNDA); } catch (e) { /* mode privat: titipan hanya di layar */ }
   }
   antrekan() {
+    if (this.tamu) return;
     const D = this.selisih(), a = D.length + this.aturBeda().length > 0;
     this.titipkan(D);
     if (a !== this.state.antre) this.setState({ antre: a });
@@ -536,6 +549,7 @@ class Component extends DCLogic {
     if (a) this.jamKirim = setTimeout(this.kirim, 600);
   }
   kirim = async () => {
+    if (this.tamu) return;
     clearTimeout(this.jamKirim);
     if (this.sibuk || !this.db || !this.siap) return;
     this.sibuk = true;
@@ -614,6 +628,7 @@ class Component extends DCLogic {
   kabarAwan() {
     const s = this.state, K = '#FFF1CC', B = '#E1EAF9';
     if (!this.daring) return { teks: '', latar: B };
+    if (this.tamu) return { teks: s.sambung === 'ok' ? '' : s.sambung === 'muat' ? 'Membuka laporan…' : 'Belum tersambung, masih mencoba.', latar: s.sambung === 'muat' ? B : K };
     if (s.sambung === 'muat') return { teks: 'Membuka catatan online…', latar: B };
     if (s.sambung === 'lama') return { teks: 'Belum tersambung, masih mencoba. Catatan baru dititipkan di perangkat ini dulu.', latar: K };
     if (s.sambung === 'putus') return { teks: 'Tidak tersambung ke penyimpanan online. Catatan baru dititipkan di perangkat ini. Muat ulang halaman untuk mencoba lagi.', latar: K };
@@ -740,7 +755,7 @@ class Component extends DCLogic {
     if (a.f.id && !b.f.id) return m('buka');
     if (a.f.cat !== b.f.cat && b.f.cat) return m('huruf', b[b.f.t === 'in' ? 'masuk' : 'keluar'].indexOf(b.f.cat) % 9);
   }
-  componentDidMount() { this.lalu = this.state; this.rowsLama = this.state.rows; this.terimaPesanan();
+  componentDidMount() { this.lalu = this.state; this.rowsLama = this.state.rows; if (this.tamu) { this.sambungkan(); return; } this.terimaPesanan();
     if (!this.daring) { addEventListener('storage', this.sinkron); return; }
     addEventListener('pagehide', this.kirim); document.addEventListener('visibilitychange', this.kirim); this.siapNotif();
     window.PASER_HIDUP = () => { const s = this.state; return { layar: s.layar, f: s.f, y: s.y, m: s.m, jangka: s.jangka, dari: s.dari, sampai: s.sampai }; };
@@ -750,11 +765,11 @@ class Component extends DCLogic {
     const s = this.state, k = [s.rows, s.masuk, s.keluar, s.target, s.contoh, s.paket], lalu = this.lalu; this.lalu = s;
     if (lalu && lalu !== s && !this.dariLuar && !this.senyap) this.bunyikan(lalu, s);
     this.senyap = false;
-    this.terimaPesanan(); this.lihatMasuk();
+    if (!this.tamu) { this.terimaPesanan(); this.lihatMasuk(); }
     if (!this.lama || k.some((v, i) => v !== this.lama[i])) { if (!this.dariLuar && (this.lama || s.rows !== this.rowsLama)) this.simpan(); this.dariLuar = false; this.lama = k; }
     if (this.server && lalu && lalu.f.bk !== s.f.bk && s.f.bk && s.tempel && /(pemasukan|pengeluaran)[^\n]*\n/i.test(s.tempel)) this.tempelRekap(s.tempel);
     if (lalu && s.lembar && lalu.lembar !== s.lembar && this.eJudul) this.eJudul.focus({ preventScroll: true });
-    if (this.layarLama !== s.layar) { this.layarLama = s.layar; if (this.eGulir) this.eGulir.scrollTop = 0; }
+    if (this.layarLama !== s.layar) { this.layarLama = s.layar; if (s.layar === 'atur' && this.server && !this.tamu) this.mintaAkun(); if (this.eGulir) this.eGulir.scrollTop = 0; }
   }
   /* pesanan dari aplikasi masuk sebagai baris kas: 'web': belum dihitung di mana pun sampai diterima */
   masukBaru() { return this.server ? this.state.rows.filter((r) => r.kas === 'web').sort((a, b) => b.at - a.at) : []; }
@@ -1186,7 +1201,7 @@ class Component extends DCLogic {
   }
   layarLapor(o) {
     const s = this.state, k = o.lK, N = '#0B2A5B', NAMA = { ring: 'Ringkasan', laba: 'Laba rugi', kas: 'Arus kas', neraca: 'Neraca', modal: 'Perubahan modal', jual: 'Penjualan', cust: 'Customer' }, tombol = (id, nama, pilih, ambil) => ({ nama, pilih, latar: pilih ? N : '#E4ECFA', tinta: pilih ? '#FFFFFF' : N, ambil });
-    const lp = { ada: this.server, buku: this.server && ['ring', 'laba', 'jual'].indexOf(k) >= 0, ring: k === 'ring', lain: k !== 'ring', nama: NAMA[k], waktu: o.judul, jenis: Object.keys(NAMA).map((id) => tombol(id, id === 'modal' ? 'Modal' : NAMA[id], k === id, () => this.setState({ lapK: id, sorot: -1, tabel: false }))), angka: [], air: [], tabel: [], daftar: [], daftarModal: [], daftarCs: [], urutCs: [], banding: '', awas: '' };
+    const lp = { ada: this.server, buku: this.server && ['ring', 'laba', 'jual'].indexOf(k) >= 0 && (!this.tamu || this.tamu.peran === 'investor'), ring: k === 'ring', lain: k !== 'ring', nama: NAMA[k], waktu: o.judul, jenis: Object.keys(NAMA).filter((id) => !this.tamu || (id !== 'cust' && (this.tamu.peran === 'investor' || ['ring', 'laba', 'jual'].indexOf(id) >= 0))).map((id) => tombol(id, id === 'modal' ? 'Modal' : NAMA[id], k === id, () => this.setState({ lapK: id, sorot: -1, tabel: false }))), angka: [], air: [], tabel: [], daftar: [], daftarModal: [], daftarCs: [], urutCs: [], banding: '', awas: '' };
     if (k === 'ring') return { lp };
     const f = (n) => { n = Math.round(n); return (n < 0 ? '−' : '') + this.titik(n); }, T = lp.tabel, J = (nama) => T.push({ k: 'j', nama, kini: '', lalu: '' }), I = (nama, p, q, kls) => T.push({ k: kls || '', nama, kini: f(p || 0), lalu: f(q || 0), p: Math.round(p || 0), q: Math.round(q || 0) }), grup = (A, Z, balik) => { const n = Object.keys(A).concat(Object.keys(Z).filter((x) => !(x in A))); n.sort((x, y) => Math.abs(A[y] || 0) - Math.abs(A[x] || 0)); n.forEach((x) => { if (Math.round(A[x] || 0) || Math.round(Z[x] || 0)) I(x, (balik ? -1 : 1) * (A[x] || 0), (balik ? -1 : 1) * (Z[x] || 0)); }); }, jml = (K) => Object.keys(K).reduce((x, n) => x + K[n], 0), judulBuku = o.lk === 'semua' ? '' : ' ' + this.namaBuku(o.lk), lalu = o.sebutLalu, sebutBeda = (x, y, ada) => (!ada ? 'Belum ada catatan di ' + lalu + ' untuk dibandingkan' : Math.round(x - y) ? (x > y ? 'Naik ' : 'Turun ') + this.rp(Math.round(Math.abs(x - y))) + ' dari ' + lalu : 'Sama dengan ' + lalu), pendek = lalu.length > 14 ? 'Sebelumnya' : lalu, besok = this.geserHari(o.a, -1);
     Object.assign(lp, { adaTabel: true, kolom: 'Uraian', kini: s.jangka === 'bulan' ? this.BULAN[s.m - 1].slice(0, 3) + ' ' + s.y : o.judul.length > 16 ? 'Periode ini' : o.judul, lalu: pendek, adaAir: true, adaGrafik: k === 'laba' || k === 'kas' || k === 'jual' || k === 'cust' });
@@ -1212,7 +1227,7 @@ class Component extends DCLogic {
     } else if (k === 'jual') {
       const A = this.jual(o.lk, o.a, o.b), Z = this.jual(o.lk, o.pr[0], o.pr[1]), D = (judul, K, banyak, urut) => { const E = Object.keys(K).map((n) => [n, K[n]]).sort(urut || ((x, y) => y[1] - x[1])).slice(0, banyak), mx = Math.max(1, ...E.map((e) => e[1])); return { judul, kosong: !E.length, isi: E.map(([nama, v]) => ({ nama, nilai: this.rp(v) + (v ? ' · ' + (Math.round(v / A.total * 100) || '<1') + '%' : ''), lebar: v ? Math.max(1, v / mx * 100) + '%' : '0%', v })) }; }, HR = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
       const semuaH = {}; if (A.n) HR.forEach((h) => { semuaH[h] = A.hari[h] || 0; });
-      Object.assign(lp, { adaTabel: false, adaAir: false, sebut: 'Nilai penjualan' + judulBuku, besar: this.rp(A.total), banding: sebutBeda(A.total, Z.total, Z.n), angka: [['Transaksi', this.titik(A.n)], ['Rata-rata', this.rp(A.n ? Math.round(A.total / A.n) : 0)], ['Belum dibayar', this.rp(A.belum)]], daftar: (o.lk === 'semua' ? [D('Per bagian', A.bagian, 6)] : []).concat([D('Rute dan layanan', A.rute, 8), D('Hari paling ramai', semuaH, 7, (x, y) => HR.indexOf(x[0]) - HR.indexOf(y[0])), D('Customer terbesar', A.cust, 8)]) });
+      Object.assign(lp, { adaTabel: false, adaAir: false, sebut: 'Nilai penjualan' + judulBuku, besar: this.rp(A.total), banding: sebutBeda(A.total, Z.total, Z.n), angka: [['Transaksi', this.titik(A.n)], ['Rata-rata', this.rp(A.n ? Math.round(A.total / A.n) : 0)], ['Belum dibayar', this.rp(A.belum)]], daftar: (o.lk === 'semua' ? [D('Per bagian', A.bagian, 6)] : []).concat([D('Rute dan layanan', A.rute, 8), D('Hari paling ramai', semuaH, 7, (x, y) => HR.indexOf(x[0]) - HR.indexOf(y[0])), this.tamu ? null : D('Customer terbesar', A.cust, 8)]).filter(Boolean) });
     } else {
       const C = this.customer(), dlm = C.filter((c) => c.rows.some((r) => r.d >= o.a && r.d <= o.b)), baru = C.filter((c) => c.awal >= o.a && c.awal <= o.b).length, ulang = C.filter((c) => c.n > 1).length, q = s.cariCs.trim().toLowerCase(), ang = q.replace(/\D/g, ''), bln = this.geserHari(this.hariIni(), -30), gr = (c) => this.tiketPromo(c).filter((x) => x.bisa)[0], UR = { baru: ['Terbaru', (x, y) => ((x.akhir || x.awal) < (y.akhir || y.awal) ? 1 : -1)], besar: ['Belanja terbesar', (x, y) => y.total - x.total], sering: ['Paling sering', (x, y) => y.n - x.n], utang: ['Belum lunas', (x, y) => y.utang - x.utang, (c) => c.utang > 0, 'Semua customer sudah lunas.'], promo: ['Boleh promo', (x, y) => y.total - x.total, (c) => c.promo === 1, 'Belum ada yang mengizinkan info promo. Terisi sendiri dari centang di aplikasi pemesanan.'], lama: ['Lama tidak pesan', (x, y) => y.total - x.total, (c) => c.n && c.akhir < bln, 'Semua customer masih berangkat dalam 30 hari terakhir.'], gratis: ['Dapat gratis', (x, y) => (gr(x).batas < gr(y).batas ? -1 : 1), (c) => !!gr(c), 'Belum ada yang tiketnya terkumpul ' + this.PROMO.perlu + '. Yang dihitung hanya tiket lunas yang berangkat Januari 2027, di rute dan jam yang sama.'] }, U = UR[s.urutCs];
       const H = C.filter((c) => (!U[2] || U[2](c)) && (!q || c.name.toLowerCase().indexOf(q) >= 0 || (ang.length > 3 && c.hp.indexOf(ang.replace(/^62/, '0')) >= 0))).sort(U[1]);
@@ -1220,10 +1235,10 @@ class Component extends DCLogic {
         daftarCs: H.slice(0, s.banyakCs).map((c) => ({ nama: c.name, ket: [c.hp || 'Nomor belum ada', c.n ? c.n + ' transaksi' : 'belum bertransaksi', c.akhir ? 'terakhir ' + this.tgl(c.akhir) : '', s.urutCs === 'gratis' ? 'gratis sampai ' + this.tgl(gr(c).batas) : s.urutCs !== 'promo' && c.promo === 1 ? 'boleh promo' : ''].filter(Boolean).join(', '), nilai: this.rp(c.total), utang: c.utang ? 'Kurang ' + this.rp(c.utang) : '', buka: () => this.setState({ lembar: 'cust', csId: c.k }) })),
         unduh: () => this.unduhCsv('customer-paser-express', [['Nama', 'WhatsApp', 'Transaksi', 'Total belanja', 'Belum dibayar', 'Pertama', 'Terakhir', 'Alamat', 'Catatan', 'Info promo', 'Tiket promo Januari']].concat(H.map((c) => [c.name, c.hp ? '62' + c.hp.slice(1) : '', c.n, c.total, c.utang, c.awal, c.akhir, c.alm, c.note, c.promo === 1 ? 'Boleh' : c.promo === 0 ? 'Tidak' : '', this.tiketPromo(c).reduce((x, p) => x + p.n, 0) || '']))) });
     }
-    if (k === 'neraca' || k === 'modal') { const L = s.rows.filter((r) => r.mod).sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : y.at - x.at)); Object.assign(lp, { modal: true, tanpaModal: !L.length, tambahModal: () => this.bukaModal(), daftarModal: L.map((r) => ({ nama: r.name, ket: this.tgl(r.d) + ' ' + r.d.slice(0, 4) + (r.note ? ', ' + r.note : ''), nilai: this.rp(r.amt), ubah: () => this.bukaModal(r) })) }); }
-    lp.angka = lp.angka.map(([nama, nilai]) => ({ nama, nilai })); lp.cetak = () => window.print();
+    if (k === 'neraca' || k === 'modal') { const L = s.rows.filter((r) => r.mod).sort((x, y) => (x.d < y.d ? 1 : x.d > y.d ? -1 : y.at - x.at)); Object.assign(lp, { modal: !this.tamu, tanpaModal: !L.length, tambahModal: () => this.bukaModal(), daftarModal: L.map((r) => ({ nama: r.name, ket: this.tgl(r.d) + ' ' + r.d.slice(0, 4) + (r.note ? ', ' + r.note : ''), nilai: this.rp(r.amt), ubah: () => this.bukaModal(r) })) }); }
+    lp.angka = lp.angka.map(([nama, nilai]) => ({ nama, nilai })); lp.cetak = () => window.print(); if (this.tamu && lp.catatan) lp.catatan = lp.catatan.replace(/yang kamu pegang/g, 'yang dipegang Paser Express'); if (this.tamu && lp.awas) lp.awas = '';
     const kepala = lp.nama + judulBuku + ', ' + o.judul, baris = T.length ? T.map((r) => (r.k === 'j' ? ['', '*' + r.nama + '*'] : [r.k === 'a' ? '*' + r.nama + ' : ' + r.kini + '*' : r.nama + ' : ' + r.kini])).reduce((x, y) => x.concat(y), []) : [lp.sebut + ' : ' + lp.besar].concat(lp.angka.map((x) => x.nama + ' : ' + x.nilai), lp.daftar.filter((d) => !d.kosong).reduce((x, d) => x.concat(['', '*' + d.judul + '*'], d.isi.map((e, i) => i + 1 + '. ' + e.nama + ' : ' + e.nilai)), []));
-    lp.wa = k === 'cust' ? '' : this.tautanWa('', ['*Paser Express*', kepala, ''].concat(baris).join('\n').replace(/\n{3,}/g, '\n\n'));
+    lp.wa = k === 'cust' || this.tamu ? '' : this.tautanWa('', ['*Paser Express*', kepala, ''].concat(baris).join('\n').replace(/\n{3,}/g, '\n\n'));
     if (!lp.unduh) lp.unduh = () => this.unduhCsv((lp.nama + judulBuku + '-' + o.a + '-' + o.b).toLowerCase().replace(/[^a-z0-9]+/g, '-'), [['Paser Express'], [kepala], []].concat(T.length ? [['Uraian', lp.kini, lp.lalu]].concat(T.map((r) => (r.k === 'j' ? [r.nama] : [r.nama, r.p, r.q]))) : [[lp.sebut, lp.besar]].concat(lp.angka.map((x) => [x.nama, x.nilai]), lp.daftar.reduce((x, d) => x.concat([[], [d.judul, 'Rupiah']], d.isi.map((e) => [e.nama, e.v])), []))));
     return { lp };
   }
@@ -1255,10 +1270,10 @@ class Component extends DCLogic {
       kartu: { ada: this.server, laporan: this.server && lk === 'semua', bulan: this.server ? kartu(...this.rentang('bulan', s.y, s.m)) : [], jangka: this.server ? kartu(a, b) : [] },
       bl: { ada: this.server, pilihan: ['semua', 'paket', 'hitam', 'silver', 'fee'].concat(this.server && s.rows.some((r) => this.buku(r) === 'umum') ? ['umum'] : []).map((k) => chip(k, lk === k, () => this.setState({ bukuLap: k, sorot: -1 }))), unit,
         bagi: unit ? [x('Kas unit' + this.persen(HL, 'kas', lk), this.uang(HL.kas)), x('Bagian mitra' + this.persen(HL, 'mitra', lk), this.uang(HL.mitra)), x('Paser Express' + this.persen(HL, 'saya', lk), this.uang(HL.saya), 800)].concat(HL.belum ? [x('Belum dibayar customer', this.uang(HL.belum))] : []) : [],
-        mitraKet: !sm ? 'Urusan transfer dengan mitra beres' : sm > 0 ? 'Belum ditransfer ke mitra' : 'Belum disetor mitra ke kamu', mitraNilai: this.uang(Math.abs(sm)), mitraBisa: sm !== 0, mitraAjak: sm > 0 ? 'Sudah kutransfer' : 'Sudah kuterima', mitraCatat: () => this.catatKas(lk, { kas: sm > 0 ? 'tf' : 'tr', amt: String(Math.abs(sm)), d: this.hariIni() }),
+        mitraKet: !sm ? 'Urusan transfer dengan mitra beres' : sm > 0 ? 'Belum ditransfer ke mitra' : 'Belum disetor mitra ke ' + (this.tamu ? 'Paser Express' : 'kamu'), mitraNilai: this.uang(Math.abs(sm)), mitraBisa: sm !== 0 && !this.tamu, bisaKas: !this.tamu, mitraAjak: sm > 0 ? 'Sudah kutransfer' : 'Sudah kuterima', mitraCatat: () => this.catatKas(lk, { kas: sm > 0 ? 'tf' : 'tr', amt: String(Math.abs(sm)), d: this.hariIni() }),
         kas: S ? this.uang(S.kas) : '', mutasi, adaMutasi: mutasi.length > 0, isiKas: () => this.setState({ layar: 'catat', kasF: { kas: 'tambah', amt: '', note: '' }, f: Object.assign(this.kosong('in'), { bk: lk }) }),
-        wa: HL && HL.n ? this.tautanWa('', this.teksRekap(lk, a, b, judul)) : '', bunyi: () => this.suara.main('kirim'),
-        jalan: lk === 'fee' && HL.jalan > 0, daftarJalan: lk === 'fee' ? HL.rows.filter((r) => r.t === 'in').sort((p, q) => (p.d < q.d ? 1 : -1)).slice(0, 60).map((r) => ({ nama: r.name || r.ref, ket: this.tgl(r.d) + ', harga ' + this.titik(this.penuh(r)) + (r.fee ? ', mitra ' + this.titik(r.fee) : ', biaya mitra belum diisi') + this.sebutKurang(r), nilai: this.rp(this.hasil(r)), ubah: () => this.ubahBaris(r) })) : []
+        wa: HL && HL.n && !this.tamu ? this.tautanWa('', this.teksRekap(lk, a, b, judul)) : '', bunyi: () => this.suara.main('kirim'),
+        judulJalan: unit ? 'Perjalanan dan biaya' : 'Fee per perjalanan', jalan: lk === 'fee' ? HL.jalan > 0 : !!this.tamu && unit && HL.n > 0, daftarJalan: this.tamu && unit ? HL.rows.slice().sort((p, q) => (p.d < q.d ? 1 : p.d > q.d ? -1 : q.at - p.at)).slice(0, 100).map((r) => ({ nama: r.name, ket: this.tgl(r.d) + (r.org ? ', ' + r.org + ' orang' : '') + (r.t === 'out' && r.cat !== r.name ? ', ' + r.cat : '') + (r.note ? ', ' + r.note : '') + (r.mt ? (r.t === 'in' ? ', uangnya di mitra' : ', dibayar mitra') : '') + this.sebutKurang(r), nilai: (r.t === 'in' ? '+' : '−') + this.titik(this.hasil(r)), ubah: () => {} })) : lk === 'fee' ? HL.rows.filter((r) => r.t === 'in').sort((p, q) => (p.d < q.d ? 1 : -1)).slice(0, 60).map((r) => ({ nama: r.name || r.ref, ket: this.tgl(r.d) + ', harga ' + this.titik(this.penuh(r)) + (r.fee ? ', mitra ' + this.titik(r.fee) : ', biaya mitra belum diisi') + this.sebutKurang(r), nilai: this.rp(this.hasil(r)), ubah: () => { if (!this.tamu) this.ubahBaris(r); } })) : []
       },
       bc: { ada: this.server, unit: hu, kas, biasa: !kas, pilihan: ['', 'paket', 'hitam', 'silver', 'fee'].map((k) => chip(k || 'umum', f.bk === k, () => { if (f.bk !== k) this.setState((z) => ({ kasF: null, f: Object.assign({}, z.f.id ? this.kosong(z.f.t) : z.f, { bk: k, mt: 0, cat: '', pilihCat: 0 }, k && !z.f.id && z.f.name.trim() ? { cat: this.tebak(z.f.t, z.f.name, k) } : {}) })); })),
         jenisKas: kF ? Object.keys(this.KAS).map((k) => chip(k, kF.kas === k, () => this.setState((z) => ({ kasF: Object.assign({}, z.kasF, { kas: k }) })), this.KAS[k][0])) : [], ketKas: kF ? this.KAS[kF.kas][2] : '', kAmt: { isi: kF ? kF.amt : '', ubah: ubahK('amt') }, kNote: { isi: kF ? kF.note : '', ubah: ubahK('note') }, kD: { isi: f.d, ubah: (e) => { const v = e.target.value; if (v) this.setState((z) => ({ f: Object.assign({}, z.f, { d: v }) })); } }, ajakKas: kF && kF.id ? 'Simpan perubahan' : 'Simpan', simpanKas: () => this.catatKas(f.bk, Object.assign({ d: f.d }, this.state.kasF)) },
@@ -1275,6 +1290,22 @@ class Component extends DCLogic {
     if (j === 'tahun') return [y + '-01-01', y + '-12-31'];
     if (j === 'lima') return [y - 4 + '-01-01', y + '-12-31'];
     return [s.dari, s.sampai];
+  }
+  /* ---- akun investor dan mitra: dibuat di server, sandinya hanya tampil sekali ---- */
+  async mintaAkun(isi) {
+    try {
+      const r = await fetch('api/akun', isi ? { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Finance': '1' }, body: JSON.stringify(isi) } : { cache: 'no-store' }), d = await r.json();
+      if (!r.ok) throw new Error(d.kode);
+      this.senyap = !isi; this.setState((s) => ({ ak: Object.assign({}, s.ak, { daftar: d.akun, yakin: '' }, isi ? { baru: d.sandi ? { nama: d.nama, sandi: d.sandi } : null, isi: '' } : {}) }));
+      if (isi) { this.suara.main(d.sandi ? 'lunas' : 'hapus'); this.kabari(isi.aksi === 'hapus' ? 'Akun ' + isi.nama + ' dihapus' : isi.aksi === 'sandi' ? 'Sandi ' + isi.nama + ' diganti' : 'Akun ' + isi.nama + ' siap dipakai'); }
+    } catch (e) { if (isi) this.salah(e.message === 'already_exists' ? 'Nama akun itu sudah dipakai' : e.message === 'quota_exceeded' ? 'Sudah 50 akun, hapus yang tidak dipakai' : 'Belum tersambung ke server, coba lagi'); }
+  }
+  layarAkun() {
+    const s = this.state, k = s.ak, N = '#0B2A5B', ubah = (o) => this.setState((z) => ({ ak: Object.assign({}, z.ak, o) })), P = { investor: ['Investor', 'Melihat laporan seluruh usaha'], hitam: ['Mitra ' + this.namaBuku('hitam'), 'Hanya melihat ' + this.namaBuku('hitam')], silver: ['Mitra ' + this.namaBuku('silver'), 'Hanya melihat ' + this.namaBuku('silver')] }, alamat = 'https://paserexpress.web.id/mitra/';
+    const buat = () => { const nama = k.isi.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20); if (nama.length < 2) { this.salah('Isi nama akunnya, minimal 2 huruf'); return; } this.mintaAkun({ aksi: 'tambah', nama, peran: k.peran }); };
+    return { ada: this.server && !this.tamu, peran: Object.keys(P).map((id) => { const x = k.peran === id; return { nama: P[id][0], pilih: x, latar: x ? N : '#E4ECFA', tinta: x ? '#FFFFFF' : N, ambil: () => ubah({ peran: id }) }; }), ket: P[k.peran][1] + ', tidak bisa mengisi atau mengubah.', isi: k.isi, ubah: (e) => ubah({ isi: e.target.value }), enter: (e) => { if (e.key === 'Enter') buat(); }, buat,
+      adaBaru: !!k.baru, baru: k.baru || {}, alamat, tutup: () => ubah({ baru: null }), wa: k.baru ? this.tautanWa('', ['*Laporan Paser Express*', 'Buka: ' + alamat, 'Nama: ' + k.baru.nama, 'Sandi: ' + k.baru.sandi, '', 'Hanya untuk melihat laporan. Jangan dibagikan ke orang lain ya.'].join('\n')) : '', bunyi: () => this.suara.main('kirim'),
+      daftar: k.daftar.map((a) => ({ nama: a.nama, ket: (P[a.peran] || [a.peran])[0] + (a.masuk ? ', terakhir masuk ' + this.tgl(a.masuk.slice(0, 10)) + ' ' + a.masuk.slice(11, 16).replace(':', '.') : ', belum pernah masuk'), ucapSandi: 'Ganti sandi ' + a.nama, ucapHapus: 'Hapus akun ' + a.nama, sandi: () => { if (k.yakin === 's' + a.nama) this.mintaAkun({ aksi: 'sandi', nama: a.nama }); else ubah({ yakin: 's' + a.nama }); }, hapus: () => { if (k.yakin === 'h' + a.nama) this.mintaAkun({ aksi: 'hapus', nama: a.nama }); else ubah({ yakin: 'h' + a.nama }); }, sebutSandi: k.yakin === 's' + a.nama ? 'Yakin ganti?' : 'Ganti sandi', sebutHapus: k.yakin === 'h' + a.nama ? 'Yakin hapus?' : 'Hapus' })) };
   }
   /* ---- foto dan scan: gambar dibaca di HP (baca.js), hasilnya selalu diperiksa dulu sebelum disimpan ---- */
   muatBaca() {
@@ -1465,7 +1496,7 @@ class Component extends DCLogic {
     const GN = { ring: ['Masuk dan keluar', 'Masuk', 'Keluar', 'Laba'], laba: ['Pendapatan dan biaya', 'Pendapatan', 'Biaya', 'Laba'], kas: ['Uang masuk dan keluar', 'Masuk', 'Keluar', 'Selisih'], jual: ['Penjualan', 'Penjualan'], cust: ['Customer baru', 'Customer baru'], neraca: ['', '', '', ''], modal: ['', '', '', ''] }[lK], tulisG = (x) => (lK === 'cust' ? this.titik(x) : this.rp(x)), adaG = D.some((q) => q.in || q.out);
     const persen = (x) => Math.max(0, x / jml * 100) + '%', baca = (n, i, o) => (GN.length < 3 ? n + ': ' + tulisG(i) + (lK === 'cust' ? ' customer' : '') : n + ': ' + GN[1].toLowerCase() + ' ' + this.rp(i) + ', ' + GN[2].toLowerCase() + ' ' + this.rp(o) + ', ' + (lK === 'kas' ? 'selisih ' + this.rp(i - o) : (i - o < 0 ? 'rugi ' : 'laba ') + this.rp(Math.abs(i - o))));
     const judul = j === 'bulan' ? bl + ' ' + s.y : j === 'tahun' ? 'Tahun ' + s.y : j === 'lima' ? s.y - 4 + ' sampai ' + s.y : this.tgl(a) + ' sampai ' + this.tgl(b), langkah = (n) => () => { if (j === 'bulan') this.geserBulan(n); else this.setState((z) => ({ y: z.y + n, sorot: -1 })); };
-    const rinci = (K, T, w, nama, t) => { const E = Object.keys(K).map((k) => [k, K[k]]).filter((q) => q[1]).sort((p, q) => q[1] - p[1]), mx = E.length ? Math.max(1, E[0][1]) : 1; return { judul: nama, total: this.rp(T), warna: w, kosong: !E.length, daftar: E.map(([k, v]) => ({ nama: k, nilai: this.rp(v) + ' · ' + (T > 0 ? Math.round(v / T * 100) : 0) + '%', lebar: Math.max(1, v / mx * 100) + '%', buka: () => { const B = lk !== 'semua' ? lk : k === 'Fee mitra' ? 'fee' : this.UNIT.filter((u) => k === 'Bagian ' + this.namaBuku(u))[0]; if (lk === 'semua' && B) ubah({ bukuLap: B, sorot: -1 }); else ubah({ layar: 'catat', kasF: null, cari: k, banyak: 20, f: Object.assign(this.kosong(t), { bk: B && B !== 'umum' ? B : '' }) }); } })) }; };
+    const rinci = (K, T, w, nama, t) => { const E = Object.keys(K).map((k) => [k, K[k]]).filter((q) => q[1]).sort((p, q) => q[1] - p[1]), mx = E.length ? Math.max(1, E[0][1]) : 1; return { judul: nama, total: this.rp(T), warna: w, kosong: !E.length, daftar: E.map(([k, v]) => ({ nama: k, nilai: this.rp(v) + ' · ' + (T > 0 ? Math.round(v / T * 100) : 0) + '%', lebar: Math.max(1, v / mx * 100) + '%', buka: () => { const B = lk !== 'semua' ? lk : k === 'Fee mitra' ? 'fee' : this.UNIT.filter((u) => k === 'Bagian ' + this.namaBuku(u))[0]; if (lk === 'semua' && B) ubah({ bukuLap: B, sorot: -1 }); else if (!this.tamu) ubah({ layar: 'catat', kasF: null, cari: k, banyak: 20, f: Object.assign(this.kosong(t), { bk: B && B !== 'umum' ? B : '' }) }); } })) }; };
 
     /* cari */
     const q = s.cari.trim().toLowerCase(), H = urut.filter((r) => r.t === f.t && !r.kas && (!f.bk || this.buku(r) === f.bk) && (!q || (r.name + ' ' + r.ref + ' ' + r.cat + ' ' + r.note + ' ' + (r.hp || '')).toLowerCase().indexOf(q) >= 0));
@@ -1477,7 +1508,7 @@ class Component extends DCLogic {
     const pk = this.layarPaket(this.server ? urut : []), PA = (k, nama, papan, contoh, lebar) => pk && this.draf('atur:' + k, papan === 'decimal' ? (s.paket[k] ? this.titik(s.paket[k]) : '') : s.paket[k], nama, papan, contoh, lebar, (v) => { const n = papan === 'decimal' ? (v ? this.angka(v) : 0) : v.slice(0, 160); if (n !== n) { this.salah('Isi dengan angka, misalnya 10rb'); return; } this.setState((z) => ({ paket: Object.assign({}, z.paket, { [k]: n }) })); });
     const IKON = { order: 'M4 6.5h16v4a1.8 1.8 0 0 0 0 3.6v4H4v-4a1.8 1.8 0 0 0 0-3.6ZM14 6.5v2M14 11.4v2M14 16v2', paket: 'M4 8l8-4 8 4v8.5l-8 4-8-4ZM4 8l8 4 8-4M12 12v8.5', ringkas: 'M4 11.5L12 4.5l8 7M6 10v9.5h12V10M10 19.5v-5h4v5', catat: 'M5 19.5h14M6.5 15.5l.8-3.6L15.6 3.6l2.9 2.9-8.4 8.3-3.6.7Z', laporan: 'M5 19.5V12M12 19.5V5M19 19.5V9', atur: 'M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0' };
     return {
-      di: { ringkas: s.layar === 'ringkas', catat: s.layar === 'catat', order: s.layar === 'order', paket: s.layar === 'paket', laporan: s.layar === 'laporan', atur: s.layar === 'atur' }, refGulir: this.refGulir,
+      adaMenu: !this.tamu, di: { ringkas: s.layar === 'ringkas', catat: s.layar === 'catat', order: s.layar === 'order', paket: s.layar === 'paket', laporan: s.layar === 'laporan', atur: s.layar === 'atur' }, refGulir: this.refGulir,
       ...this.layarOrder(urut), ms: this.layarMasuk(), pk, menu: [['ringkas', 'Ringkas'], ['catat', 'Catat']].concat(this.server ? [['order', 'Order'], ['paket', 'Paket']] : [], [['laporan', 'Laporan'], ['atur', 'Atur']]).map(([id, nama]) => { const x = s.layar === id; return { nama, ikon: IKON[id], angka: id === 'order' ? this.masukBaru().length || '' : '', kini: x ? 'page' : 'false', tebal: x ? 900 : 700, warna: x ? N : '#4A5F86', buka: () => ubah({ layar: id }) }; }),
       mundur: () => this.geserBulan(-1), maju: () => this.geserBulan(1),
       inti: { bulan: bl + ' ' + s.y, latar: B.laba < 0 ? '#B3264F' : '#0A7857', sebut: B.laba < 0 ? 'Rugi bersih' : 'Laba bersih', laba: this.rp(Math.abs(B.laba)), masuk: this.rp(B.in), keluar: this.rp(B.out), adaBelum: B.belum > 0, belum: this.rp(B.belum) }, nt: this.nanti(this.rentang('bulan', s.y, s.m)[1], 'semua'), ntl: Object.assign(this.nanti(b, lk), { ada: ['ring', 'laba', 'jual'].indexOf(lK) >= 0 && this.nanti(b, lk).ada, web: lK !== 'cust' && this.masukBaru().length ? this.masukBaru().length + ' pesanan baru belum diterima, jadi belum dihitung' : '' }),
@@ -1517,7 +1548,7 @@ class Component extends DCLogic {
         adaPaket: this.server, paket: this.server ? [PA('rek', 'Rekening kurir untuk transfer COD', 'text', 'Bank, nomor, atas nama', '1 / -1'), PA('batas', 'Batas transfer', 'text', 'Misalnya jam 2 siang', '1 / -1'), PA('ong', 'Biaya transit', 'decimal', 'Rp0'), PA('ant', 'Biaya antar', 'decimal', 'Rp0'), PA('jam', 'Jam ambil di kantor', 'text', '10.00 sampai 17.00 WITA', '1 / -1'), PA('antar', 'Mulai diantar', 'text', 'jam 16.00', '1 / -1')] : [],
         kategori: [kat('masuk', 'Kategori pemasukan', 'pemasukan'), kat('keluar', 'Kategori pengeluaran', 'pengeluaran')]
       },
-      awan: this.kabarAwan(),
+      ak: this.layarAkun(), awan: this.kabarAwan(),
       sepi: this.server ? 'Belum ada catatan. Tekan Catat untuk mulai.' : 'Belum ada catatan. Tekan Catat, atau pesan kursi lewat aplikasi.',
       salin: this.server ? { tekan: () => this.suara.main('kirim'), judul: 'Tersimpan di server', ket: 'Siapa pun yang punya akun Finance melihat catatan yang sama. Unduh cadangan seminggu sekali dan simpan di luar server.', ajak: 'Unduh cadangan (Excel)', tautan: 'api/cadangan.csv', masuk: () => this.salinkan('in'), keluar: () => this.salinkan('out'), teks: s.teksSalin } : { judul: this.daring ? 'Tersimpan online' : 'Pakai versi online', ket: this.daring ? 'Buka halaman ini di HP atau laptop lain dengan akun Claude yang sama, catatannya ikut. Tombol salin menyiapkan baris untuk ditempel di Google Sheets sebagai cadangan.' : 'Catatan di kanvas ini tersimpan di perangkat ini saja. Untuk dipakai di HP mana pun, buka versi online. Data contoh tidak ikut tersalin.', ajak: this.daring ? 'Buka Finance lama' : 'Buka versi online', tautan: this.daring ? 'https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu' : 'https://claude.ai/artifact/DhExHaKfzxyE7CvJbn5ev8', masuk: () => this.salinkan('in'), keluar: () => this.salinkan('out'), teks: s.teksSalin },
       kabar: { teks: s.kabar, bisa: !!s.balik, balik: s.balik }

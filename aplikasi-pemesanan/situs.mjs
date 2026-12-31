@@ -197,36 +197,36 @@ salinStat('statistik.js', 'statistik/statistik.js'); salinStat('hitung.py', '_se
 /* ---- Finance: hanya di _server/finance/, dipasang pasang.sh di luar folder situs dan dikunci kata sandi ---- */
 const F = path.join(AKAR, '_server/finance'), tulisFin = (n, b) => { const p = path.join(F, 'halaman', n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); }, gambarFin = {};
 const fin = terjemah(fs.readFileSync(path.join(D, 'ui/sumber/Keuangan.dc.html'), 'utf8').replace(/@@([\w-]+)@@/g, (_, n) => (gambarFin[n] ||= (tulisFin(`aset/${n}.webp`, fs.readFileSync(path.join(D, `ui/aset/${n}.webp`))), `aset/${n}.webp`))));
-const modulFin = `import React from 'react';import { createRoot } from 'react-dom/client';import { awan } from './finance/awan.js';
-const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${fin.tetap}];window.PASER_DARING=window.PASER_SERVER=true;const db=awan();window.claude={use:async(n)=>n==='db'?db:null};
+const modulFin = (mitra) => `import React from 'react';import { createRoot } from 'react-dom/client';import { awan } from './finance/awan.js';
+const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${fin.tetap}];window.PASER_DARING=window.PASER_SERVER=true;${mitra ? "const ulang=()=>location.reload(),db=awan('',ulang);" : 'const db=awan();'}window.claude={use:async(n)=>n==='db'?db:null};
 const tampil=($v)=>$h($F,null,${fin.isi});
 class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
 const S=${suara};
 ${fin.kelas.replace('/*@SUARA@*/null','S')}
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);}
 render(){return this.state.rusak?$h('p',{className:'tunggu'},'Halamannya sedang gangguan. Muat ulang, catatanmu tetap aman.'):this.props.children;}}
-const tombol=document.querySelector('.bilah button'),gambarSuara=()=>{tombol.setAttribute('aria-pressed',S.nyala());tombol.querySelector('.gel').setAttribute('d',S.nyala()?'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11':'m16 9.5 5 5M21 9.5l-5 5');};
+const tombol=document.querySelector('.bilah [aria-label=Suara]'),gambarSuara=()=>{tombol.setAttribute('aria-pressed',S.nyala());tombol.querySelector('.gel').setAttribute('d',S.nyala()?'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11':'m16 9.5 5 5M21 9.5l-5 5');};
 tombol.addEventListener('click',()=>S.ubah());S.dengar(gambarSuara);gambarSuara();
-createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component)));`;
-const jsFin = (await esbuild.build({ stdin: { contents: modulFin, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
+${mitra ? `document.getElementById('keluar').addEventListener('click',async()=>{try{await fetch('keluar',{method:'POST',headers:{'X-Mitra':'1'}});}catch(e){}ulang();});
+const mulai=async()=>{try{const r=await fetch('data?v=-1',{cache:'no-store'});if(r.status===401)return ulang();if(!r.ok)throw 0;const d=await r.json();window.PASER_TAMU={nama:d.nama,peran:d.peran};document.getElementById('siapa').textContent=d.nama;createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component)));}catch(e){document.querySelector('.tunggu').textContent='Belum tersambung, mencoba lagi…';setTimeout(mulai,3000);}};mulai();` : `createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component)));`}`;
+const rakitFin = async (mitra) => (await esbuild.build({ stdin: { contents: modulFin(mitra), resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents, jsFin = await rakitFin(false), jsMitra = await rakitFin(true);
 const jsBaca = (await esbuild.build({ entryPoints: [path.join(D, 'finance/baca.js')], bundle: true, minify: true, write: false, format: 'iife', globalName: 'PASER_BACA', platform: 'browser', target: ['es2020', 'safari15'], legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
 tulisFin('baca.js', jsBaca); for (const [n, asal] of [['pekerja.js', 'tesseract.js/dist/worker.min.js'], ['inti.js', 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js'], ['ind.traineddata.gz', '@tesseract.js-data/ind/4.0.0_best_int/ind.traineddata.gz'], ['barcode.wasm', 'zxing-wasm/dist/reader/zxing_reader.wasm']]) tulisFin('baca/' + n, fs.readFileSync(path.join(D, 'node_modules', asal)));
 tulisFin('app.js', jsFin); for (const w of [600, 700, 800, 900]) tulisFin(`huruf/montserrat-${w}.woff2`, fs.readFileSync(path.join(D, `studio/huruf/montserrat-latin-${w}-normal.woff2`)));
 tulisFin('sw.js', fs.readFileSync(path.join(D, 'finance/sw.js'))); tulisFin('manifest.json', J({ name: 'Finance Paser Express', short_name: 'Finance Paser', lang: 'id', id: '/finance/', start_url: './', scope: './', display: 'standalone', background_color: '#0B2A5B', theme_color: '#0B2A5B', icons: [192, 512].map((u) => ({ src: `ikon/ikon-${u}.png`, sizes: `${u}x${u}`, type: 'image/png' })) }));
 for (const n of ['favicon-48.png', 'apple-touch-icon.png', 'ikon-192.png', 'ikon-512.png']) tulisFin('ikon/' + n, fs.readFileSync(path.join(D, 'ui/ikon', n)));
-tulisFin('index.html', `<!doctype html>
+const kepalaFin = (judul, nama, tambahan) => `<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Finance Paser Express</title>
+<title>${judul}</title>
 <meta name="theme-color" content="#0B2A5B">
 <link rel="icon" type="image/png" sizes="48x48" href="ikon/favicon-48.png">
 <link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-title" content="Finance Paser">
-<link rel="manifest" href="manifest.json" crossorigin="use-credentials">
-<style>
+<meta name="apple-mobile-web-app-title" content="${nama}">
+${tambahan}<style>
 ${[600, 700, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};font-display:swap;src:url(huruf/montserrat-${w}.woff2) format("woff2")}`).join('\n')}
 ${fin.gaya.trim()}
 :root{--penuh:100vh;--bilah:calc(48px + env(safe-area-inset-top, 0px))}
@@ -239,12 +239,50 @@ body{overscroll-behavior:none;background:#0B2A5B;font-family:Montserrat,system-u
 .bilah button:focus-visible,.bilah a:focus-visible{outline:3px solid #FFC53D;outline-offset:-3px;border-radius:12px}
 #aplikasi{--v:calc((max(var(--penuh), 520px) - var(--bilah) - env(safe-area-inset-bottom, 0px)) / 100)}
 .tunggu{margin:0;height:calc(100 * var(--v));box-sizing:border-box;padding:32vh 24px 0;color:#fff;font:800 18px/1.4 Montserrat,system-ui,sans-serif;text-align:center}
-</style>
+`, manifes = '<link rel="manifest" href="manifest.json" crossorigin="use-credentials">\n';
+tulisFin('index.html', kepalaFin('Finance Paser Express', 'Finance Paser', manifes) + `</style>
 <script defer src="app.js"></script>
 </head>
 <body>
 <div class="bilah"><span>Finance Paser Express</span><div><a href="/statistik/">Statistik</a><button type="button" aria-label="Suara" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="gel" d=""/></svg></button></div></div>
 <div id="aplikasi"><p class="tunggu">Membuka catatan…</p></div>
+</body>
+</html>
+`);
+/* pintu investor dan mitra: halaman masuk terbuka, halaman laporannya baru dikirim setelah masuk */
+const capMitra = createHash('sha256').update(jsMitra).digest('hex').slice(0, 10), IKON_SUARA = '<button type="button" aria-label="Suara" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="gel" d=""/></svg></button>';
+tulisFin('mitra/app.js', jsMitra);
+tulisFin('mitra/index.html', kepalaFin('Laporan Paser Express', 'Laporan Paser', '') + `.bilah #keluar{width:auto;margin:0;padding:0 4px 0 14px;color:#FFC53D;font:inherit;font-weight:800}
+.bilah #siapa{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#C6D5F0;font-weight:700}
+.bilah>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+</style>
+<script defer src="app.js?v=${capMitra}"></script>
+</head>
+<body>
+<div class="bilah"><span>Laporan <span id="siapa"></span></span><div><button type="button" id="keluar">Keluar</button>${IKON_SUARA}</div></div>
+<div id="aplikasi"><p class="tunggu">Membuka laporan…</p></div>
+</body>
+</html>
+`);
+const jsMasuk = fs.readFileSync(path.join(D, 'finance/masuk.js'));
+tulisFin('mitra/masuk.js', jsMasuk);
+tulisFin('mitra/masuk.html', kepalaFin('Masuk ke laporan Paser Express', 'Laporan Paser', '') + fs.readFileSync(path.join(D, 'finance/masuk.css'), 'utf8') + `</style>
+<script defer src="masuk.js?v=${createHash('sha256').update(jsMasuk).digest('hex').slice(0, 10)}"></script>
+</head>
+<body>
+<main>
+<img src="ikon/ikon-192.png" alt="" width="72" height="72">
+<h1>Laporan Paser Express</h1>
+<p>Untuk investor dan mitra. Hanya untuk melihat laporan.</p>
+<form method="post" action="masuk" novalidate>
+<label>Nama akun<input name="nama" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" required></label>
+<label>Sandi<input name="sandi" type="password" autocomplete="current-password" maxlength="80" required></label>
+<button type="button" id="lihat" aria-pressed="false">Tampilkan sandi</button>
+<p id="kabar" role="alert"></p>
+<button type="submit">Masuk</button>
+</form>
+<p class="kecil">Belum punya akun atau lupa sandi? Minta ke admin Paser Express.</p>
+</main>
 </body>
 </html>
 `);

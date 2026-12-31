@@ -1,5 +1,5 @@
 /* Penyambung Finance ke penyimpan di server sendiri. Bentuknya sama dengan penyimpanan yang dipakai versi online (doc, collection, onSnapshot, set, update). */
-export function awan(alamat = 'api/') {
+export function awan(alamat = 'api/', ditolak) {
   const G = {}, L = []; let v = -1, lahir = '', pernah = false, jalan = null, jeda;
   const salin = (x) => JSON.parse(JSON.stringify(x)), pasti = { fromCache: false };
   const potret = (id, d) => ({ id, exists: !!d, data: () => d && salin(d.isi), metadata: pasti });
@@ -11,6 +11,7 @@ export function awan(alamat = 'api/') {
   const ambil = () => jalan || (jalan = (async () => {
     try {
       const r = await fetch(alamat + 'data?v=' + v + '&lahir=' + lahir, { cache: 'no-store' });
+      if (r.status === 401 && ditolak) ditolak();
       if (!r.ok) throw await gagal(r);
       const d = await r.json(); let J;
       if (d.lahir !== lahir) { Object.keys(G).forEach((k) => { delete G[k]; }); lahir = d.lahir; J = null; terima(d.dok); } else J = terima(d.dok);

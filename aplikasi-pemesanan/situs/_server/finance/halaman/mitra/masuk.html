@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Masuk ke laporan Paser Express</title>
+<meta name="theme-color" content="#0B2A5B">
+<link rel="icon" type="image/png" sizes="48x48" href="ikon/favicon-48.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Laporan Paser">
+<style>
+@font-face{font-family:Montserrat;font-weight:600;font-display:swap;src:url(huruf/montserrat-600.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:700;font-display:swap;src:url(huruf/montserrat-700.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:800;font-display:swap;src:url(huruf/montserrat-800.woff2) format("woff2")}
+@font-face{font-family:Montserrat;font-weight:900;font-display:swap;src:url(huruf/montserrat-900.woff2) format("woff2")}
+body{margin:0}
+.fin{container-type:inline-size}
+.fin button,.fin input,.fin select,.fin textarea{font:inherit;color:inherit;letter-spacing:inherit;box-sizing:border-box}
+.fin button{border:0;margin:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
+.fin input,.fin select,.fin textarea{border:0;margin:0;outline:none;background:transparent;min-width:0}
+.fin input::placeholder,.fin textarea::placeholder{color:#5B7098;opacity:1}
+.fin :focus-visible{outline:3px solid #0B2A5B;outline-offset:2px}
+.fin .kotak{border-radius:16px;background:#F2F6FD}
+.fin .berkas:focus-within{outline:3px solid #0B2A5B;outline-offset:2px}
+.fin .kotak:focus-within{box-shadow:inset 0 0 0 2.5px #0B2A5B}
+.fin .kotak :focus-visible{outline:none}
+.fin .isi{max-width:1160px;margin:0 auto;padding:16px 16px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.fin .kol{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.fin .penuh{grid-column:1/-1}
+.fin .menu{order:2;border-top:1px solid #D3DFF2}
+.fin .menu button{flex:1;min-width:0;flex-direction:column;gap:3px;font-size:clamp(11.5px,3.3cqw,13px)}
+.fin .geser{scrollbar-width:none}
+.fin .geser::-webkit-scrollbar{display:none}
+.fin .tabel{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+.fin .tabel th,.fin .tabel td{padding:9px 0 9px 10px;text-align:right;border-bottom:1px solid #D3DFF2;font-weight:600}
+.fin .tabel thead th{font-size:13px;color:#4A5F86}
+.fin .menu button{position:relative}
+.fin .lencana{position:absolute;top:4px;left:calc(50% + 5px);min-width:20px;height:20px;box-sizing:border-box;padding:0 5px;border-radius:10px;background:#B3264F;color:#FFFFFF;font-size:12px;line-height:20px;font-weight:900;text-align:center}
+.fin .cetak{display:none}
+.fin .lk{table-layout:auto}
+.fin .lk td{white-space:nowrap}
+.fin .lk .j th{padding-top:18px;font-size:15px;font-weight:900}
+.fin .lk .s th,.fin .lk .s td{font-weight:800;border-bottom:1.5px solid #8FA3C4}
+.fin .lk .a th,.fin .lk .a td{padding-top:12px;padding-bottom:12px;font-size:15px;font-weight:900;border-bottom:3px double #0B2A5B}
+.fin .lk .lalu{color:#4A5F86}
+@container (max-width:359px){.fin .lk .lalu{display:none}}
+.fin .tabel th:first-child{padding-left:0;text-align:left;font-weight:700}
+@container (min-width:820px){
+.fin .isi{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:24px 28px 40px}
+.fin .kol{gap:18px}
+.fin .menu{order:0;border-top:0;border-bottom:1px solid #D3DFF2;height:60px!important;justify-content:center;gap:8px}
+.fin .menu button{flex:none;flex-direction:row;gap:9px;padding:0 20px;font-size:15px}
+}
+@media print{
+@page{size:A4;margin:11mm 14mm}
+html,body{background:#fff!important}
+.bilah,.fin .menu,.fin .takcetak,.fin [role=status],.fin [role=dialog]{display:none!important}
+.fin,.fin .geser{height:auto!important;min-height:0!important;overflow:visible!important;display:block!important;background:#fff!important}
+.fin *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fin .cetak{display:block}
+.fin .isi{padding:0;display:block}
+.fin .kol{display:block}
+.fin section{padding:8px 0!important;border-radius:0!important}
+.fin tr,.fin section>div{break-inside:avoid}
+.fin .besar{font-size:30px!important}
+.fin .air{padding:3px 0 0!important}
+.fin .air>div+div{margin-top:3px!important;height:9px!important}
+.fin table.lk{margin-top:2px!important}
+.fin .lk th,.fin .lk td{padding-top:4px!important;padding-bottom:4px!important;font-size:12px!important}
+.fin .lk .j th{padding-top:9px!important}
+.fin .lk .a th,.fin .lk .a td{padding-top:6px!important;padding-bottom:6px!important}
+.fin section[style*="0B2A5B"],.fin section[style*="11, 42, 91"]{padding:18px!important;margin:10px 0;border-radius:18px!important}
+}
+@media (prefers-reduced-motion: reduce){.fin *{transition:none!important;animation:none!important}}
+:root{--penuh:100vh;--bilah:calc(48px + env(safe-area-inset-top, 0px))}
+@supports (height: 100dvh){:root{--penuh:100dvh}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overscroll-behavior:none;background:#0B2A5B;font-family:Montserrat,system-ui,sans-serif}
+.bilah{height:var(--bilah);box-sizing:border-box;padding:env(safe-area-inset-top, 0px) 16px 0;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:clamp(13px,3.9vw,15px);white-space:nowrap;font-weight:900;letter-spacing:-.01em}
+.bilah a{display:flex;align-items:center;height:44px;padding:0 4px 0 16px;color:#FFC53D;font-weight:800;text-decoration:none}
+.bilah div{display:flex;align-items:center;gap:4px}.bilah button{width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}
+.bilah button:focus-visible,.bilah a:focus-visible{outline:3px solid #FFC53D;outline-offset:-3px;border-radius:12px}
+#aplikasi{--v:calc((max(var(--penuh), 520px) - var(--bilah) - env(safe-area-inset-bottom, 0px)) / 100)}
+.tunggu{margin:0;height:calc(100 * var(--v));box-sizing:border-box;padding:32vh 24px 0;color:#fff;font:800 18px/1.4 Montserrat,system-ui,sans-serif;text-align:center}
+body{margin:0;color:#0B2A5B}
+main{min-height:var(--penuh);box-sizing:border-box;max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 28px;display:flex;flex-direction:column;justify-content:center;color:#fff}
+main img{border-radius:20px}
+h1{margin:18px 0 0;font-size:clamp(27px,8.4vw,36px);line-height:1.08;font-weight:900;letter-spacing:-.04em}
+main>p{margin:8px 0 0;font-size:15px;line-height:1.45;font-weight:600;color:#D7E3F8}
+form{margin-top:22px;border-radius:28px;background:#fff;padding:16px;color:#0B2A5B}
+label{display:block;border-radius:16px;background:#F2F6FD;padding:9px 14px 6px;font-size:13px;line-height:1.2;font-weight:600;color:#4A5F86}
+label+label{margin-top:8px}
+label:focus-within{box-shadow:inset 0 0 0 2.5px #0B2A5B}
+input{display:block;width:100%;box-sizing:border-box;height:34px;margin:0;padding:0;border:0;outline:0;background:transparent;color:#0B2A5B;font:700 17px Montserrat,system-ui,sans-serif}
+button{border:0;margin:0;padding:0;background:none;color:inherit;font:800 14px Montserrat,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #0B2A5B;outline-offset:2px}
+#lihat{height:44px;padding:0 4px;color:#1546A8}
+#kabar{margin:2px 4px 0;font-size:14px;line-height:1.4;font-weight:700;color:#B3264F}
+#kabar:empty{display:none}
+button[type=submit]{display:block;width:100%;height:56px;margin-top:8px;border-radius:19px;background:#FFC53D;font-size:17px}
+button[type=submit]:disabled{background:#E4ECFA;color:#4A5F86}
+main>.kecil{font-size:14px;margin-top:16px}
+</style>
+<script defer src="masuk.js?v=cfecc3d34d"></script>
+</head>
+<body>
+<main>
+<img src="ikon/ikon-192.png" alt="" width="72" height="72">
+<h1>Laporan Paser Express</h1>
+<p>Untuk investor dan mitra. Hanya untuk melihat laporan.</p>
+<form method="post" action="masuk" novalidate>
+<label>Nama akun<input name="nama" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="40" required></label>
+<label>Sandi<input name="sandi" type="password" autocomplete="current-password" maxlength="80" required></label>
+<button type="button" id="lihat" aria-pressed="false">Tampilkan sandi</button>
+<p id="kabar" role="alert"></p>
+<button type="submit">Masuk</button>
+</form>
+<p class="kecil">Belum punya akun atau lupa sandi? Minta ke admin Paser Express.</p>
+</main>
+</body>
+</html>
