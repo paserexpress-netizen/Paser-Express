@@ -378,13 +378,9 @@ def baca_tamu(nama, peran, sejak, lahir):
 # Tiap pekerjaan dicatat di tabel kerja, jadi KPI dihitung server dan tidak bisa diisi sendiri.
 PAKET = {'ong': 10000, 'ant': 5000, 'rek': '', 'batas': '', 'hitam_nama': 'Reborn Hitam', 'hitam_kas': 100, 'hitam_mitra': 0, 'silver_nama': 'Reborn Silver', 'silver_kas': 10, 'silver_mitra': 45}
 PAKET_ADMIN = ('ong', 'ant', 'ong_random', 'ong_kec', 'rek', 'rek_pe', 'qris', 'kurir', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
-BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20}
-BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at')
+BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80}
+BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh')
 MULAI_JAM = 7  # pesanan yang datang jam 21.00 sampai 07.00 dihitung menunggu sejak 07.00
-
-
-def hari_wita(ms):
-    return datetime.fromtimestamp(ms / 1000, WITA).date().isoformat()
 
 
 def untuk_admin(r, nama):
@@ -426,7 +422,7 @@ def rapikan(b):
             o[k] = b[k]
     for k in BOLEH_ANGKA:
         if k in b:
-            if type(b[k]) not in (int, float) or not math.isfinite(b[k]) or not 0 <= b[k] <= (1e13 if k in ('at', 'tagih', 'tiba', 'beres', 'setor') else 1e9):
+            if type(b[k]) not in (int, float) or not math.isfinite(b[k]) or not 0 <= b[k] <= (1e13 if k in ('at', 'tagih', 'tiba', 'beres', 'setor', 'mh') else 1e9):
                 raise Salah('invalid_argument')
             o[k] = b[k]
     for k in ('ord', 'pkt'):
@@ -460,7 +456,7 @@ def tulis_admin(nama, m):
     if not isinstance(jalur, str) or not JALUR.match(jalur) or not jalur.startswith('catatan/') or not isinstance(isi, dict) or not isinstance(isi.get('rows'), dict) or len(isi['rows']) > 400:
         raise Salah('invalid_argument')
     siapa, kini = 'admin-' + nama, datetime.now(WITA)
-    ini, W, K = kini.date().isoformat(), {}, []
+    W, K = {}, []
     with KUNCI:
         for j, i in db.execute("SELECT jalur, isi FROM dok WHERE jalur LIKE 'catatan/%'"):
             for id, r in (json.loads(i).get('rows') or {}).items():
@@ -474,10 +470,9 @@ def tulis_admin(nama, m):
             boleh = lama and untuk_admin(lama, nama)
             if j != jalur or (lama and not boleh) or (b is None and not lama):
                 continue
-            if b is None:  # yang lama hanya bisa dihapus owner
-                web = lama.get('kas') == 'web'
-                if web or hari_wita(lama.get('at') or 0) == ini:
-                    K.append((id, None, [('tolak' if web else 'hapus', 0)]))
+            if b is None:  # admin hanya bisa menolak pesanan aplikasi. Catatan lain dihapus owner lewat permintaan (mh = waktu diminta, mha = alasannya)
+                if lama.get('kas') == 'web':
+                    K.append((id, None, [('tolak', 0)]))
                 continue
             n, kerja = rapikan(b), []
             if lama:
@@ -504,7 +499,9 @@ def tulis_admin(nama, m):
             jadi = gabung(lama or {}, n)
             if lama and jadi == lama:
                 continue
-            if jadi.get('ord') or jadi.get('pkt'):
+            if jadi.get('mh') and not (lama or {}).get('mh'):
+                kerja.append(('minta', 0))
+            if (jadi.get('ord') or jadi.get('pkt')) and not (lama and all(jadi.get(k) == lama.get(k) for k in set(jadi) | set(lama) if k not in ('mh', 'mha'))):
                 a, z = (lama or {}).get('amt') or 0, jadi.get('amt') or 0
                 if z != a:
                     kerja.append(('bayar' if z > a else 'koreksi', abs(z - a)))
@@ -561,7 +558,7 @@ def kpi(hari, hanya=None):
         T = list({q[3]: q[4] for q in H if q[2] == 'terima' and q[3] in R}.values())
         o = {'nama': n, 'order': len(ada(H, 'order')) + len(T), 'terima': len(T), 'menit': round(sum(T) / len(T)) if T else None, 'paket': len(ada(H, 'paket')), 'catat': len(ada(H, 'catat')),
              'tagih': len(ada(H, 'tagih')), 'tiba': len(ada(H, 'tiba')), 'beres': len(ada(H, 'beres')), 'bayar': len(uang('bayar')), 'uang': sum(uang('bayar')), 'koreksi': len(uang('koreksi')), 'kurang': sum(uang('koreksi')),
-             'ubah': len(ada(H, 'ubah')), 'hapus': len({q[3] for q in H if q[2] == 'hapus' and q[3] not in R}), 'tolak': len({q[3] for q in H if q[2] == 'tolak' and q[3] not in R}), 'mulai': H[0][0][11:16] if H else '', 'akhir': H[-1][0][11:16] if H else ''}
+             'ubah': len(ada(H, 'ubah')), 'minta': len({q[3] for q in H if q[2] == 'minta'}), 'hapus': len({q[3] for q in H if q[2] == 'hapus' and q[3] not in R}), 'tolak': len({q[3] for q in H if q[2] == 'tolak' and q[3] not in R}), 'mulai': H[0][0][11:16] if H else '', 'akhir': H[-1][0][11:16] if H else ''}
         N = [min(1, o[k] / target[k]) for k in ('order', 'paket') if target[k]] + ([min(1, target['menit'] / max(1, o['menit']))] if target['menit'] and T else [])
         o['nilai'] = round(sum(N) / len(N) * 100) if N else None
         o['minggu'] = [[x, len(ada([q for q in K if q[0][:10] == x], 'order', 'terima', 'paket', 'catat'))] for x in ((h - timedelta(days=6 - i)).isoformat() for i in range(7))]
