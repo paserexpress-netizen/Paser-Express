@@ -133,6 +133,7 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `node uji-statistik.js [folder]` | penghitung pengunjung, pencatat di website dan aplikasi, dan halaman `/statistik/` |
 | `node uji-finance-paket.js [folder]` | Menu Paket dari tempel pesan sampai selesai, termasuk isi pesan WhatsApp |
 | `node uji-finance-suara.js` | Bunyi di Finance: tiap tindakan, tombol bisu, dan catatan dari perangkat lain yang diam |
+| `node uji-finance-laporan.js [folder]` | Laba rugi, arus kas, neraca, modal, penjualan, customer, unduhan, dan hasil cetak |
 | `node uji-finance.js [folder]` | Finance di server sendiri: penyimpan data, dua perangkat, pesanan WhatsApp, sambungan putus |
 | `node uji-situs.js` | memakai `situs/pesan/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
 | `node kuota.js` | kuota dan waktu buka pertama di 4G lambat |
@@ -166,6 +167,8 @@ node render.js hasil 440 400 48 '[{"a":"mes"}]'
 - **Bagian usaha** (`bk` di tiap baris): `paket`, `hitam`, `silver`, `fee`, atau kosong untuk umum. Baris unit menyimpan persen kas (`sk`) dan persen mitra (`sm`) saat dicatat, jadi mengubah persen di Atur tidak mengubah catatan lama. `mt` = uang masuk dipegang mitra atau pengeluaran dibayar mitra. Baris `kas` (tambah, pakai, mitra, saya, tf, tr) hanya menggerakkan kas atau hutang transfer, bukan pemasukan usaha.
 - Laba gabungan = umum + paket + fee + bagian Paser Express dari tiap unit. Kas unit dan bagian mitra tidak ikut dihitung sebagai laba.
 - Rekap harian WhatsApp bisa ditempel utuh di Catat; total di pesan dicocokkan dengan jumlah barisnya. Tes: `uji-finance-mitra.js` dan `uji-finance-order.js`.
+- **Laporan keuangan** (menu Laporan): Ringkasan, Laba rugi, Arus kas, Neraca, Modal, Penjualan, Customer. Laba memakai dasar kas (yang belum dibayar customer belum jadi pendapatan) dan ditaruh di tanggal berangkat; uangnya dicatat pada tanggal diterima (`by`), selisihnya jadi uang muka atau piutang. Unit mitra tetap hanya dihitung bagian Paser Express; kas unit dan hak mitra tampil sebagai kewajiban.
+- Modal, aset, dan pinjaman disimpan sebagai baris `kas: 'modal'` dengan `mod` (kasawal, asetawal, hutangawal, setor, prive, aset, susut, pinjam, cicil). Customer dikumpulkan dari order dan paket menurut nomor WhatsApp; alamat dan catatannya di baris `kas: 'kontak'`. Tes: `uji-finance-laporan.js` (angka hitungan tangan dan 500 catatan acak yang harus saling cocok).
 - Menu Paket: tempel pesan konfirmasi kurir (nama, resi, nomor, COD terbaca sendiri), lalu tagih, kabari tiba, dan tandai lunas atau selesai. Pesan WhatsApp dibuka lewat tautan `wa.me`, jadi tetap dikirim dengan tangan dan foto tidak bisa ikut. Rekening kurir, batas transfer, dan biaya diisi di Atur, bukan di kode.
 - Uang COD dicatat sebagai setoran (`fee`), jadi hanya biaya transit dan antar yang masuk laba.
 - Reset VPS menghapus catatan. Unduh cadangan dari Atur sebelum itu.
