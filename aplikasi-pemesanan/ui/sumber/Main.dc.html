@@ -615,7 +615,13 @@ class Component extends DCLogic {
     [['jemput', s.dari], ['antar', s.ke]].forEach(([q, kota]) => { const a = s.alamat[q].trim(), k = s.patokan[q].trim(); if (a && s.tempat[q] !== 'bandara') A[kota] = { t: s.tempat[q], a: a + (k ? ' (' + k + ')' : '') }; });
     this.tulis('data', this.data = { nama: s.nama[0].trim(), wa: s.wa.trim(), promo: s.promo ? 1 : 0, alamat: A });
   }
-  lupakanData() { this.tulis('data', this.data = { kosong: 1 }); this.setState((s) => ({ nama: s.nama.map(() => ''), wa: '', promo: false })); this.fokus('nama'); }
+  /* alamat yang tadi terisi sendiri ikut dikosongkan; kalau titik jemputnya jadi kosong, pemesan diantar kembali ke sana */
+  lupakanData() {
+    const A = this.data.alamat || {}, s = this.state, ingat = (q, kota) => !!A[kota] && s.alamat[q] === A[kota].a, j = ingat('jemput', s.dari), a = ingat('antar', s.ke);
+    this.tulis('data', this.data = { kosong: 1 });
+    this.setState({ nama: s.nama.map(() => ''), wa: '', promo: false, alamat: { jemput: j ? '' : s.alamat.jemput, antar: a ? '' : s.alamat.antar } });
+    if (j && !s.lokasi) { this.setState({ sisi: 'jemput' }); this.pindah('jemput'); } else this.fokus('nama');
+  }
   /* tiket yang rusak, atau yang berangkatnya sudah lewat sebulan, tidak ikut dimuat */
   utuh(t) { try { return t.baris.length > 6 && t.hari >= this.tanggal(-30).n && !!this.rangkum(t).teks; } catch (e) { return false; } }
   /* pesanan yang belum selesai dilanjutkan kalau halaman termuat ulang */

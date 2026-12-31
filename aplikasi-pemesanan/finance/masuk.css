@@ -1,6 +1,6 @@
 body{margin:0;color:#0B2A5B}
 main{min-height:var(--penuh);box-sizing:border-box;max-width:440px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top,0px)) 20px 28px;display:flex;flex-direction:column;justify-content:center;color:#fff}
-main img{border-radius:20px}
+main img{border-radius:20px;box-shadow:0 0 0 3px #fff}
 h1{margin:18px 0 0;font-size:clamp(27px,8.4vw,36px);line-height:1.08;font-weight:900;letter-spacing:-.04em}
 main>p{margin:8px 0 0;font-size:15px;line-height:1.45;font-weight:600;color:#D7E3F8}
 form{margin-top:22px;border-radius:28px;background:#fff;padding:16px;color:#0B2A5B}
