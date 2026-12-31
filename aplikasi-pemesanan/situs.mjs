@@ -192,5 +192,57 @@ const S = path.join(D, 'statistik'), salinStat = (n, ke, ubah = (x) => x) => { f
 salinStat('index.html', 'statistik/index.html', (h) => h.replace('/*HURUF*/', [600, 700, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};font-display:swap;src:url(../pesan/${huruf[w]}) format("woff2")}`).join('\n')));
 salinStat('statistik.js', 'statistik/statistik.js'); salinStat('hitung.py', '_server/hitung.py'); salinStat('pasang.sh', '_server/pasang.sh'); tulisAkar('jejak.txt', 'ok\n');
 
+/* ---- Finance: hanya di _server/finance/, dipasang pasang.sh di luar folder situs dan dikunci kata sandi ---- */
+const F = path.join(AKAR, '_server/finance'), tulisFin = (n, b) => { const p = path.join(F, 'halaman', n); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, b); }, gambarFin = {};
+const fin = terjemah(fs.readFileSync(path.join(D, 'ui/sumber/Keuangan.dc.html'), 'utf8').replace(/@@([\w-]+)@@/g, (_, n) => (gambarFin[n] ||= (tulisFin(`aset/${n}.webp`, fs.readFileSync(path.join(D, `ui/aset/${n}.webp`))), `aset/${n}.webp`))));
+const modulFin = `import React from 'react';import { createRoot } from 'react-dom/client';import { awan } from './finance/awan.js';
+const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${fin.tetap}];window.PASER_DARING=window.PASER_SERVER=true;const db=awan();window.claude={use:async(n)=>n==='db'?db:null};
+const tampil=($v)=>$h($F,null,${fin.isi});
+class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
+const S=${suara};
+${fin.kelas.replace('/*@SUARA@*/null','S')}
+class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);}
+render(){return this.state.rusak?$h('p',{className:'tunggu'},'Halamannya sedang gangguan. Muat ulang, catatanmu tetap aman.'):this.props.children;}}
+const tombol=document.querySelector('.bilah button'),gambarSuara=()=>{tombol.setAttribute('aria-pressed',S.nyala());tombol.querySelector('.gel').setAttribute('d',S.nyala()?'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11':'m16 9.5 5 5M21 9.5l-5 5');};
+tombol.addEventListener('click',()=>S.ubah());S.dengar(gambarSuara);gambarSuara();
+createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component)));`;
+const jsFin = (await esbuild.build({ stdin: { contents: modulFin, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
+tulisFin('app.js', jsFin); for (const w of [600, 700, 800, 900]) tulisFin(`huruf/montserrat-${w}.woff2`, fs.readFileSync(path.join(D, `studio/huruf/montserrat-latin-${w}-normal.woff2`)));
+for (const n of ['favicon-48.png', 'apple-touch-icon.png']) tulisFin('ikon/' + n, fs.readFileSync(path.join(D, 'ui/ikon', n)));
+tulisFin('index.html', `<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Finance Paser Express</title>
+<meta name="theme-color" content="#0B2A5B">
+<link rel="icon" type="image/png" sizes="48x48" href="ikon/favicon-48.png">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Finance Paser">
+<style>
+${[600, 700, 800, 900].map((w) => `@font-face{font-family:Montserrat;font-weight:${w};font-display:swap;src:url(huruf/montserrat-${w}.woff2) format("woff2")}`).join('\n')}
+${fin.gaya.trim()}
+:root{--penuh:100vh;--bilah:calc(48px + env(safe-area-inset-top, 0px))}
+@supports (height: 100dvh){:root{--penuh:100dvh}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overscroll-behavior:none;background:#0B2A5B;font-family:Montserrat,system-ui,sans-serif}
+.bilah{height:var(--bilah);box-sizing:border-box;padding:env(safe-area-inset-top, 0px) 16px 0;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:15px;font-weight:900;letter-spacing:-.01em}
+.bilah a{display:flex;align-items:center;height:44px;padding:0 4px 0 16px;color:#FFC53D;font-weight:800;text-decoration:none}
+.bilah div{display:flex;align-items:center;gap:4px}.bilah button{width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}
+.bilah button:focus-visible,.bilah a:focus-visible{outline:3px solid #FFC53D;outline-offset:-3px;border-radius:12px}
+#aplikasi{--v:calc((max(var(--penuh), 520px) - var(--bilah) - env(safe-area-inset-bottom, 0px)) / 100)}
+.tunggu{margin:0;height:calc(100 * var(--v));box-sizing:border-box;padding:32vh 24px 0;color:#fff;font:800 18px/1.4 Montserrat,system-ui,sans-serif;text-align:center}
+</style>
+<script defer src="app.js"></script>
+</head>
+<body>
+<div class="bilah"><span>Finance Paser Express</span><div><a href="/statistik/">Statistik</a><button type="button" aria-label="Suara" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="gel" d=""/></svg></button></div></div>
+<div id="aplikasi"><p class="tunggu">Membuka catatan…</p></div>
+</body>
+</html>
+`);
+for (const n of ['layanan.py', 'pasang.sh', 'akun.sh']) fs.copyFileSync(path.join(D, 'finance', n), path.join(F, n));
+
 let jumlah = 0, besar = 0; const jalan = (d) => fs.readdirSync(d, { withFileTypes: true }).forEach((f) => { const p = path.join(d, f.name); if (f.isDirectory()) jalan(p); else { jumlah++; besar += fs.statSync(p).size; } }); jalan(AKAR);
 console.log(`situs/ jadi: ${jumlah} berkas, ${(besar / 1048576).toFixed(2)} MB; skrip pesan ${(js.length / 1024).toFixed(0)} KB, website ${(jsWeb.length / 1024).toFixed(0)} KB${alamat ? '; alamat ' + alamat : ''}`);

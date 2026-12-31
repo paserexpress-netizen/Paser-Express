@@ -1,6 +1,6 @@
 # Menayangkan website pemesanan di Sumopod dengan aman
 
-Berlaku untuk isi `paser-express-domain.zip` (website profil di alamat utama dan aplikasi pemesanan di `/pesan`). Finance tidak termasuk dan jangan diunggah ke tempat umum.
+Berlaku untuk isi `paser-express-domain.zip` (website profil di alamat utama dan aplikasi pemesanan di `/pesan`). Finance ikut di dalam zip, tapi dipasang di luar folder website dan dikunci kata sandi. Jangan membagikan zip ini.
 Menu Sumopod di bawah mengikuti dokumentasi resminya per 24 Desember 2026. Nama menu aaPanel bisa sedikit beda antar versi.
 
 ## 1. Amankan akun
@@ -39,7 +39,7 @@ IP internet rumah atau HP bisa berganti. Kalau tidak bisa masuk, ubah aturan ini
 - Perbarui aaPanel dan sistemnya sebulan sekali.
 - Paket berkuota: VPS dimatikan otomatis kalau kuotanya habis. Cek di tab Usage.
 - Kalau panel sedang tidak dipakai, hapus aturan port panelnya di Firewall.
-- Kalau server bermasalah: Reset VPS, lalu unggah zip lagi. Tidak ada data pelanggan yang tersimpan di server.
+- Kalau server bermasalah: unduh dulu cadangan Finance (Atur > Unduh cadangan), baru Reset VPS dan unggah zip lagi. Reset menghapus catatan Finance dan statistik.
 
 Sumber: docs.sumopod.com (vps/buy, vps/manage-firewall, vps/web-console, vps/monitor-bandwidth, domain/use-domain), aapanel.com/docs/Function/Settings.html
 
@@ -53,3 +53,4 @@ Sumber: docs.sumopod.com (vps/buy, vps/manage-firewall, vps/web-console, vps/mon
 - `kunci-panel.sh`: ganti username dan password panel, HTTPS panel, alamat masuk rahasia.
 - `pengaman-website.sh`: paksa HTTPS dan pasang pengaman website, setelah sertifikat jadi. Konfigurasi lama disimpan di `/root` dan dikembalikan kalau gagal. Dengan ini, `keamanan-nginx.txt` tidak perlu ditempel lagi.
 - Statistik pengunjung ikut terpasang lewat `perbarui-website.sh`. Halamannya di `/statistik/`; kata sandinya muncul sekali di Termius. Kata sandi baru: `bash /root/paser-statistik/pasang.sh sandi`.
+- Finance ikut terpasang lewat perintah yang sama, di `/finance/`. Akun: `bash /root/akun.sh finance NAMA`.

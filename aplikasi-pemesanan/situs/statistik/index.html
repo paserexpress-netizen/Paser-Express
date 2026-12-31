@@ -22,8 +22,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 header{background:var(--biru);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 96px}
 .lebar{max-width:1060px;margin:0 auto}
 .atas{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-h1{margin:0;font-size:clamp(18px,5.7vw,22px);font-weight:900;letter-spacing:-.025em}
-.pilih{display:grid;grid-template-columns:repeat(3,1fr);width:100%;background:rgba(11,42,91,.28);border-radius:18px;padding:4px}
+h1{margin:0;font-size:clamp(14px,4.3vw,22px);font-weight:900;letter-spacing:-.025em}
+.atas .fin{order:1;color:#fff;font-weight:800;text-decoration:none;height:44px;display:flex;align-items:center;margin:-10px 0}.pilih{order:2;display:grid;grid-template-columns:repeat(3,1fr);width:100%;background:rgba(11,42,91,.28);border-radius:18px;padding:4px}
 .pilih button{height:44px;border-radius:14px;font-weight:800;font-size:15px;padding:0 6px}
 .pilih [aria-pressed=true]{background:#fff;color:var(--navy)}
 main{margin-top:-78px;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
@@ -65,13 +65,13 @@ th:first-child,td:first-child{text-align:left;padding-left:0}
 .kaki{margin:16px 6px 0;color:var(--redup);font-size:14px}
 .awas{background:#FFC02E;font-weight:800}
 [hidden]{display:none!important}
-@media (min-width:860px){header{padding:28px 28px 104px}.pilih{width:380px}main{padding:0 28px 40px}.papan{grid-template-columns:repeat(2,1fr);gap:16px}.penuh{grid-column:1/-1}section{padding:26px}.grafik{height:220px}}
+@media (min-width:860px){header{padding:28px 28px 104px}.pilih{order:1;width:380px;margin-left:auto}.atas .fin{order:2}main{padding:0 28px 40px}.papan{grid-template-columns:repeat(2,1fr);gap:16px}.penuh{grid-column:1/-1}section{padding:26px}.grafik{height:220px}}
 @media (prefers-reduced-motion:reduce){.saklar i,.saklar i::after{transition:none}}
 </style>
 <script defer src="statistik.js"></script>
 </head>
 <body>
-<header><div class="lebar atas"><h1>Pengunjung Paser Express</h1><div class="pilih" role="group" aria-label="Rentang waktu"><button data-r="1">Hari ini</button><button data-r="7">7 hari</button><button data-r="30">30 hari</button></div></div></header>
+<header><div class="lebar atas"><h1>Pengunjung Paser Express</h1><a class="fin" href="/finance/">Finance</a><div class="pilih" role="group" aria-label="Rentang waktu"><button data-r="1">Hari ini</button><button data-r="7">7 hari</button><button data-r="30">30 hari</button></div></div></header>
 <main><div class="lebar">
 <div class="papan">
 <section class="awas penuh" id="awas" role="status" hidden></section>

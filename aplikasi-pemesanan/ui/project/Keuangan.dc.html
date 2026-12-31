@@ -81,7 +81,7 @@ body{margin:0}
 <div class="kol">
 <section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 16px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px"><h2 style="margin: 0; font-size: 20px; line-height: 1.15; font-weight: 900; letter-spacing: -.025em">Belum lunas</h2><span style="font-size: 15px; font-weight: 800">{{ piutang.total }}</span></div>
-<sc-if value="{{ piutang.kosong }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 2px; font-size: 14px; line-height: 1.4; color: #4A5F86">Semua lunas. Pesanan baru dari aplikasi muncul di sini.</p></sc-if>
+<sc-if value="{{ piutang.kosong }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 2px; font-size: 14px; line-height: 1.4; color: #4A5F86">{{ piutang.sepi }}</p></sc-if>
 <sc-for list="{{ piutang.daftar }}" as="o" hint-placeholder-count="2">
 <article style="margin-top: 14px; border-radius: 20px; background: #F2F6FD; padding: 12px">
 <div style="display: flex; gap: 12px; align-items: center">
@@ -99,7 +99,7 @@ body{margin:0}
 <section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 8px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px"><h2 style="margin: 0; font-size: 20px; line-height: 1.15; font-weight: 900; letter-spacing: -.025em">Catatan terakhir</h2><button onClick="{{ keCatat }}" style="height: 44px; padding: 0 16px; border-radius: 15px; background: #FFC53D; font-size: 14px; font-weight: 800">+ Catat</button></div>
 <sc-for list="{{ terakhir }}" as="r" hint-placeholder-count="5"><button onClick="{{ r.ubah }}" style="width: 100%; min-height: 58px; padding: 9px 0; border-bottom: {{ r.garis }}; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span style="min-width: 0"><span style="display: block; font-size: 15px; line-height: 1.25; font-weight: 800">{{ r.nama }}</span><span style="display: block; font-size: 13px; line-height: 1.3; color: #4A5F86">{{ r.ket }}</span></span><span style="flex: none; font-size: 15px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></button></sc-for>
-<sc-if value="{{ tanpaCatatan }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 14px; font-size: 14px; line-height: 1.4; color: #4A5F86">Belum ada catatan. Tekan Catat, atau pesan kursi lewat aplikasi.</p></sc-if>
+<sc-if value="{{ tanpaCatatan }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 0 14px; font-size: 14px; line-height: 1.4; color: #4A5F86">{{ sepi }}</p></sc-if>
 </section>
 </div>
 </div>
@@ -126,7 +126,7 @@ body{margin:0}
 
 <div class="kol">
 <section style="border-radius: 26px; background: #FFFFFF; padding: 16px">
-<label style="display: block"><span style="display: block; font-size: 15px; line-height: 1.3; font-weight: 800">Tempel banyak baris dari Google Sheets</span><span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: #4A5F86">Urutan kolom: tanggal, ID, nama, kategori, jumlah, pajak, biaya, bersih, keterangan.</span><textarea class="kotak" rows="2" value="{{ tempel.isi }}" onChange="{{ tempel.ubah }}" placeholder="Tempel di sini" style="display: block; width: 100%; margin-top: 10px; padding: 12px 14px; resize: none; font-size: 15px"></textarea></label>
+<label style="display: block"><span style="display: block; font-size: 15px; line-height: 1.3; font-weight: 800">Tempel pesanan WhatsApp atau baris Google Sheets</span><span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: #4A5F86">Pesanan dari aplikasi masuk ke Belum lunas. Untuk Sheets, urutannya: tanggal, ID, nama, kategori, jumlah, pajak, biaya, bersih, keterangan.</span><textarea class="kotak" rows="2" value="{{ tempel.isi }}" onChange="{{ tempel.ubah }}" placeholder="Tempel di sini" style="display: block; width: 100%; margin-top: 10px; padding: 12px 14px; resize: none; font-size: 15px"></textarea></label>
 <sc-if value="{{ tempel.kabar }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 8px 2px 0; font-size: 14px; line-height: 1.35; font-weight: 700">{{ tempel.kabar }}</p></sc-if>
 </section>
 <section style="border-radius: 26px; background: #FFFFFF; padding: 16px 16px 8px">
@@ -190,7 +190,7 @@ body{margin:0}
 <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: #4A5F86">{{ salin.ket }}</p>
 <div style="margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button onClick="{{ salin.masuk }}" style="min-height: 50px; padding: 6px 10px; border-radius: 17px; background: #E4ECFA; font-size: 14px; line-height: 1.2; font-weight: 800">Salin pemasukan</button><button onClick="{{ salin.keluar }}" style="min-height: 50px; padding: 6px 10px; border-radius: 17px; background: #E4ECFA; font-size: 14px; line-height: 1.2; font-weight: 800">Salin pengeluaran</button></div>
 <sc-if value="{{ salin.teks }}" hint-placeholder-val="{{ false }}"><textarea class="kotak" readonly="{{ true }}" rows="4" aria-label="Baris untuk disalin" value="{{ salin.teks }}" style="display: block; width: 100%; margin-top: 8px; padding: 12px 14px; font-size: 13px"></textarea></sc-if>
-<a href="{{ salin.tautan }}" target="_blank" rel="noopener" style="margin-top: 8px; display: grid; place-items: center; height: 50px; border-radius: 17px; background: #0B2A5B; color: #FFFFFF; font-size: 15px; font-weight: 800; text-decoration: none">{{ salin.ajak }}</a>
+<a href="{{ salin.tautan }}" onClick="{{ salin.tekan }}" target="_blank" rel="noopener" style="margin-top: 8px; display: grid; place-items: center; height: 50px; border-radius: 17px; background: #0B2A5B; color: #FFFFFF; font-size: 15px; font-weight: 800; text-decoration: none">{{ salin.ajak }}</a>
 </section>
 </div>
 <div class="kol">
@@ -222,6 +222,7 @@ class Component extends DCLogic {
 
   awal() {
     const p = this.props || {}, h = this.hariIni();
+    this.server = typeof window !== 'undefined' && !!window.PASER_SERVER;
     this.daring = !p.layar && typeof window !== 'undefined' && !!window.PASER_DARING;
     const d = p.layar ? null : this.daring ? this.bacaTunda() : this.baca(), ada = d && Array.isArray(d.rows);
     const s = {
@@ -317,7 +318,7 @@ class Component extends DCLogic {
   dariAwan(q) {
     const S = {};
     q.docs.forEach((d) => { const R = (d.data() || {}).rows || {}; Object.keys(R).forEach((id) => { this.wadah[id] = d.id; if (R[id] && R[id].d) S[id] = Object.assign({}, R[id], { id }); }); });
-    const pasti = !q.metadata.fromCache;
+    const pasti = !q.metadata.fromCache; this.senyap = true;
     this.setState((s) => {
       const T0 = this.tahu, T1 = {}, kini = {}, rows = [], semua = {};
       s.rows.forEach((r) => { if (!r.contoh) kini[r.id] = r; });
@@ -341,7 +342,7 @@ class Component extends DCLogic {
     const v = d.exists ? d.data() : {}, o = {}, beda = this.aturBeda(), t = this.aturTahu || {};
     this.aturAda = d.exists;
     [['masuk', this.MASUK], ['keluar', this.KELUAR], ['target', {}]].forEach(([k, awal]) => { const x = v[k] ? JSON.parse(JSON.stringify(v[k])) : awal; t[k] = k === 'target' ? this.sidik(x) : JSON.stringify(x); if (beda.indexOf(k) < 0) o[k] = x; });
-    this.aturTahu = t;
+    this.aturTahu = t; this.senyap = true;
     this.setState(o);
   }
   async sambungkan() {
@@ -427,6 +428,7 @@ class Component extends DCLogic {
     const P = (this.props && this.props.pesanan) || [], baru = P.filter((o) => this.state.lihat.indexOf(o.id) < 0);
     if (!baru.length) return;
     const B = baru.map((o) => ({ id: o.id, t: 'in', d: o.d, ref: o.ref, name: o.name, cat: this.kategoriUntuk(o), amt: 0, tax: 0, fee: 0, note: o.note, total: o.total, ke: o.ke, cara: o.cara, at: o.at }));
+    this.senyap = true;
     this.setState((s) => { const N = B.filter((r) => s.lihat.indexOf(r.id) < 0); return { rows: N.concat(s.rows), lihat: s.lihat.concat(N.map((r) => r.id)), masuk: s.masuk.concat(N.map((r) => r.cat).filter((c, i, A) => s.masuk.indexOf(c) < 0 && A.indexOf(c) === i)), y: +N[0].d.slice(0, 4), m: +N[0].d.slice(5, 7) }; });
   }
   kategoriUntuk(o) { const K = [o.dari, o.ke]; return K.indexOf('banjarmasin') >= 0 ? 'Travel BJM' : K.indexOf('penajam') >= 0 ? 'Travel PNJ' : o.via === 'speed' ? 'Travel BPN Speed' : 'Travel BPN SMD Ferry'; }
@@ -439,14 +441,156 @@ class Component extends DCLogic {
     this.dariLuar = true;
     this.setState({ rows: d.rows.concat(d.contoh ? this.buatContoh() : []), lihat: d.lihat || [], contoh: !!d.contoh, masuk: d.masuk || this.MASUK, keluar: d.keluar || this.KELUAR, target: d.target || {} });
   };
-  componentDidMount() { this.rowsLama = this.state.rows; this.terimaPesanan();
+  /* bunyi mengikuti perubahan yang dibuat di layar ini; catatan yang datang dari perangkat lain tidak berbunyi */
+  suara = typeof window === 'undefined' ? { main() {}, nyala: () => false, ubah() {}, dengar: () => () => {} } : (window.PASER_SUARA = window.PASER_SUARA || (() => {
+  const KUNCI = 'paser-express-suara', pendengar = new Set(), akhir = {};
+  let hidup = true, ac = null, keluar, ruang, derau, sentuh = false;
+  try { hidup = localStorage.getItem(KUNCI) !== 'mati'; } catch (e) { /* mode privat */ }
+  const siap = () => {
+    if (ac) return ac;
+    const A = window.AudioContext || window.webkitAudioContext;
+    if (!A) return null;
+    /* di iPhone: tetap terdengar walau tombol senyapnya aktif */
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { /* belum didukung */ }
+    ac = new A();
+    const tekan = ac.createDynamicsCompressor(), utama = ac.createGain(), n = Math.floor(ac.sampleRate * .7), gema = ac.createBuffer(2, n, ac.sampleRate);
+    tekan.threshold.value = -14; tekan.ratio.value = 5; tekan.attack.value = .003; tekan.release.value = .12;
+    utama.gain.value = 1.4; tekan.connect(utama); utama.connect(ac.destination); keluar = tekan;
+    for (let c = 0; c < 2; c++) { const d = gema.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2); }
+    const g = ac.createConvolver(), basah = ac.createGain(); g.buffer = gema; basah.gain.value = .16; g.connect(basah); basah.connect(tekan); ruang = g;
+    derau = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = derau.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return ac;
+  };
+  /* iPhone membisukan Web Audio saat mode senyap, kecuali ada pemutar media yang jalan: satu putaran hening, berhenti sendiri setelah 20 detik tanpa sentuhan */
+  const iPhone = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let hening = null, jamHening = 0;
+  const diamkan = () => { clearTimeout(jamHening); if (hening) hening.pause(); };
+  const pancing = () => {
+    if (!iPhone) return;
+    if (!hening) {
+      const n = 8000, w = new DataView(new ArrayBuffer(44 + n)), t = (p, q) => { for (let i = 0; i < q.length; i++) w.setUint8(p + i, q.charCodeAt(i)); };
+      t(0, 'RIFF'); w.setUint32(4, 36 + n, true); t(8, 'WAVEfmt '); w.setUint32(16, 16, true); w.setUint16(20, 1, true); w.setUint16(22, 1, true); w.setUint32(24, 8000, true); w.setUint32(28, 8000, true); w.setUint16(32, 1, true); w.setUint16(34, 8, true); t(36, 'data'); w.setUint32(40, n, true);
+      for (let i = 0; i < n; i++) w.setUint8(44 + i, 128);
+      hening = new Audio(URL.createObjectURL(new Blob([w.buffer], { type: 'audio/wav' }))); hening.loop = true; hening.setAttribute('playsinline', ''); hening.setAttribute('x-webkit-airplay', 'deny');
+    }
+    if (hening.paused) { const j = hening.play(); if (j && j.catch) j.catch(() => {}); }
+    clearTimeout(jamHening); jamHening = setTimeout(diamkan, 20000);
+  };
+  const buka = () => { sentuh = true; if (!hidup || !siap()) return; pancing(); if (ac.state !== 'running') ac.resume().catch(() => {}); };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) diamkan(); });
+  ['pointerup', 'touchend', 'keydown', 'click'].forEach((k) => addEventListener(k, buka, { capture: true, passive: true }));
+
+  /* ---- alat musik kecil ---- */
+  const selubung = (t, naik, lama, keras) => { const g = ac.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(keras, t + naik); g.gain.exponentialRampToValueAtTime(.0001, t + naik + lama); g.connect(keluar); g.connect(ruang); return g; };
+  const gelombang = (t, f, lama, keras, bentuk, f2, naik, saring) => {
+    const o = ac.createOscillator(), g = selubung(t, naik || .004, lama, keras); o.type = bentuk || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + lama * .8);
+    if (saring) { const l = ac.createBiquadFilter(); l.type = 'lowpass'; l.frequency.value = saring; o.connect(l); l.connect(g); } else o.connect(g);
+    o.start(t); o.stop(t + lama + .06);
+  };
+  const kayu = (t, f, k) => { gelombang(t, f, .34, .34 * k); gelombang(t, f * 3.93, .07, .1 * k); gelombang(t, f * 9.2, .025, .04 * k); };
+  const lonceng = (t, f, k) => { gelombang(t, f, 1.1, .26 * k); gelombang(t, f * 2.01, .7, .09 * k); gelombang(t, f * 3.01, .35, .05 * k); };
+  const ketuk = (t, f, k) => gelombang(t, f * 1.9, .09, .5 * k, 'sine', f);
+  const desis = (t, f1, f2, lama, keras, naik) => {
+    const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = selubung(t, naik || lama * .35, lama, keras); s.buffer = derau; s.loop = true; b.type = 'bandpass'; b.Q.value = 1.1;
+    b.frequency.setValueAtTime(f1, t); b.frequency.exponentialRampToValueAtTime(f2, t + lama); s.connect(b); b.connect(g); s.start(t, Math.random() * .4); s.stop(t + lama + (naik || lama * .35) + .06);
+  };
+  const klakson = (t, lama, k) => [415, 523].forEach((f) => gelombang(t, f, lama, .12 * k, 'square', 0, .012, 1500));
+  const N = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51, 1567.98, 1760, 2093, 2349.32], nada = (i) => N[Math.max(0, Math.min(N.length - 1, i | 0))];
+  /* tiap kota punya tiga nada sendiri */
+  const KOTA = { grogot: [0, 2, 4], balikpapan: [2, 4, 7], samarinda: [4, 3, 5], penajam: [1, 3, 2], batukajang: [3, 1, 0], banjarmasin: [5, 4, 6] };
+
+  const B = {
+    ketuk: (t) => ketuk(t, 420, .5),
+    pilih: (t, i) => kayu(t, nada(i), .7),
+    huruf: (t, i) => kayu(t, nada(i), .95),
+    hari: (t, i) => ketuk(t, 560 + (i % 7) * 45, .6),
+    maju: (t, i) => { desis(t, 500, 2100, .16, .1); kayu(t + .05, nada(i), .6); kayu(t + .12, nada(i + 2), .7); },
+    mundur: (t, i) => { desis(t, 1900, 500, .16, .08); kayu(t + .03, nada(i + 1), .5); kayu(t + .1, nada(i), .5); },
+    buka: (t) => { desis(t, 450, 1700, .2, .12); ketuk(t + .08, 520, .3); },
+    tutup: (t) => { desis(t, 1500, 420, .16, .1); ketuk(t + .07, 330, .3); },
+    kota: (t, k) => (KOTA[k] || KOTA.grogot).forEach((i, q) => (q === 2 ? lonceng : kayu)(t + q * .085, nada(i), .75)),
+    tukar: (t) => { desis(t, 600, 1800, .13, .12); desis(t + .13, 1800, 600, .13, .12); ketuk(t + .24, 480, .4); },
+    tambah: (t, i) => gelombang(t, 380 + i * 45, .11, .4, 'sine', 620 + i * 70),
+    kurang: (t, i) => gelombang(t, 560 + i * 60, .11, .34, 'sine', 330 + i * 40),
+    duduk: (t, i) => { ketuk(t, 150, .9); desis(t, 900, 380, .1, .12, .01); kayu(t + .07, nada(i), .9); },
+    bangun: (t, i) => { gelombang(t, 240, .1, .3, 'sine', 420); kayu(t + .04, nada(i), .35); },
+    penuh: (t) => [0, 2, 3, 5].forEach((i, q) => kayu(t + .2 + q * .07, nada(i), .75)),
+    barang: (t, i) => { ketuk(t, [215, 290, 170][i] || 215, 1); desis(t + .02, [1400, 2600, 800][i] || 1200, 500, .09, .14, .008); },
+    angkat: (t, i) => { desis(t, 500, [1400, 2600, 900][i] || 1200, .1, .1, .02); ketuk(t + .05, 300, .25); },
+    pintu: (t) => { ketuk(t, 210, .8); ketuk(t + .13, 235, .9); },
+    bandara: (t) => { lonceng(t, 659.25, .55); lonceng(t + .2, 523.25, .55); },
+    pelabuhan: (t) => [116.5, 146.8, 175].forEach((f) => gelombang(t, f, .6, .17, 'sawtooth', 0, .06, 620)),
+    pin: (t) => { gelombang(t, 1200, .16, .22, 'sine', 420); ketuk(t + .15, 300, .7); },
+    koin: (t) => { lonceng(t, 1318.5, .5); lonceng(t + .075, 1760, .65); },
+    laju: (t) => { gelombang(t, 85, .42, .3, 'sawtooth', 190, .08, 420); desis(t + .05, 320, 1500, .36, .2, .16); },
+    klakson: (t) => { klakson(t, .09, 1); klakson(t + .15, .15, 1); },
+    lewat: (t, i) => kayu(t, nada(i), .75),
+    speed: (t) => { gelombang(t, 95, .5, .2, 'sawtooth', 165, .1, 480); desis(t, 700, 2600, .42, .24, .1); desis(t + .32, 2200, 600, .34, .15, .06); },
+    ferry: (t) => [98, 123.5, 147].forEach((f) => gelombang(t, f, .9, .18, 'sawtooth', 0, .09, 560)),
+    jembatan: (t) => [0, 1, 2, 3, 5].forEach((i, q) => gelombang(t + q * .055, nada(i) / 2, .4, .2, 'triangle')),
+    darat: (t) => B.klakson(t),
+    geser: (t, i) => ketuk(t, 700 + i * 22, .4),
+    gagal: (t) => { gelombang(t, 262, .12, .32, 'triangle'); gelombang(t + .11, 208, .18, .32, 'triangle'); },
+    hapus: (t) => { desis(t, 1600, 260, .22, .18, .02); ketuk(t + .16, 140, .6); },
+    kirim: (t) => { desis(t, 500, 3200, .24, .16); gelombang(t + .06, 660, .16, .22, 'sine', 1320); },
+    sampai: (t) => { [2, 3, 5].forEach((i, q) => lonceng(t + q * .12, nada(i), .6)); },
+    /* Finance: uang masuk naik, uang keluar turun, lunas seperti laci kasir */
+    masuk: (t) => { [2, 4, 7].forEach((i, q) => kayu(t + q * .07, nada(i), .75)); lonceng(t + .21, nada(9), .5); },
+    keluar: (t) => { [5, 3, 1].forEach((i, q) => kayu(t + q * .075, nada(i), .7)); desis(t + .16, 1300, 420, .14, .09); },
+    lunas: (t) => { ketuk(t, 190, .8); desis(t + .03, 900, 2800, .1, .14, .01); lonceng(t + .12, 1318.5, .6); lonceng(t + .2, 1760, .6); lonceng(t + .28, 2093, .5); },
+    /* pesanan masuk: dentang seperti panggilan di lounge, lalu klakson siap berangkat */
+    berhasil: (t) => { [659.25, 523.25, 587.33, 783.99].forEach((f, q) => lonceng(t + q * .24, f, .85)); klakson(t + 1.35, .09, .8); klakson(t + 1.5, .15, .8); }
+  };
+  const main = (n, i) => {
+    if (!hidup || !sentuh || !B[n] || !siap()) return;
+    const kini = performance.now(); if (kini - (akhir[n] || -99) < 35) return; akhir[n] = kini;
+    const bunyi = () => B[n](ac.currentTime + .005, i || 0);
+    if (ac.state === 'running') bunyi(); else ac.resume().then(() => { if (performance.now() - kini < 1500) bunyi(); }).catch(() => {});
+  };
+  return {
+    main, nyala: () => hidup, nama: Object.keys(B),
+    ubah() { hidup = !hidup; try { localStorage.setItem(KUNCI, hidup ? 'nyala' : 'mati'); } catch (e) { /* mode privat */ } if (hidup) { buka(); main('koin'); } else { diamkan(); if (ac) ac.suspend(); } pendengar.forEach((f) => f()); },
+    dengar(f) { pendengar.add(f); return () => pendengar.delete(f); },
+    /* untuk uji: rekam satu bunyi tanpa pengeras suara */
+    rekam(n, i, detik) { const lama = [ac, keluar, ruang, derau]; const o = new OfflineAudioContext(2, 48000 * detik, 48000), A = window.AudioContext; ac = null; window.AudioContext = function () { return o; }; siap(); window.AudioContext = A; B[n](.5, i || 0); [ac, keluar, ruang, derau] = lama; return o.startRendering(); }
+  };
+})());
+  salah(teks) { this.suara.main('gagal'); this.kabari(teks); }
+  bunyikan(a, b) {
+    const m = this.suara.main, beda = (k) => a[k] !== b[k], ubahan = beda('rows') && a.contoh === b.contoh;
+    if (ubahan) {
+      const A = {}, K = {}, baru = [], naik = []; let hilang = 0, turun = 0;
+      a.rows.forEach((r) => { A[r.id] = r; }); b.rows.forEach((r) => { K[r.id] = 1; const l = A[r.id]; if (!l) baru.push(r); else if (r.total && r.amt > l.amt && (!l.amt || b.layar === 'ringkas')) naik.push(r); else if (l.amt && !r.amt) turun++; });
+      a.rows.forEach((r) => { if (!K[r.id]) hilang++; });
+      if ((a.balik && !b.balik && baru.length) || turun) return m('mundur', 2);
+      if (baru.length) return m(baru.length > 1 || !baru[0].amt ? 'sampai' : baru[0].t === 'in' ? 'masuk' : 'keluar');
+      if (hilang) return m('hapus');
+      if (naik.length) return m(naik[0].amt >= naik[0].total ? 'lunas' : 'koin');
+    }
+    if (beda('contoh')) return m(b.contoh ? 'buka' : 'tutup');
+    if (beda('layar')) return m('pilih', ['ringkas', 'catat', 'laporan', 'atur'].indexOf(b.layar) + 1);
+    if (beda('kabarTempel') && b.kabarTempel) return m('gagal');
+    if (beda('masuk') || beda('keluar')) return m(b.masuk.length + b.keluar.length > a.masuk.length + a.keluar.length ? 'tambah' : 'kurang', 2);
+    if (beda('target')) return m('koin');
+    if (beda('jangka')) return m('pilih', ['bulan', 'tahun', 'lima', 'rentang'].indexOf(b.jangka) + 2);
+    if (beda('y') || beda('m')) return m('hari', b.m);
+    if (beda('ty')) return m('hari', b.ty);
+    if (beda('tabel')) return m(b.tabel ? 'buka' : 'tutup');
+    if (beda('sorot') && b.sorot >= 0 && this.jariGrafik) return m('geser', b.sorot % 16);
+    if (a.f.t !== b.f.t) return m('pilih', b.f.t === 'in' ? 4 : 1);
+    if (a.f.id && !b.f.id) return m('buka');
+    if (a.f.cat !== b.f.cat && b.f.cat) return m('huruf', b[b.f.t === 'in' ? 'masuk' : 'keluar'].indexOf(b.f.cat) % 9);
+  }
+  componentDidMount() { this.lalu = this.state; this.rowsLama = this.state.rows; this.terimaPesanan();
     if (!this.daring) { addEventListener('storage', this.sinkron); return; }
     addEventListener('pagehide', this.kirim); document.addEventListener('visibilitychange', this.kirim);
     window.PASER_HIDUP = () => { const s = this.state; return { layar: s.layar, f: s.f, y: s.y, m: s.m, jangka: s.jangka, dari: s.dari, sampai: s.sampai }; };
     this.sambungkan();
   }
   componentDidUpdate() {
-    const s = this.state, k = [s.rows, s.masuk, s.keluar, s.target, s.contoh];
+    const s = this.state, k = [s.rows, s.masuk, s.keluar, s.target, s.contoh], lalu = this.lalu; this.lalu = s;
+    if (lalu && lalu !== s && !this.dariLuar && !this.senyap) this.bunyikan(lalu, s);
+    this.senyap = false;
     this.terimaPesanan();
     if (!this.lama || k.some((v, i) => v !== this.lama[i])) { if (!this.dariLuar && (this.lama || s.rows !== this.rowsLama)) this.simpan(); this.dariLuar = false; this.lama = k; }
     if (this.layarLama !== s.layar) { this.layarLama = s.layar; if (this.eGulir) this.eGulir.scrollTop = 0; }
@@ -481,6 +625,7 @@ class Component extends DCLogic {
   }
   tempelkan = (e) => {
     const teks = e.target.value;
+    if (/Rute: .+ ke /.test(teks) && /Perkiraan total: Rp/.test(teks)) { this.tempelPesanan(teks); return; }
     if (!/\t/.test(teks)) { this.setState({ tempel: teks, kabarTempel: teks.trim() ? 'Salin beberapa sel sekaligus dari Sheets, lalu tempel di sini.' : '' }); return; }
     const s = this.state, t = s.f.t, K = t === 'in' ? s.masuk : s.keluar, baik = []; let buruk = 0;
     teks.replace(/\r/g, '').split('\n').filter((b) => b.trim()).forEach((b, i) => {
@@ -492,11 +637,27 @@ class Component extends DCLogic {
     });
     this.setState((z) => ({ rows: baik.concat(z.rows), tempel: '', kabarTempel: baik.length + ' baris masuk ke ' + (t === 'in' ? 'pemasukan' : 'pengeluaran') + '.' + (buruk ? ' ' + buruk + ' baris dilewati karena tanggal, nama, atau kategorinya belum cocok.' : '') }));
   };
+  /* pesan WhatsApp dari aplikasi pemesanan jadi baris belum lunas; nomor dan alamat pemesan tidak ikut disimpan */
+  tempelPesanan(teks) {
+    const ada = {}, B = [], kota = (n) => ({ 'tanah grogot': 'grogot', 'batu kajang': 'batukajang' })[n.toLowerCase()] || n.toLowerCase(); let buruk = 0, sudah = 0;
+    this.state.rows.forEach((r) => { ada[r.id] = 1; });
+    teks.replace(/\r/g, '').replace(/[\u200e\u200f\u202a-\u202e]/g, '').split(/(?=^.*Rute: )/m).filter((p) => /Rute: /.test(p)).forEach((p) => {
+      const g = (k) => ((p.match(new RegExp('(?:^|\\s)' + k + ': (.+)')) || [])[1] || '').trim(), rute = g('Rute').split(' ke '), W = g('Berangkat').match(/(\d{1,2} [A-Za-z]+ \d{4}), jam ([\d./]+)/), d = W ? this.tanggal(W[1]) : '', nama = g('Nama'), total = this.angka((g('Perkiraan total').match(/^Rp[\d.]+/) || [''])[0]);
+      if (rute.length !== 2 || !d || !nama || !total) { buruk++; return; }
+      const o = { dari: kota(rute[0].trim()), ke: kota(rute[1].trim()), via: /speed/i.test(g('Lewat')) ? 'speed' : '' }, kursi = g('Kursi').replace(/ \(.*/, ''), kunci = [o.dari, o.ke, d, W[2], kursi, nama, g('WhatsApp').replace(/\D/g, '')].join('|');
+      let h = 5381; for (let i = 0; i < kunci.length; i++) h = (h * 33 ^ kunci.charCodeAt(i)) >>> 0;
+      const id = 'wa' + h.toString(36);
+      if (ada[id]) { sudah++; return; }
+      ada[id] = 1; B.push({ id, t: 'in', d, ref: 'WA-' + h.toString(36).slice(-5).toUpperCase(), name: nama, cat: this.kategoriUntuk(o), amt: 0, tax: 0, fee: 0, note: g('Rute').replace('Tanah Grogot', 'Grogot') + ', jam ' + W[2] + ', kursi ' + kursi, total, ke: o.ke, cara: /DP/i.test(g('Pembayaran')) ? 'dp' : '', at: Date.now() + B.length });
+    });
+    const kabar = (B.length ? (B.length === 1 ? B[0].name + ', ' + this.rp(B[0].total) : B.length + ' pesanan') + ' masuk ke Belum lunas.' : '') + (sudah ? ' ' + sudah + ' pesanan sudah pernah dimasukkan.' : '') + (buruk ? ' ' + buruk + ' pesanan tidak terbaca, tempel pesannya utuh.' : '');
+    this.setState((s) => ({ rows: B.concat(s.rows), masuk: s.masuk.concat(B.map((r) => r.cat).filter((c, i, A) => s.masuk.indexOf(c) < 0 && A.indexOf(c) === i)), tempel: '', kabarTempel: kabar.trim() }));
+  }
   salinkan(t) {
     const L = this.state.rows.filter((r) => r.t === t && !r.contoh).sort((a, b) => (a.d < b.d ? -1 : 1));
     if (!L.length) { this.kabari('Belum ada catatanmu sendiri untuk disalin'); return; }
     const rata = (x) => String(x || '').replace(/\s+/g, ' '), n = (x) => (x ? this.titik(x) : ''), teks = L.map((r) => [r.d, rata(r.ref), rata(r.name), r.cat, n(r.amt), n(r.tax), n(r.fee), n(this.bersih(r)), rata(r.note)].join('\t')).join('\n');
-    const gagal = () => this.setState({ teksSalin: teks }, () => this.kabari('Pilih semua teksnya, lalu salin')), jadi = () => { this.setState({ teksSalin: '' }); this.kabari(L.length + ' baris disalin, siap ditempel'); };
+    const gagal = () => this.setState({ teksSalin: teks }, () => this.kabari('Pilih semua teksnya, lalu salin')), jadi = () => { this.setState({ teksSalin: '' }); this.suara.main('kirim'); this.kabari(L.length + ' baris disalin, siap ditempel'); };
     try { navigator.clipboard.writeText(teks).then(jadi, gagal); } catch (e) { gagal(); }
   }
 
@@ -524,14 +685,14 @@ class Component extends DCLogic {
 
     /* belum lunas */
     const U = urut.filter((r) => r.t === 'in' && r.amt < (r.total || (r.amt ? 0 : 1)));
-    const piutang = {
+    const piutang = { sepi: this.server ? 'Semua lunas. Tempel pesanan WhatsApp di Catat, nanti muncul di sini.' : 'Semua lunas. Pesanan baru dari aplikasi muncul di sini.',
       kosong: !U.length, total: U.length ? this.rp(U.reduce((a, r) => a + Math.max(0, (r.total || 0) - r.amt), 0)) : '',
       daftar: U.map((r) => {
         const K = this.KOTA[r.ke] || ['#E4ECFA', '/_blob/7febf29b5e4be91b65a2910b2b88621c'], sisa = Math.max(0, (r.total || 0) - r.amt), isi = s.ketik[r.id];
         return {
           nama: r.name || r.ref, kurang: r.amt ? 'Kurang ' + this.rp(sisa) : r.total ? this.rp(r.total) : '', ket: (r.note || r.cat) + (r.cara === 'dp' && !r.amt ? '. Mau DP dulu' : ''), warna: K[0], gambar: K[1], isi: isi === undefined ? (r.amt ? this.titik(r.amt) : '') : isi,
           ubah: (e) => { const v = e.target.value; this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [r.id]: v }) })); },
-          selesai: () => { const v = this.state.ketik[r.id]; if (v === undefined) return; const n = this.angka(v); if (isNaN(n) || n === r.amt) { this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [r.id]: undefined }) })); if (isNaN(n)) this.kabari('Isi dengan angka, misalnya 200rb'); return; } this.bayar(r.id, { amt: n }); },
+          selesai: () => { const v = this.state.ketik[r.id]; if (v === undefined) return; const n = this.angka(v); if (isNaN(n) || n === r.amt) { this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [r.id]: undefined }) })); if (isNaN(n)) this.salah('Isi dengan angka, misalnya 200rb'); return; } this.bayar(r.id, { amt: n }); },
           tombol: r.amt ? 'Lunas segini' : r.total ? 'Lunas' : 'Isi jumlah', lunas: () => { if (r.amt) this.bayar(r.id, { total: r.amt }); else if (r.total) this.bayar(r.id, { amt: r.total }); else this.ubahBaris(r); }
         };
       })
@@ -559,7 +720,7 @@ class Component extends DCLogic {
     /* cari */
     const q = s.cari.trim().toLowerCase(), H = urut.filter((r) => r.t === f.t && (!q || (r.name + ' ' + r.ref + ' ' + r.cat + ' ' + r.note).toLowerCase().indexOf(q) >= 0));
     const kat = (k, judulK, awalan) => {
-      const tambah = () => { const v = s.baru[k].trim(); if (!v) return; if (s[k].some((x) => x.toLowerCase() === v.toLowerCase())) { this.kabari('Kategori itu sudah ada'); return; } this.setState((z) => ({ [k]: z[k].concat([v]), baru: Object.assign({}, z.baru, { [k]: '' }) })); };
+      const tambah = () => { const v = s.baru[k].trim(); if (!v) return; if (s[k].some((x) => x.toLowerCase() === v.toLowerCase())) { this.salah('Kategori itu sudah ada'); return; } this.setState((z) => ({ [k]: z[k].concat([v]), baru: Object.assign({}, z.baru, { [k]: '' }) })); };
       return { judul: judulK, ucap: 'Kategori ' + awalan + ' baru', isi: s.baru[k], ubah: (e) => { const v = e.target.value; this.setState((z) => ({ baru: Object.assign({}, z.baru, { [k]: v }) })); }, enter: (e) => { if (e.key === 'Enter') tambah(); }, tambah, daftar: s[k].map((n) => ({ nama: n, ucap: 'Hapus kategori ' + n, hapus: () => { const lama = s[k]; this.setState({ [k]: lama.filter((x) => x !== n) }); this.kabari('Kategori ' + n + ' dihapus', () => this.setState({ [k]: lama, kabar: '', balik: null })); } })) };
     };
     const gantiContoh = () => this.setState((z) => (z.contoh ? { contoh: false, rows: z.rows.filter((r) => !r.contoh) } : { contoh: true, rows: z.rows.concat(this.buatContoh()) }));
@@ -591,17 +752,18 @@ class Component extends DCLogic {
       grafik: {
         baca: so >= 0 ? baca(G[so][2], D[so].in, D[so].out) : R.n ? 'Sentuh grafiknya untuk melihat angka per ' + (pot === 10 ? 'hari' : pot === 7 ? 'bulan' : 'tahun') + '.' : 'Belum ada catatan di jangka waktu ini.', ucap: 'Grafik batang uang masuk dan keluar, ' + judul + '. ' + baca('Total', R.in, R.out), puncak: mi ? this.singkat(mi) : '', nol: nol + '%', lebar: G.length > 16 ? '62%' : 'min(24px, 56%)',
         batang: D.map((d, i) => ({ sorot: i === so ? '#E4ECFA' : 'transparent', bawah: 'calc(' + (100 - nol) + '% + 1px)', atas: 'calc(' + nol + '% + 1px)', naik: persen(d.in), turun: persen(d.out), label: i % tiap === 0 ? G[i][1] : '' })),
-        sentuh: (e) => { const r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(G.length - 1, Math.floor((e.clientX - r.left) / r.width * G.length))); if (i !== this.state.sorot) this.setState({ sorot: i }); }, lepas: (e) => { if (e.pointerType === 'mouse') this.setState({ sorot: -1 }); },
+        sentuh: (e) => { this.jariGrafik = e.pointerType !== 'mouse' || e.buttons > 0; const r = e.currentTarget.getBoundingClientRect(), i = Math.max(0, Math.min(G.length - 1, Math.floor((e.clientX - r.left) / r.width * G.length))); if (i !== this.state.sorot) this.setState({ sorot: i }); }, lepas: (e) => { if (e.pointerType === 'mouse') this.setState({ sorot: -1 }); },
         tabel: s.tabel, ubahTabel: () => ubah({ tabel: !s.tabel }), ajakTabel: s.tabel ? 'Tutup tabel' : 'Lihat sebagai tabel', kolom: pot === 10 ? 'Hari' : pot === 7 ? 'Bulan' : 'Tahun', baris: D.map((d, i) => ({ nama: G[i][pot === 7 ? 1 : 2], masuk: this.titik(d.in), keluar: this.titik(d.out), laba: (d.in < d.out ? '−' : '') + this.titik(d.in - d.out) }))
       },
       rincian: [rinci(R.kin, R.in, '#1E6FE0', 'Pemasukan', 'in'), rinci(R.kout, R.out, '#D9630F', 'Pengeluaran', 'out')],
       atur: {
         judul: 'Target laba ' + s.ty, mundur: () => ubah({ ty: s.ty - 1 }), maju: () => ubah({ ty: s.ty + 1 }),
-        bulan: this.BULAN.map((nama, i) => { const k = s.ty + '-' + this.dua(i + 1), t = s.ketik[k]; return { nama, isi: t === undefined ? (s.target[k] ? this.titik(s.target[k]) : '') : t, ubah: (e) => { const v = e.target.value; this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [k]: v }) })); }, selesai: () => { const v = this.state.ketik[k]; if (v === undefined) return; const n = this.angka(v); this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [k]: undefined }), target: isNaN(n) ? z.target : Object.assign({}, z.target, { [k]: n }) })); if (isNaN(n)) this.kabari('Target harus angka, misalnya 15jt'); } }; }),
+        bulan: this.BULAN.map((nama, i) => { const k = s.ty + '-' + this.dua(i + 1), t = s.ketik[k]; return { nama, isi: t === undefined ? (s.target[k] ? this.titik(s.target[k]) : '') : t, ubah: (e) => { const v = e.target.value; this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [k]: v }) })); }, selesai: () => { const v = this.state.ketik[k]; if (v === undefined) return; const n = this.angka(v); this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [k]: undefined }), target: isNaN(n) ? z.target : Object.assign({}, z.target, { [k]: n }) })); if (isNaN(n)) this.salah('Target harus angka, misalnya 15jt'); } }; }),
         kategori: [kat('masuk', 'Kategori pemasukan', 'pemasukan'), kat('keluar', 'Kategori pengeluaran', 'pengeluaran')]
       },
       awan: this.kabarAwan(),
-      salin: { judul: this.daring ? 'Tersimpan online' : 'Pakai versi online', ket: this.daring ? 'Buka halaman ini di HP atau laptop lain dengan akun Claude yang sama, catatannya ikut. Tombol salin menyiapkan baris untuk ditempel di Google Sheets sebagai cadangan.' : 'Catatan di kanvas ini tersimpan di perangkat ini saja. Untuk dipakai di HP mana pun, buka versi online. Data contoh tidak ikut tersalin.', ajak: this.daring ? 'Buka Finance lama' : 'Buka versi online', tautan: this.daring ? 'https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu' : 'https://claude.ai/artifact/DhExHaKfzxyE7CvJbn5ev8', masuk: () => this.salinkan('in'), keluar: () => this.salinkan('out'), teks: s.teksSalin },
+      sepi: this.server ? 'Belum ada catatan. Tekan Catat untuk mulai.' : 'Belum ada catatan. Tekan Catat, atau pesan kursi lewat aplikasi.',
+      salin: this.server ? { tekan: () => this.suara.main('kirim'), judul: 'Tersimpan di server', ket: 'Siapa pun yang punya akun Finance melihat catatan yang sama. Unduh cadangan seminggu sekali dan simpan di luar server.', ajak: 'Unduh cadangan (Excel)', tautan: 'api/cadangan.csv', masuk: () => this.salinkan('in'), keluar: () => this.salinkan('out'), teks: s.teksSalin } : { judul: this.daring ? 'Tersimpan online' : 'Pakai versi online', ket: this.daring ? 'Buka halaman ini di HP atau laptop lain dengan akun Claude yang sama, catatannya ikut. Tombol salin menyiapkan baris untuk ditempel di Google Sheets sebagai cadangan.' : 'Catatan di kanvas ini tersimpan di perangkat ini saja. Untuk dipakai di HP mana pun, buka versi online. Data contoh tidak ikut tersalin.', ajak: this.daring ? 'Buka Finance lama' : 'Buka versi online', tautan: this.daring ? 'https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu' : 'https://claude.ai/artifact/DhExHaKfzxyE7CvJbn5ev8', masuk: () => this.salinkan('in'), keluar: () => this.salinkan('out'), teks: s.teksSalin },
       kabar: { teks: s.kabar, bisa: !!s.balik, balik: s.balik }
     };
   }

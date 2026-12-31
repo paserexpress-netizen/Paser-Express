@@ -20,7 +20,7 @@ Di [kanvas](https://claude.ai/artifact/4CVfvkzCb3zY7dwJ8KLiyw), `Satu` menyatuka
 - Data: `catatan/<hari>-<kode>` berisi baris per id (baris terhapus bernilai `null`), `atur/utama` berisi kategori dan target.
 - Yang belum terkirim dititipkan di perangkat, lalu dikirim saat tersambung lagi.
 
-Finance di kanvas desain tetap contoh dan hanya tersimpan di perangkat. Pembukuan di [Finance lama](https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu) terpisah dan tidak diubah. Finance hanya untuk pemilik dan tidak ikut ke folder `situs/`.
+Finance di kanvas desain tetap contoh dan hanya tersimpan di perangkat. Pembukuan di [Finance lama](https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu) terpisah dan tidak diubah. Di folder `situs/`, Finance hanya ada di `_server/` yang tidak pernah ditayangkan.
 
 Menyusun ulang kanvas dari folder `ui/`: `python3 susun.py terbit`, lalu `python3 gabung.py <canvas.json terbaru>`. Uji: `python3 susun.py lokal`, lalu `node uji-satu.js`.
 
@@ -131,6 +131,8 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `node uji-jadwal.js` | mencocokkan semua rute, jam, tarif, dan tambahan kursi depan dengan dua poster |
 | `node uji-game.js` | memainkan ketiga game sampai selesai; mesinnya di `sumber/game.js`, tautan langsung `/pesan/?main=menu` |
 | `node uji-statistik.js [folder]` | penghitung pengunjung, pencatat di website dan aplikasi, dan halaman `/statistik/` |
+| `node uji-finance-suara.js` | Bunyi di Finance: tiap tindakan, tombol bisu, dan catatan dari perangkat lain yang diam |
+| `node uji-finance.js [folder]` | Finance di server sendiri: penyimpan data, dua perangkat, pesanan WhatsApp, sambungan putus |
 | `node uji-situs.js` | memakai `situs/pesan/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
 | `node kuota.js` | kuota dan waktu buka pertama di 4G lambat |
 | `node ikon.js`, `node pratinjau-situs.js` | ikon aplikasi, gambar pratinjau tautan, dan gambar tampilan website |
@@ -150,3 +152,12 @@ node render.js hasil 440 400 48 '[{"a":"mes"}]'
 - `statistik/index.html` dan `statistik.js` jadi halaman `/statistik/`, dikunci kata sandi (nama: `paser`).
 - `statistik/pasang.sh` ikut di zip dalam `_server/` dan dijalankan sendiri oleh `hosting/perbarui-website.sh`. Lupa kata sandi: `bash /root/paser-statistik/pasang.sh sandi`.
 - Tautan di bio bisa diberi tanda asal: `https://paserexpress.web.id/?dari=tiktok`.
+
+## Finance di domain sendiri
+
+- Alamatnya `/finance/`, dikunci kata sandi, dengan daftar akun yang terpisah dari statistik. Berkasnya ada di `_server/finance/` dalam zip dan dipasang di luar folder situs, jadi tidak pernah terbuka untuk umum.
+- `finance/layanan.py` menyimpan catatan di `/var/lib/paser-finance/data/buku.db` (SQLite). Layanan `paser-finance` hanya bisa dihubungi Nginx lewat soket. Tiap perubahan dicatat beserta nama akunnya selama setahun, dan salinan harian disimpan 30 hari di `data/cadangan/`.
+- `finance/awan.js` menyambungkan halaman Finance ke layanan itu; tampilannya tetap dari `ui/sumber/Keuangan.dc.html`.
+- `finance/akun.sh` dipasang sebagai `/root/akun.sh`: `bash /root/akun.sh finance NAMA` (buat akun atau ganti sandi), tambah `hapus` untuk menghapus. `statistik` juga bisa.
+- Pesanan dari aplikasi umum tidak masuk sendiri ke Finance. Tempel pesan WhatsApp-nya di Catat, lalu muncul di Belum lunas. Nomor dan alamat pemesan tidak ikut disimpan.
+- Reset VPS menghapus catatan. Unduh cadangan dari Atur sebelum itu.

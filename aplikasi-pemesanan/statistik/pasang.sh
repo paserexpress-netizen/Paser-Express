@@ -15,7 +15,8 @@ mkdir -p "$A" "$I"; chmod 700 "$A"; chmod 755 "$I"
 SANDI=
 if [ ! -s "$I/kunci" ] || [ "$1" = sandi ]; then
   SANDI=$(head -c 4000 /dev/urandom | LC_ALL=C tr -dc 'a-hjkmnp-z2-9' | head -c 16 | sed 's/..../&-/g;s/-$//')
-  echo "paser:$(printf '%s' "$SANDI" | openssl passwd -apr1 -stdin)" > "$I/kunci"
+  LAIN=$(grep -v '^paser:' "$I/kunci" 2>/dev/null)
+  printf '%s\n' "$LAIN" "paser:$(printf '%s' "$SANDI" | openssl passwd -apr1 -stdin)" | grep . > "$I/kunci"
 fi
 chown root:www "$I/kunci" 2>/dev/null; chmod 640 "$I/kunci"
 
@@ -58,3 +59,5 @@ fi
 if [ -n "$SANDI" ]; then
   echo; echo "SIMPAN INI, JANGAN DIFOTO:"; echo "  alamat   : https://$D/statistik/"; echo "  nama     : paser"; echo "  kata sandi: $SANDI"
 fi
+[ -f "$SINI/finance/pasang.sh" ] && bash "$SINI/finance/pasang.sh"
+exit 0

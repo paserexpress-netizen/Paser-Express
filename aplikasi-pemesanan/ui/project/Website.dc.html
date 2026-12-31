@@ -385,6 +385,10 @@ class Component extends DCLogic {
     hapus: (t) => { desis(t, 1600, 260, .22, .18, .02); ketuk(t + .16, 140, .6); },
     kirim: (t) => { desis(t, 500, 3200, .24, .16); gelombang(t + .06, 660, .16, .22, 'sine', 1320); },
     sampai: (t) => { [2, 3, 5].forEach((i, q) => lonceng(t + q * .12, nada(i), .6)); },
+    /* Finance: uang masuk naik, uang keluar turun, lunas seperti laci kasir */
+    masuk: (t) => { [2, 4, 7].forEach((i, q) => kayu(t + q * .07, nada(i), .75)); lonceng(t + .21, nada(9), .5); },
+    keluar: (t) => { [5, 3, 1].forEach((i, q) => kayu(t + q * .075, nada(i), .7)); desis(t + .16, 1300, 420, .14, .09); },
+    lunas: (t) => { ketuk(t, 190, .8); desis(t + .03, 900, 2800, .1, .14, .01); lonceng(t + .12, 1318.5, .6); lonceng(t + .2, 1760, .6); lonceng(t + .28, 2093, .5); },
     /* pesanan masuk: dentang seperti panggilan di lounge, lalu klakson siap berangkat */
     berhasil: (t) => { [659.25, 523.25, 587.33, 783.99].forEach((f, q) => lonceng(t + q * .24, f, .85)); klakson(t + 1.35, .09, .8); klakson(t + 1.5, .15, .8); }
   };
