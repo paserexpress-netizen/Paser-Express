@@ -226,17 +226,54 @@ def pesan(m):
          'lwt': teks('lwt', 80), 'jpt': teks('jpt', 400), 'trn': teks('trn', 400), 'bwn': teks('bwn', 120), 'peta': cocok('peta', r'(-?\d{1,3}\.\d{1,8},-?\d{1,3}\.\d{1,8})?')}
     if 'promo' in m:  # izin dikirimi info promo; halaman lama yang belum mengirimnya dianggap belum ditanya
         r['promo'] = 1 if m['promo'] == 1 else 0
+    return masuk_web(r)
+
+
+def masuk_web(r, foto=None):
+    """satu pesanan dari aplikasi umum; False kalau sudah pernah masuk"""
+    hp = r['hp']
     with KUNCI:
         for (i,) in db.execute("SELECT isi FROM dok WHERE jalur LIKE 'catatan/%' AND instr(isi, ?)", ('"%s":{' % r['id'],)):
             if json.loads(i).get('rows', {}).get(r['id']):
                 return False
-        jalur = 'catatan/pesan-' + kini.strftime('%Y-%m-%d')
+        jalur = 'catatan/pesan-' + datetime.now(WITA).strftime('%Y-%m-%d')
         ada = db.execute('SELECT isi FROM dok WHERE jalur=?', (jalur,)).fetchone()
         L = list(json.loads(ada[0]).get('rows', {}).values()) if ada else []
         if len(L) >= MAKS_HARI or sum(1 for q in L if q and q.get('hp') == hp) >= MAKS_NOMOR:
             raise Salah('quota_exceeded')
+        if foto:
+            r['fb'] = simpan_foto(foto)['kode']
         tulis('aplikasi', {'jalur': jalur, 'jenis': 'set', 'isi': {'rows': {r['id']: r}}})
     return True
+
+
+def jastip(m):
+    """permintaan jastip antar kota. Harganya belum ada (total 0); admin mengisinya sesuai ukuran barang"""
+    def teks(k, n, wajib=True):
+        x = m.get(k, '')
+        if not isinstance(x, str) or len(x) > n or (wajib and not x.strip()):
+            raise Salah('invalid_argument')
+        return ' '.join(''.join(c if c.isprintable() else ' ' for c in x).split())
+
+    def hp(k):
+        n = re.sub(r'\D', '', teks(k, 24)); n = '0' + n[2:] if n.startswith('62') else '0' + n if n.startswith('8') else n
+        if not re.fullmatch(r'08\d{7,12}', n):
+            raise Salah('invalid_argument')
+        return n
+    dari, ke, no, peta = m.get('dari'), m.get('ke'), m.get('no'), m.get('peta', '')
+    if not isinstance(dari, str) or not isinstance(ke, str) or dari not in KOTA or ke not in KOTA or dari == ke or not isinstance(no, str) or not re.fullmatch(r'[a-z0-9]{8,24}', no) or not isinstance(peta, str) or not re.fullmatch(r'(-?\d{1,3}\.\d{1,8},-?\d{1,3}\.\d{1,8})?', peta):
+        raise Salah('invalid_argument')
+    try:
+        d = date.fromisoformat(teks('d', 10)); foto = base64.b64decode(m.get('foto') or '', validate=True)
+    except (ValueError, TypeError):
+        raise Salah('invalid_argument')
+    if not 0 <= (d - datetime.now(WITA).date()).days <= 60 or not 100 < len(foto) <= MAKS_FOTO:
+        raise Salah('invalid_argument')
+    brg = teks('brg', 300)
+    r = {'id': 'js' + no, 't': 'in', 'kas': 'web', 'ord': 1, 'jst': 1, 'd': d.isoformat(), 'ref': 'JS-' + no[-5:].upper(), 'name': teks('nama', 100), 'hp': hp('wa'), 'pnm': teks('pnm', 100), 'phn': hp('phn'), 'brg': brg,
+         'cat': 'Jastip Express', 'amt': 0, 'tax': 0, 'fee': 0, 'total': 0, 'note': 'Jastip %s ke %s, %s' % (KOTA[dari], KOTA[ke], brg[:120]), 'dari': dari, 'ke': ke, 'asal': KOTA[dari], 'tuj': KOTA[ke],
+         'jam': '', 'krs': '', 'org': 1, 'jpt': teks('jpt', 400), 'trn': teks('trn', 400), 'peta': peta, 'at': int(time.time() * 1000)}
+    return masuk_web(r, foto)
 
 
 # ---- notifikasi HP (Web Push). Isinya kosong: HP hanya diberi tahu ada pesanan, data pemesan tidak lewat Google atau Apple.
@@ -483,7 +520,7 @@ def baca_tamu(nama, peran, sejak, lahir):
 # Tiap pekerjaan dicatat di tabel kerja, jadi KPI dihitung server dan tidak bisa diisi sendiri.
 PAKET = {'ong': 10000, 'ant': 5000, 'rek': '', 'batas': '', 'hitam_nama': 'Reborn Hitam', 'hitam_kas': 100, 'hitam_mitra': 0, 'silver_nama': 'Reborn Silver', 'silver_kas': 10, 'silver_mitra': 45}
 PAKET_ADMIN = ('ong', 'ant', 'ong_random', 'ong_kec', 'rek', 'rek_pe', 'qris', 'kurir', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
-BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80, 'alm': 400, 'kra': 20, 'fb': 22, 'ft': 22}
+BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80, 'alm': 400, 'kra': 20, 'fb': 22, 'ft': 22, 'pnm': 240, 'phn': 20, 'brg': 300}
 BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh', 'srh', 'tns')
 MULAI_JAM = 7  # pesanan yang datang jam 21.00 sampai 07.00 dihitung menunggu sejak 07.00
 
@@ -530,7 +567,7 @@ def rapikan(b):
             if type(b[k]) not in (int, float) or not math.isfinite(b[k]) or not 0 <= b[k] <= (1e13 if k in ('at', 'tagih', 'tiba', 'beres', 'setor', 'mh', 'srh', 'tns') else 1e9):
                 raise Salah('invalid_argument')
             o[k] = b[k]
-    for k in ('ord', 'pkt'):
+    for k in ('ord', 'pkt', 'jst'):
         if b.get(k):
             o[k] = 1
     if b.get('promo') in (0, 1):
@@ -701,6 +738,27 @@ def baca_kurir(nama, sejak, lahir):
     T = [{'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref')), 'alm': teks(r.get('alm')), 'wil': wilayah(r), 'kg': angka_baris(r, 'kg')[0], 'sisa': max(0, angka_baris(r, 'total')[0] - angka_baris(r, 'amt')[0]), 'siap': 1 if r.get('tiba') else 0, 'foto': foto(r), 'grup': hmac.new(SAMAR, str(r.get('hp') or id).encode(), 'sha256').hexdigest()[:12]} for _, id, r in M]
     q = P.get('qris')
     return dict(o, tunggu=T, antar=sorted(A, key=lambda x: x['srh']), selesai=sorted(B, key=lambda x: -x['smp']), qris=q if q is False else {k: q[k] for k in ('nama', 'sisi', 'bit') if k in q} if isinstance(q, dict) else None)
+
+
+def riwayat_kurir(nama, bln):
+    """paket yang sudah diantar akun ini selama satu bulan, dan hitungan kerjanya. Tanpa nomor dan alamat customer"""
+    if not re.fullmatch(r'20\d\d-(0[1-9]|1[0-2])', bln):
+        raise Salah('invalid_argument')
+    tgl = lambda t: datetime.fromtimestamp(t / 1000, WITA).strftime('%Y-%m-%d')
+    teks, L, awal = lambda x: x if isinstance(x, str) else '', [], bln
+    with KUNCI:
+        P = list(paket_kurir(nama))
+    tujuan, sehari, langsung = set(), 0, 0
+    for _, id, r in P:
+        srh, smp, tn, tns, ggt, kg = angka_baris(r, 'srh', 'smp', 'tn', 'tns', 'ggt', 'kg')
+        if not smp:
+            continue
+        d = tgl(smp); awal = min(awal, d[:7])
+        if d[:7] != bln:
+            continue
+        fa = teks(r.get('fa')); tujuan.add((d, r.get('hp') or id)); sehari += tgl(srh) == d; langsung += not srh < ggt < smp
+        L.append({'id': id, 'd': d, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref')), 'wil': wilayah(r), 'kg': kg, 'srh': srh, 'smp': smp, 'bcr': teks(r.get('bcr')), 'tn': tn, 'tns': tns, 'ulang': 1 if srh < ggt < smp else 0, 'bukti': fa if KODE_FOTO.fullmatch(fa) and os.path.exists(os.path.join(FOTO, fa)) else ''})
+    return {'bln': bln, 'awal': awal, 'paket': len(L), 'tujuan': len(tujuan), 'hari': len({x['d'] for x in L}), 'sehari': sehari, 'langsung': langsung, 'tunai': sum(x['tn'] for x in L), 'pegang': sum(x['tn'] for x in L if not x['tns']), 'daftar': sorted(L, key=lambda x: -x['smp'])}
 
 
 def tulis_kurir(nama, m):
@@ -878,6 +936,11 @@ class Layan(BaseHTTPRequestHandler):
                 return self.lihat_notif()
             if not admin and jalan.startswith('api/foto/'):
                 return self.lihat_foto(jalan[9:] if foto_kurir(siapa[0], jalan[9:]) else '', False)
+            if not admin and jalan == 'api/riwayat':
+                try:
+                    return self.kirim(200, riwayat_kurir(siapa[0], q.get('bln', [''])[0]))
+                except Salah as e:
+                    return self.kirim(400, {'kode': str(e)})
             if not admin:
                 return self.kirim(200, baca_kurir(siapa[0], sejak, lahir)) if jalan == 'api/data' else self.kirim(404, {'kode': 'not_found'})
             if jalan == 'api/pengantar':
@@ -1000,11 +1063,15 @@ class Layan(BaseHTTPRequestHandler):
                 return self.kirim_tamu(pintu)
         siapa = self.siapa()
         # kepala khusus ini tidak bisa dikirim situs lain, jadi halaman luar tidak bisa menulis memakai login yang masih terbuka
-        if self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin' or (self.headers.get('X-Pesan') != '1' if self.path == '/pesan' else self.headers.get('X-Kabar') != '1' if self.path == '/kabar' else not siapa or self.headers.get('X-Finance') != '1'):
+        if self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin' or (self.headers.get('X-Pesan') != '1' if self.path in ('/pesan', '/jastip') else self.headers.get('X-Kabar') != '1' if self.path == '/kabar' else not siapa or self.headers.get('X-Finance') != '1'):
             return self.kirim(403, {'kode': 'not_granted'})
         try:
             if self.path == '/pesan':
                 baru = pesan(self.isi(8000)); self.kirim(200, {'ok': 1})
+                if baru:
+                    kabarkan()
+            elif self.path == '/jastip':
+                baru = jastip(self.isi(1_700_000)); self.kirim(200, {'ok': 1})
                 if baru:
                     kabarkan()
             elif self.path == '/kabar':

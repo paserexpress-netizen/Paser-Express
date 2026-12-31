@@ -4,6 +4,9 @@ export function kurir(S) {
   const WIL = { grogot: 'Tanah Grogot', random: 'Random', longikis: 'Longikis', longkali: 'Longkali', kuaro: 'Kuaro', batuengau: 'Batu Engau', batusopang: 'Batu Sopang' };
   const ALASAN = ['Tidak ada orang di rumah', 'Alamat tidak ketemu', 'Nomor tidak bisa dihubungi', 'Minta diantar lain waktu', 'Belum bisa bayar'];
   const TAUTAN = /https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|maps\.google\.com|(?:www\.)?google\.(?:com|co\.id)\/maps)[^\s<>"]*/i;
+  const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'], HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], CARA = { tf: 'QRIS atau transfer', belum: 'belum bayar' }, kini = () => new Date(Date.now() + 288e5).toISOString().slice(0, 7);
+  /* R = riwayat satu bulan dari server, hariR = tanggal yang dipilih di grafik */
+  let menu = 'antar', bln = kini(), R = null, hariR = '', cariR = '', gagalR = false, banyakR = 30, mintaR = 0;
   let D = null, buka = '', sibuk = false, putus = false, notif = '', jeda, jamKabar;
   /* foto bukti antar per tujuan, dipegang di sini sampai terkirim */
   const BUKTI = {}, kunciBukti = (t) => t.P.map((p) => p.id).join('|');
@@ -92,8 +95,36 @@ export function kurir(S) {
       b('g') && h('div', { class: 'pilih', role: 'group', 'aria-label': 'Alasan belum berhasil' }, h('h3', {}, 'Kenapa belum berhasil?'), ALASAN.map((a) => tombol(a, () => kirim({ ids: t.P.map((q) => q.id), aksi: 'gagal', ket: a }, 'Kantor sudah dikabari', 'kurang'), 'biru'))),
       t.sisa > 0 && tombol(b('q') ? 'Tutup QRIS' : 'Tampilkan QRIS', () => ganti('q' + t.k), 'teks', { 'aria-expanded': b('q') }), b('q') && h('div', { class: 'qris' }, qris(), h('p', {}, 'Isi nominal ', h('b', {}, rp(t.sisa)))));
   }
+  const geser = (b, n) => { const d = new Date(Date.UTC(+b.slice(0, 4), +b.slice(5) - 1 + n, 1)); return d.toISOString().slice(0, 7); }, namaBln = (b) => BULAN[+b.slice(5) - 1] + ' ' + b.slice(0, 4), namaHari = (d) => { const x = new Date(d + 'T00:00:00Z'); return HARI[x.getUTCDay()] + ', ' + x.getUTCDate() + ' ' + BULAN[x.getUTCMonth()]; };
+  async function muatRiwayat() {
+    const ke = ++mintaR; try { const r = await fetch('api/riwayat?bln=' + bln, { cache: 'no-store' }); if (r.status === 401) { location.reload(); return; } if (!r.ok) throw 0; const x = await r.json(); if (ke !== mintaR) return; R = x; gagalR = false; } catch (e) { if (ke !== mintaR) return; gagalR = true; }
+    if (menu === 'riwayat') gambarRiwayat();
+  }
+  const pindahBln = (n) => { S.main(n < 0 ? 'mundur' : 'maju', 2); bln = geser(bln, n); R = null; hariR = cariR = ''; banyakR = 30; gambarRiwayat(); muatRiwayat(); };
+  /* batang per hari; satu batang ditekan = daftarnya hanya hari itu */
+  function grafik() {
+    const n = new Date(Date.UTC(+bln.slice(0, 4), +bln.slice(5), 0)).getUTCDate(), J = Array(n).fill(0); R.daftar.forEach((p) => { J[+p.d.slice(8) - 1]++; }); const maks = Math.max(...J), puncak = J.indexOf(maks);
+    return h('section', {}, h('h2', {}, 'Paket sampai per hari'), h('div', { class: 'grafik', role: 'group', 'aria-label': 'Paket per hari, tekan satu hari untuk melihat daftarnya' }, J.map((x, i) => { const d = bln + '-' + String(i + 1).padStart(2, '0'), a = hariR === d; return h('button', { type: 'button', disabled: x ? false : '', 'aria-pressed': a, 'aria-label': namaHari(d) + ', ' + x + ' paket', title: (i + 1) + ' ' + BULAN[+bln.slice(5) - 1] + ': ' + x + ' paket', class: hariR && !a ? 'redup' : '', onclick: () => { S.main('ketuk'); hariR = a ? '' : d; banyakR = 30; gambarRiwayat(); } }, h('b', {}, a || (!hariR && i === puncak) ? x : ''), h('i', { style: 'height:' + (x ? Math.max(4, Math.round(x / maks * 92)) : 0) + 'px' }), h('span', {}, i % 7 === 0 ? i + 1 : '')); })));
+  }
+  function daftarRiwayat() {
+    const q = cariR.trim().toLowerCase(), L = R.daftar.filter((p) => (!hariR || p.d === hariR) && (!q || (p.nama + ' ' + p.resi).toLowerCase().indexOf(q) >= 0)), G = []; L.slice(0, banyakR).forEach((p) => { const g = G[G.length - 1]; if (g && g.d === p.d) g.P.push(p); else G.push({ d: p.d, P: [p] }); });
+    return [L.length ? '' : h('p', {}, 'Tidak ada yang cocok.'), ...G.map((g) => h('div', { class: 'hari' }, h('h3', {}, namaHari(g.d)), h('ul', { class: 'selesai' }, g.P.map((p) => h('li', {}, h('b', {}, p.nama || p.resi), h('span', {}, [p.resi, WIL[p.wil], 'jam ' + jam(p.smp)].filter(Boolean).join(', ')), h('span', {}, p.tn ? 'Tunai ' + rp(p.tn) + (p.tns ? ', sudah disetor' : ', belum disetor') : p.bcr ? (CARA[p.bcr] || p.bcr).replace(/^b/, 'B') : 'Sudah lunas sebelum diantar', p.ulang ? '. Sempat belum berhasil' : ''), p.bukti ? fotoPaket([{ foto: p.bukti, nama: 'bukti antar ' + p.nama }], 'r' + p.id) : ''))))), L.length > banyakR ? tombol('Lihat ' + Math.min(30, L.length - banyakR) + ' lagi', () => { S.main('ketuk'); banyakR += 30; gambarRiwayat(); }, 'biru lebar') : ''];
+  }
+  function gambarRiwayat() {
+    const persen = (n) => Math.round(n / R.paket * 100) + '%', K = (nilai, nama, ket) => h('div', {}, h('b', {}, nilai), h('span', {}, nama), ket ? h('small', {}, ket) : ''), isi = $('isi'), fok = document.activeElement && document.activeElement.id === 'cariR';
+    const awal = R ? R.awal : bln, pilih = h('section', { class: 'bulan' }, tombol('‹', () => pindahBln(-1), 'biru', { 'aria-label': 'Bulan sebelumnya', disabled: bln <= awal ? '' : false }), h('h2', {}, namaBln(bln)), tombol('›', () => pindahBln(1), 'biru', { 'aria-label': 'Bulan berikutnya', disabled: bln >= kini() ? '' : false }));
+    if (!R) { isi.replaceChildren(pilih, h('section', { class: 'kosong' }, h('p', {}, gagalR ? 'Riwayatnya belum terbuka, sinyalnya putus.' : 'Membuka riwayat…'), gagalR ? tombol('Coba lagi', () => { gagalR = false; gambarRiwayat(); muatRiwayat(); }, 'utama lebar') : '')); return; }
+    if (!R.paket) { isi.replaceChildren(pilih, h('section', { class: 'kosong' }, h('h2', {}, 'Belum ada antaran di bulan ini'), h('p', {}, 'Tiap paket yang kamu tandai sampai tercatat di sini sendiri.'))); return; }
+    const cari = h('input', { id: 'cariR', type: 'search', placeholder: 'Cari nama atau resi', 'aria-label': 'Cari nama atau resi', autocomplete: 'off' }), wadah = h('div', {}, daftarRiwayat()); cari.value = cariR; cari.addEventListener('input', () => { cariR = cari.value; banyakR = 30; wadah.replaceChildren(...daftarRiwayat().flat(9).filter(Boolean)); });
+    isi.replaceChildren(pilih, h('section', { class: 'kpi' }, K(R.paket, 'paket diantar', R.tujuan + ' tujuan'), K(String(Math.round(R.paket / R.hari * 10) / 10).replace('.', ','), 'paket per hari kerja', R.hari + ' hari mengantar'), K(persen(R.langsung), 'sekali jalan langsung berhasil', R.paket - R.langsung ? R.paket - R.langsung + ' paket perlu diulang' : 'Tidak ada yang diulang'), K(persen(R.sehari), 'sampai di hari yang sama', 'Dihitung sejak kamu ambil'), h('div', { class: 'uang' }, h('b', {}, rp(R.tunai)), h('span', {}, 'tunai yang kamu terima'), h('small', {}, R.pegang ? rp(R.pegang) + ' belum disetor ke kantor' : R.tunai ? 'Semua sudah disetor' : 'Tidak ada tunai'))), grafik(),
+      h('section', {}, h('div', { class: 'atas' }, h('h2', {}, hariR ? namaHari(hariR) : 'Riwayat pengantaran'), hariR ? tombol('Semua hari', () => { S.main('ketuk'); hariR = ''; gambarRiwayat(); }, 'teks rapat') : ''), cari, wadah));
+    if (fok) cari.focus();
+  }
+  function pilihMenu(m) { S.main('ketuk'); if (menu === m) return; menu = m; buka = ''; scrollTo(0, 0); if (m === 'riwayat') { bln = kini(); R = null; hariR = cariR = ''; banyakR = 30; muatRiwayat(); } gambar(); }
+  $('menu').addEventListener('click', (e) => { const m = e.target.closest('button'); if (m) pilihMenu(m.dataset.t); });
   function gambar() {
     if (!D) return;
+    $('menu').hidden = false; $('menu').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === menu)); if (menu === 'riwayat') { gambarRiwayat(); return; }
     const T = tujuan(), M = menunggu(), tunai = D.selesai.reduce((a, p) => a + (p.tns ? 0 : p.tn), 0), H = D.selesai.filter((p) => hariIni(p.smp)), tagih = T.reduce((a, t) => a + t.sisa, 0);
     const CARA = { tf: 'lewat QRIS atau transfer, menunggu dicek kantor', belum: 'belum bayar' };
     $('isi').replaceChildren(
@@ -133,7 +164,7 @@ export function kurir(S) {
     try {
       const r = await fetch('api/data?v=' + (D ? D.v : -1) + '&lahir=' + (D ? D.lahir : ''), { cache: 'no-store' }); if (r.status === 401) { location.reload(); return; } if (!r.ok) throw 0;
       const d = await r.json(), dulu = putus; putus = false;
-      if (d.antar) { const tanda = (x) => x.antar.map((p) => p.id + p.srh).concat((x.tunggu || []).map((p) => p.id + 't' + p.siap)), lama = D && (sendiri ? tanda(d) : tanda(D)); D = d; $('siapa').textContent = d.nama; if (lama && tanda(d).some((k) => lama.indexOf(k) < 0)) { S.main('sampai'); kabari('Ada paket baru untuk diantar'); } gambar(); } else if (dulu) gambar();
+      if (d.antar) { const tanda = (x) => x.antar.map((p) => p.id + p.srh).concat((x.tunggu || []).map((p) => p.id + 't' + p.siap)), lama = D && (sendiri ? tanda(d) : tanda(D)); D = d; if (menu === 'riwayat') muatRiwayat(); $('siapa').textContent = d.nama; if (lama && tanda(d).some((k) => lama.indexOf(k) < 0)) { S.main('sampai'); kabari('Ada paket baru untuk diantar'); } if (menu !== 'riwayat') gambar(); } else if (dulu) gambar();
     } catch (e) { if (D && !putus) { putus = true; gambar(); } else if (!D) document.querySelector('.tunggu').textContent = 'Belum tersambung, mencoba lagi…'; }
     clearTimeout(jeda); if (!document.hidden) jeda = setTimeout(() => ambil(), 5000);
   }

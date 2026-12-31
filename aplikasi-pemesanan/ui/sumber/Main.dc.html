@@ -16,8 +16,8 @@ button,input{font:inherit;color:inherit;letter-spacing:inherit}
 button{border:0;margin:0;padding:0;background:none;cursor:pointer;touch-action:manipulation}
 button:disabled{cursor:default}
 :focus-visible{outline:3px solid #FFC53D;outline-offset:2px;box-shadow:0 0 0 2px #0B2A5B!important}
-input::placeholder{color:#5B7098;opacity:1}
-input:focus-visible{outline:none;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#5B7098;opacity:1}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none;box-shadow:none!important}
 .isian:focus-within{box-shadow:inset 0 0 0 2.5px #0B2A5B}
 .garis:focus-visible{border-bottom-color:#0B2A5B!important}
 .gulir{scrollbar-width:none}
@@ -100,7 +100,7 @@ Chat admin</a></div>
 </div>
 </div>
 
-<button onClick="{{ keJadwal }}" style="flex: none; height: clamp(50px, calc(8.4 * var(--v, 1vh)), 58px); border-radius: 20px; background: #0B2A5B; color: #FFFFFF; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 12px">{{ ajakan }}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"></path></svg></button>
+<div style="flex: none; display: flex; gap: 8px"><button onClick="{{ keJadwal }}" style="flex: 1; min-width: 0; height: clamp(50px, calc(8.4 * var(--v, 1vh)), 58px); border-radius: 20px; background: #0B2A5B; color: #FFFFFF; font-size: 17px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 12px">{{ ajakan }}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC53D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"></path></svg></button><button aria-label="Jastip, titip barang antar kota" onClick="{{ keJastip }}" style="flex: none; width: clamp(88px, 27cqw, 112px); height: clamp(50px, calc(8.4 * var(--v, 1vh)), 58px); border-radius: 20px; background: #FFC53D; color: #0B2A5B; font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 7px"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.200 12 4l8 4.200v7.800L12 20l-8-4Z"></path><path d="M4 8.200 12 12.300l8-4.100M12 12.300V20"></path></svg>Jastip</button></div>
 </div>
 </section>
 </sc-if>
@@ -337,6 +337,48 @@ Chat admin</a></div>
 <button aria-label="{{ status.ucap }}" onClick="{{ jalankan }}" style="flex: none; width: 60px; height: 60px; border-radius: 30px; background: #0B2A5B; color: #FFC53D; display: grid; place-items: center"><sc-if value="{{ berhenti }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.6c0-.9 1-1.5 1.8-1l11 7.4c.7.5.7 1.5 0 2l-11 7.4c-.8.5-1.8-.1-1.8-1Z"></path></svg></sc-if><sc-if value="{{ berjalan }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.6"></rect><rect x="14" y="4" width="5" height="16" rx="1.6"></rect></svg></sc-if></button>
 </div>
 <div style="position: absolute; left: 12px; right: 12px; bottom: 12px; border-radius: 22px; background: #0B2A5B; color: #FFFFFF; padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px"><img src="@@serong@@" alt="" style="flex: none; width: 76px; display: block"><p style="margin: 0; flex: 1; min-width: 0; font-size: 14px; line-height: 1.3; font-weight: 700">{{ status.kabar }}</p></div>
+</section>
+</sc-if>
+
+<sc-if value="{{ di.jastip }}" hint-placeholder-val="{{ false }}">
+<section style="position: relative; z-index: 5; flex: 1; min-height: 0; background: #F2F6FD; display: flex; flex-direction: column">
+<header style="flex: none; background: #0B2A5B; color: #FFFFFF; padding: 12px 16px 14px 10px; border-radius: 0 0 26px 26px; display: flex; align-items: center; gap: 8px">
+<button aria-label="Kembali" onClick="{{ keBeranda }}" style="flex: none; width: 44px; height: 44px; border-radius: 22px; background: rgba(255,255,255,.16); display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"></path></svg></button>
+<div style="min-width: 0"><h1 style="margin: 0; font-size: 21px; line-height: 1.1; font-weight: 900; letter-spacing: -.025em">Jastip antar kota</h1><p style="margin: 3px 0 0; font-size: 14px; line-height: 1.25; font-weight: 800; color: #FFC53D">Mulai Rp100.000</p></div>
+</header>
+<sc-if value="{{ jt.selesai }}" hint-placeholder-val="{{ false }}">
+<div class="gulir" style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px">
+<div role="status" style="flex: none; border-radius: 26px; background: #FFFFFF; padding: 24px 20px 20px; text-align: center"><img src="{{ jt.foto }}" alt="Foto barangmu" style="display: block; width: 128px; height: 128px; margin: 0 auto 16px; border-radius: 26px; object-fit: cover; background: #E4ECFA"><h2 style="margin: 0; font-size: 25px; line-height: 1.1; font-weight: 900; letter-spacing: -.03em">{{ jt.judul }}</h2><p style="margin: 8px 0 0; font-size: 15px; line-height: 1.45; font-weight: 600">{{ jt.ket }}</p>
+<a href="{{ jt.wa }}" target="_blank" rel="noopener" onClick="{{ suara.kirim }}" style="margin-top: 18px; min-height: 56px; border-radius: 20px; background: {{ jt.latarWa }}; color: #0B2A5B; font-size: 16px; font-weight: 800; text-decoration: none; display: grid; place-items: center">{{ jt.ajakWa }}</a></div>
+<button onClick="{{ jt.lagi }}" style="flex: none; min-height: 52px; font-size: 16px; font-weight: 800; color: #1546A8">Titip barang lain</button>
+</div>
+</sc-if>
+<sc-if value="{{ jt.isi }}" hint-placeholder-val="{{ true }}">
+<div class="gulir" style="flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<p style="flex: none; margin: 0 4px; font-size: 15px; line-height: 1.45; font-weight: 600">Harganya menyesuaikan ukuran barang. Isi dulu datanya, admin konfirmasi harga pastinya lewat WhatsApp sebelum kamu bayar.</p>
+<div role="group" aria-label="Barangnya" style="flex: none; border-radius: 26px; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0 2px 2px; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.015em">Barangnya</h2>
+<label class="isian" style="position: relative; min-height: 96px; border-radius: 18px; background: #E4ECFA; overflow: hidden; display: grid; place-items: center; text-align: center; cursor: pointer"><sc-if value="{{ jt.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ jt.foto }}" alt="Foto barang" style="display: block; width: 100%; height: 190px; object-fit: cover"></sc-if><span style="{{ jt.gayaFoto }}">{{ jt.ajakFoto }}</span><input data-isi="js-foto" type="file" accept="image/*" aria-label="Foto barang" onChange="{{ jt.ambilFoto }}" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px"></label>
+<div role="group" aria-label="Ukuran barang" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ jt.ukuran }}" as="u" hint-placeholder-count="3"><button aria-pressed="{{ u.pilih }}" onClick="{{ u.ambil }}" style="min-height: 74px; padding: 9px 8px; border-radius: 18px; background: {{ u.latar }}; color: {{ u.tinta }}; text-align: center"><span style="display: block; font-size: 16px; line-height: 1.2; font-weight: 900">{{ u.nama }}</span><span style="display: block; margin-top: 3px; font-size: 13px; line-height: 1.25; font-weight: 600">{{ u.ket }}</span></button></sc-for></div>
+<label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">Isi barang</span><input data-isi="js-brg" value="{{ jt.brg.v }}" onChange="{{ jt.brg.u }}" placeholder="Misalnya baju dan sepatu" maxlength="240" style="display: block; width: 100%; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B"></label>
+</div>
+<div role="group" aria-label="Rute" style="flex: none; border-radius: 26px; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0 2px 2px; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.015em">Rute</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">Dari</span><select aria-label="Dari" value="{{ jt.dari.v }}" onChange="{{ jt.dari.u }}" style="display: block; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B; min-height: 24px; width: calc(100% + 8px); margin: 0 -4px">{{ jt.dari.opsi }}</select></label>
+<label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">Ke</span><select aria-label="Ke" value="{{ jt.ke.v }}" onChange="{{ jt.ke.u }}" style="display: block; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B; min-height: 24px; width: calc(100% + 8px); margin: 0 -4px">{{ jt.ke.opsi }}</select></label>
+</div><label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">Tanggal kirim</span><select aria-label="Tanggal kirim" value="{{ jt.d.v }}" onChange="{{ jt.d.u }}" style="display: block; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B; min-height: 24px; width: calc(100% + 8px); margin: 0 -4px">{{ jt.d.opsi }}</select></label>
+</div>
+<div role="group" aria-label="Pengirim" style="flex: none; border-radius: 26px; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0 2px 2px; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.015em">Pengirim</h2>
+<label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">Nama</span><input data-isi="js-nama" value="{{ jt.nama.v }}" onChange="{{ jt.nama.u }}" placeholder="Nama pengirim" maxlength="90" autocomplete="name" style="display: block; width: 100%; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B"></label>
+<label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">HP atau WhatsApp</span><input data-isi="js-hp" value="{{ jt.hp.v }}" onChange="{{ jt.hp.u }}" placeholder="08" inputmode="tel" maxlength="22" autocomplete="tel" style="display: block; width: 100%; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B"></label>
+<label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">Alamat jemput</span><textarea data-isi="js-jpt" rows="2" maxlength="400" value="{{ jt.jpt.v }}" onChange="{{ jt.jpt.u }}" placeholder="Alamat, atau tempel link lokasi Google Maps" style="display: block; width: 100%; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B; resize: none"></textarea></label>
+<button aria-pressed="{{ jt.adaLokasi }}" onClick="{{ lokasi.tekan }}" style="min-height: 48px; padding: 6px 12px; border-radius: 17px; background: {{ jt.latarLokasi }}; color: #0B2A5B; font-size: 14px; line-height: 1.25; font-weight: 800">{{ jt.teksLokasi }}</button></div>
+<div role="group" aria-label="Penerima" style="flex: none; border-radius: 26px; background: #FFFFFF; padding: 16px; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0 2px 2px; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.015em">Penerima</h2>
+<label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">Nama</span><input data-isi="js-pnm" value="{{ jt.pnm.v }}" onChange="{{ jt.pnm.u }}" placeholder="Nama penerima" maxlength="90" style="display: block; width: 100%; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B"></label>
+<label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">HP atau WhatsApp</span><input data-isi="js-phn" value="{{ jt.phn.v }}" onChange="{{ jt.phn.u }}" placeholder="08" inputmode="tel" maxlength="22" style="display: block; width: 100%; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B"></label>
+<label class="isian" style="display: block; flex: none; min-width: 0; border-radius: 18px; background: #F2F6FD; padding: 10px 14px"><span style="display: block; margin-bottom: 3px; font-size: 13px; line-height: 1.2; color: #4A5F86">Alamat antar</span><textarea data-isi="js-trn" rows="2" maxlength="400" value="{{ jt.trn.v }}" onChange="{{ jt.trn.u }}" placeholder="Alamat, atau tempel link lokasi Google Maps" style="display: block; width: 100%; box-sizing: border-box; border: 0; outline: 0; background: none; padding: 0; font: inherit; font-size: 16px; line-height: 1.35; font-weight: 700; color: #0B2A5B; resize: none"></textarea></label>
+</div>
+</div>
+<div style="flex: none; background: #FFFFFF; padding: 12px 16px 16px; border-radius: 28px 28px 0 0"><sc-if value="{{ jt.salah }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin: 0 4px 10px; font-size: 14px; line-height: 1.35; font-weight: 800; color: #B3264F">{{ jt.salah }}</p></sc-if><button disabled="{{ jt.sibuk }}" onClick="{{ jt.kirim }}" style="width: 100%; height: 58px; border-radius: 20px; background: #0B2A5B; color: #FFFFFF; font-size: 17px; font-weight: 800">{{ jt.ajak }}</button></div>
+</sc-if>
 </section>
 </sc-if>
 
@@ -595,7 +637,7 @@ class Component extends DCLogic {
       sisi: 'jemput', tempat: { jemput: 'rumah', antar: 'rumah' }, lokasi: null, cari: false, hapus: null, bukaBayar: '',
       alamat: { jemput: this.isiTempat('rumah', 'jemput', dari), antar: '' }, patokan: { jemput: situs ? '' : 'Pagar biru, seberang masjid', antar: '' },
       promo: !!data.promo, nama: situs ? [pernah ? String(data.nama || '') : akhir ? akhir.nama[0] : '', '', '', '', '', ''] : ['Alvar', 'Citra', '', '', '', ''], wa: situs ? (pernah ? String(data.wa || '') : akhir ? akhir.wa : '') : '0812 0000 0000', barang: { koper: situs ? 0 : 1, ransel: 0, kardus: 0 },
-      bayar: 'lunas', tiket, lembar: asli === 'kota' ? 'ke' : null, syarat: false, jalan: false, titik: 0, pesan2: '', tukar: 0, jauh: 0, melaju: false, gm: this.gmBaru(layar), rekor: (situs && this.baca('game')) || {}
+      bayar: 'lunas', tiket, lembar: asli === 'kota' ? 'ke' : null, syarat: false, jalan: false, titik: 0, pesan2: '', tukar: 0, jauh: 0, melaju: false, gm: this.gmBaru(layar), rekor: (situs && this.baca('game')) || {}, js: this.jsBaru(data)
     };
     /* tombol pesan di website bisa membawa tanggal, supaya jadwal yang dilihat sama dengan yang dibuka */
     for (let q = 0; p.tgl && q < 30; q++) if (this.tanggal(q).n === +p.tgl) s.hari = q;
@@ -642,6 +684,8 @@ class Component extends DCLogic {
     if (k[0] && s.layar.indexOf('game') === 0) s.layar = 'beranda';
     if (/^game/.test(k[0])) { s.layar = k[0]; s.gm = this.gmBaru(k[0]); return; }
     if (k[0] === 'tiket' || k[0] === 'perjalanan') { s.layar = k[0]; return; }
+    /* isian jastip dilanjutkan; fotonya tidak disimpan, jadi dipilih lagi */
+    if (k[0] === 'jastip') { const j = this.baca('jastip', true); s.layar = 'jastip'; if (j && typeof j === 'object') { Object.keys(s.js).forEach((q) => { if (typeof j[q] === 'string') s.js[q] = j[q].slice(0, 400); }); if (!this.KOTA[s.js.dari] || !this.KOTA[s.js.ke] || s.js.dari === s.js.ke) Object.assign(s.js, { dari: 'grogot', ke: 'balikpapan' }); if (!(+s.js.d >= this.tanggal(0).n)) s.js.d = String(this.tanggal(1).n); s.js.salah = ''; s.js.tahap = ''; s.js.foto = ''; } return; }
     if (!d || !r || d.kunci !== r.k || !this.KOTA[d.isi.dari] || !this.KOTA[d.isi.ke] || d.isi.orang > this.MUAT || d.isi.kursi.some((k) => !this.KURSI.some((q) => q[0] === k))) return;
     for (let i = 0; i < 30; i++) if (this.tanggal(i).n === d.hari) { Object.assign(s, d.isi, { hari: i, lama: this.KOTA[d.isi.ke].warna }); return; }
   }
@@ -671,10 +715,11 @@ class Component extends DCLogic {
     this.setState(layar === 'beranda' ? Object.assign(awal, { lembar: lembar || null }) : { layar, gm: this.gmBaru(layar), sisi: sisi || s.sisi, lembar: lembar || null, jalan: false, melaju: false, pesan2: '' });
   };
   ingat() {
-    const s = this.state, m = document.querySelector('meta[name=theme-color]'), warna = s.layar === 'tiket' || s.layar === 'game' ? '#F2F6FD' : s.gm && s.layar.indexOf('game-') === 0 ? this.tampilGame(s).gm.latar : s.layar === 'perjalanan' ? '#D9EFC8' : this.KOTA[s.ke].warna;
+    const s = this.state, m = document.querySelector('meta[name=theme-color]'), warna = s.layar === 'tiket' || s.layar === 'game' ? '#F2F6FD' : s.gm && s.layar.indexOf('game-') === 0 ? this.tampilGame(s).gm.latar : s.layar === 'jastip' ? '#0B2A5B' : s.layar === 'perjalanan' ? '#D9EFC8' : this.KOTA[s.ke].warna;
     if (m && m.content !== warna) m.content = warna;
     this.riwayat();
     if (this.tiketLama !== s.tiket) { this.tiketLama = s.tiket; this.tulis('tiket', s.tiket); }
+    if (this.jsLama !== s.js) { this.jsLama = s.js; this.tulis('jastip', s.js.tahap ? null : Object.assign({}, s.js, { foto: '' }), true); }
     if (this.URUT.indexOf(s.layar) < 0) { this.tulis('draf', null, true); return; }
     const isi = {};
     ['layar', 'sisi', 'dari', 'ke', 'orang', 'jadwal', 'kursi', 'tempat', 'alamat', 'patokan', 'lokasi', 'nama', 'wa', 'promo', 'barang', 'bayar', 'jauh'].forEach((q) => { isi[q] = s[q]; });
@@ -856,12 +901,49 @@ class Component extends DCLogic {
   }
   /* situs: titik lokasi HP pemesan, ikut di pesan WhatsApp sebagai tautan peta */
   ambilLokasi = () => {
-    if (this.state.lokasi) { this.setState({ lokasi: null }); return; }
+    const J = this.state.layar === 'jastip', simpan = (v) => this.setState((s) => (J ? { cari: false, js: Object.assign({}, s.js, { lok: v || '', salah: '' }) } : { cari: false, lokasi: v })); if (J ? this.state.js.lok : this.state.lokasi) { simpan(null); return; }
     const gagal = () => { this.setState({ cari: false }); this.kabari('Lokasi tidak terbaca. Tulis alamatnya saja, ya.'); };
     if (!navigator.geolocation) { gagal(); return; }
     this.setState({ cari: true });
-    navigator.geolocation.getCurrentPosition((p) => this.setState({ cari: false, lokasi: p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6) }), gagal, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    navigator.geolocation.getCurrentPosition((p) => simpan(p.coords.latitude.toFixed(6) + ',' + p.coords.longitude.toFixed(6)), gagal, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   };
+
+  /* ---- jastip antar kota: harganya dikonfirmasi admin sesuai ukuran barang ---- */
+  jsBaru(d) { const A = (d.alamat || {}).grogot; return { dari: 'grogot', ke: 'balikpapan', d: String(this.tanggal(1).n), uk: '', brg: '', nama: String(d.nama || ''), hp: String(d.wa || ''), jpt: A && A.a ? String(A.a) : '', lok: '', pnm: '', phn: '', trn: '', foto: '', salah: '', tahap: '', no: '' }; }
+  UKURAN = [['Kecil', 'seukuran kotak sepatu'], ['Sedang', 'seukuran kardus mi'], ['Besar', 'lebih dari itu']];
+  keJastip = () => { const s = this.state; this.pindah('jastip', s.js.tahap || !(s.js.pnm || s.js.brg) ? { js: Object.assign(this.jsBaru(this.data), { dari: s.dari, ke: s.ke, d: String(this.tanggal(s.hari).n), jpt: ((this.data.alamat || {})[s.dari] || {}).a || '' }, s.js.tahap ? {} : { foto: s.js.foto, uk: s.js.uk }) } : {}); };
+  nomorBenar(v) { const n = v.replace(/\D/g, '').replace(/^62/, '0').replace(/^8/, '08'); return /^08\d{7,12}$/.test(n); }
+  teksJastip(j, foto) {
+    const b = (v) => v.replace(/\s+/g, ' ').trim();
+    return ['Halo Admin Paser Express, saya mau jastip antar kota.', '', 'Rute: ' + this.KOTA[j.dari].nama + ' ke ' + this.KOTA[j.ke].nama, 'Tanggal: ' + this.tanggal(+j.d).sedang, 'Barang: ' + j.uk + ', ' + b(j.brg), '', 'Pengirim', '👤 Nama : ' + b(j.nama), '📱 HP : ' + b(j.hp), '📍 Alamat Jemput : ' + b(j.jpt), j.lok ? 'Peta jemput: https://maps.google.com/?q=' + j.lok : '', '', 'Penerima', '👤 Nama : ' + b(j.pnm), '📱 HP : ' + b(j.phn), '📍 Alamat Antar : ' + b(j.trn), '', foto ? 'Foto barangnya sudah saya kirim lewat aplikasi. Mohon info harganya ya.' : 'Foto barangnya saya kirim di chat ini. Mohon info harganya ya.'].filter((x, i, A) => x || A[i - 1]).join('\n');
+  }
+  fotoJastip = (e) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    const u = URL.createObjectURL(f), g = new Image(), gagal = () => { URL.revokeObjectURL(u); this.kabari('Fotonya tidak bisa dibuka. Coba foto lain, ya.'); };
+    g.onerror = gagal; g.onload = () => {
+      const k = Math.min(1, 1300 / Math.max(g.naturalWidth, g.naturalHeight)), c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.max(1, Math.round(g.naturalWidth * k)); c.height = Math.max(1, Math.round(g.naturalHeight * k)); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); x.drawImage(g, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      let m = .78, d = c.toDataURL('image/jpeg', m); while (d.length > 9e5 && m > .3) { m -= .16; d = c.toDataURL('image/jpeg', m); }
+      this.suara.main('pilih', 3); this.setState((s) => ({ js: Object.assign({}, s.js, { foto: d, salah: '' }) }));
+    }; g.src = u;
+  };
+  async kirimJastip() {
+    const j = this.state.js, isi = (k) => j[k].trim(), S = [[!j.foto, 'foto', 'Tambahkan foto barangnya dulu'], [!j.uk, 'brg', 'Pilih ukuran barangnya'], [!isi('brg'), 'brg', 'Tulis isi barangnya'], [j.dari === j.ke, '', 'Kota asal dan tujuannya harus beda'], [!isi('nama'), 'nama', 'Isi nama pengirim'], [!this.nomorBenar(j.hp), 'hp', 'Nomor HP pengirim belum benar'], [!isi('jpt') && !j.lok, 'jpt', 'Isi alamat jemput'], [!isi('pnm'), 'pnm', 'Isi nama penerima'], [!this.nomorBenar(j.phn), 'phn', 'Nomor HP penerima belum benar'], [!isi('trn'), 'trn', 'Isi alamat antar']].filter((x) => x[0])[0];
+    if (j.tahap) return; if (S) { this.suara.main('gagal'); this.setState({ js: Object.assign({}, j, { salah: S[2] }) }, () => S[1] && this.fokus('js-' + S[1])); return; }
+    /* nomor yang sama dipakai lagi kalau dikirim ulang, jadi tidak tercatat dua kali */
+    const no = j.no || Date.now().toString(36) + Math.random().toString(36).slice(2, 8), h = j.d; this.setState({ js: Object.assign({}, j, { no, salah: '', tahap: 'kirim' }) }); let ok = false;
+    if (window.PASER_JASTIP) ok = await window.PASER_JASTIP({ no, dari: j.dari, ke: j.ke, d: h.slice(0, 4) + '-' + h.slice(4, 6) + '-' + h.slice(6), nama: isi('nama'), wa: isi('hp'), jpt: isi('jpt') || 'Sesuai titik lokasi di peta', pnm: isi('pnm'), phn: isi('phn'), trn: isi('trn'), brg: j.uk + ', ' + isi('brg'), peta: j.lok, foto: j.foto.split(',')[1] });
+    this.suara.main('berhasil'); this.setState((s) => ({ js: Object.assign({}, s.js, { tahap: ok ? 'masuk' : 'wa' }) }));
+  }
+  tampilJastip(s) {
+    const j = s.js, N = '#0B2A5B', ubah = (o) => this.setState((z) => ({ js: Object.assign({}, z.js, { salah: '' }, o) })), kota = Object.keys(this.KOTA), opsi = (L) => L.map(([v, n]) => React.createElement('option', { key: v, value: v }, n)), F = (k) => ({ v: j[k], u: (e) => ubah({ [k]: e.target.value }) }), masuk = j.tahap === 'masuk', selesai = masuk || j.tahap === 'wa', tukar = (k, l) => ({ v: j[k], opsi: opsi(kota.map((q) => [q, this.KOTA[q].pendek])), u: (e) => { const v = e.target.value; ubah(Object.assign({ [k]: v }, v === j[l] ? { [l]: j[k] } : {})); } });
+    return { brg: F('brg'), nama: F('nama'), hp: F('hp'), jpt: F('jpt'), pnm: F('pnm'), phn: F('phn'), trn: F('trn'), dari: tukar('dari', 'ke'), ke: tukar('ke', 'dari'), d: Object.assign(F('d'), { opsi: opsi(Array.from({ length: 30 }, (x, i) => { const T = this.tanggal(i); return [String(T.n), i === 0 ? 'Hari ini, ' + T.tgl + ' ' + T.bulan : i === 1 ? 'Besok, ' + T.tgl + ' ' + T.bulan : T.sedang]; })) }),
+      foto: j.foto, ambilFoto: this.fotoJastip, ajakFoto: j.foto ? 'Ganti foto' : 'Tambah foto barang', gayaFoto: { display: 'block', padding: '10px 16px', fontSize: '15px', lineHeight: 1.3, fontWeight: 800, color: N },
+      ukuran: this.UKURAN.map(([nama, ket]) => ({ nama, ket, pilih: j.uk === nama, latar: j.uk === nama ? N : '#F2F6FD', tinta: j.uk === nama ? '#FFFFFF' : N, ambil: () => { this.suara.main('pilih', 2); ubah({ uk: nama }); } })),
+      adaLokasi: !!j.lok, latarLokasi: j.lok ? '#D6F2E4' : '#E4ECFA', teksLokasi: s.cari ? 'Mencari lokasimu…' : j.lok ? 'Titik lokasimu ikut dikirim' : 'Pakai lokasi saya sekarang',
+      salah: j.salah, sibuk: j.tahap === 'kirim', ajak: j.tahap === 'kirim' ? 'Mengirim…' : 'Minta harga ke admin', kirim: () => this.kirimJastip(), isi: !selesai, selesai,
+      judul: masuk ? 'Permintaanmu masuk!' : 'Satu langkah lagi!', ket: masuk ? 'Admin cek ukuran barangnya dulu, lalu harga pastinya dikirim ke WhatsApp ' + j.hp.trim() + '.' : 'Kirim datanya ke admin lewat WhatsApp, lalu lampirkan foto barangnya di chat yang sama.', ajakWa: masuk ? 'Chat admin di WhatsApp' : 'Kirim ke WhatsApp admin', latarWa: masuk ? '#E4ECFA' : '#FFC53D', wa: selesai ? this.tautan(this.teksJastip(j, masuk)) : '',
+      lagi: () => this.setState((z) => ({ js: Object.assign(this.jsBaru(this.data), { dari: z.js.dari, ke: z.js.ke, d: z.js.d, nama: z.js.nama, hp: z.js.hp, jpt: z.js.jpt, lok: z.js.lok }) })) };
+  }
 
   /* ---- perjalanan ---- */
   refRute = (e) => { this.eRute = e; if (e) this.siapkanJalan(); };
@@ -1137,7 +1219,8 @@ class Component extends DCLogic {
       jemput: [s.sisi === 'jemput' ? 'Dijemput di mana?' : 'Diantar ke mana?', s.sisi === 'jemput' ? asal.nama : kota.nama], data: ['Siapa yang naik?', 'Kursi ' + urutKursi.join(', ')], bayar: ['Cek pesananmu', asal.pendek + ' ke ' + kota.pendek]
     }[L] || ['', ''];
     return {
-      di: { beranda: L === 'beranda', langkah, jadwal: L === 'jadwal', kursi: L === 'kursi', jemput: L === 'jemput', data: L === 'data', bayar: L === 'bayar', tiket: dt, berhasil: L === 'berhasil', daftarTiket: L === 'tiket', kosong: L === 'tiket' && !s.tiket.length, promo: L === 'tiket' && (!situs || this.tanggal(0).n <= 20270131), perjalanan: L === 'perjalanan', tab: L === 'beranda' || L === 'tiket' || L === 'perjalanan' || L === 'game', game: L === 'game', main: L.indexOf('game-') === 0 && !!s.gm },
+      jt: this.tampilJastip(s), keJastip: this.keJastip,
+      di: { jastip: L === 'jastip', beranda: L === 'beranda', langkah, jadwal: L === 'jadwal', kursi: L === 'kursi', jemput: L === 'jemput', data: L === 'data', bayar: L === 'bayar', tiket: dt, berhasil: L === 'berhasil', daftarTiket: L === 'tiket', kosong: L === 'tiket' && !s.tiket.length, promo: L === 'tiket' && (!situs || this.tanggal(0).n <= 20270131), perjalanan: L === 'perjalanan', tab: L === 'beranda' || L === 'tiket' || L === 'perjalanan' || L === 'game', game: L === 'game', main: L.indexOf('game-') === 0 && !!s.gm },
       ...this.tampilGame(s), keGame: this.keGame, refGame: this.refGame,
       suara: { nyala: this.suara.nyala() ? 'true' : 'false', gelombang: this.suara.nyala() ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11' : 'm16 9.5 5 5M21 9.5l-5 5', ubah: this.suara.ubah, kirim: () => this.suara.main('kirim') },
       bidang: { tinggi: L === 'beranda' ? 'var(--bid)' : langkah ? '138px' : L === 'berhasil' ? '100%' : '0px', lama: s.lama },

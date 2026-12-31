@@ -41,6 +41,7 @@ class DCLogic extends React.Component{renderVals(){return {};}render(){return ta
 ${kelas}
 /* pesanan langsung masuk ke Finance; kalau pintunya tidak menjawab, pemesan diarahkan mengirim lewat WhatsApp seperti biasa */
 window.PASER_KIRIM=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),9000);try{const r=await fetch('../pesan-masuk',{method:'POST',cache:'no-store',credentials:'omit',keepalive:true,signal:b.signal,headers:{'Content-Type':'application/json','X-Pesan':'1'},body:JSON.stringify(o)}),ok=r.ok&&(await r.json()).ok===1;if(ok)catat('pesan');return ok;}catch(e){return false;}finally{clearTimeout(j);}};
+window.PASER_JASTIP=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),30000);try{const r=await fetch('../jastip-masuk',{method:'POST',cache:'no-store',credentials:'omit',signal:b.signal,headers:{'Content-Type':'application/json','X-Pesan':'1'},body:JSON.stringify(o)}),ok=r.ok&&(await r.json()).ok===1;if(ok)catat('pesan');return ok;}catch(e){return false;}finally{clearTimeout(j);}};
 /* kalau ada gangguan, pemesan tetap bisa menghubungi admin */
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);try{sessionStorage.clear();}catch(x){}}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('div',{className:'merek'},'PASER',$h('span',null,'EXPRESS')),$h('div',{className:'ganti'},$h('p',null,'Halamannya sedang gangguan. Pesan lewat WhatsApp dulu, ya.'),$h('a',{href:${J(WA)}},'Chat admin'))):this.props.children;}}
@@ -300,6 +301,7 @@ tulisFin('kurir/index.html', kepalaFin('Kurir Paser Express', 'Kurir Paser', '<l
 </head>
 <body>
 <div class="bilah"><span>Kurir <span id="siapa"></span></span><div><button type="button" id="keluar">Keluar</button>${IKON_SUARA}</div></div>
+<nav id="menu" aria-label="Menu kurir" hidden><button type="button" data-t="antar">Antar</button><button type="button" data-t="riwayat">Riwayat dan KPI</button></nav>
 <main id="isi"><p class="tunggu">Membuka daftar antar…</p></main>
 <div id="kabar" role="status" hidden></div>
 </body>
