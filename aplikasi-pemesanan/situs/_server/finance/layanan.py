@@ -97,6 +97,7 @@ def tulis(siapa, m):
 
 # ---- foto paket. Dikirim owner atau admin, dibuka customer lewat /foto/<kode>. Kodenya acak 128 bit, jadi tidak bisa ditebak,
 # dan hanya terbuka selama masih dipasang di sebuah paket (kolom fb = foto berangkat, ft = foto tiba).
+# fa = foto bukti antar dari kurir; hanya untuk owner, admin, dan kurirnya, tidak punya link umum.
 FOTO, KODE_FOTO = os.path.join(DATA, 'foto'), re.compile(r'[\w-]{22}', re.A)
 MAKS_FOTO, MAKS_FOTO_SEMUA, SISA_DISK, HARI_FOTO = 1_200_000, 3_000_000_000, 1_500_000_000, 100
 bersih_terakhir = 0
@@ -135,7 +136,7 @@ def rapikan_foto():
         return
     bersih_terakhir = time.monotonic(); dipakai = set()
     for (i,) in db.execute("SELECT isi FROM dok WHERE jalur LIKE 'catatan/%'"):
-        dipakai.update(re.findall(r'"f[bt]":"([\w-]{22})"', i, re.A))
+        dipakai.update(re.findall(r'"f[abt]":"([\w-]{22})"', i, re.A))
     for f in list(os.scandir(FOTO)):
         umur = time.time() - f.stat().st_mtime
         if umur > HARI_FOTO * 86400 or umur > 2 * 86400 and f.name not in dipakai:
@@ -634,7 +635,7 @@ def tulis_admin(nama, m):
 # ---- kurir antar. Pintunya /kurir/: hanya paket yang diserahkan ke akunnya, tanpa harga COD, laba, atau paket orang lain.
 # Paket yang diminta diantar langsung tampil di semua akun kurir (tunggu) sampai salah satu mengambilnya atau admin menyerahkannya.
 # Di baris paket: alm = alamat, kra = akun kurir, srh = waktu diserahkan. Yang diisi kurir: smp = waktu sampai, bcr = cara bayar,
-# tn = tunai yang dia terima (tns = waktu disetor ke kantor), ggt dan gga = waktu dan alasan belum berhasil.
+# fa = foto bukti antar (wajib), tn = tunai yang dia terima (tns = waktu disetor ke kantor), ggt dan gga = waktu dan alasan belum berhasil.
 BATAL_MENIT = 15
 KECAMATAN = ('longikis', 'longkali', 'kuaro', 'batuengau', 'batusopang')
 wilayah = lambda r: r['wil'] if isinstance(r.get('wil'), str) and r['wil'] else 'kuaro' if 'KECAMATAN' in str(r.get('cat')).upper() else 'random' if 'RANDOM' in str(r.get('cat')).upper() else 'grogot'
@@ -671,6 +672,14 @@ def paket_kurir(nama):
                 yield j, id, r
 
 
+def foto_kurir(nama, kode):
+    """kurir hanya membuka foto paket yang dia bawa, pernah dia antar, atau yang menunggu diambil"""
+    if not KODE_FOTO.fullmatch(kode):
+        return False
+    with KUNCI:
+        return any(kode in (r.get('fa'), r.get('fb'), r.get('ft')) for L in (paket_kurir(nama), paket_tunggu()) for _, _, r in L)
+
+
 def baca_kurir(nama, sejak, lahir):
     with KUNCI:
         v = versi(); o = {'lahir': LAHIR, 'v': v, 'nama': nama}
@@ -678,17 +687,18 @@ def baca_kurir(nama, sejak, lahir):
             return o
         L, P, M = list(paket_kurir(nama)), aturan()[1], paket_tunggu()
     hari = datetime.now(WITA).replace(hour=0, minute=0, second=0, microsecond=0).timestamp() * 1000
+    foto = lambda r: next((r[k] for k in ('ft', 'fb') if isinstance(r.get(k), str) and KODE_FOTO.fullmatch(r[k])), '')
     teks, A, B = lambda x: x if isinstance(x, str) else '', [], []
     for _, id, r in L:
         amt, total, srh, smp, tn, tns, ggt, kg = angka_baris(r, 'amt', 'total', 'srh', 'smp', 'tn', 'tns', 'ggt', 'kg')
         q = {'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref'))}
         if smp:
             if smp >= hari or (tn and not tns):  # yang sudah selesai tidak membawa nomor dan alamat lagi
-                B.append(dict(q, smp=smp, bcr=teks(r.get('bcr')), tn=tn, tns=tns))
+                B.append(dict(q, smp=smp, bcr=teks(r.get('bcr')), tn=tn, tns=tns, bukti=teks(r.get('fa'))))
         elif not r.get('beres'):
-            A.append(dict(q, hp=teks(r.get('hp')), alm=teks(r.get('alm')), wil=wilayah(r), kg=kg, sisa=max(0, total - amt), srh=srh, gga=teks(r.get('gga')) if ggt > srh else ''))
+            A.append(dict(q, foto=foto(r), hp=teks(r.get('hp')), alm=teks(r.get('alm')), wil=wilayah(r), kg=kg, sisa=max(0, total - amt), srh=srh, gga=teks(r.get('gga')) if ggt > srh else ''))
     # nomornya baru terbuka setelah diambil; grup hanya penanda paket milik orang yang sama
-    T = [{'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref')), 'alm': teks(r.get('alm')), 'wil': wilayah(r), 'kg': angka_baris(r, 'kg')[0], 'sisa': max(0, angka_baris(r, 'total')[0] - angka_baris(r, 'amt')[0]), 'siap': 1 if r.get('tiba') else 0, 'grup': hmac.new(SAMAR, str(r.get('hp') or id).encode(), 'sha256').hexdigest()[:12]} for _, id, r in M]
+    T = [{'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref')), 'alm': teks(r.get('alm')), 'wil': wilayah(r), 'kg': angka_baris(r, 'kg')[0], 'sisa': max(0, angka_baris(r, 'total')[0] - angka_baris(r, 'amt')[0]), 'siap': 1 if r.get('tiba') else 0, 'foto': foto(r), 'grup': hmac.new(SAMAR, str(r.get('hp') or id).encode(), 'sha256').hexdigest()[:12]} for _, id, r in M]
     q = P.get('qris')
     return dict(o, tunggu=T, antar=sorted(A, key=lambda x: x['srh']), selesai=sorted(B, key=lambda x: -x['smp']), qris=q if q is False else {k: q[k] for k in ('nama', 'sisi', 'bit') if k in q} if isinstance(q, dict) else None)
 
@@ -718,12 +728,16 @@ def tulis_kurir(nama, m):
         elif aksi == 'sampai':
             if all(r.get('smp') for _, _, r in R):  # kiriman ulang saat sinyal jelek
                 return {'ok': 1}
+            # wajib ada foto bukti yang baru dikirim dan belum dipakai di paket mana pun
+            bukti = m.get('foto')
+            if not isinstance(bukti, str) or buka_foto(bukti, False) is None or db.execute("SELECT 1 FROM dok WHERE jalur LIKE 'catatan/%' AND instr(isi, ?) LIMIT 1", ('"%s"' % bukti,)).fetchone():
+                raise Salah('tanpa_foto')
             U, jumlah = [], 0
             for j, id, r in R:
                 amt, total, cod, ant = angka_baris(r, 'amt', 'total', 'cod', 'ant'); sisa = max(0, total - amt); jumlah += sisa
                 if r.get('smp') or r.get('beres'):
                     raise Salah('berubah')
-                u = {'smp': kini, 'bcr': cara if sisa else '', 'tn': 0, 'tns': 0}
+                u = {'smp': kini, 'fa': bukti, 'bcr': cara if sisa else '', 'tn': 0, 'tns': 0}
                 if sisa and cara == 'tunai':  # sama dengan bayar() di halaman Finance untuk paket yang sudah tiba
                     L = (r['by'] if isinstance(r.get('by'), list) and r['by'] else [[min(str(r.get('d')), datetime.fromtimestamp((r.get('at') or kini) / 1000, WITA).strftime('%Y-%m-%d')), amt]]) if amt else []
                     u.update(tn=sisa, amt=total, by=L + [[hari, sisa]], fee=min(cod, total))
@@ -743,7 +757,7 @@ def tulis_kurir(nama, m):
                     continue
                 if kini - smp > BATAL_MENIT * 60000 or r.get('tns') or (tn and amt != total):
                     raise Salah('berubah')
-                u = {'smp': 0, 'bcr': '', 'tn': 0, 'beres': 0}
+                u = {'smp': 0, 'fa': '', 'bcr': '', 'tn': 0, 'beres': 0}
                 if tn:
                     u.update(amt=amt - tn, by=(r.get('by') or [])[:-1], fee=min(cod, amt - tn))
                     if cod and amt == tn:
@@ -862,6 +876,8 @@ class Layan(BaseHTTPRequestHandler):
                 return self.kirim(200, baca_tamu(*siapa, sejak, lahir))
             if jalan == 'api/notif':
                 return self.lihat_notif()
+            if not admin and jalan.startswith('api/foto/'):
+                return self.lihat_foto(jalan[9:] if foto_kurir(siapa[0], jalan[9:]) else '', False)
             if not admin:
                 return self.kirim(200, baca_kurir(siapa[0], sejak, lahir)) if jalan == 'api/data' else self.kirim(404, {'kode': 'not_found'})
             if jalan == 'api/pengantar':
@@ -946,7 +962,7 @@ class Layan(BaseHTTPRequestHandler):
 
     def kirim_tamu(self, pintu):
         """mitra: hanya masuk dan keluar. admin dan kurir: ditambah menulis dan notifikasi"""
-        jalan = self.path[len(pintu) + 2:]; api = (pintu, jalan) in (('admin', 'api/tulis'), ('admin', 'api/foto'), ('admin', 'api/notif'), ('kurir', 'api/antar'), ('kurir', 'api/notif'))
+        jalan = self.path[len(pintu) + 2:]; api = (pintu, jalan) in (('admin', 'api/tulis'), ('admin', 'api/foto'), ('admin', 'api/notif'), ('kurir', 'api/antar'), ('kurir', 'api/foto'), ('kurir', 'api/notif'))
         if self.headers.get('Sec-Fetch-Site', 'same-origin') != 'same-origin' or self.headers.get('X-Finance' if api else 'X-Mitra') != '1':
             return self.kirim(403, {'kode': 'not_granted'})
         try:

@@ -76,7 +76,7 @@ location ^~ /admin/ { limit_req zone=paserbatas burst=60 nodelay; access_log off
   add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always; }
 location = /kurir { return 301 /kurir/; }
 location = /kurir/masuk { limit_req zone=pasermasuk burst=6 nodelay; access_log off; client_max_body_size 2k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/kurir/masuk; }
-location ^~ /kurir/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 16k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/kurir/;
+location ^~ /kurir/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 2m; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/kurir/;
   add_header Strict-Transport-Security "max-age=31536000" always; add_header X-Content-Type-Options "nosniff" always; add_header Referrer-Policy "no-referrer" always; add_header X-Robots-Tag "noindex, nofollow" always; add_header Permissions-Policy "geolocation=(), camera=(), microphone=()" always;
   add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always; }
 # PASER-FINANCE-SELESAI

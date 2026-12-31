@@ -24,6 +24,8 @@ ul{margin:8px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.5;font-
 #isi button:focus-visible,#isi a:focus-visible{outline:3px solid #0B2A5B;outline-offset:2px}
 .sibuk #isi button{opacity:.55}
 .pilih{margin-top:14px;display:grid;gap:8px}
+.pilih .ket{margin:-2px 2px 0;font-size:14px;line-height:1.4;font-weight:600;color:#4A5F86}.bukti{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:16px}
+.foto{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}#isi .foto button{padding:0;width:76px;height:76px;min-height:0;overflow:hidden;border-radius:16px;background:#E4ECFA}#isi .foto .besar{width:100%;height:auto}.foto img{display:block;width:100%;height:100%;object-fit:cover}.foto .besar img{height:auto}
 .qris{margin-top:8px;text-align:center}.qris img,.qris canvas{display:block;width:100%;max-width:320px;height:auto;margin:0 auto;border-radius:16px}.qris p{font-size:16px}
 .ringkas{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:22px}
 .ringkas b{display:block;font-size:24px;line-height:1.1;font-weight:900;letter-spacing:-.03em}.ringkas span{display:block;margin-top:3px;font-size:13px;line-height:1.3;font-weight:600;color:#4A5F86}
