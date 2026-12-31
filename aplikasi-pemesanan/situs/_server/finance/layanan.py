@@ -377,9 +377,9 @@ def baca_tamu(nama, peran, sejak, lahir):
 # ---- admin input. Pintunya /admin/: boleh mengisi order, paket, dan catatan sendiri; laba, bagi hasil, modal, dan pengaturan tidak pernah dikirim.
 # Tiap pekerjaan dicatat di tabel kerja, jadi KPI dihitung server dan tidak bisa diisi sendiri.
 PAKET = {'ong': 10000, 'ant': 5000, 'rek': '', 'batas': '', 'hitam_nama': 'Reborn Hitam', 'hitam_kas': 100, 'hitam_mitra': 0, 'silver_nama': 'Reborn Silver', 'silver_kas': 10, 'silver_mitra': 45}
-PAKET_ADMIN = ('ong', 'ant', 'rek', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
-BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10}
-BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'org', 'at')
+PAKET_ADMIN = ('ong', 'ant', 'ong_random', 'ong_kec', 'rek', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
+BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20}
+BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'org', 'at')
 MULAI_JAM = 7  # pesanan yang datang jam 21.00 sampai 07.00 dihitung menunggu sejak 07.00
 
 
