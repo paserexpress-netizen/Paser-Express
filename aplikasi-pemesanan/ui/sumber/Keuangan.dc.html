@@ -903,7 +903,8 @@ class Component extends DCLogic {
   /* ---- paket: satu baris pemasukan dengan pkt, hp, cod, ong (transit), ant (antar), dan waktu tagih, tiba, beres ---- */
   nomorHp(v) { let n = String(v || '').replace(/\D/g, ''); if (n.slice(0, 2) === '62') n = '0' + n.slice(2); else if (n[0] === '8') n = '0' + n; return /^08\d{7,12}$/.test(n) ? n : ''; }
   tautanWa(hp, teks) { return 'https://wa.me/' + (hp ? '62' + hp.slice(1) : '') + '?text=' + encodeURIComponent(teks); }
-  tagihanPaket(r) { const n = r.cod + r.ong + r.ant; return n < 1000 ? n : Math.round(n / 1000) * 1000; }
+  /* COD dibulatkan ke atas ke ribuan, baru ditambah ongkir dan antar: 50.399 + 10.000 jadi 51.000 + 10.000. Jadi sisanya tidak pernah kurang dari ongkir */
+  tagihanPaket(r) { return Math.ceil(r.cod / 1000) * 1000 + r.ong + r.ant; }
   /* wilayah tujuan paket. Ongkirnya per kg per resi: Grogot diambil di kantor (antar opsional), random ikut mobil mitra, kecamatan sudah termasuk antar */
   WILAYAH = { grogot: ['Tanah Grogot', 'ong', 'TGT'], random: ['Random', 'ong_random', 'RANDOM', /random/i], longikis: ['Longikis', 'ong_kec', 'KECAMATAN', /long ?ikis|\blks\b/i], longkali: ['Longkali', 'ong_kec', 'KECAMATAN', /long ?kali\b/i], kuaro: ['Kuaro', 'ong_kec', 'KECAMATAN', /\bkuaro\b|\bkro\b/i], batuengau: ['Batu Engau', 'ong_kec', 'KECAMATAN', /batu ?engau/i], batusopang: ['Batu Sopang', 'ong_kec', 'KECAMATAN', /batu ?sopang|batu ?kajang/i] };
   tebakWil(teks) { return Object.keys(this.WILAYAH).filter((k) => this.WILAYAH[k][3] && this.WILAYAH[k][3].test(teks || ''))[0] || 'grogot'; }
@@ -953,7 +954,7 @@ class Component extends DCLogic {
     if (salah || this.state.rows.some((q) => q.id === r.id)) { this.salah(salah || 'Resi itu sudah ada'); return; }
     this.masukkanPaket([r], { baruPk: {}, kabarPk: name + ' masuk.' });
   }
-  ubahPaket(I, f) { this.setState((s) => ({ rows: s.rows.map((r) => { if (I.indexOf(r.id) < 0) return r; const n = Object.assign({}, r, f(r)); n.total = this.tagihanPaket(n); if (n.amt) n.fee = Math.min(n.cod, n.amt); if (!n.cod !== !r.cod) n.cat = n.cat.replace(/^(NON )?COD /, n.cod ? 'COD ' : 'NON COD '); return n; }) })); }
+  ubahPaket(I, f) { this.setState((s) => ({ rows: s.rows.map((r) => { if (I.indexOf(r.id) < 0) return r; const u = f(r), n = Object.assign({}, r, u); /* menandai status tidak menghitung ulang, supaya yang sudah ditagih atau lunas tidak berubah */ if ('cod' in u || 'ong' in u) n.total = this.tagihanPaket(n); else if (n.ant !== r.ant) n.total = r.total + n.ant - r.ant; if (n.amt) n.fee = Math.min(n.cod, n.amt); if (!n.cod !== !r.cod) n.cat = n.cat.replace(/^(NON )?COD /, n.cod ? 'COD ' : 'NON COD '); return n; }) })); }
   tandai(I, k, teks) {
     const lama = {}; this.state.rows.forEach((r) => { if (I.indexOf(r.id) >= 0) lama[r.id] = r[k]; });
     this.ubahPaket(I, () => ({ [k]: Date.now() }));
