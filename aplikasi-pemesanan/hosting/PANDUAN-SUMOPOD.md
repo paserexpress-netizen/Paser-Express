@@ -1,0 +1,44 @@
+# Menayangkan website pemesanan di Sumopod dengan aman
+
+Berlaku untuk isi `paser-express-situs.zip` (aplikasi pemesanan untuk pelanggan). Finance tidak termasuk dan jangan diunggah ke tempat umum.
+Menu Sumopod di bawah mengikuti dokumentasi resminya per 24 Desember 2026. Nama menu aaPanel bisa sedikit beda antar versi.
+
+## 1. Amankan akun
+- Login Sumopod memakai Google atau kode ke email, jadi yang harus dikunci adalah email itu: nyalakan verifikasi 2 langkah.
+- Simpan semua kata sandi di aplikasi pengelola kata sandi. Jangan kirim lewat chat, termasuk ke AI.
+
+## 2. Beli VPS dan domain
+1. Dashboard > Billing > Topup.
+2. VPS > Create. Root Password: tekan Generate, lalu simpan (Sumopod tidak bisa menampilkannya lagi). Region: Jakarta. Operating System: aaPanel. Pilih paket terkecil yang memenuhi syarat aaPanel.
+3. Domains > + Domain, cari nama, Register.
+4. Domains > Manage > DNS Management > Add Record: tipe A, nama @, Select VPS. Ulangi untuk nama www.
+
+## 3. Tutup pintu yang tidak dipakai
+Bawaan Sumopod membuka semua port untuk semua orang. Di VPS > Manage > Firewall:
+1. Tambah aturan TCP 80 dan 443, sumber 0.0.0.0/0.
+2. Tambah aturan TCP 22 dan port aaPanel, sumber: IP internetmu sendiri diakhiri /32.
+3. Baru hapus aturan "ALL".
+IP internet rumah atau HP bisa berganti. Kalau tidak bisa masuk, ubah aturan ini dari dashboard.
+
+## 4. Masuk dan amankan aaPanel
+1. VPS > Manage > Web Console, masuk, jalankan `sudo bt default` untuk melihat alamat, nama pengguna, dan port panel.
+2. Di aaPanel > Settings: ganti nama pengguna dan kata sandi, nyalakan Panel SSL dan Google Authenticator, biarkan Security Entrance menyala.
+3. Pasang Nginx saja. MySQL, PHP, FTP, dan phpMyAdmin tidak diperlukan.
+
+## 5. Unggah website
+1. Website > Add site, isi domain dan www. PHP: Static. Database dan FTP: tidak dibuat.
+2. Buka folder situsnya di Files, hapus index.html bawaan, unggah zip, lalu Unzip. `index.html` harus langsung di folder itu.
+3. Hapus file zip-nya dari server.
+
+## 6. HTTPS dan pengaman
+1. Pengaturan situs > SSL > Let's Encrypt, pilih domain dan www, pasang, lalu nyalakan Force HTTPS.
+2. Pengaturan situs > Config: tempel isi `keamanan-nginx.txt` tepat sebelum tanda } terakhir, lalu Save.
+
+## 7. Rawat
+- Auto Renewal menyala (VPS > Renew) dan saldo cukup.
+- Perbarui aaPanel dan sistemnya sebulan sekali.
+- Paket berkuota: VPS dimatikan otomatis kalau kuotanya habis. Cek di tab Usage.
+- Kalau panel sedang tidak dipakai, hapus aturan port panelnya di Firewall.
+- Kalau server bermasalah: Reset VPS, lalu unggah zip lagi. Tidak ada data pelanggan yang tersimpan di server.
+
+Sumber: docs.sumopod.com (vps/buy, vps/manage-firewall, vps/web-console, vps/monitor-bandwidth, domain/use-domain), aapanel.com/docs/Function/Settings.html

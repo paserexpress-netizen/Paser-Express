@@ -50,6 +50,8 @@ Domain sendiri dipasang dari proyeknya: **Custom domains**, **Set up a custom do
 
 Tautan bisa langsung menuju satu rute, misalnya `?asal=samarinda&tujuan=grogot`. Nama kotanya: `grogot`, `balikpapan`, `samarinda`, `penajam`, `batukajang`, `banjarmasin`.
 
+Di VPS sendiri (misalnya Sumopod dengan aaPanel): langkahnya di `hosting/PANDUAN-SUMOPOD.md`, pengaman nginx-nya di `hosting/keamanan-nginx.txt`.
+
 ### Membuat ulang isi `situs/`
 
 ```bash
