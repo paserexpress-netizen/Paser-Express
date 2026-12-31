@@ -5,7 +5,7 @@ export const cari = (n, f) => { if (f(n)) return n; for (const a of n.childNodes
 const attr = (n, k) => (n.attrs.find((a) => a.name === k) || {}).value;
 /* ---- templat menjadi pemanggilan React; aturannya sama dengan ui/lokal/support.js ---- */
 const EV = Object.fromEntries('onClick onChange onInput onPointerDown onPointerMove onPointerUp onPointerCancel onPointerLeave onKeyDown onSubmit onScroll onFocus onBlur onLoad onAnimationEnd onTransitionEnd'.split(' ').map((k) => [k.toLowerCase(), k]));
-const AT = { class: 'className', for: 'htmlFor', tabindex: 'tabIndex', maxlength: 'maxLength', inputmode: 'inputMode', autocomplete: 'autoComplete', readonly: 'readOnly', crossorigin: 'crossOrigin', enterkeyhint: 'enterKeyHint' };
+const AT = { playsinline: 'playsInline',  class: 'className', for: 'htmlFor', tabindex: 'tabIndex', maxlength: 'maxLength', inputmode: 'inputMode', autocomplete: 'autoComplete', readonly: 'readOnly', crossorigin: 'crossOrigin', enterkeyhint: 'enterKeyHint' };
 const KOSONG = new Set(['input', 'img', 'br', 'hr', 'line', 'path', 'circle', 'rect']), J = JSON.stringify;
 let tetap = [], tetapKe = {};
 const unta = (k) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
@@ -19,7 +19,7 @@ const gaya = (t, lok) => {
 const susun = (n, lok) => {
   if (T.isTextNode(n)) { const t = n.value; if (!t.trim() && /\n/.test(t)) return null; const r = t.replace(/\s+/g, ' '); return nilai(t.includes('{{') && t.trim() === t ? t : r, lok); }
   if (!T.isElementNode(n)) return null;
-  const tag = n.tagName, anak = (l) => n.childNodes.map((a) => susun(a, l)).filter((a) => a !== null);
+  const tag = n.tagName.replace(/^x-t-/, ''), anak = (l) => n.childNodes.map((a) => susun(a, l)).filter((a) => a !== null);
   if (tag === 'sc-if') { const A = anak(lok); return `(${nilai(attr(n, 'value'), lok)}?${A.length === 1 ? A[0] : `$h($F,null,${A.join(',')})`}:null)`; }
   if (tag === 'sc-for') { const as = attr(n, 'as'); return `${nilai(attr(n, 'list'), lok)}.map((${as},$i)=>$h($F,{key:$i},${anak([...lok, as]).join(',')}))`; }
   if (tag === 'dc-import') return `$h(${attr(n, 'name')},{${n.attrs.filter((x) => x.name !== 'name' && !x.name.startsWith('hint-')).map((x) => J(unta(x.name)) + ':' + nilai(x.value, lok)).join(',')}})`;
@@ -28,7 +28,8 @@ const susun = (n, lok) => {
 };
 export function terjemah(html) {
   tetap = []; tetapKe = {};
-  const pohon = parse(html), xdc = cari(pohon, (n) => n.tagName === 'x-dc'), helmet = cari(xdc, (n) => n.tagName === 'helmet');
+  /* parser HTML membuang sc-for dari dalam <tbody>, jadi nama unsur tabel disamarkan dulu */
+  const pohon = parse(html.replace(/<(\/?)(table|thead|tbody|tr|th|td)(?=[\s>])/g, '<$1x-t-$2')), xdc = cari(pohon, (n) => n.tagName === 'x-dc'), helmet = cari(xdc, (n) => n.tagName === 'helmet');
   return {
     gaya: cari(helmet, (n) => n.tagName === 'style').childNodes[0].value,
     kelas: cari(pohon, (n) => n.tagName === 'script' && n.attrs.some((a) => a.name === 'data-dc-script')).childNodes[0].value,

@@ -207,6 +207,8 @@ const tombol=document.querySelector('.bilah button'),gambarSuara=()=>{tombol.set
 tombol.addEventListener('click',()=>S.ubah());S.dengar(gambarSuara);gambarSuara();
 createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Component)));`;
 const jsFin = (await esbuild.build({ stdin: { contents: modulFin, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
+const jsBaca = (await esbuild.build({ entryPoints: [path.join(D, 'finance/baca.js')], bundle: true, minify: true, write: false, format: 'iife', globalName: 'PASER_BACA', platform: 'browser', target: ['es2020', 'safari15'], legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
+tulisFin('baca.js', jsBaca); for (const [n, asal] of [['pekerja.js', 'tesseract.js/dist/worker.min.js'], ['inti.js', 'tesseract.js-core/tesseract-core-simd-lstm.wasm.js'], ['ind.traineddata.gz', '@tesseract.js-data/ind/4.0.0_best_int/ind.traineddata.gz'], ['barcode.wasm', 'zxing-wasm/dist/reader/zxing_reader.wasm']]) tulisFin('baca/' + n, fs.readFileSync(path.join(D, 'node_modules', asal)));
 tulisFin('app.js', jsFin); for (const w of [600, 700, 800, 900]) tulisFin(`huruf/montserrat-${w}.woff2`, fs.readFileSync(path.join(D, `studio/huruf/montserrat-latin-${w}-normal.woff2`)));
 for (const n of ['favicon-48.png', 'apple-touch-icon.png']) tulisFin('ikon/' + n, fs.readFileSync(path.join(D, 'ui/ikon', n)));
 tulisFin('index.html', `<!doctype html>

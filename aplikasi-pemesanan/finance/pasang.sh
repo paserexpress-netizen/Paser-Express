@@ -54,7 +54,10 @@ echo 'limit_req_zone $binary_remote_addr zone=paserbatas:5m rate=180r/m;' > "$B"
 cat >> "$R" <<'X'
 # PASER-FINANCE
 location = /finance { return 301 /finance/; }
-location ^~ /finance/ { auth_basic "Finance Paser Express"; auth_basic_user_file /var/lib/paser-finance/kunci; limit_req zone=paserbatas burst=60 nodelay; expires -1; access_log off; alias /var/lib/paser-finance/halaman/; index index.html; }
+location ^~ /finance/ { auth_basic "Finance Paser Express"; auth_basic_user_file /var/lib/paser-finance/kunci; limit_req zone=paserbatas burst=60 nodelay; expires -1; access_log off; alias /var/lib/paser-finance/halaman/; index index.html;
+  add_header Strict-Transport-Security "max-age=31536000" always; add_header X-Content-Type-Options "nosniff" always; add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+  add_header Permissions-Policy "geolocation=(), camera=(self), microphone=()" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always; }
 location ^~ /finance/api/ { auth_basic "Finance Paser Express"; auth_basic_user_file /var/lib/paser-finance/kunci; limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 2m; proxy_cache off; proxy_buffering off; proxy_set_header X-Pengguna $remote_user; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/; }
 # PASER-FINANCE-SELESAI
 X

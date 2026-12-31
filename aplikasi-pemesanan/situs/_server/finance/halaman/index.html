@@ -22,13 +22,14 @@ body{margin:0}
 .fin input::placeholder,.fin textarea::placeholder{color:#5B7098;opacity:1}
 .fin :focus-visible{outline:3px solid #0B2A5B;outline-offset:2px}
 .fin .kotak{border-radius:16px;background:#F2F6FD}
+.fin .berkas:focus-within{outline:3px solid #0B2A5B;outline-offset:2px}
 .fin .kotak:focus-within{box-shadow:inset 0 0 0 2.5px #0B2A5B}
 .fin .kotak :focus-visible{outline:none}
 .fin .isi{max-width:1160px;margin:0 auto;padding:16px 16px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
 .fin .kol{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .fin .penuh{grid-column:1/-1}
 .fin .menu{order:2;border-top:1px solid #D3DFF2}
-.fin .menu button{flex:1;flex-direction:column;gap:3px;font-size:13px}
+.fin .menu button{flex:1;min-width:0;flex-direction:column;gap:3px;font-size:clamp(11.5px,3.3cqw,13px)}
 .fin .geser{scrollbar-width:none}
 .fin .geser::-webkit-scrollbar{display:none}
 .fin .tabel{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
