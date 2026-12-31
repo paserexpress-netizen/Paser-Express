@@ -131,6 +131,7 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `node uji-jadwal.js` | mencocokkan semua rute, jam, tarif, dan tambahan kursi depan dengan dua poster |
 | `node uji-game.js` | memainkan ketiga game sampai selesai; mesinnya di `sumber/game.js`, tautan langsung `/pesan/?main=menu` |
 | `node uji-statistik.js [folder]` | penghitung pengunjung, pencatat di website dan aplikasi, dan halaman `/statistik/` |
+| `node uji-finance-paket.js [folder]` | Menu Paket dari tempel pesan sampai selesai, termasuk isi pesan WhatsApp |
 | `node uji-finance-suara.js` | Bunyi di Finance: tiap tindakan, tombol bisu, dan catatan dari perangkat lain yang diam |
 | `node uji-finance.js [folder]` | Finance di server sendiri: penyimpan data, dua perangkat, pesanan WhatsApp, sambungan putus |
 | `node uji-situs.js` | memakai `situs/pesan/` seperti pemesan: isian kosong, tombol kembali, tiket di hari lain, lokasi, laptop |
@@ -159,5 +160,7 @@ node render.js hasil 440 400 48 '[{"a":"mes"}]'
 - `finance/layanan.py` menyimpan catatan di `/var/lib/paser-finance/data/buku.db` (SQLite). Layanan `paser-finance` hanya bisa dihubungi Nginx lewat soket. Tiap perubahan dicatat beserta nama akunnya selama setahun, dan salinan harian disimpan 30 hari di `data/cadangan/`.
 - `finance/awan.js` menyambungkan halaman Finance ke layanan itu; tampilannya tetap dari `ui/sumber/Keuangan.dc.html`.
 - `finance/akun.sh` dipasang sebagai `/root/akun.sh`: `bash /root/akun.sh finance NAMA` (buat akun atau ganti sandi), tambah `hapus` untuk menghapus. `statistik` juga bisa.
-- Pesanan dari aplikasi umum tidak masuk sendiri ke Finance. Tempel pesan WhatsApp-nya di Catat, lalu muncul di Belum lunas. Nomor dan alamat pemesan tidak ikut disimpan.
+- Pesanan dari aplikasi umum tidak masuk sendiri ke Finance. Tempel pesan WhatsApp-nya di Catat, lalu muncul di Belum lunas. Nomor pemesan disimpan untuk menagih, alamatnya tidak.
+- Menu Paket: tempel pesan konfirmasi kurir (nama, resi, nomor, COD terbaca sendiri), lalu tagih, kabari tiba, dan tandai lunas atau selesai. Pesan WhatsApp dibuka lewat tautan `wa.me`, jadi tetap dikirim dengan tangan dan foto tidak bisa ikut. Rekening kurir, batas transfer, dan biaya diisi di Atur, bukan di kode.
+- Uang COD dicatat sebagai setoran (`fee`), jadi hanya biaya transit dan antar yang masuk laba.
 - Reset VPS menghapus catatan. Unduh cadangan dari Atur sebelum itu.

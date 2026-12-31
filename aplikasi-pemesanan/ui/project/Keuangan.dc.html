@@ -92,6 +92,7 @@ body{margin:0}
 <label class="kotak" style="flex: 1; min-width: 0; background: #FFFFFF; display: block; padding: 6px 12px 4px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Uang diterima</span><input type="text" inputmode="decimal" value="{{ o.isi }}" onChange="{{ o.ubah }}" onBlur="{{ o.selesai }}" placeholder="Rp0" style="display: block; width: 100%; height: 26px; padding: 0; font-size: 16px; font-weight: 800"></label>
 <button onClick="{{ o.lunas }}" style="flex: none; min-height: 48px; padding: 0 16px; border-radius: 16px; background: #0B2A5B; color: #FFFFFF; font-size: 14px; font-weight: 800">{{ o.tombol }}</button>
 </div>
+<sc-if value="{{ o.wa }}" hint-placeholder-val="{{ false }}"><a href="{{ o.wa }}" target="_blank" rel="noopener" onClick="{{ o.tagih }}" style="margin-top: 8px; display: grid; place-items: center; height: 48px; border-radius: 16px; background: #E4ECFA; color: #0B2A5B; font-size: 14px; font-weight: 800; text-decoration: none">Tagih ke WhatsApp</a></sc-if>
 </article>
 </sc-for>
 </section>
@@ -135,6 +136,43 @@ body{margin:0}
 <sc-for list="{{ cari.daftar }}" as="r" hint-placeholder-count="8"><div style="display: flex; align-items: center; border-bottom: 1px solid #E4ECFA"><button onClick="{{ r.ubah }}" style="flex: 1; min-width: 0; min-height: 58px; padding: 9px 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left"><span style="min-width: 0"><span style="display: block; font-size: 15px; line-height: 1.25; font-weight: 800">{{ r.nama }}</span><span style="display: block; font-size: 13px; line-height: 1.3; color: #4A5F86">{{ r.ket }}</span></span><span style="flex: none; font-size: 15px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums">{{ r.nilai }}</span></button><button aria-label="{{ r.ucapHapus }}" onClick="{{ r.hapus }}" style="flex: none; width: 44px; height: 44px; margin-right: -10px; color: #4A5F86; display: grid; place-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></div></sc-for>
 <sc-if value="{{ cari.masih }}" hint-placeholder-val="{{ false }}"><button onClick="{{ cari.lagi }}" style="width: 100%; height: 50px; font-size: 15px; font-weight: 800; color: #1546A8">Tampilkan lagi</button></sc-if>
 </section>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ di.paket }}" hint-placeholder-val="{{ false }}">
+<div class="isi">
+<div class="kol">
+<section style="border-radius: 26px; background: #FFFFFF; padding: 16px">
+<label style="display: block"><span style="display: block; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">Paket baru</span><span style="display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: #4A5F86">Salin pesan konfirmasi dari grup kurir, lalu tempel. Nama, resi, nomor, dan COD terisi sendiri. Boleh beberapa pesan sekaligus.</span><textarea class="kotak" data-f="paket" rows="2" value="{{ pk.tempel }}" onChange="{{ pk.ubahTempel }}" placeholder="Tempel di sini" style="display: block; width: 100%; margin-top: 10px; padding: 12px 14px; resize: none; font-size: 16px"></textarea></label>
+<sc-if value="{{ pk.kabar }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 8px 2px 0; font-size: 14px; line-height: 1.35; font-weight: 700">{{ pk.kabar }}</p></sc-if>
+<button aria-expanded="{{ pk.tulis }}" onClick="{{ pk.ubahTulis }}" style="margin-top: 6px; height: 44px; font-size: 14px; font-weight: 800; color: #1546A8">{{ pk.ajakTulis }}</button>
+<sc-if value="{{ pk.tulis }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ pk.isian }}" as="i" hint-placeholder-count="4"><label class="kotak" style="display: block; padding: 7px 14px 5px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">{{ i.nama }}</span><input type="text" inputmode="{{ i.papan }}" value="{{ i.isi }}" onChange="{{ i.ubah }}" placeholder="{{ i.contoh }}" style="display: block; width: 100%; height: 30px; padding: 0; font-size: 16px; font-weight: 700"></label></sc-for></div>
+<button onClick="{{ pk.tambah }}" style="margin-top: 8px; width: 100%; height: 50px; border-radius: 17px; background: #0B2A5B; color: #FFFFFF; font-size: 15px; font-weight: 800">Tambah paket</button>
+</sc-if>
+</section>
+</div>
+<div class="kol">
+<div role="group" aria-label="Status paket" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ pk.saring }}" as="k" hint-placeholder-count="6"><button aria-pressed="{{ k.pilih }}" onClick="{{ k.ambil }}" style="min-height: 44px; padding: 0 14px; border-radius: 15px; background: {{ k.latar }}; color: {{ k.tinta }}; font-size: 14px; font-weight: 800">{{ k.nama }}</button></sc-for></div>
+<label class="kotak" style="display: block; padding: 0 14px; background: #FFFFFF"><input type="search" aria-label="Cari paket" value="{{ pk.cari }}" onChange="{{ pk.ubahCari }}" placeholder="Cari nama, resi, atau nomor" style="display: block; width: 100%; height: 48px; padding: 0; font-size: 16px; font-weight: 700"></label>
+<sc-if value="{{ pk.kosong }}" hint-placeholder-val="{{ false }}"><p style="margin: 4px 4px 0; font-size: 14px; line-height: 1.4; color: #4A5F86">{{ pk.kosong }}</p></sc-if>
+<sc-for list="{{ pk.daftar }}" as="o" hint-placeholder-count="3">
+<article style="border-radius: 24px; background: #FFFFFF; padding: 16px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 17px; line-height: 1.25; font-weight: 900; letter-spacing: -.01em"><span style="min-width: 0; overflow-wrap: anywhere">{{ o.nama }}</span><span style="white-space: nowrap">{{ o.total }}</span></div>
+<div style="margin-top: 3px; display: flex; justify-content: space-between; gap: 10px; font-size: 13px; line-height: 1.4; color: #4A5F86"><span style="min-width: 0; overflow-wrap: anywhere">{{ o.resi }}</span><span style="white-space: nowrap; font-weight: 800; color: {{ o.warna }}">{{ o.status }}</span></div>
+<div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ o.tautan }}" as="k" hint-placeholder-count="1"><a href="{{ k.ke }}" target="_blank" rel="noopener" onClick="{{ k.tekan }}" style="flex: 1 1 auto; min-height: 48px; box-sizing: border-box; padding: 6px 14px; border-radius: 16px; background: {{ k.latar }}; color: {{ k.tinta }}; font-size: 14px; line-height: 1.2; font-weight: 800; text-decoration: none; text-align: center; display: grid; place-items: center">{{ k.nama }}</a></sc-for>
+<sc-for list="{{ o.tombol }}" as="k" hint-placeholder-count="1"><button onClick="{{ k.tekan }}" style="flex: 1 1 auto; min-height: 48px; padding: 6px 14px; border-radius: 16px; background: {{ k.latar }}; color: {{ k.tinta }}; font-size: 14px; line-height: 1.2; font-weight: 800">{{ k.nama }}</button></sc-for>
+</div>
+<div style="margin-top: 4px; margin-bottom: -8px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><button aria-expanded="{{ o.buka }}" aria-label="{{ o.ucapRinci }}" onClick="{{ o.rinci }}" style="height: 44px; font-size: 14px; font-weight: 800; color: #1546A8">{{ o.ajakRinci }}</button><button aria-pressed="{{ o.antar }}" onClick="{{ o.ubahAntar }}" style="height: 44px; font-size: 14px; font-weight: 800; color: #1546A8">{{ o.ajakAntar }}</button></div>
+<sc-if value="{{ o.buka }}" hint-placeholder-val="{{ false }}">
+<div style="margin: 6px 0 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ o.isian }}" as="i" hint-placeholder-count="4"><label class="kotak" style="grid-column: {{ i.lebar }}; display: block; padding: 7px 14px 5px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">{{ i.nama }}</span><input type="text" inputmode="{{ i.papan }}" value="{{ i.isi }}" onChange="{{ i.ubah }}" onBlur="{{ i.selesai }}" placeholder="{{ i.contoh }}" style="display: block; width: 100%; height: 30px; padding: 0; font-size: 16px; font-weight: 700"></label></sc-for></div>
+<div style="margin-top: 8px; display: flex; gap: 8px"><button onClick="{{ o.keCatat }}" style="flex: 1; min-height: 48px; padding: 6px 12px; border-radius: 16px; background: #E4ECFA; font-size: 14px; font-weight: 800">{{ o.kategori }}</button><button aria-label="{{ o.ucapHapus }}" onClick="{{ o.hapus }}" style="flex: none; min-height: 48px; padding: 6px 16px; border-radius: 16px; background: #E4ECFA; font-size: 14px; font-weight: 800">Hapus</button></div>
+</sc-if>
+</article>
+</sc-for>
+<sc-if value="{{ pk.masih }}" hint-placeholder-val="{{ false }}"><button onClick="{{ pk.lagi }}" style="width: 100%; height: 50px; font-size: 15px; font-weight: 800; color: #1546A8">Tampilkan lagi</button></sc-if>
 </div>
 </div>
 </sc-if>
@@ -194,6 +232,11 @@ body{margin:0}
 </section>
 </div>
 <div class="kol">
+<sc-if value="{{ atur.adaPaket }}" hint-placeholder-val="{{ false }}"><section style="border-radius: 26px; background: #FFFFFF; padding: 16px">
+<h2 style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">Paket dan tagihan</h2>
+<p style="margin: 6px 0 12px; font-size: 14px; line-height: 1.4; color: #4A5F86">Dipakai untuk mengisi pesan WhatsApp ke customer.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ atur.paket }}" as="i" hint-placeholder-count="6"><label class="kotak" style="grid-column: {{ i.lebar }}; display: block; padding: 7px 14px 5px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">{{ i.nama }}</span><input type="text" inputmode="{{ i.papan }}" value="{{ i.isi }}" onChange="{{ i.ubah }}" onBlur="{{ i.selesai }}" placeholder="{{ i.contoh }}" style="display: block; width: 100%; height: 30px; padding: 0; font-size: 16px; font-weight: 700"></label></sc-for></div>
+</section></sc-if>
 <sc-for list="{{ atur.kategori }}" as="q" hint-placeholder-count="2"><section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 16px">
 <h2 style="margin: 0 0 12px; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">{{ q.judul }}</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{ q.daftar }}" as="k" hint-placeholder-count="8"><span style="display: inline-flex; align-items: center; height: 44px; padding-left: 14px; border-radius: 15px; background: #F2F6FD; font-size: 14px; font-weight: 700">{{ k.nama }}<button aria-label="{{ k.ucap }}" onClick="{{ k.hapus }}" style="width: 44px; height: 44px; color: #4A5F86; display: grid; place-items: center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"></path></svg></button></span></sc-for></div>
@@ -216,6 +259,7 @@ class Component extends DCLogic {
   KOTA = { grogot: ['#0B8763', '/_blob/7d373236083e6ffdc036a8c76c92732f'], penajam: ['#FF8A3D', '/_blob/fe6d9792a8a1736280e8ee3fdda9e9b2'], balikpapan: ['#1E6FE0', '/_blob/7e5641f0866ba7a11cfe27be626342d3'], samarinda: ['#D43A70', '/_blob/c4e7cdd8f82406f4f29211ccd11f709f'], batukajang: ['#5B35D6', '/_blob/93db66be85e03335b7b91643ced54f65'], banjarmasin: ['#FFC02E', '/_blob/d89e6d60d0618963a5db8224e9a5dab9'] };
   MASUK = ['Travel BPN SMD Ferry', 'Travel BPN Speed', 'Travel PNJ', 'Travel BJM', 'TRANSIT BK LKS KRO', 'Jastip Express', 'COD TGT', 'COD RANDOM', 'NON COD TGT', 'NON COD RANDOM'];
   KELUAR = ['Kurir', 'Mobil', 'BBM', 'Speedboat', 'Mitra Travel', 'Driver', 'Penyebrangan', 'Travel BJM', 'Kantor', 'JNT', 'Operasional', 'TOL', 'Akomodasi'];
+  PAKET = { ong: 10000, ant: 5000, rek: '', batas: '', jam: '10.00 sampai 17.00 WITA (tutup sementara jam 12.00 sampai 13.00 dan 15.30 sampai 16.00)', antar: 'jam 16.00' };
   KUNCI = 'paser-finance-kanvas-v1';
 
   state = this.awal();
@@ -227,7 +271,7 @@ class Component extends DCLogic {
     const d = p.layar ? null : this.daring ? this.bacaTunda() : this.baca(), ada = d && Array.isArray(d.rows);
     const s = {
       layar: p.layar || 'ringkas', rows: ada ? d.rows.filter((r) => r && r.id && r.d) : [], lihat: ada && d.lihat || [], contoh: ada ? !!d.contoh : true,
-      masuk: ada && d.masuk || this.MASUK, keluar: ada && d.keluar || this.KELUAR, target: ada && d.target || {},
+      masuk: ada && d.masuk || this.MASUK, keluar: ada && d.keluar || this.KELUAR, target: ada && d.target || {}, paket: this.PAKET, saring: 'semua', cariPaket: '', banyakPaket: 20, tempelPk: '', kabarPk: '', tulisPk: false, baruPk: {}, bukaPk: '',
       y: +h.slice(0, 4), m: +h.slice(5, 7), jangka: 'bulan', dari: h.slice(0, 8) + '01', sampai: h, ty: +h.slice(0, 4),
       f: this.kosong('in'), ketik: {}, cari: '', banyak: 20, sorot: -1, tabel: false, tempel: '', kabarTempel: '', baru: { masuk: '', keluar: '' }, teksSalin: '', kabar: '', balik: null,
       sambung: this.daring ? 'muat' : 'ok', antre: false, tolak: ''
@@ -266,8 +310,9 @@ class Component extends DCLogic {
     Object.keys(this.tahu).forEach((id) => { if (!ada[id]) D.push({ id, r: null }); });
     return D;
   }
-  isiAtur(k) { const v = this.state[k]; return k === 'target' ? this.sidik(v) : JSON.stringify(v); }
-  aturBeda() { return this.aturTahu ? ['masuk', 'keluar', 'target'].filter((k) => this.isiAtur(k) !== this.aturTahu[k]) : []; }
+  ATUR() { return this.server ? ['masuk', 'keluar', 'target', 'paket'] : ['masuk', 'keluar', 'target']; }
+  isiAtur(k) { const v = this.state[k]; return k === 'target' || k === 'paket' ? this.sidik(v) : JSON.stringify(v); }
+  aturBeda() { return this.aturTahu ? this.ATUR().filter((k) => this.isiAtur(k) !== this.aturTahu[k]) : []; }
   titipkan(D) {
     const B = D.concat(this.siap ? [] : this.buang.map((id) => ({ id, r: null })));
     try { if (B.length) localStorage.setItem(this.KUNCI_TUNDA, JSON.stringify(B.map((q) => ({ id: q.id, r: q.r, w: this.wadah[q.id] })))); else localStorage.removeItem(this.KUNCI_TUNDA); } catch (e) { /* mode privat: titipan hanya di layar */ }
@@ -299,7 +344,7 @@ class Component extends DCLogic {
           } finally { K.forEach((q) => { delete this.terbang[q.id]; }); }
         } else if (A.length) {
           const o = {}, t = {};
-          (this.aturAda ? A : ['masuk', 'keluar', 'target']).forEach((k) => { o[k] = JSON.parse(JSON.stringify(this.state[k])); t[k] = this.isiAtur(k); });
+          (this.aturAda ? A : this.ATUR()).forEach((k) => { o[k] = JSON.parse(JSON.stringify(this.state[k])); t[k] = this.isiAtur(k); });
           this.aturTerbang = true;
           try { const dok = this.db.doc('atur/utama'); if (this.aturAda) await dok.update(o); else await dok.set(o); this.aturAda = true; Object.assign(this.aturTahu, t); } finally { this.aturTerbang = false; }
         } else break;
@@ -341,7 +386,7 @@ class Component extends DCLogic {
     if (this.aturTerbang || (!d.exists && d.metadata.fromCache)) return;
     const v = d.exists ? d.data() : {}, o = {}, beda = this.aturBeda(), t = this.aturTahu || {};
     this.aturAda = d.exists;
-    [['masuk', this.MASUK], ['keluar', this.KELUAR], ['target', {}]].forEach(([k, awal]) => { const x = v[k] ? JSON.parse(JSON.stringify(v[k])) : awal; t[k] = k === 'target' ? this.sidik(x) : JSON.stringify(x); if (beda.indexOf(k) < 0) o[k] = x; });
+    [['masuk', this.MASUK], ['keluar', this.KELUAR], ['target', {}], ['paket', this.PAKET]].filter(([k]) => this.ATUR().indexOf(k) >= 0).forEach(([k, awal]) => { const x = v[k] ? JSON.parse(JSON.stringify(v[k])) : awal; t[k] = k === 'target' || k === 'paket' ? this.sidik(x) : JSON.stringify(x); if (beda.indexOf(k) < 0) o[k] = x; });
     this.aturTahu = t; this.senyap = true;
     this.setState(o);
   }
@@ -560,7 +605,7 @@ class Component extends DCLogic {
     const m = this.suara.main, beda = (k) => a[k] !== b[k], ubahan = beda('rows') && a.contoh === b.contoh;
     if (ubahan) {
       const A = {}, K = {}, baru = [], naik = []; let hilang = 0, turun = 0;
-      a.rows.forEach((r) => { A[r.id] = r; }); b.rows.forEach((r) => { K[r.id] = 1; const l = A[r.id]; if (!l) baru.push(r); else if (r.total && r.amt > l.amt && (!l.amt || b.layar === 'ringkas')) naik.push(r); else if (l.amt && !r.amt) turun++; });
+      a.rows.forEach((r) => { A[r.id] = r; }); b.rows.forEach((r) => { K[r.id] = 1; const l = A[r.id]; if (!l) baru.push(r); else if (r.total && r.amt > l.amt && (!l.amt || b.layar !== 'catat')) naik.push(r); else if (l.amt && !r.amt) turun++; });
       a.rows.forEach((r) => { if (!K[r.id]) hilang++; });
       if ((a.balik && !b.balik && baru.length) || turun) return m('mundur', 2);
       if (baru.length) return m(baru.length > 1 || !baru[0].amt ? 'sampai' : baru[0].t === 'in' ? 'masuk' : 'keluar');
@@ -568,10 +613,12 @@ class Component extends DCLogic {
       if (naik.length) return m(naik[0].amt >= naik[0].total ? 'lunas' : 'koin');
     }
     if (beda('contoh')) return m(b.contoh ? 'buka' : 'tutup');
-    if (beda('layar')) return m('pilih', ['ringkas', 'catat', 'laporan', 'atur'].indexOf(b.layar) + 1);
+    if (beda('layar')) return m('pilih', ['ringkas', 'catat', 'laporan', 'atur', 'paket'].indexOf(b.layar) + 1);
     if (beda('kabarTempel') && b.kabarTempel) return m('gagal');
     if (beda('masuk') || beda('keluar')) return m(b.masuk.length + b.keluar.length > a.masuk.length + a.keluar.length ? 'tambah' : 'kurang', 2);
-    if (beda('target')) return m('koin');
+    if (beda('target') || beda('paket')) return m('koin');
+    if (beda('saring')) return m('pilih', ['semua', 'baru', 'tagih', 'lunas', 'tiba', 'beres'].indexOf(b.saring) + 1);
+    if (beda('tulisPk') || beda('bukaPk')) return m(b.tulisPk || b.bukaPk ? 'buka' : 'tutup');
     if (beda('jangka')) return m('pilih', ['bulan', 'tahun', 'lima', 'rentang'].indexOf(b.jangka) + 2);
     if (beda('y') || beda('m')) return m('hari', b.m);
     if (beda('ty')) return m('hari', b.ty);
@@ -588,7 +635,7 @@ class Component extends DCLogic {
     this.sambungkan();
   }
   componentDidUpdate() {
-    const s = this.state, k = [s.rows, s.masuk, s.keluar, s.target, s.contoh], lalu = this.lalu; this.lalu = s;
+    const s = this.state, k = [s.rows, s.masuk, s.keluar, s.target, s.contoh, s.paket], lalu = this.lalu; this.lalu = s;
     if (lalu && lalu !== s && !this.dariLuar && !this.senyap) this.bunyikan(lalu, s);
     this.senyap = false;
     this.terimaPesanan();
@@ -619,12 +666,14 @@ class Component extends DCLogic {
     this.kabari('Catatan dihapus', () => this.setState((s) => ({ rows: [r].concat(s.rows), kabar: '', balik: null })));
   }
   bayar(id, n) {
-    const lama = this.state.rows;
+    const lama = this.state.rows, r0 = lama.filter((r) => r.id === id)[0];
+    if (r0 && r0.pkt && n.amt) n = Object.assign({ fee: Math.min(r0.cod, n.amt) }, n);
     this.setState((s) => ({ rows: s.rows.map((r) => (r.id === id ? Object.assign({}, r, n) : r)), ketik: Object.assign({}, s.ketik, { [id]: undefined }) }));
     this.kabari(n.amt ? this.rp(n.amt) + ' masuk ke laporan' : 'Ditandai lunas', () => this.setState({ rows: lama, kabar: '', balik: null }));
   }
   tempelkan = (e) => {
     const teks = e.target.value;
+    if (this.server && /nomor resi/i.test(teks)) { this.setState({ layar: 'paket', tempel: '', kabarTempel: '' }); this.tempelPaket(teks); return; }
     if (/Rute: .+ ke /.test(teks) && /Perkiraan total: Rp/.test(teks)) { this.tempelPesanan(teks); return; }
     if (!/\t/.test(teks)) { this.setState({ tempel: teks, kabarTempel: teks.trim() ? 'Salin beberapa sel sekaligus dari Sheets, lalu tempel di sini.' : '' }); return; }
     const s = this.state, t = s.f.t, K = t === 'in' ? s.masuk : s.keluar, baik = []; let buruk = 0;
@@ -637,7 +686,92 @@ class Component extends DCLogic {
     });
     this.setState((z) => ({ rows: baik.concat(z.rows), tempel: '', kabarTempel: baik.length + ' baris masuk ke ' + (t === 'in' ? 'pemasukan' : 'pengeluaran') + '.' + (buruk ? ' ' + buruk + ' baris dilewati karena tanggal, nama, atau kategorinya belum cocok.' : '') }));
   };
-  /* pesan WhatsApp dari aplikasi pemesanan jadi baris belum lunas; nomor dan alamat pemesan tidak ikut disimpan */
+  /* ---- paket: satu baris pemasukan dengan pkt, hp, cod, ong (transit), ant (antar), dan waktu tagih, tiba, beres ---- */
+  nomorHp(v) { let n = String(v || '').replace(/\D/g, ''); if (n.slice(0, 2) === '62') n = '0' + n.slice(2); else if (n[0] === '8') n = '0' + n; return /^08\d{7,12}$/.test(n) ? n : ''; }
+  tautanWa(hp, teks) { return 'https://wa.me/' + (hp ? '62' + hp.slice(1) : '') + '?text=' + encodeURIComponent(teks); }
+  tagihanPaket(r) { const n = r.cod + r.ong + r.ant; return n < 1000 ? n : Math.round(n / 1000) * 1000; }
+  katPaket(cod, teks) { return (cod ? 'COD ' : 'NON COD ') + (/random/i.test(teks) ? 'RANDOM' : 'TGT'); }
+  tahap(r) { return r.beres ? 'beres' : r.tiba ? 'tiba' : r.amt && r.amt >= r.total ? 'lunas' : r.tagih ? 'tagih' : 'baru'; }
+  buatPaket(o, i) {
+    const r = { id: o.resi ? 'pk' + o.resi.toLowerCase() : 'pk-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), t: 'in', d: this.hariIni(), ref: o.resi, name: o.name, cat: this.katPaket(o.cod, o.teks), amt: 0, tax: 0, fee: 0, note: '', at: Date.now() + (i || 0), pkt: 1, hp: o.hp, cod: o.cod, ong: this.state.paket.ong, ant: 0, tagih: 0, tiba: 0, beres: 0 };
+    r.total = this.tagihanPaket(r); return r;
+  }
+  masukkanPaket(B, o) { this.setState((s) => Object.assign({ rows: B.concat(s.rows), masuk: s.masuk.concat(B.map((r) => r.cat).filter((c, i, A) => s.masuk.indexOf(c) < 0 && A.indexOf(c) === i)), saring: 'semua', cariPaket: '' }, o)); }
+  /* pesan konfirmasi kurir: nama di depan, resi, nomor HP di dalam alamat, dan total COD; alamatnya tidak disimpan */
+  tempelPaket(teks) {
+    const ada = {}, B = []; let buruk = 0, sudah = 0, tanpaHp = 0;
+    this.state.rows.forEach((r) => { ada[r.id] = 1; });
+    teks.replace(/\r/g, '').replace(/[\u200e\u200f\u202a-\u202e*]/g, '').split(/(?=halo\s+kak)/i).filter((p) => /resi/i.test(p)).forEach((p) => {
+      const isi = (re) => ((p.match(re) || [])[1] || '').trim(), resi = isi(/resi\s*[:【\[(]*\s*([A-Za-z0-9-]{8,25})/i).toUpperCase(), name = isi(/halo\s+kak\s*[【\[]\s*([^】\]\n]+)/i) || isi(/halo\s+kak\s+([^,\n]+)/i);
+      const hp = this.nomorHp((p.replace(/[()]/g, ' ').match(/(?:^|\D)((?:\+?62|0)[ -]?8(?:[ -]?\d){7,11})(?!\d)/) || [])[1]), uang = isi(/total(?:nya)?\D{0,12}([\d.,]+)/i).replace(/[.,]+$/, ''), cod = uang ? this.angka(uang) : 0;
+      if (!/\d/.test(resi) || !name || isNaN(cod) || (!cod && /paket\s+COD/i.test(p))) { buruk++; return; }
+      const r = this.buatPaket({ resi, name, hp, cod, teks: p }, B.length);
+      if (ada[r.id]) { sudah++; return; }
+      ada[r.id] = 1; if (!hp) tanpaHp++; B.push(r);
+    });
+    if (!B.length && !buruk && !sudah) buruk = 1;
+    const kabar = [B.length ? (B.length === 1 ? B[0].name : B.length + ' paket') + ' masuk, siap ditagih.' : '', tanpaHp ? tanpaHp + ' paket belum ada nomornya, isi di Rincian.' : '', sudah ? sudah + ' resi sudah pernah dimasukkan.' : '', buruk ? buruk + ' pesan tidak terbaca, salin pesannya utuh.' : ''].filter(Boolean).join(' ');
+    if (B.length) this.masukkanPaket(B, { tempelPk: '', kabarPk: kabar }); else { this.suara.main('gagal'); this.setState({ tempelPk: sudah && !buruk ? '' : teks, kabarPk: kabar }); }
+  }
+  tambahPaket() {
+    const b = this.state.baruPk, name = (b.name || '').trim(), resi = (b.resi || '').replace(/\s/g, '').toUpperCase(), hp = this.nomorHp(b.hp), cod = b.cod ? this.angka(b.cod) : 0;
+    const salah = !name ? 'Isi nama customer' : (b.hp || '').trim() && !hp ? 'Nomor WhatsApp belum benar' : isNaN(cod) ? 'COD harus angka' : resi && !/^[A-Z0-9-]{4,30}$/.test(resi) ? 'Resi hanya huruf dan angka' : '', r = salah ? null : this.buatPaket({ resi, name, hp, cod, teks: name });
+    if (salah || this.state.rows.some((q) => q.id === r.id)) { this.salah(salah || 'Resi itu sudah ada'); return; }
+    this.masukkanPaket([r], { baruPk: {}, kabarPk: name + ' masuk.' });
+  }
+  ubahPaket(I, f) { this.setState((s) => ({ rows: s.rows.map((r) => { if (I.indexOf(r.id) < 0) return r; const n = Object.assign({}, r, f(r)); n.total = this.tagihanPaket(n); if (n.amt) n.fee = Math.min(n.cod, n.amt); if (!n.cod !== !r.cod) n.cat = n.cat.replace(/^(NON )?COD /, n.cod ? 'COD ' : 'NON COD '); return n; }) })); }
+  tandai(I, k, teks) {
+    const lama = {}; this.state.rows.forEach((r) => { if (I.indexOf(r.id) >= 0) lama[r.id] = r[k]; });
+    this.ubahPaket(I, () => ({ [k]: Date.now() }));
+    this.kabari(teks, () => { this.setState({ kabar: '', balik: null }); this.suara.main('mundur', 2); this.ubahPaket(I, (r) => ({ [k]: lama[r.id] })); });
+  }
+  /* paket lain milik nomor yang sama pada tahap yang sama ditagih atau dikabari dalam satu pesan */
+  sekawan(r) { const t = this.tahap(r); return this.state.rows.filter((q) => q === r || (q.pkt && r.hp && q.hp === r.hp && !q.cod === !r.cod && this.tahap(q) === t)); }
+  daftarResi(K, harga) { return K.map((q) => (K.length > 1 ? '- ' : 'Nomor resi: ') + (q.ref || 'tanpa resi') + (harga && K.length > 1 ? ' = ' + this.rp(q.total - q.amt) : '')).join('\n'); }
+  teksTagih(K) {
+    const p = this.state.paket, n = K.length, sisa = K.reduce((a, q) => a + q.total - q.amt, 0);
+    return ['Halo Kak ' + K[0].name + ',', (n > 1 ? 'Ada ' + n + ' paket COD Kakak yang sudah' : 'Paket COD Kakak sudah') + ' siap di kurir ekspedisi di Banjarmasin.', '', this.daftarResi(K, true), '', '*Total biaya paket: ' + this.rp(sisa) + '*', '(biaya transit + COD paket)', '', 'Silakan transfer langsung ke kurir:', '*' + p.rek + '*', '', (p.batas ? 'Mohon ditransfer *paling lambat ' + p.batas + '*' : 'Mohon segera ditransfer') + ' supaya paket bisa diteruskan kurir ke Drop Point Paser Express Banjarmasin. Setelah transfer, kirim buktinya di chat ini ya Kak.', '', 'Kalau pesanan ini bukan milik Kakak, tolong kabari kami.', 'Terima kasih, Paser Express'].join('\n');
+  }
+  teksTiba(K) {
+    const p = this.state.paket, sisa = K.reduce((a, q) => a + Math.max(0, q.total - q.amt), 0), antar = K.some((q) => q.ant);
+    return ['Halo Kak ' + K[0].name + ',', (K.length > 1 ? K.length + ' paket' : 'Paket') + ' Kakak sudah tiba di kantor Paser Express Grogot.', '', this.daftarResi(K), '', sisa ? '*Biaya: ' + this.rp(sisa) + '*' : 'Biaya paketnya sudah lunas.'].concat(antar ? ['', 'Paket kami antar ke alamat Kakak mulai ' + p.antar + '.'] : ['', '*Ambil di kantor:* ' + p.jam, '*Diantar area Grogot dan sekitarnya:* tambah ' + this.rp(p.ant) + ' per pengantaran, mulai ' + p.antar, '', 'Paketnya ingin diantar atau diambil, Kak?'], ['', 'Terima kasih, Paser Express']).join('\n');
+  }
+  teksKurir(r) { return ['Paket ini sudah ditransfer customer ya:', 'Resi: ' + r.ref, 'Nama: ' + r.name, 'Jumlah: ' + this.rp(r.amt), 'Bukti transfernya menyusul di bawah.'].join('\n'); }
+  teksKursi(r) { return ['Halo Kak ' + r.name + ',', 'Ini tagihan perjalanan Kakak bersama Paser Express.', '', r.note, 'Tanggal: ' + this.tgl(r.d), '*' + (r.amt ? 'Sisa' : 'Total') + ': ' + this.rp(r.total - r.amt) + '*', '', 'Kabari di chat ini kalau sudah dibayar ya Kak. Terima kasih.'].join('\n'); }
+  layarPaket(urut) {
+    const s = this.state, N = '#0B2A5B', K = urut.filter((r) => r.pkt), T = { semua: 'Semua', baru: 'Baru', tagih: 'Ditagih', lunas: 'Lunas', tiba: 'Tiba', beres: 'Selesai' }, isi = { semua: 0, baru: 0, tagih: 0, lunas: 0, tiba: 0, beres: 0 };
+    K.forEach((r) => { const k = this.tahap(r); isi[k]++; if (k !== 'beres') isi.semua++; });
+    const q = s.cariPaket.trim().toLowerCase(), angka = q.replace(/\D/g, ''), H = K.filter((r) => (q ? (r.name + ' ' + r.ref).toLowerCase().indexOf(q) >= 0 || (angka.length > 3 && r.hp.indexOf(angka.replace(/^62/, '0')) >= 0) : s.saring === 'semua' ? !r.beres : this.tahap(r) === s.saring));
+    const draf = (k, awal, nama, papan, contoh, lebar, simpan) => { const v = s.ketik[k]; return { nama, papan, contoh, lebar: lebar || 'auto', isi: v === undefined ? awal : v, ubah: (e) => { const w = e.target.value; this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [k]: w }) })); }, selesai: () => { const w = this.state.ketik[k]; if (w === undefined) return; this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [k]: undefined }) })); if (w.trim() !== awal) simpan(w.trim()); } }; };
+    this.draf = draf;
+    const utama = { latar: N, tinta: '#FFFFFF' }, kedua = { latar: '#E4ECFA', tinta: N };
+    return {
+      tempel: s.tempelPk, kabar: s.kabarPk, ubahTempel: (e) => { const v = e.target.value; if (/resi/i.test(v)) this.tempelPaket(v); else this.setState({ tempelPk: v, kabarPk: v.trim().length > 12 ? 'Pesannya belum ada nomor resi. Salin pesan kurir utuh.' : '' }); },
+      tulis: s.tulisPk, ajakTulis: s.tulisPk ? 'Tutup isian' : 'Isi sendiri tanpa pesan', ubahTulis: () => this.setState({ tulisPk: !s.tulisPk, bukaPk: '' }), tambah: () => this.tambahPaket(),
+      isian: [['name', 'Nama customer', 'text', 'Nama'], ['hp', 'Nomor WhatsApp', 'tel', '08'], ['resi', 'Nomor resi', 'text', 'Boleh kosong'], ['cod', 'Harga COD', 'decimal', 'Kosong kalau bukan COD']].map(([k, nama, papan, contoh]) => ({ nama, papan, contoh, isi: s.baruPk[k] || '', ubah: (e) => { const v = e.target.value; this.setState((z) => ({ baruPk: Object.assign({}, z.baruPk, { [k]: v }) })); } })),
+      saring: Object.keys(T).map((k) => ({ nama: T[k] + ' ' + isi[k], pilih: s.saring === k, latar: s.saring === k ? N : '#E4ECFA', tinta: s.saring === k ? '#FFFFFF' : N, ambil: () => this.setState({ saring: k, cariPaket: '', banyakPaket: 20 }) })),
+      cari: s.cariPaket, ubahCari: (e) => this.setState({ cariPaket: e.target.value, banyakPaket: 20 }), kosong: H.length ? '' : q ? 'Tidak ketemu. Coba nama, resi, atau nomornya.' : K.length ? 'Tidak ada paket di bagian ini.' : 'Belum ada paket.', masih: H.length > s.banyakPaket, lagi: () => this.setState({ banyakPaket: s.banyakPaket + 20 }),
+      daftar: H.slice(0, s.banyakPaket).map((r) => {
+        const k = this.tahap(r), W = this.sekawan(r), I = W.map((x) => x.id), sisa = Math.max(0, r.total - r.amt), buka = s.bukaPk === r.id, id = r.id, tautan = [], tombol = [], ganda = W.length > 1 ? ' ' + W.length + ' paket' : '';
+        const kirim = (nama, teks, tanda, kabar, gaya) => (r.hp ? tautan.push(Object.assign({ nama, ke: this.tautanWa(r.hp, teks), tekan: () => { this.suara.main('kirim'); this.tandai(I, tanda, kabar); } }, gaya)) : tombol.push(Object.assign({ nama: 'Isi nomor WhatsApp', tekan: () => this.setState({ bukaPk: id, tulisPk: false }) }, gaya)));
+        const tagih = (nama, gaya) => (s.paket.rek ? kirim(nama + ganda, this.teksTagih(W), 'tagih', 'Ditandai sudah ditagih', gaya) : tombol.push(Object.assign({ nama: 'Isi rekening kurir dulu', tekan: () => { this.setState({ layar: 'atur' }); } }, gaya)));
+        const lunas = (gaya) => tombol.push(Object.assign({ nama: r.amt ? 'Lunasi ' + this.rp(sisa) : 'Sudah lunas', tekan: () => this.bayar(id, { amt: r.total }) }, gaya)), selesai = (gaya) => tombol.push(Object.assign({ nama: 'Selesai', tekan: () => { this.suara.main('sampai'); this.tandai([id], 'beres', 'Paket selesai'); } }, gaya));
+        if (k === 'baru') { if (r.cod) { tagih('Tagih ke WhatsApp', utama); lunas(kedua); } else { kirim('Kabari paket tiba' + (ganda && ',' + ganda), this.teksTiba(W), 'tiba', 'Ditandai sudah tiba', utama); } }
+        else if (k === 'tagih') { lunas(utama); tagih('Tagih lagi', kedua); }
+        else if (k === 'lunas') { kirim('Kabari paket tiba' + (ganda && ',' + ganda), this.teksTiba(W), 'tiba', 'Ditandai sudah tiba', utama); tautan.push(Object.assign({ nama: 'Kabari grup kurir', ke: this.tautanWa('', this.teksKurir(r)), tekan: () => this.suara.main('kirim') }, kedua)); }
+        else if (k === 'tiba') { if (sisa) lunas(utama); else selesai(utama); kirim('Kabari lagi', this.teksTiba(W), 'tiba', 'Ditandai sudah dikabari', kedua); }
+        const uang = (kunci, nama, contoh) => draf(id + ':' + kunci, r[kunci] ? this.titik(r[kunci]) : '', nama, 'decimal', contoh, '', (v) => { const n = v ? this.angka(v) : 0; if (isNaN(n)) this.salah('Isi dengan angka, misalnya 10rb'); else this.ubahPaket([id], () => ({ [kunci]: n })); });
+        return {
+          nama: r.name || r.ref, total: k === 'beres' || !sisa ? this.rp(r.total) : r.amt ? 'Kurang ' + this.rp(sisa) : this.rp(r.total), resi: [r.ref, r.hp].filter(Boolean).join(' · ') || 'Tanpa resi', status: { baru: 'Belum ditagih', tagih: 'Menunggu bayar', lunas: 'Lunas, di jalan', tiba: sisa ? 'Tiba, belum lunas' : 'Tiba, lunas', beres: 'Selesai' }[k].replace('Belum ditagih', r.cod ? 'Belum ditagih' : 'Bukan COD'), warna: k === 'lunas' || k === 'beres' || (k === 'tiba' && !sisa) ? '#0A7857' : k === 'baru' ? N : '#A8480A',
+          tautan, tombol, buka, ajakRinci: buka ? 'Tutup rincian' : 'Rincian', ucapRinci: (buka ? 'Tutup rincian ' : 'Rincian ') + (r.name || r.ref), rinci: () => this.setState({ bukaPk: buka ? '' : id, tulisPk: false }),
+          antar: r.ant > 0, ajakAntar: r.ant ? 'Diantar ✓' : 'Minta diantar +' + this.rp(s.paket.ant), ubahAntar: () => { this.suara.main(r.ant ? 'kurang' : 'tambah', 2); this.ubahPaket([id], () => ({ ant: r.ant ? 0 : s.paket.ant })); },
+          isian: buka ? [draf(id + ':name', r.name, 'Nama customer', 'text', 'Nama', '', (v) => { if (v) this.ubahPaket([id], () => ({ name: v })); }), draf(id + ':hp', r.hp, 'Nomor WhatsApp', 'tel', '08', '', (v) => { const n = this.nomorHp(v); if (v && !n) this.salah('Nomor WhatsApp belum benar'); else this.ubahPaket([id], () => ({ hp: n })); }), uang('cod', 'Harga COD', 'Bukan COD'), uang('ong', 'Biaya transit', 'Rp0')] : [],
+          kategori: r.cat, keCatat: () => this.ubahBaris(r), ucapHapus: 'Hapus paket ' + (r.name || r.ref), hapus: () => this.hapusBaris(r)
+        };
+      })
+    };
+  }
+  /* pesan WhatsApp dari aplikasi pemesanan jadi baris belum lunas; nomor pemesan disimpan untuk menagih, alamatnya tidak */
   tempelPesanan(teks) {
     const ada = {}, B = [], kota = (n) => ({ 'tanah grogot': 'grogot', 'batu kajang': 'batukajang' })[n.toLowerCase()] || n.toLowerCase(); let buruk = 0, sudah = 0;
     this.state.rows.forEach((r) => { ada[r.id] = 1; });
@@ -648,7 +782,7 @@ class Component extends DCLogic {
       let h = 5381; for (let i = 0; i < kunci.length; i++) h = (h * 33 ^ kunci.charCodeAt(i)) >>> 0;
       const id = 'wa' + h.toString(36);
       if (ada[id]) { sudah++; return; }
-      ada[id] = 1; B.push({ id, t: 'in', d, ref: 'WA-' + h.toString(36).slice(-5).toUpperCase(), name: nama, cat: this.kategoriUntuk(o), amt: 0, tax: 0, fee: 0, note: g('Rute').replace('Tanah Grogot', 'Grogot') + ', jam ' + W[2] + ', kursi ' + kursi, total, ke: o.ke, cara: /DP/i.test(g('Pembayaran')) ? 'dp' : '', at: Date.now() + B.length });
+      ada[id] = 1; B.push({ id, t: 'in', d, ref: 'WA-' + h.toString(36).slice(-5).toUpperCase(), name: nama, cat: this.kategoriUntuk(o), amt: 0, tax: 0, fee: 0, note: g('Rute').replace('Tanah Grogot', 'Grogot') + ', jam ' + W[2] + ', kursi ' + kursi, total, ke: o.ke, hp: this.nomorHp(g('WhatsApp')), cara: /DP/i.test(g('Pembayaran')) ? 'dp' : '', at: Date.now() + B.length });
     });
     const kabar = (B.length ? (B.length === 1 ? B[0].name + ', ' + this.rp(B[0].total) : B.length + ' pesanan') + ' masuk ke Belum lunas.' : '') + (sudah ? ' ' + sudah + ' pesanan sudah pernah dimasukkan.' : '') + (buruk ? ' ' + buruk + ' pesanan tidak terbaca, tempel pesannya utuh.' : '');
     this.setState((s) => ({ rows: B.concat(s.rows), masuk: s.masuk.concat(B.map((r) => r.cat).filter((c, i, A) => s.masuk.indexOf(c) < 0 && A.indexOf(c) === i)), tempel: '', kabarTempel: kabar.trim() }));
@@ -685,15 +819,16 @@ class Component extends DCLogic {
 
     /* belum lunas */
     const U = urut.filter((r) => r.t === 'in' && r.amt < (r.total || (r.amt ? 0 : 1)));
-    const piutang = { sepi: this.server ? 'Semua lunas. Tempel pesanan WhatsApp di Catat, nanti muncul di sini.' : 'Semua lunas. Pesanan baru dari aplikasi muncul di sini.',
+    const piutang = { sepi: this.server ? 'Semua lunas. Pesanan dan paket yang belum dibayar muncul di sini.' : 'Semua lunas. Pesanan baru dari aplikasi muncul di sini.',
       kosong: !U.length, total: U.length ? this.rp(U.reduce((a, r) => a + Math.max(0, (r.total || 0) - r.amt), 0)) : '',
       daftar: U.map((r) => {
         const K = this.KOTA[r.ke] || ['#E4ECFA', '/_blob/7febf29b5e4be91b65a2910b2b88621c'], sisa = Math.max(0, (r.total || 0) - r.amt), isi = s.ketik[r.id];
         return {
-          nama: r.name || r.ref, kurang: r.amt ? 'Kurang ' + this.rp(sisa) : r.total ? this.rp(r.total) : '', ket: (r.note || r.cat) + (r.cara === 'dp' && !r.amt ? '. Mau DP dulu' : ''), warna: K[0], gambar: K[1], isi: isi === undefined ? (r.amt ? this.titik(r.amt) : '') : isi,
+          nama: r.name || r.ref, kurang: r.amt ? 'Kurang ' + this.rp(sisa) : r.total ? this.rp(r.total) : '', ket: (r.note || r.cat + (r.pkt && r.ref ? ', ' + r.ref : '')) + (r.cara === 'dp' && !r.amt ? '. Mau DP dulu' : ''), warna: K[0], gambar: K[1], isi: isi === undefined ? (r.amt ? this.titik(r.amt) : '') : isi,
           ubah: (e) => { const v = e.target.value; this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [r.id]: v }) })); },
           selesai: () => { const v = this.state.ketik[r.id]; if (v === undefined) return; const n = this.angka(v); if (isNaN(n) || n === r.amt) { this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [r.id]: undefined }) })); if (isNaN(n)) this.salah('Isi dengan angka, misalnya 200rb'); return; } this.bayar(r.id, { amt: n }); },
-          tombol: r.amt ? 'Lunas segini' : r.total ? 'Lunas' : 'Isi jumlah', lunas: () => { if (r.amt) this.bayar(r.id, { total: r.amt }); else if (r.total) this.bayar(r.id, { amt: r.total }); else this.ubahBaris(r); }
+          tombol: r.amt ? 'Lunas segini' : r.total ? 'Lunas' : 'Isi jumlah', lunas: () => { if (r.amt) this.bayar(r.id, { total: r.amt }); else if (r.total) this.bayar(r.id, { amt: r.total }); else this.ubahBaris(r); },
+          wa: r.hp && r.total > r.amt && (!r.pkt || r.tiba || (r.cod && s.paket.rek)) ? this.tautanWa(r.hp, !r.pkt ? this.teksKursi(r) : r.tiba ? this.teksTiba([r]) : this.teksTagih([r])) : '', tagih: () => { this.suara.main('kirim'); if (r.pkt && !r.tiba) this.tandai([r.id], 'tagih', 'Ditandai sudah ditagih'); }
         };
       })
     };
@@ -718,16 +853,17 @@ class Component extends DCLogic {
     const rinci = (K, T, w, nama, t) => { const E = Object.keys(K).map((k) => [k, K[k]]).filter((q) => q[1]).sort((p, q) => q[1] - p[1]), mx = E.length ? Math.max(1, E[0][1]) : 1; return { judul: nama, total: this.rp(T), warna: w, kosong: !E.length, daftar: E.map(([k, v]) => ({ nama: k, nilai: this.rp(v) + ' · ' + (T > 0 ? Math.round(v / T * 100) : 0) + '%', lebar: Math.max(1, v / mx * 100) + '%', buka: () => ubah({ layar: 'catat', cari: k, banyak: 20, f: this.kosong(t) }) })) }; };
 
     /* cari */
-    const q = s.cari.trim().toLowerCase(), H = urut.filter((r) => r.t === f.t && (!q || (r.name + ' ' + r.ref + ' ' + r.cat + ' ' + r.note).toLowerCase().indexOf(q) >= 0));
+    const q = s.cari.trim().toLowerCase(), H = urut.filter((r) => r.t === f.t && (!q || (r.name + ' ' + r.ref + ' ' + r.cat + ' ' + r.note + ' ' + (r.hp || '')).toLowerCase().indexOf(q) >= 0));
     const kat = (k, judulK, awalan) => {
       const tambah = () => { const v = s.baru[k].trim(); if (!v) return; if (s[k].some((x) => x.toLowerCase() === v.toLowerCase())) { this.salah('Kategori itu sudah ada'); return; } this.setState((z) => ({ [k]: z[k].concat([v]), baru: Object.assign({}, z.baru, { [k]: '' }) })); };
       return { judul: judulK, ucap: 'Kategori ' + awalan + ' baru', isi: s.baru[k], ubah: (e) => { const v = e.target.value; this.setState((z) => ({ baru: Object.assign({}, z.baru, { [k]: v }) })); }, enter: (e) => { if (e.key === 'Enter') tambah(); }, tambah, daftar: s[k].map((n) => ({ nama: n, ucap: 'Hapus kategori ' + n, hapus: () => { const lama = s[k]; this.setState({ [k]: lama.filter((x) => x !== n) }); this.kabari('Kategori ' + n + ' dihapus', () => this.setState({ [k]: lama, kabar: '', balik: null })); } })) };
     };
     const gantiContoh = () => this.setState((z) => (z.contoh ? { contoh: false, rows: z.rows.filter((r) => !r.contoh) } : { contoh: true, rows: z.rows.concat(this.buatContoh()) }));
-    const IKON = { ringkas: 'M4 11.5L12 4.5l8 7M6 10v9.5h12V10M10 19.5v-5h4v5', catat: 'M5 19.5h14M6.5 15.5l.8-3.6L15.6 3.6l2.9 2.9-8.4 8.3-3.6.7Z', laporan: 'M5 19.5V12M12 19.5V5M19 19.5V9', atur: 'M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0' };
+    const pk = this.layarPaket(this.server ? urut : []), PA = (k, nama, papan, contoh, lebar) => pk && this.draf('atur:' + k, papan === 'decimal' ? (s.paket[k] ? this.titik(s.paket[k]) : '') : s.paket[k], nama, papan, contoh, lebar, (v) => { const n = papan === 'decimal' ? (v ? this.angka(v) : 0) : v.slice(0, 160); if (n !== n) { this.salah('Isi dengan angka, misalnya 10rb'); return; } this.setState((z) => ({ paket: Object.assign({}, z.paket, { [k]: n }) })); });
+    const IKON = { paket: 'M4 8l8-4 8 4v8.5l-8 4-8-4ZM4 8l8 4 8-4M12 12v8.5', ringkas: 'M4 11.5L12 4.5l8 7M6 10v9.5h12V10M10 19.5v-5h4v5', catat: 'M5 19.5h14M6.5 15.5l.8-3.6L15.6 3.6l2.9 2.9-8.4 8.3-3.6.7Z', laporan: 'M5 19.5V12M12 19.5V5M19 19.5V9', atur: 'M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 17a2 2 0 1 0 4 0a2 2 0 1 0-4 0' };
     return {
-      di: { ringkas: s.layar === 'ringkas', catat: s.layar === 'catat', laporan: s.layar === 'laporan', atur: s.layar === 'atur' }, refGulir: this.refGulir,
-      menu: [['ringkas', 'Ringkas'], ['catat', 'Catat'], ['laporan', 'Laporan'], ['atur', 'Atur']].map(([id, nama]) => { const x = s.layar === id; return { nama, ikon: IKON[id], kini: x ? 'page' : 'false', tebal: x ? 900 : 700, warna: x ? N : '#4A5F86', buka: () => ubah({ layar: id }) }; }),
+      di: { ringkas: s.layar === 'ringkas', catat: s.layar === 'catat', paket: s.layar === 'paket', laporan: s.layar === 'laporan', atur: s.layar === 'atur' }, refGulir: this.refGulir,
+      pk, menu: [['ringkas', 'Ringkas'], ['catat', 'Catat']].concat(this.server ? [['paket', 'Paket']] : [], [['laporan', 'Laporan'], ['atur', 'Atur']]).map(([id, nama]) => { const x = s.layar === id; return { nama, ikon: IKON[id], kini: x ? 'page' : 'false', tebal: x ? 900 : 700, warna: x ? N : '#4A5F86', buka: () => ubah({ layar: id }) }; }),
       mundur: () => this.geserBulan(-1), maju: () => this.geserBulan(1),
       inti: { bulan: bl + ' ' + s.y, latar: B.laba < 0 ? '#B3264F' : '#0A7857', sebut: B.laba < 0 ? 'Rugi bersih' : 'Laba bersih', laba: this.rp(Math.abs(B.laba)), masuk: this.rp(B.in), keluar: this.rp(B.out) },
       target: { isi: pc * 100 + '%', kiri: tj ? (B.laba > 0 ? Math.round(B.laba / tj * 100) + '% dari target' : 'Belum ada laba') : 'Target belum diisi', kanan: tj ? (B.laba >= tj ? 'Target tercapai' : 'Kurang ' + this.rp(tj - Math.max(0, B.laba))) : 'Isi di Atur', ucap: tj ? 'Laba sudah ' + Math.round(pc * 100) + ' persen dari target' : 'Target belum diisi' },
@@ -759,6 +895,7 @@ class Component extends DCLogic {
       atur: {
         judul: 'Target laba ' + s.ty, mundur: () => ubah({ ty: s.ty - 1 }), maju: () => ubah({ ty: s.ty + 1 }),
         bulan: this.BULAN.map((nama, i) => { const k = s.ty + '-' + this.dua(i + 1), t = s.ketik[k]; return { nama, isi: t === undefined ? (s.target[k] ? this.titik(s.target[k]) : '') : t, ubah: (e) => { const v = e.target.value; this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [k]: v }) })); }, selesai: () => { const v = this.state.ketik[k]; if (v === undefined) return; const n = this.angka(v); this.setState((z) => ({ ketik: Object.assign({}, z.ketik, { [k]: undefined }), target: isNaN(n) ? z.target : Object.assign({}, z.target, { [k]: n }) })); if (isNaN(n)) this.salah('Target harus angka, misalnya 15jt'); } }; }),
+        adaPaket: this.server, paket: this.server ? [PA('rek', 'Rekening kurir untuk transfer COD', 'text', 'Bank, nomor, atas nama', '1 / -1'), PA('batas', 'Batas transfer', 'text', 'Misalnya jam 2 siang', '1 / -1'), PA('ong', 'Biaya transit', 'decimal', 'Rp0'), PA('ant', 'Biaya antar', 'decimal', 'Rp0'), PA('jam', 'Jam ambil di kantor', 'text', '10.00 sampai 17.00 WITA', '1 / -1'), PA('antar', 'Mulai diantar', 'text', 'jam 16.00', '1 / -1')] : [],
         kategori: [kat('masuk', 'Kategori pemasukan', 'pemasukan'), kat('keluar', 'Kategori pengeluaran', 'pengeluaran')]
       },
       awan: this.kabarAwan(),

@@ -94,10 +94,10 @@ def unduhan():
     # tanda di depan rumus supaya isian orang tidak dijalankan Excel
     aman = lambda x: "'" + str(x) if re.match(r'[=+\-@\t\r]', str(x or '')) else str(x or '')
     o = io.StringIO(); w = csv.writer(o, delimiter=';')
-    w.writerow(['Tanggal', 'Jenis', 'ID', 'Nama', 'Kategori', 'Jumlah', 'Pajak', 'Biaya', 'Bersih', 'Tagihan', 'Keterangan'])
+    w.writerow(['Tanggal', 'Jenis', 'ID', 'Nama', 'Kategori', 'Jumlah', 'Pajak', 'Biaya', 'Bersih', 'Tagihan', 'Keterangan', 'WhatsApp'])
     for r in sorted(R.values(), key=lambda r: (str(r.get('d')), r.get('at') or 0)):
         a, p, b = (r.get(k) or 0 for k in ('amt', 'tax', 'fee'))
-        w.writerow([r.get('d'), 'Masuk' if r.get('t') == 'in' else 'Keluar', aman(r.get('ref')), aman(r.get('name')), aman(r.get('cat')), a, p, b, a - p - b, r.get('total') or 0, aman(r.get('note'))])
+        w.writerow([r.get('d'), 'Masuk' if r.get('t') == 'in' else 'Keluar', aman(r.get('ref')), aman(r.get('name')), aman(r.get('cat')), a, p, b, a - p - b, r.get('total') or 0, aman(r.get('note')), aman(r.get('hp'))])
     return ('\ufeff' + o.getvalue()).encode()
 
 
