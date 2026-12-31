@@ -8,7 +8,7 @@ const sv=http.createServer((q,r)=>{const u=q.url.split('?')[0],j=(o)=>{r.writeHe
  fs.readFile(F+(u==='/'?'/index.html':u),(e,b)=>{r.writeHead(e?404:200,{...KEPALA,'content-type':M[path.extname(u)]||M['.html']});r.end(e?'':b);});});
 
 
-const KEPALA=Object.fromEntries([...fs.readFileSync(path.join(__dirname,'../finance/pasang.sh'),'utf8').matchAll(/add_header ([\w-]+) "([^"]+)"/g)].map(m=>[m[1],m[2]]).filter(m=>m[0]!=='Strict-Transport-Security'));
+const KEPALA=Object.fromEntries([...fs.readFileSync(path.join(__dirname,'../finance/pasang.sh'),'utf8').split('location ^~ /finance/ {')[1].split('\nlocation ')[0].matchAll(/add_header ([\w-]+) "([^"]+)"/g)].map(m=>[m[1],m[2]]).filter(m=>m[0]!=='Strict-Transport-Security'));
 const foto=process.argv[2];
 (async()=>{
  /* gambar uji dibuat di sini: tangkapan chat, label paket berbarcode, dan video kamera */
