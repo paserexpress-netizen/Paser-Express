@@ -70,6 +70,10 @@ Alamatnya dipakai untuk gambar pratinjau saat tautan dibagikan. Zip untuk diungg
 python3 -c "import shutil; shutil.make_archive('paser-express-domain', 'zip', 'situs')"
 ```
 
+### Menambah video di menu Konten
+
+Taruh `nama.mp4` (720×1280) dan gambar depannya `nama.webp` (540×960) di folder `konten/`, jalankan `python3 konten/lama.py`, lalu tambah satu baris di `KONTEN` dalam `ui/sumber/Website.dc.html`: nama berkas, judul, tulisan tombol, tujuan, dan kalau perlu tanggal terakhir tampil. Setelah itu rakit ulang dengan `node situs.mjs`.
+
 ### Beda website dengan prototipe
 
 - Semua isian mulai kosong, 1 orang, tanpa bagasi. Nama dan nomor terisi sendiri dari tiket terakhir di perangkat yang sama.
@@ -130,6 +134,7 @@ Setelah itu ubah `ui/sumber/Main.dc.html`, lalu dari folder `ui/`:
 | `node uji-domain.js` | website dan pemesanan di satu domain, dengan pengaman yang sama seperti di server |
 | `node uji-jadwal.js` | mencocokkan semua rute, jam, tarif, dan tambahan kursi depan dengan dua poster |
 | `node uji-game.js` | memainkan ketiga game sampai selesai; mesinnya di `sumber/game.js`, tautan langsung `/pesan/?main=menu` |
+| `node uji-konten.js [folder]` | menu Konten di website: daftar video, pemutar, tombol kembali HP, Esc, dan promo yang hilang setelah masanya |
 | `node uji-statistik.js [folder]` | penghitung pengunjung, pencatat di website dan aplikasi, dan halaman `/statistik/` |
 | `node uji-finance-paket.js [folder]` | Menu Paket dari tempel pesan sampai selesai, termasuk isi pesan WhatsApp |
 | `node uji-finance-suara.js` | Bunyi di Finance: tiap tindakan, tombol bisu, dan catatan dari perangkat lain yang diam |

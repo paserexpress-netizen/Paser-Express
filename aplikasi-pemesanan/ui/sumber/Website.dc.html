@@ -127,6 +127,22 @@ body{margin:0}
 .web .main{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding-block:0 34px}
 .web .main img{width:min(210px,46vw);margin:-10px 0}
 .web .main p{flex:1 1 210px;margin:0;font-size:clamp(22px,2.6vw,32px);line-height:1.08;font-weight:900;letter-spacing:-.03em}
+.web .tonton{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px}
+.web .tonton button{display:block;width:100%;padding:0;background:none;text-align:left;border-radius:22px}
+.web .tonton span{position:relative;display:block;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:var(--tua)}
+.web .tonton img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.web .tonton button:hover img{transform:scale(1.03)}
+.web .tonton button:active span{transform:scale(.98)}
+.web .tonton i{position:absolute;left:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:var(--kuning);color:var(--tua);display:grid;place-items:center}
+.web .tonton time{position:absolute;right:12px;bottom:12px;padding:5px 10px;border-radius:10px;background:var(--tua);color:#fff;font-style:normal;font-weight:800;font-size:13px;line-height:1.2}
+.web .tonton b{display:block;margin-top:12px;font-weight:800;font-size:17px;line-height:1.25}
+.web .layar{position:fixed;inset:0;z-index:30;background:var(--tua);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;gap:12px;padding:12px max(5vw,16px) 16px}
+.web .layar>div{width:100%;max-width:560px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.web .layar h2{margin:0;font-size:20px;line-height:1.2;letter-spacing:-.01em;max-width:none}
+.web .layar video{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:18px;background:#000;min-height:0}
+.web .layar .tutup{flex:none;width:48px;height:48px;padding:0;border-radius:50%;background:#24437D;display:grid;place-items:center}
+.web .layar .tbl{flex:1;min-height:52px;padding:0 14px;text-align:center}
+.web .layar :focus-visible{outline-color:#fff}
 .web footer.isi{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between;padding-block:26px 88px;border-top:2px solid #24437D}
 .web footer p{margin:0;font-weight:700}
 @media(max-width:760px){
@@ -141,6 +157,10 @@ body{margin:0}
 .web .orang button{flex:0 0 122px;scroll-snap-align:center}
 .web .orang img{width:84px}
 .web .papan{grid-template-columns:minmax(0,1fr)}
+.web .tonton{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+.web .tonton i{width:44px;height:44px;left:9px;bottom:9px}
+.web .tonton time{right:9px;bottom:9px}
+.web .tonton b{font-size:16px}
 .web .papan div{display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:18px;align-items:center;padding:20px}
 .web .papan div+div{border-left:0;border-top:2px dashed var(--kuning)}
 .web .papan img{width:86px;height:74px;margin:0;grid-row:span 3}
@@ -199,7 +219,7 @@ body{margin:0}
 <div class="web" ref="{{ refWeb }}" onScroll="{{ gulir }}">
 <button class="bunyi" aria-label="Suara" aria-pressed="{{ suara.nyala }}" onClick="{{ suara.ubah }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2A5B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 9.5v5h3.2l4.3 3.7V5.8L7.7 9.5Z"></path><path d="{{ suara.gelombang }}"></path></svg></button>
 <header>
-<nav aria-label="Bagian halaman"><sc-for list="{{ bagian }}" as="b" hint-placeholder-count="5"><a href="{{ b.ke }}" onClick="{{ b.buka }}" aria-current="{{ b.kini }}">{{ b.nama }}</a></sc-for></nav>
+<nav aria-label="Bagian halaman"><sc-for list="{{ bagian }}" as="b" hint-placeholder-count="6"><a href="{{ b.ke }}" onClick="{{ b.buka }}" aria-current="{{ b.kini }}">{{ b.nama }}</a></sc-for></nav>
 <div class="jalan" aria-hidden="true"><img ref="{{ refNav }}" src="@@samping@@" alt=""></div>
 </header>
 <section class="buka">
@@ -283,6 +303,14 @@ body{margin:0}
 </div>
 </section>
 
+<section id="web-konten" style="display: {{ konten.ada }}">
+<div class="isi">
+<h2>Tonton dulu, baru berangkat</h2>
+<p class="besar">Jadwal, cara pesan, dan cerita penumpang dalam video pendek.</p>
+<ul class="tonton"><sc-for list="{{ konten.daftar }}" as="v" hint-placeholder-count="4"><li><button onClick="{{ v.buka }}" aria-label="{{ v.ucap }}"><span><img src="{{ v.gambar }}" alt="" loading="lazy" width="540" height="960"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5Z"></path></svg></i><time>{{ v.lama }}</time></span><b>{{ v.judul }}</b></button></li></sc-for></ul>
+</div>
+</section>
+
 <section class="krem" id="web-akun">
 <div class="isi dua">
 <div>
@@ -293,6 +321,12 @@ body{margin:0}
 <div class="dompet"><p>{{ akun.atas }}</p><b>{{ akun.besar }}</b><a class="tbl" href="{{ akun.ke }}" onClick="{{ akun.bunyi }}">{{ akun.ajak }}</a></div>
 </div>
 </section>
+
+<sc-if value="{{ layar.ada }}" hint-placeholder-val="{{ false }}"><div class="layar" role="dialog" aria-modal="true" aria-label="{{ layar.judul }}" ref="{{ refLayar }}" onKeyDown="{{ layar.tombol }}">
+<div><h2>{{ layar.judul }}</h2><button class="tutup" aria-label="Tutup video" onClick="{{ layar.tutup }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg></button></div>
+<video src="{{ layar.video }}" poster="{{ layar.gambar }}" controls="{{ true }}" playsinline="{{ true }}" preload="metadata"></video>
+<div><a class="tbl kuning" href="{{ layar.ke }}" onClick="{{ layar.pergi }}">{{ layar.ajak }}</a><button class="tbl" style="background: #24437D" onClick="{{ layar.lanjut }}">Video berikutnya</button></div>
+</div></sc-if>
 
 <section class="tua" id="web-kontak">
 <div class="isi dua">
@@ -331,14 +365,18 @@ class Component extends DCLogic {
   PERLU = [['Pesan kursi', 'Halo Paser Express, saya mau pesan kursi. Boleh dibantu jadwal dan titik jemputnya?'], ['Antar jemput bandara', 'Halo Paser Express, saya perlu antar jemput bandara. Boleh dicocokkan dengan jam terbang saya?'], ['Jasa titip', 'Halo Paser Express, saya mau titip belanjaan dari Balikpapan. Bagaimana caranya?'], ['Kerja sama', 'Halo Paser Express, saya sudah lihat profil perusahaannya dan ingin bicara soal kerja sama.']];
   G = { 'duduk-1': '@@duduk-1@@', 'duduk-2': '@@duduk-2@@', 'duduk-3': '@@duduk-3@@', 'duduk-4': '@@duduk-4@@', 'duduk-5': '@@duduk-5@@', 'duduk-6': '@@duduk-6@@', 'kardus': '@@kardus@@', 'koper': '@@koper@@', 'kota-grogot': '@@kota-grogot@@', 'pesawat': '@@pesawat@@', 'potret-1': '@@potret-1@@', 'potret-2': '@@potret-2@@', 'potret-3': '@@potret-3@@', 'potret-4': '@@potret-4@@', 'potret-5': '@@potret-5@@', 'potret-6': '@@potret-6@@', 'putar-balikpapan': '@@putar-balikpapan@@', 'putar-banjarmasin': '@@putar-banjarmasin@@', 'putar-batukajang': '@@putar-batukajang@@', 'putar-grogot': '@@putar-grogot@@', 'putar-penajam': '@@putar-penajam@@', 'putar-samarinda': '@@putar-samarinda@@', 'rumah': '@@rumah@@', 'serong': '@@serong@@', 'via-darat': '@@via-darat@@', 'via-ferry': '@@via-ferry@@', 'via-jembatan': '@@via-jembatan@@', 'via-speed': '@@via-speed@@' };
 
+  /* video di menu Konten: [berkas di konten/, judul, tombol, tujuan, tampil sampai]; yang berkasnya tidak ada tidak muncul */
+  KONTEN = [['koin', 'Koin dari mana?', 'Buka akun', 'akun'], ['promo', 'Lima kali berangkat, gratis satu', 'Pesan travel', 'travel', 20270131], ['jadwal', 'Kotamu di pintu berapa?', 'Pesan travel', 'travel'], ['website', 'Duluan mana?', 'Pesan travel', 'travel'], ['cerita', 'Biar bintang yang bicara', 'Pesan travel', 'travel'], ['24jam', 'Ada terus, 24 jam', 'Pesan travel', 'travel'], ['aplikasi', 'Website atau aplikasi?', 'Pesan travel', 'travel'], ['kota', 'Tebak kota!', 'Main game', 'game']];
+
   suara = /*@SUARA@*/null;
-  state = { huruf: 0, orang: 0, v: 0, via: 0, duduk: [0], kota: 'grogot', sudut: 0, perlu: 0, kini: '', jenis: '', akun: null, tarif: {} };
+  state = { huruf: 0, orang: 0, v: 0, via: 0, duduk: [0], kota: 'grogot', sudut: 0, perlu: 0, kini: '', jenis: '', akun: null, tarif: {}, tonton: '' };
 
   tenang() { return typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches; }
   refWeb = (e) => { this.eWeb = e; };
+  refLayar = (e) => { this.eLayar = e; };
   refNav = (e) => { this.eNav = e; };
   refMobil = (e) => { this.eMobil = e; };
-  componentDidMount() { this.lalu = this.state; this.lepasSuara = this.suara.dengar(() => this.setState({ suara: this.suara.nyala() })); this.gulir(); this.muat(); }
+  componentDidMount() { this.lalu = this.state; this.lepasSuara = this.suara.dengar(() => this.setState({ suara: this.suara.nyala() })); this.gulir(); this.muat(); window.addEventListener('popstate', this.mundur); }
   /* tarif paket mengikuti Atur di Finance; saldo koin hanya ditanya kalau HP ini pernah masuk */
   async muat() {
     const a = typeof window !== 'undefined' && window.PASER_AKUN ? await window.PASER_AKUN() : null; if (a && a.masuk === 1 && !this.sudahLepas) this.setState({ akun: a });
@@ -346,11 +384,12 @@ class Component extends DCLogic {
   }
   /* mobil yang digeser melewati lima titik, dan miniatur yang diputar, berbunyi saat berpindah langkah */
   componentDidUpdate() {
+    if (this.lalu.tonton !== this.state.tonton && this.eLayar) { const v = this.eLayar.querySelector('video'), j = v && v.play(); if (j && j.catch) j.catch(() => {}); if (!this.lalu.tonton) this.eLayar.querySelector('.tutup').focus(); }
     const a = this.lalu, b = this.state, r = (s) => Math.round((s.sudut + 40) / 5); this.lalu = b;
     const v = Math.round(b.v); if (Math.round(a.v) !== v) this.suara.main(v === 4 ? 'sampai' : 'lewat', v * 2);
     if (this.tarik && r(a) !== r(b)) this.suara.main('geser', r(b));
   }
-  componentWillUnmount() { this.sudahLepas = true; this.lepasSuara(); cancelAnimationFrame(this.rMobil); cancelAnimationFrame(this.rPutar); }
+  componentWillUnmount() { window.removeEventListener('popstate', this.mundur); this.sudahLepas = true; this.lepasSuara(); cancelAnimationFrame(this.rMobil); cancelAnimationFrame(this.rPutar); }
 
   /* mobil di atas ikut jalan saat halaman digulir */
   gulir = () => {
@@ -388,6 +427,17 @@ class Component extends DCLogic {
     const tgl = khusus ? (besok < a ? a : besok > b ? kini : 0) : 0;
     return { ada, khusus, ket: khusus ? 'Tambahan ' + this.sebut(a, 1) + ' sampai ' + this.sebut(b, 1) + '. Jadwal rutin tetap ada.' : 'Berlaku setiap hari.', baris: (khusus ? libur : pas(this.JADWAL)).map((j) => [j, tgl]) };
   }
+  /* tombol kembali HP menutup video, bukan meninggalkan halaman */
+  mundur = () => { if (this.state.tonton) { this.setState({ tonton: '' }); const e = this.asalTonton; if (e && e.focus) e.focus({ preventScroll: true }); } };
+  tampilKonten() {
+    const D = (typeof window !== 'undefined' && window.PASER_KONTEN) || {}, hari = this.hariIni(), L = this.KONTEN.filter((k) => D[k[0]] && (!k[4] || hari <= k[4])), i = L.findIndex((k) => k[0] === this.state.tonton), k = L[i], d = k && D[k[0]], tutup = () => { this.suara.main('kembali'); if (history.state && history.state.tonton) history.back(); else this.mundur(); };
+    return {
+      konten: { ada: L.length ? 'block' : 'none', daftar: L.map(([id, judul]) => ({ judul, gambar: D[id].g, lama: Math.floor(D[id].d / 60) + '.' + String(D[id].d % 60).padStart(2, '0'), ucap: 'Putar video ' + judul, buka: (e) => { this.asalTonton = e.currentTarget; this.suara.main('buka'); history.pushState({ tonton: 1 }, ''); this.setState({ tonton: id }); } })) },
+      layar: k ? { ada: true, judul: k[1], video: d.v, gambar: d.g, ajak: k[2], ke: k[3] === 'akun' ? this.tampilAkun(null).ke : "Main.dc.html", pergi: (e) => { if (k[3] === 'akun') this.suara.main('buka'); else this.pesan(e, '', '', 0, k[3] === 'game' ? 'menu' : ''); }, lanjut: () => { this.suara.main('maju', 0); this.setState({ tonton: L[(i + 1) % L.length][0] }); }, tutup, tombol: (e) => {
+        if (e.key === 'Escape') { e.preventDefault(); tutup(); } else if (e.key === 'Tab') { const F = [...this.eLayar.querySelectorAll('button,a,video')], a = document.activeElement; if (e.shiftKey && a === F[0]) { e.preventDefault(); F[F.length - 1].focus(); } else if (!e.shiftKey && a === F[F.length - 1]) { e.preventDefault(); F[0].focus(); } }
+      } } : { ada: false }
+    };
+  }
   rp(n) { return 'Rp' + String(n).replace(/\B(?=(\d{3})+$)/g, '.'); }
   tampilAkun(a) {
     const ke = typeof window !== 'undefined' && window.PASER_AKUN ? 'akun/' : 'https://paserexpress.web.id/akun/', bunyi = () => this.suara.main('buka');
@@ -398,11 +448,13 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, G = this.G, ubah = (o) => this.setState(o), n = Math.round(s.v), L = this.LANGKAH[n], jalur = n === 3, K = this.KOTA[s.kota], q = Math.round((s.sudut + 40) / 5), terang = K[2] === '#fff', w = 'https://wa.me/6281255947557?text=';
     const isi = s.duduk.length, J = this.papanJadwal(), F = Object.assign({ ong: 10000, ant: 5000, ong_random: 15000, ong_kec: 15000 }, s.tarif);
+    const KN = this.tampilKonten();
     return {
+      ...KN, refLayar: this.refLayar,
       suara: { nyala: this.suara.nyala() ? 'true' : 'false', gelombang: this.suara.nyala() ? 'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11' : 'm16 9.5 5 5M21 9.5l-5 5', ubah: this.suara.ubah, kirim: () => this.suara.main('kirim') },
       refWeb: this.refWeb, refNav: this.refNav, refMobil: this.refMobil, gulir: this.gulir, pesanKursi: (e) => this.pesan(e), keGame: (e) => this.pesan(e, '', '', 0, 'menu'), kePaket: (e) => this.pesan(e, '', '', 0, 'paket'),
       akun: this.tampilAkun(s.akun), ongkir: [['Tanah Grogot', 'ong', 'Ambil di kantor. Diantar ke alamat tambah ' + this.rp(F.ant) + '.'], ['Longikis, Longkali, Kuaro, Batu Engau, Batu Sopang', 'ong_kec', 'Sudah termasuk antar ke alamat.'], ['Random', 'ong_random', 'Mengikuti jadwal mobil ke Random, tanpa antar ke alamat.']].map(([nama, k, ket]) => ({ nama, harga: this.rp(F[k]), ket })),
-      bagian: [['Profil', 'web-profil', 'web-model'], ['Travel', 'web-rute', 'web-perjalanan'], ['Paket', 'web-paket'], ['Akun', 'web-akun'], ['Kontak', 'web-kontak']].map(([nama, id, juga]) => ({ nama, ke: '#' + id, kini: s.kini === id || (juga && s.kini === juga) ? 'true' : null, buka: (e) => this.keBagian(e, id) })),
+      bagian: [['Profil', 'web-profil', 'web-model'], ['Travel', 'web-rute', 'web-perjalanan'], ['Paket', 'web-paket'], ['Konten', 'web-konten'], ['Akun', 'web-akun'], ['Kontak', 'web-kontak']].filter((b) => b[1] !== 'web-konten' || KN.konten.daftar.length).map(([nama, id, juga]) => ({ nama, ke: '#' + id, kini: s.kini === id || (juga && s.kini === juga) ? 'true' : null, buka: (e) => this.keBagian(e, id) })),
       huruf: this.NAMA.map(([a, nama], i) => ({ a, kelas: i === 5 ? 'spasi' : '', ucap: a + ', ' + nama, pilih: s.huruf === i, ambil: () => { this.suara.main('huruf', i); ubah({ huruf: i }); } })), arti: { nama: this.NAMA[s.huruf][1], teks: this.NAMA[s.huruf][2] },
       orang: this.ORANG.map((o, i) => ({ nama: o.n, gambar: G['potret-' + o.p], pilih: s.orang === i, ambil: () => { this.suara.main('pilih', i * 2); ubah({ orang: i }); } })), papan: this.ORANG[s.orang].k.map(([g, judul, teks], i) => ({ gambar: G[g], judul, teks, ket: this.JUDUL[i] })),
       mobil: { nilai: s.v, kiri: s.v * 25 + '%', geser: -s.v * 25 + '%', ubah: (e) => { cancelAnimationFrame(this.rMobil); ubah({ v: +e.target.value }); }, lepas: () => this.menuju(Math.round(this.state.v)), tombol: (e) => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key]; if (d) { e.preventDefault(); this.menuju(Math.max(0, Math.min(4, n + d))); } } },

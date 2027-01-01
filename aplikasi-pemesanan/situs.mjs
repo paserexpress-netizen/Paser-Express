@@ -137,6 +137,8 @@ tulisAkar('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy:
 /* ---- website profil di alamat utama ---- */
 const tokenWeb = (t) => t.replace(/@@([\w-]+)@@/g, (_, n) => 'pesan/' + (gambar[n] ||= salin(`ui/aset/${n}.webp`, `aset/${n}.webp`)));
 const web = terjemah(tokenWeb(fs.readFileSync(path.join(D, 'ui/sumber/Website.dc.html'), 'utf8')).replaceAll('"Main.dc.html"', '"pesan/"'));
+/* video menu Konten: tiap <nama>.mp4 di konten/ berpasangan dengan <nama>.webp dan lamanya (detik) di konten/lama.json */
+const lama = JSON.parse(fs.readFileSync(path.join(D, 'konten/lama.json'), 'utf8')), konten = Object.fromEntries(Object.entries(lama).map(([n, d]) => { const [v, g] = ['mp4', 'webp'].map((x) => { const b = fs.readFileSync(path.join(D, `konten/${n}.${x}`)), k = `konten/${n}.${sidik(b)}.${x}`; fs.mkdirSync(path.join(AKAR, 'konten'), { recursive: true }); tulisAkar(k, b); return k; }); return [n, { v, g, d }]; }));
 const modulWeb = `import React from 'react';import { createRoot } from 'react-dom/client';import { pasangJejak } from './statistik/jejak.js';
 pasangJejak('web','',${TUAN});
 const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${web.tetap}];
@@ -145,6 +147,7 @@ class DCLogic extends React.Component{renderVals(){return {};}render(){return ta
 ${pasangSuara(web.kelas)}
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('p',null,'Halamannya sedang gangguan. Kamu tetap bisa pesan.'),$h('a',{href:'pesan/'},'Pesan kursi')):this.props.children;}}
+window.PASER_KONTEN=${JSON.stringify(konten)};
 window.PASER_DADAKAN=async()=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),9000);try{const r=await fetch('jadwal-dadakan',{cache:'no-store',credentials:'omit',signal:b.signal});if(!r.ok)return null;const d=await r.json();window.PASER_TARIF=d.tarif;return d.jadwal||[];}catch(e){return null;}finally{clearTimeout(j);}};
 /* akun pelanggan: hanya ditanya kalau HP ini pernah masuk */
 window.PASER_AKUN=async()=>{try{if(!localStorage.getItem('paser-akun'))return null;const r=await fetch('akun/api/siapa',{cache:'no-store'});return r.ok?await r.json():null;}catch(e){return null;}};
