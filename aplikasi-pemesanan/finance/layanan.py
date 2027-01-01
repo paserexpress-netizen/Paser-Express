@@ -718,7 +718,7 @@ def baca_tamu(nama, peran, sejak, lahir):
 PAKET = {'ong': 10000, 'ant': 5000, 'rek': '', 'batas': '', 'hitam_nama': 'Reborn Hitam', 'hitam_kas': 100, 'hitam_mitra': 0, 'silver_nama': 'Reborn Silver', 'silver_kas': 10, 'silver_mitra': 45}
 PAKET_ADMIN = ('kira', 'ong', 'ant', 'ong_random', 'ong_kec', 'rek', 'rek_pe', 'qris', 'kurir', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
 BOLEH_TEKS = {'fbx': 460, 'd': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80, 'alm': 400, 'kra': 20, 'fb': 22, 'ft': 22, 'fk': 22, 'pnm': 240, 'phn': 20, 'brg': 300, 'sew': 10, 'lma': 40, 'ctt': 300, 'dad': 20, 'lps': 20, 'lpb': 10, 'lpf': 22}
-BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh', 'srh', 'tns', 'lpa', 'lpv', 'tbg', 'bks', 'amb', 'kir')
+BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh', 'srh', 'tns', 'lpa', 'lpv', 'tbg', 'bks', 'amb', 'kir', 'sct', 'kbt')
 MULAI_JAM = 7  # pesanan yang datang jam 21.00 sampai 07.00 dihitung menunggu sejak 07.00
 
 
@@ -761,7 +761,7 @@ def rapikan(b):
             o[k] = b[k]
     for k in BOLEH_ANGKA:
         if k in b:
-            if type(b[k]) not in (int, float) or not math.isfinite(b[k]) or not 0 <= b[k] <= (1e13 if k in ('at', 'tagih', 'tiba', 'beres', 'setor', 'mh', 'srh', 'tns', 'lpa', 'lpv', 'tbg', 'bks', 'amb') else 1e9):
+            if type(b[k]) not in (int, float) or not math.isfinite(b[k]) or not 0 <= b[k] <= (1e13 if k in ('at', 'tagih', 'tiba', 'beres', 'setor', 'mh', 'srh', 'tns', 'lpa', 'lpv', 'tbg', 'bks', 'amb', 'sct', 'kbt') else 1e9):
                 raise Salah('invalid_argument')
             o[k] = b[k]
     for k in ('ord', 'pkt', 'jst'):
@@ -842,7 +842,7 @@ def tulis_admin(nama, m):
                 continue
             if jadi.get('mh') and not (lama or {}).get('mh'):
                 kerja.append(('minta', 0))
-            if (jadi.get('ord') or jadi.get('pkt')) and not (lama and all(jadi.get(k) == lama.get(k) for k in set(jadi) | set(lama) if k not in ('mh', 'mha', 'fb', 'fbx', 'ft', 'fk'))):
+            if (jadi.get('ord') or jadi.get('pkt')) and not (lama and all(jadi.get(k) == lama.get(k) for k in set(jadi) | set(lama) if k not in ('mh', 'mha', 'kbt', 'fb', 'fbx', 'ft', 'fk'))):
                 a, z = (lama or {}).get('amt') or 0, jadi.get('amt') or 0
                 if z != a:
                     kerja.append(('bayar' if z > a else 'koreksi', abs(z - a)))
