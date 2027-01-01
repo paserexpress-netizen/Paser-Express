@@ -104,9 +104,10 @@ def tulis(siapa, m):
 
 
 # ---- foto paket. Dikirim owner atau admin, dibuka customer lewat /foto/<kode>. Kodenya acak 128 bit, jadi tidak bisa ditebak,
-# dan hanya terbuka selama masih dipasang di sebuah paket (kolom fb = foto berangkat, ft = foto tiba).
+# dan hanya terbuka selama masih dipasang di sebuah paket (kolom fb = foto berangkat, fbx = foto berangkat kedua dan seterusnya dipisah spasi, ft = foto tiba).
 # fa = foto bukti antar dari kurir, fk = foto saat diambil customer di kantor; linknya diteruskan admin ke customer.
 FOTO, KODE_FOTO = os.path.join(DATA, 'foto'), re.compile(r'[\w-]{22}', re.A)
+BANYAK_FOTO = re.compile(r'[\w-]{22}( [\w-]{22}){0,18}', re.A)
 MAKS_FOTO, MAKS_FOTO_SEMUA, SISA_DISK, HARI_FOTO = 1_200_000, 3_000_000_000, 1_500_000_000, 100
 bersih_terakhir = 0
 
@@ -145,6 +146,8 @@ def rapikan_foto():
     bersih_terakhir = time.monotonic(); dipakai = set()
     for (i,) in db.execute("SELECT isi FROM dok WHERE jalur LIKE 'catatan/%'"):
         dipakai.update(re.findall(r'"(?:f[abkt]|lpf)":"([\w-]{22})"', i, re.A))
+        for L in re.findall(r'"fbx":"([\w -]+)"', i, re.A):
+            dipakai.update(L.split())
     dipakai.update(json.loads(i).get('foto') for (i,) in db.execute('SELECT isi FROM lepas'))
     for f in list(os.scandir(FOTO)):
         umur = time.time() - f.stat().st_mtime
@@ -175,7 +178,8 @@ def buka_foto(kode, umum):
         return None
     if umum:
         with KUNCI:
-            if not db.execute("SELECT 1 FROM dok WHERE jalur LIKE 'catatan/%' AND (instr(isi, ?) OR instr(isi, ?) OR instr(isi, ?) OR instr(isi, ?)) LIMIT 1", tuple('"%s":"%s"' % (k, kode) for k in ('fb', 'ft', 'fa', 'fk'))).fetchone():
+            pola = re.compile(r'"(?:f[abkt]":"|fbx":"(?:[\w-]{22} )*)%s[" ]' % re.escape(kode), re.A)
+            if not any(pola.search(i) for (i,) in db.execute("SELECT isi FROM dok WHERE jalur LIKE 'catatan/%' AND instr(isi, ?)", (kode,))):
                 return None
     return b
 
@@ -698,9 +702,9 @@ def baca_tamu(nama, peran, sejak, lahir):
 # ---- admin input. Pintunya /admin/: boleh mengisi order, paket, dan catatan sendiri; laba, bagi hasil, modal, dan pengaturan tidak pernah dikirim.
 # Tiap pekerjaan dicatat di tabel kerja, jadi KPI dihitung server dan tidak bisa diisi sendiri.
 PAKET = {'ong': 10000, 'ant': 5000, 'rek': '', 'batas': '', 'hitam_nama': 'Reborn Hitam', 'hitam_kas': 100, 'hitam_mitra': 0, 'silver_nama': 'Reborn Silver', 'silver_kas': 10, 'silver_mitra': 45}
-PAKET_ADMIN = ('ong', 'ant', 'ong_random', 'ong_kec', 'rek', 'rek_pe', 'qris', 'kurir', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
-BOLEH_TEKS = {'d': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80, 'alm': 400, 'kra': 20, 'fb': 22, 'ft': 22, 'fk': 22, 'pnm': 240, 'phn': 20, 'brg': 300, 'sew': 10, 'lma': 40, 'ctt': 300, 'dad': 20, 'lps': 20, 'lpb': 10, 'lpf': 22}
-BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh', 'srh', 'tns', 'lpa', 'lpv', 'tbg', 'bks', 'amb')
+PAKET_ADMIN = ('kira', 'ong', 'ant', 'ong_random', 'ong_kec', 'rek', 'rek_pe', 'qris', 'kurir', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
+BOLEH_TEKS = {'fbx': 460, 'd': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80, 'alm': 400, 'kra': 20, 'fb': 22, 'ft': 22, 'fk': 22, 'pnm': 240, 'phn': 20, 'brg': 300, 'sew': 10, 'lma': 40, 'ctt': 300, 'dad': 20, 'lps': 20, 'lpb': 10, 'lpf': 22}
+BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh', 'srh', 'tns', 'lpa', 'lpv', 'tbg', 'bks', 'amb', 'kir')
 MULAI_JAM = 7  # pesanan yang datang jam 21.00 sampai 07.00 dihitung menunggu sejak 07.00
 
 
@@ -738,7 +742,7 @@ def rapikan(b):
     o = {'t': b['t']}
     for k, n in BOLEH_TEKS.items():
         if k in b:
-            if not isinstance(b[k], str) or len(b[k]) > n or k in ('fb', 'ft', 'fk', 'lpf') and b[k] and not KODE_FOTO.fullmatch(b[k]):
+            if not isinstance(b[k], str) or len(b[k]) > n or k in ('fb', 'ft', 'fk', 'lpf') and b[k] and not KODE_FOTO.fullmatch(b[k]) or k == 'fbx' and b[k] and not BANYAK_FOTO.fullmatch(b[k]):
                 raise Salah('invalid_argument')
             o[k] = b[k]
     for k in BOLEH_ANGKA:
@@ -822,7 +826,7 @@ def tulis_admin(nama, m):
                 continue
             if jadi.get('mh') and not (lama or {}).get('mh'):
                 kerja.append(('minta', 0))
-            if (jadi.get('ord') or jadi.get('pkt')) and not (lama and all(jadi.get(k) == lama.get(k) for k in set(jadi) | set(lama) if k not in ('mh', 'mha', 'fb', 'ft', 'fk'))):
+            if (jadi.get('ord') or jadi.get('pkt')) and not (lama and all(jadi.get(k) == lama.get(k) for k in set(jadi) | set(lama) if k not in ('mh', 'mha', 'fb', 'fbx', 'ft', 'fk'))):
                 a, z = (lama or {}).get('amt') or 0, jadi.get('amt') or 0
                 if z != a:
                     kerja.append(('bayar' if z > a else 'koreksi', abs(z - a)))
@@ -893,7 +897,7 @@ def foto_kurir(nama, kode):
     if not KODE_FOTO.fullmatch(kode):
         return False
     with KUNCI:
-        return any(kode in (r.get('fa'), r.get('fb'), r.get('ft')) for L in (paket_kurir(nama), paket_tunggu()) for _, _, r in L)
+        return any(kode in (r.get('fa'), r.get('fb'), r.get('ft')) or kode in str(r.get('fbx') or '').split() for L in (paket_kurir(nama), paket_tunggu()) for _, _, r in L)
 
 
 def baca_kurir(nama, sejak, lahir):
@@ -904,6 +908,7 @@ def baca_kurir(nama, sejak, lahir):
         L, P, M = list(paket_kurir(nama)), aturan()[1], paket_tunggu()
     hari = datetime.now(WITA).replace(hour=0, minute=0, second=0, microsecond=0).timestamp() * 1000
     foto = lambda r: next((r[k] for k in ('ft', 'fb') if isinstance(r.get(k), str) and KODE_FOTO.fullmatch(r[k])), '')
+    fotos = lambda r: [] if foto(r) != r.get('fb') else [k for k in str(r.get('fbx') or '').split() if KODE_FOTO.fullmatch(k)]
     teks, A, B = lambda x: x if isinstance(x, str) else '', [], []
     for _, id, r in L:
         amt, total, srh, smp, tn, tns, ggt, kg = angka_baris(r, 'amt', 'total', 'srh', 'smp', 'tn', 'tns', 'ggt', 'kg')
@@ -912,9 +917,9 @@ def baca_kurir(nama, sejak, lahir):
             if smp >= hari or (tn and not tns):  # yang sudah selesai tidak membawa nomor dan alamat lagi
                 B.append(dict(q, smp=smp, bcr=teks(r.get('bcr')), tn=tn, tns=tns, bukti=teks(r.get('fa'))))
         elif not r.get('beres'):
-            A.append(dict(q, foto=foto(r), hp=teks(r.get('hp')), alm=teks(r.get('alm')), wil=wilayah(r), kg=kg, sisa=max(0, total - amt), srh=srh, gga=teks(r.get('gga')) if ggt > srh else ''))
+            A.append(dict(q, foto=foto(r), fotos=fotos(r), hp=teks(r.get('hp')), alm=teks(r.get('alm')), wil=wilayah(r), kg=kg, sisa=max(0, total - amt), srh=srh, gga=teks(r.get('gga')) if ggt > srh else ''))
     # nomornya baru terbuka setelah diambil; grup hanya penanda paket milik orang yang sama
-    T = [{'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref')), 'alm': teks(r.get('alm')), 'wil': wilayah(r), 'kg': angka_baris(r, 'kg')[0], 'sisa': max(0, angka_baris(r, 'total')[0] - angka_baris(r, 'amt')[0]), 'siap': 1 if r.get('tiba') else 0, 'foto': foto(r), 'grup': hmac.new(SAMAR, str(r.get('hp') or id).encode(), 'sha256').hexdigest()[:12]} for _, id, r in M]
+    T = [{'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref')), 'alm': teks(r.get('alm')), 'wil': wilayah(r), 'kg': angka_baris(r, 'kg')[0], 'sisa': max(0, angka_baris(r, 'total')[0] - angka_baris(r, 'amt')[0]), 'siap': 1 if r.get('tiba') else 0, 'foto': foto(r), 'fotos': fotos(r), 'grup': hmac.new(SAMAR, str(r.get('hp') or id).encode(), 'sha256').hexdigest()[:12]} for _, id, r in M]
     q = P.get('qris')
     return dict(o, tunggu=T, antar=sorted(A, key=lambda x: x['srh']), selesai=sorted(B, key=lambda x: -x['smp']), qris=q if q is False else {k: q[k] for k in ('nama', 'sisi', 'bit') if k in q} if isinstance(q, dict) else None)
 

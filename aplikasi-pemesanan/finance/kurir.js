@@ -75,7 +75,7 @@ export function kurir(S) {
   const ganti = (k) => { S.main('ketuk'); buka = buka === k ? '' : k; gambar(); };
 
   /* foto paket dari kantor: kecil dulu, ditekan jadi besar */
-  const fotoPaket = (P, k) => { const F = P.filter((p, i) => p.foto && P.findIndex((q) => q.foto === p.foto) === i); return F.length ? h('div', { class: 'foto' }, F.map((p) => { const x = buka === 'f' + k + p.foto; return h('button', { type: 'button', class: x ? 'besar' : '', 'aria-expanded': x, 'aria-label': (x ? 'Kecilkan' : 'Besarkan') + ' foto paket ' + (p.resi || p.nama), onclick: () => ganti('f' + k + p.foto) }, h('img', { src: 'api/foto/' + p.foto, alt: '' })); })) : ''; };
+  const fotoPaket = (P, k) => { const F = [].concat(...P.map((p) => (p.foto ? [p.foto].concat(p.fotos || []).map((foto) => ({ foto, resi: p.resi, nama: p.nama })) : []))).filter((p, i, A) => A.findIndex((q) => q.foto === p.foto) === i); return F.length ? h('div', { class: 'foto' }, F.map((p) => { const x = buka === 'f' + k + p.foto; return h('button', { type: 'button', class: x ? 'besar' : '', 'aria-expanded': x, 'aria-label': (x ? 'Kecilkan' : 'Besarkan') + ' foto paket ' + (p.resi || p.nama), onclick: () => ganti('f' + k + p.foto) }, h('img', { src: 'api/foto/' + p.foto, alt: '' })); })) : ''; };
   function panelSampai(t) {
     const q = BUKTI[kunciBukti(t)];
     return h('div', { class: 'pilih', role: 'group', 'aria-label': 'Paket sampai' }, h('h3', {}, 'Foto bukti antar'), q ? h('img', { class: 'bukti', src: q.url, alt: 'Foto bukti antar' }) : h('p', { class: 'ket' }, 'Wajib. Foto paketnya di tangan penerima atau di depan rumahnya.'), tombol(q ? 'Foto ulang' : 'Ambil foto bukti', () => potret(t), q ? 'biru' : 'utama'),
