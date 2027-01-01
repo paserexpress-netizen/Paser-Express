@@ -87,6 +87,12 @@ location = /lepas/masuk { limit_req zone=pasermasuk burst=6 nodelay; access_log 
 location ^~ /lepas/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 2m; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/lepas/;
   add_header Strict-Transport-Security "max-age=31536000" always; add_header X-Content-Type-Options "nosniff" always; add_header Referrer-Policy "no-referrer" always; add_header X-Robots-Tag "noindex, nofollow" always; add_header Permissions-Policy "geolocation=(), camera=(self), microphone=()" always;
   add_header Content-Security-Policy "default-src 'self'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always; }
+location = /akun { return 301 /akun/; }
+location = /akun/masuk { limit_req zone=pasermasuk burst=6 nodelay; access_log off; client_max_body_size 2k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/akun/masuk; }
+location = /akun/daftar { limit_req zone=pasermasuk burst=6 nodelay; access_log off; client_max_body_size 2k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/akun/daftar; }
+location ^~ /akun/ { limit_req zone=paserbatas burst=60 nodelay; access_log off; client_max_body_size 1700k; proxy_cache off; proxy_set_header X-Pengguna ""; proxy_set_header Authorization ""; proxy_pass http://unix:/run/paser-finance/api.sock:/akun/;
+  add_header Strict-Transport-Security "max-age=31536000" always; add_header X-Content-Type-Options "nosniff" always; add_header Referrer-Policy "no-referrer" always; add_header X-Robots-Tag "noindex, nofollow" always; add_header Permissions-Policy "geolocation=(), camera=(), microphone=()" always;
+  add_header Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always; }
 # PASER-FINANCE-SELESAI
 X
 if $N -t >/tmp/cek-nginx 2>&1; then $N -s reload 2>/dev/null; sleep 2
@@ -104,6 +110,7 @@ m=$(kode /mitra/); n=$(kode /mitra/data); echo "halaman mitra: $m (harus 200), t
 m=$(kode /admin/); n=$(kode /admin/api/data); echo "halaman admin: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
 m=$(kode /kurir/); n=$(kode /kurir/api/data); echo "halaman kurir: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
 m=$(kode /lepas/); n=$(kode /lepas/api/data); echo "halaman mitra lepas: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
+m=$(kode /akun/); n=$(kode /akun/api/data); echo "halaman akun pelanggan: $m (harus 200), tanpa login: $n (harus 401)"; [ "$m$n" = 200401 ] || ok=0
 q=$(curl -s -m 10 -o /dev/null -w '%{http_code}' https://web.push.apple.com/); [ "$q" != 000 ] && echo "jalur notifikasi HP: terbuka" || echo "jalur notifikasi HP: TERTUTUP, pesanan tetap masuk tapi HP tidak berbunyi"
 if [ -n "$SANDI" ]; then
   c=$(printf 'user = "paser:%s"\n' "$SANDI" | curl -s -K - -o /dev/null -w '%{http_code}' "https://$D/finance/api/data"); echo "dengan kata sandi: $c (harus 200)"; [ "$c" = 200 ] || ok=0

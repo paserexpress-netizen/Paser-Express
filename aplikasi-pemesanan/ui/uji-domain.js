@@ -12,7 +12,7 @@ s.listen(0,async()=>{const U='http://127.0.0.1:'+s.address().port+'/',b=await ch
   const lebar=await p.evaluate(()=>[document.documentElement.scrollWidth,innerWidth,document.querySelector('.web').scrollWidth,document.querySelector('.web').clientWidth]);cek(n+' tidak melebar',lebar[0]<=lebar[1]&&lebar[2]<=lebar[3],lebar);
   await p.evaluate(async()=>{const w=document.querySelector('.web');for(let y=0;y<w.scrollHeight;y+=600){w.scrollTo({top:y,behavior:'instant'});await new Promise(r=>setTimeout(r,60));}});
   const rusak=await p.evaluate(()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.src));cek(n+' semua gambar termuat',!rusak.length,rusak);
-  await p.evaluate(()=>document.querySelector('.web').scrollTo({top:0,behavior:'instant'}));await p.getByRole('link',{name:'Pesan kursi'}).first().click();await p.waitForSelector('main.app');cek(n+' tombol Pesan kursi membuka /pesan/',new URL(p.url()).pathname==='/pesan/',p.url());
+  await p.evaluate(()=>document.querySelector('.web').scrollTo({top:0,behavior:'instant'}));await p.getByRole('link',{name:'Pesan travel'}).first().click();await p.waitForSelector('main.app');cek(n+' tombol Pesan kursi membuka /pesan/',new URL(p.url()).pathname==='/pesan/',p.url());
   await p.waitForTimeout(700);if(foto)await p.screenshot({path:foto+'/domain-'+n+'-pesan.png'});
   const l=p.locator('main.app a[href="../"]').first(),k=await l.boundingBox();cek(n+' logo cukup besar untuk jari',k.height>=40&&k.width>=44,k);
   await l.click();await p.waitForSelector('.web');cek(n+' logo kembali ke website',new URL(p.url()).pathname==='/',p.url());

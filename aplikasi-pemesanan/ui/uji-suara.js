@@ -23,7 +23,7 @@ const sadap=()=>{window.__n=0;for(const K of ['OscillatorNode','AudioBufferSourc
   await p.getByLabel(/Nama untuk kursi/).first().fill('Rahma');await p.getByLabel(/WhatsApp/).fill('081234567890');await k(/Lanjut ke pemb/,500,'maju');await k(/DP dulu/,200,'koin');await k('Kembali',500,'mundur');await k(/Lanjut ke pemb/,500,'maju');await k('Pesan sekarang',900,'berhasil',true);await p.screenshot({path:path.join(__dirname,'potret/bunyi-berhasil.png')});
   const [w]=await Promise.all([t.cx.waitForEvent('page'),p.getByRole('link',{name:/Kirim ke WhatsApp/}).click()]);await w.close();await p.waitForTimeout(200);cek('kirim WA',await t.b()==='kirim');
   await k('Lihat semua tiket',600,'pilih');await k('Perjalanan',600,'pilih',true);await k(/Jalankan simulasi/,300,'klakson');await p.waitForTimeout(16000);console.log('sepanjang rute:',await t.b());
-  await k('Pesan',500,'pilih',true);await p.screenshot({path:path.join(__dirname,'potret/bunyi-beranda.png')});
+  await k('Travel',500,'pilih',true);await p.screenshot({path:path.join(__dirname,'potret/bunyi-beranda.png')});
   await k('Suara',200,'');await k(/^Tukar/,400,'tukar(bisu) kota(bisu)');cek('tombol suara mati',await p.getByRole('button',{name:'Suara'}).getAttribute('aria-pressed')==='false');await p.reload();await p.waitForTimeout(1200);cek('ingat bisu',await p.getByRole('button',{name:'Suara'}).getAttribute('aria-pressed')==='false');
   await k('Suara',300,'');await k(/^Tukar/,500,'tukar kota');cek('tanpa kesalahan',!t.er.length,t.er);}
  if(jenis==='web'||jenis==='gabung'){const t=await buka(),{p}=t,W=p.locator('.web'),k=async(s,tunggu,mau,n=0)=>{await W.locator(s).nth(n).click({timeout:4000});await p.waitForTimeout(tunggu);const h=await t.b();cek(s+' '+n+' → '+h,h===mau,'harusnya '+mau);};

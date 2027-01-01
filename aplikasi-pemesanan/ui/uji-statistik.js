@@ -25,7 +25,7 @@ s.listen(0,async()=>{const port=s.address().port,U=`http://${TUAN}:${port}`,br=a
  { /* pencatat */
   const {cx,p,er}=await buka(),ambil=()=>minta.splice(0).map(x=>Object.fromEntries(new URL(x,'http://x').searchParams)),j=ms=>p.waitForTimeout(ms);
   await p.goto(U+'/?dari=tiktok');await p.waitForSelector('.web');await j(300);let m=ambil();cek('website tercatat sekali',m.length===1&&m[0].e==='buka'&&m[0].h==='web'&&m[0].d==='tiktok',m);
-  await p.getByRole('link',{name:'Pesan kursi'}).first().click();await p.waitForSelector('main.app');await j(500);m=ambil();cek('aplikasi tercatat, asal dari website sendiri kosong',m.length===1&&m[0].h==='app'&&m[0].d==='',m);
+  await p.getByRole('link',{name:'Pesan travel'}).first().click();await p.waitForSelector('main.app');await j(500);m=ambil();cek('aplikasi tercatat, asal dari website sendiri kosong',m.length===1&&m[0].h==='app'&&m[0].d==='',m);
   const k=async(n,t=600)=>{await p.getByRole('button',{name:n}).first().click();await j(t);};
   await k(/Lihat \d|Cek/);m=ambil();cek('rute tercatat saat jadwal dibuka',m.length===1&&m[0].e==='cari'&&/^grogot-\w+$/.test(m[0].r),m);
   await k('Pilih kursi',800);await k('Kursi 1A, kosong',150);await k(/Lanjut ke titik/,800);await p.getByLabel('Alamat').fill('Jl. Rahasia 10');await k(/Lanjut, atur/);await k(/Lanjut ke data/);await p.getByLabel(/Nama untuk kursi/).fill('Rahma');await p.getByLabel(/WhatsApp/).fill('0812-3456-7890');await k(/Lanjut ke pemb/);await k('Pesan sekarang',900);cek('belum dihitung sebelum dikirim',!minta.length,minta);

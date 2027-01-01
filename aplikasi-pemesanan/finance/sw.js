@@ -2,6 +2,8 @@
    Dorongannya kosong, jadi jenisnya ditanyakan ke server sendiri; jawabannya hanya jenis, tanpa nama atau nomor siapa pun. */
 const TEKS = {
   pesanan: ['Pesanan baru masuk', 'Ketuk untuk cek dan kirim tiketnya.', 'order'],
+  daftar: ['Ada pelanggan baru mendaftar', 'Ketuk untuk mencocokkan kode WhatsApp-nya.', 'order'],
+  topup: ['Ada top up koin', 'Ketuk untuk mengecek bukti transfernya.', 'order'],
   hapus: ['Admin minta hapus catatan', 'Ketuk untuk menyetujui atau menolaknya.', 'ringkas'],
   antar: ['Ada paket untuk diantar', 'Ketuk untuk melihat alamatnya.', ''],
   lepas: ['Ada order untuk kamu', 'Ketuk untuk melihat rutenya, lalu jawab Siap atau Tidak bisa.', ''],

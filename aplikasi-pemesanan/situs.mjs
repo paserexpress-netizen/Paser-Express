@@ -44,7 +44,9 @@ window.PASER_KIRIM=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.a
 window.PASER_JASTIP=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),30000);try{const r=await fetch('../jastip-masuk',{method:'POST',cache:'no-store',credentials:'omit',signal:b.signal,headers:{'Content-Type':'application/json','X-Pesan':'1'},body:JSON.stringify(o)}),ok=r.ok&&(await r.json()).ok===1;if(ok)catat('pesan');return ok;}catch(e){return false;}finally{clearTimeout(j);}};
 /* charter, private, dan jadwal dadakan. Jawabannya: 1 = masuk, 'habis' = jadwal dadakannya baru saja penuh, 0 = pintunya tidak menjawab */
 window.PASER_SEWA=async(o)=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),12000);try{const r=await fetch('../sewa-masuk',{method:'POST',cache:'no-store',credentials:'omit',keepalive:true,signal:b.signal,headers:{'Content-Type':'application/json','X-Pesan':'1'},body:JSON.stringify(o)}),d=await r.json();if(r.ok&&d.ok===1){catat('pesan');return 1;}return d.kode==='habis'?'habis':0;}catch(e){return 0;}finally{clearTimeout(j);}};
-window.PASER_DADAKAN=async()=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),9000);try{const r=await fetch('../jadwal-dadakan',{cache:'no-store',credentials:'omit',signal:b.signal});return r.ok?(await r.json()).jadwal||[]:null;}catch(e){return null;}finally{clearTimeout(j);}};
+window.PASER_DADAKAN=async()=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),9000);try{const r=await fetch('../jadwal-dadakan',{cache:'no-store',credentials:'omit',signal:b.signal});if(!r.ok)return null;const d=await r.json();window.PASER_TARIF=d.tarif;return d.jadwal||[];}catch(e){return null;}finally{clearTimeout(j);}};
+/* akun pelanggan: hanya ditanya kalau HP ini pernah masuk */
+window.PASER_AKUN=async()=>{try{if(!localStorage.getItem('paser-akun'))return null;const r=await fetch('../akun/api/siapa',{cache:'no-store'});return r.ok?await r.json():null;}catch(e){return null;}};
 /* kalau ada gangguan, pemesan tetap bisa menghubungi admin */
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);try{sessionStorage.clear();}catch(x){}}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('div',{className:'merek'},'PASER',$h('span',null,'EXPRESS')),$h('div',{className:'ganti'},$h('p',null,'Halamannya sedang gangguan. Pesan lewat WhatsApp dulu, ya.'),$h('a',{href:${J(WA)}},'Chat admin'))):this.props.children;}}
@@ -143,6 +145,9 @@ class DCLogic extends React.Component{renderVals(){return {};}render(){return ta
 ${pasangSuara(web.kelas)}
 class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:false};}static getDerivedStateFromError(){return {rusak:true};}componentDidCatch(e){console.error(e);}
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('p',null,'Halamannya sedang gangguan. Kamu tetap bisa pesan.'),$h('a',{href:'pesan/'},'Pesan kursi')):this.props.children;}}
+window.PASER_DADAKAN=async()=>{const b=new AbortController(),j=setTimeout(()=>b.abort(),9000);try{const r=await fetch('jadwal-dadakan',{cache:'no-store',credentials:'omit',signal:b.signal});if(!r.ok)return null;const d=await r.json();window.PASER_TARIF=d.tarif;return d.jadwal||[];}catch(e){return null;}finally{clearTimeout(j);}};
+/* akun pelanggan: hanya ditanya kalau HP ini pernah masuk */
+window.PASER_AKUN=async()=>{try{if(!localStorage.getItem('paser-akun'))return null;const r=await fetch('akun/api/siapa',{cache:'no-store'});return r.ok?await r.json():null;}catch(e){return null;}};
 /* tombol pesan membawa kota yang dipilih ke aplikasi pemesanan */
 const saatPesan=(asal,tujuan,tgl,main)=>{const q=new URLSearchParams();if(asal)q.set('asal',asal);if(tujuan)q.set('tujuan',tujuan);if(tgl)q.set('tgl',tgl);if(main)q.set('main',main);const s=q.toString();location.href='pesan/'+(s?'?'+s:'');};
 createRoot(document.getElementById('website')).render($h(Penjaga,null,$h(Component,{saatPesan})));`;
@@ -321,6 +326,20 @@ tulisFin('lepas/index.html', kepalaFin('Mitra Paser Express', 'Mitra Paser', '<l
 <main id="isi"><p class="tunggu">Membuka stand by…</p></main>
 <div id="kabar" role="status" hidden></div>
 <div id="kamera" role="dialog" aria-modal="true" aria-label="Kamera foto unit" hidden></div>
+</body>
+</html>
+`);
+/* pintu pelanggan: satu akun untuk travel, jastip, dan paket; halamannya terbuka, datanya baru dikirim setelah masuk */
+const jsAkun = (await esbuild.build({ stdin: { contents: `import { akun } from './finance/akun.js';window.PASER_SERVER=true;const S=${suara};const t=document.querySelector('.bilah [aria-label=Suara]'),g=()=>{t.setAttribute('aria-pressed',S.nyala());t.querySelector('.gel').setAttribute('d',S.nyala()?'M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11':'m16 9.5 5 5M21 9.5l-5 5');};t.addEventListener('click',()=>S.ubah());S.dengar(g);g();akun(S);`, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' })).outputFiles[0].contents;
+tulisFin('akun/app.js', jsAkun); tulisFin('akun/manifest.json', J({ name: 'Akun Paser Express', short_name: 'Akun Paser', lang: 'id', id: '/akun/', start_url: './', scope: './', display: 'standalone', background_color: '#0B2A5B', theme_color: '#0B2A5B', icons: [192, 512].map((u) => ({ src: `ikon/ikon-${u}.png`, sizes: `${u}x${u}`, type: 'image/png' })) }));
+tulisFin('akun/index.html', kepalaFin('Akun Paser Express', 'Akun Paser', '<link rel="manifest" href="manifest.json">\n') + ['kurir', 'akun'].map((n) => fs.readFileSync(path.join(D, `finance/${n}.css`), 'utf8')).join('') + `</style>
+<script defer src="app.js?v=${createHash('sha256').update(jsAkun).digest('hex').slice(0, 10)}"></script>
+</head>
+<body>
+<div class="bilah"><span><a class="pulang" href="/">Paser Express</a> <span id="siapa"></span></span><div><button type="button" id="keluar" hidden>Keluar</button>${IKON_SUARA}</div></div>
+<nav id="menu" aria-label="Menu akun" hidden></nav>
+<main id="isi"><p class="tunggu">Membuka akunmu…</p></main>
+<div id="kabar" role="status" hidden></div>
 </body>
 </html>
 `);
