@@ -115,6 +115,67 @@ def tulis(siapa, m, hp=None):
     return {'v': v, 'isi': baru}
 
 
+def tulis_owner(siapa, m):
+    """Menghapus harus disebut sengaja di m['hapus']. Halaman versi lama yang masih terbuka di HP mengirim baris yang tidak tampil sebagai hapus;
+    yang begitu diabaikan, lalu isi yang benar dikirim balik supaya tampil lagi."""
+    jalur, isi, H = m.get('jalur'), m.get('isi'), m.get('hapus')
+    R = isi.get('rows') if isinstance(isi, dict) else None
+    if isinstance(R, dict) and isinstance(jalur, str) and JALUR.match(jalur):
+        H = set(x for x in H if isinstance(x, str)) if isinstance(H, list) else set()
+        sisa = {id: r for id, r in R.items() if r is not None or id in H}
+        if len(sisa) < len(R):
+            print('hapus tanpa tanda diabaikan:', siapa, len(R) - len(sisa), file=sys.stderr, flush=True)
+            if not sisa:
+                with KUNCI:
+                    a = db.execute('SELECT isi, v FROM dok WHERE jalur=?', (jalur,)).fetchone()
+                return {'v': a[1] if a else 0, 'isi': json.loads(a[0]) if a else {'rows': {}}}
+            m = dict(m, isi=dict(isi, rows=sisa))
+    return tulis(siapa, m)
+
+
+def jejak_hapus():
+    """{id: (jalur, waktu, siapa, baris terakhir)} untuk catatan yang sekarang tidak ada lagi, disusun ulang dari riwayat"""
+    with KUNCI:
+        ada = {id for (i,) in db.execute("SELECT isi FROM dok WHERE jalur LIKE 'catatan/%'") for id, r in (json.loads(i).get('rows') or {}).items() if r}
+        L = db.execute("SELECT waktu, siapa, jalur, isi FROM riwayat WHERE jalur LIKE 'catatan/%' AND jalur != 'catatan/koin' ORDER BY v").fetchall()
+    B, H = {}, {}
+    for w, s, j, i in L:
+        for id, r in (json.loads(i).get('rows') or {}).items():
+            if isinstance(r, dict):
+                B[j, id] = gabung(B.get((j, id)) or {}, r)
+            elif B.get((j, id)):
+                H[id] = (j, w, s, B.pop((j, id)))
+    return {id: h for id, h in H.items() if id not in ada and h[3].get('d') and h[3].get('t')}
+
+
+def terhapus():
+    sejak = (datetime.now(WITA) - timedelta(days=60)).isoformat(timespec='seconds')
+    L = sorted(((w, s, id, r) for id, (j, w, s, r) in jejak_hapus().items() if w >= sejak), key=lambda x: x[0])
+    O, g, lalu = [], 0, None
+    for w, s, id, r in L:
+        kini = datetime.fromisoformat(w)
+        if not lalu or lalu[0] != s or (kini - lalu[1]).total_seconds() > 3:
+            g += 1
+        lalu = (s, kini)
+        O.append(dict({k: r.get(k) or '' for k in ('name', 'ref', 'cat', 'note', 'd')}, id=id, w=w, siapa=s, g='g%d' % g, amt=r.get('amt') or 0, total=r.get('total') or 0))
+    return O[::-1][:300]
+
+
+def pulihkan(siapa, m):
+    I = m.get('ids')
+    if not isinstance(I, list) or not 0 < len(I) <= 300 or not all(isinstance(x, str) for x in I):
+        raise Salah('invalid_argument')
+    with KUNCI:
+        H, K = jejak_hapus(), {}
+        for id in I:
+            if id in H:
+                j, _, _, r = H[id]
+                K.setdefault(j, {})[id] = {k: x for k, x in r.items() if k not in ('mh', 'mha')}
+        for j, R in K.items():
+            tulis(siapa, {'jalur': j, 'jenis': 'set', 'isi': {'rows': R}})
+    return {'daftar': terhapus()}
+
+
 # ---- foto paket. Dikirim owner atau admin, dibuka customer lewat /foto/<kode>. Kodenya acak 128 bit, jadi tidak bisa ditebak,
 # dan hanya terbuka selama masih dipasang di sebuah paket (kolom fb = foto berangkat, fbx = foto berangkat kedua dan seterusnya dipisah spasi, ft = foto tiba).
 # fa = foto bukti antar dari kurir, fk = foto saat diambil customer di kantor; linknya diteruskan admin ke customer.
@@ -1662,6 +1723,8 @@ class Layan(BaseHTTPRequestHandler):
             except ValueError:
                 sejak = -1
             return self.kirim(200, baca(sejak, q.get('lahir', [''])[0]))
+        if u.path == '/terhapus':
+            return self.kirim(200, {'daftar': terhapus()})
         if u.path == '/akun':
             return self.kirim(200, daftar_tamu())
         if u.path == '/pengantar':
@@ -1751,7 +1814,9 @@ class Layan(BaseHTTPRequestHandler):
             elif self.path == '/kabar':
                 self.kirim(200, jenis_kabar(self.isi(2000)))
             elif self.path == '/tulis':
-                self.kirim(200, tulis(siapa, self.isi(MAKS_KIRIM)))
+                self.kirim(200, tulis_owner(siapa, self.isi(MAKS_KIRIM)))
+            elif self.path == '/pulihkan':
+                self.kirim(200, pulihkan(siapa, self.isi(60_000)))
             elif self.path == '/foto':
                 self.terima_foto()
             elif self.path == '/akun':
