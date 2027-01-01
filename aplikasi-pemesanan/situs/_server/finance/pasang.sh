@@ -13,6 +13,7 @@ id paserfinance >/dev/null 2>&1 || useradd --system --no-create-home --shell /us
 mkdir -p $I/data $O; chmod 755 $I $O; chown paserfinance $I/data; chmod 700 $I/data
 cp "$SINI/layanan.py" $O/; chmod 644 $O/layanan.py
 cp "$SINI/akun.sh" /root/akun.sh; chmod 700 /root/akun.sh
+cp "$SINI/pulihkan.sh" /root/pulihkan.sh; chmod 700 /root/pulihkan.sh
 rm -rf $I/halaman.baru; cp -r "$SINI/halaman" $I/halaman.baru; chown -R root:root $I/halaman.baru; chmod -R u=rwX,go=rX $I/halaman.baru
 rm -rf $I/halaman.lama; [ -d $I/halaman ] && mv $I/halaman $I/halaman.lama; mv $I/halaman.baru $I/halaman; rm -rf $I/halaman.lama
 

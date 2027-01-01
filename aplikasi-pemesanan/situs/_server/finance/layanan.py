@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Penyimpan catatan Finance Paser Express. Hanya bisa dihubungi Nginx lewat soket di server ini; login diperiksa Nginx.
 Pakai: layanan.py <folder data> <soket>"""
-import base64, csv, hashlib, hmac, http.client, io, json, math, os, re, secrets, shutil, socketserver, sqlite3, subprocess, sys, threading, time
+import base64, csv, hashlib, hmac, http.client, io, json, math, os, re, secrets, shutil, socketserver, sqlite3, subprocess, sys, tarfile, tempfile, threading, time
 from datetime import date, datetime, timedelta, timezone
 from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler
@@ -13,6 +13,20 @@ WITA, KUNCI = timezone(timedelta(hours=8)), threading.RLock()
 JALUR = re.compile(r'^(catatan/[a-z0-9-]{1,60}|atur/utama)$')
 MAKS_KIRIM, MAKS_BERKAS, MAKS_SEMUA = 1_500_000, 3_000_000, 300_000_000
 
+
+
+def versi_halaman():
+    """tanda versi halaman yang terpasang; HP yang masih membuka versi lama memuat ulang sendiri saat tanda ini berubah"""
+    h = hashlib.sha256()
+    for j, _, N in sorted(os.walk(HALAMAN)):
+        for n in sorted(N):
+            if n in ('app.js', 'index.html', 'baca.js'):
+                with open(os.path.join(j, n), 'rb') as f:
+                    h.update(f.read())
+    return h.hexdigest()[:12]
+
+
+VERSI = versi_halaman()
 os.umask(0o077)
 db = sqlite3.connect(os.path.join(DATA, 'buku.db'), check_same_thread=False, isolation_level=None)
 db.executescript('''PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL;
@@ -97,6 +111,7 @@ def tulis(siapa, m, hp=None):
         except BaseException:
             db.execute('ROLLBACK'); raise
     baru = json.loads(baru); L = lama.get('rows') or {}
+    awasi_hapus([id for id, a in L.items() if a and a.get('kas') != 'web' and not (baru.get('rows') or {}).get(id)])
     if koin:
         catat_koin()
     for k in {r['kra'] for id, r in (baru.get('rows') or {}).items() if r and r.get('srh') and isinstance(r.get('kra'), str) and r['kra'] and r['srh'] != (L.get(id) or {}).get('srh') and siapa != 'kurir-' + r['kra']}:
@@ -113,6 +128,60 @@ def tulis(siapa, m, hp=None):
         if r and isinstance(r.get('lps'), str) and r['lps'] and r.get('lpa') and r['lpa'] != (L.get(id) or {}).get('lpa'):
             kabarkan('lepas', r['lps'])
     return {'v': v, 'isi': baru}
+
+
+HAPUS, diingatkan = [], [-9e9]
+
+
+def awasi_hapus(I):
+    """5 catatan atau lebih terhapus dalam 10 menit: HP owner berbunyi, paling sering sekali per 10 menit"""
+    if not I:
+        return
+    with KUNCI:
+        kini = time.monotonic(); HAPUS[:] = [x for x in HAPUS if kini - x < 600] + [kini] * len(I)
+        if len(HAPUS) < 5 or kini - diingatkan[0] < 600:
+            return
+        diingatkan[0] = kini
+    kabarkan('terhapus')
+
+
+# ---- cadangan lengkap: semua data dan foto dalam satu berkas bersandi. Sandinya hanya dipegang di memori sampai berkasnya selesai diunduh.
+UNDUH, unduh_jalan = {}, threading.Lock()
+
+
+def siapkan_unduh(siapa, m):
+    s = m.get('sandi')
+    if not isinstance(s, str) or not 10 <= len(s) <= 100 or not s.isprintable():
+        raise Salah('invalid_argument')
+    k = secrets.token_urlsafe(24)
+    with KUNCI:
+        for x in [x for x, q in UNDUH.items() if q[2] < time.time() or q[0] == siapa]:
+            del UNDUH[x]
+        UNDUH[k] = (siapa, s, time.time() + 900)
+    return dict(kabar_unduh(), kode=k)
+
+
+def kabar_unduh():
+    with KUNCI:
+        a = db.execute("SELECT n FROM tanda WHERE k='unduh'").fetchone(); w = db.execute("SELECT MIN(waktu) FROM riwayat").fetchone()[0]
+    return {'akhir': a[0] if a else '', 'mulai': w or ''}
+
+
+def isi_cadangan(tmp):
+    """[(nama, alamat berkas, ukuran)]; buku disalin utuh lewat SQLite, jadi tetap benar walau sedang ada yang mengisi"""
+    buku = os.path.join(tmp, 'buku.db'); b = sqlite3.connect(buku)
+    try:
+        with KUNCI:
+            db.backup(b)
+        b.execute('PRAGMA journal_mode=DELETE')
+        n = sum(1 for (i,) in b.execute("SELECT isi FROM dok WHERE jalur LIKE 'catatan/%'") for r in (json.loads(i).get('rows') or {}).values() if r)
+    finally:
+        b.close()
+    F = [('foto/' + q.name, q.path, q.stat().st_size) for q in os.scandir(FOTO) if q.is_file() and KODE_FOTO.fullmatch(q.name.split('.')[0])] if os.path.isdir(FOTO) else []
+    t = os.path.join(tmp, 'cadangan.json')
+    with open(t, 'w') as f:
+        json.dump({'waktu': datetime.now(WITA).isoformat(timespec='seconds'), 'catatan': n, 'foto': len(F)}, f)
+    return [('buku.db', buku, os.path.getsize(buku))] + F + ([('notif.pem', PEM, os.path.getsize(PEM))] if os.path.isfile(PEM) else []) + [('cadangan.json', t, os.path.getsize(t))]
 
 
 def tulis_owner(siapa, m):
@@ -572,8 +641,8 @@ def dorong(alamat):
 def beri_tahu(hanya=None, jenis='pesanan', kurir=''):
     """hasil: berapa HP yang menerima, berapa yang gagal"""
     with KUNCI:
-        # permintaan hapus hanya untuk owner, paket antar hanya untuk kurir yang membawanya, order alihan hanya untuk mitra lepasnya, sisanya untuk owner dan admin
-        L = [a for a, n in db.execute('SELECT alamat, siapa FROM notif').fetchall() if (n == 'kurir-' + kurir if jenis == 'antar' else n == 'lepas-' + kurir if jenis in ('lepas', 'tarik') else not n.startswith(('kurir-', 'lepas-', 'admin-') if jenis == 'hapus' else ('kurir-', 'lepas-')))] if hanya is None else [hanya]
+        # permintaan hapus dan peringatan banyak catatan terhapus hanya untuk owner, paket antar hanya untuk kurir yang membawanya, order alihan hanya untuk mitra lepasnya, sisanya untuk owner dan admin
+        L = [a for a, n in db.execute('SELECT alamat, siapa FROM notif').fetchall() if (n == 'kurir-' + kurir if jenis == 'antar' else n == 'lepas-' + kurir if jenis in ('lepas', 'tarik') else not n.startswith(('kurir-', 'lepas-', 'admin-') if jenis in ('hapus', 'terhapus') else ('kurir-', 'lepas-')))] if hanya is None else [hanya]
         for a in L:
             q = KABAR.setdefault(a, {'baru': {}}); q['baru'][jenis] = time.time(); q['akhir'] = jenis
     ya = 0
@@ -1531,7 +1600,7 @@ class Layan(BaseHTTPRequestHandler):
 
     def kirim(self, kode, isi, jenis='application/json; charset=utf-8', **kepala):
         b = isi if isinstance(isi, bytes) else json.dumps(isi, ensure_ascii=False, separators=(',', ':')).encode()
-        self.send_response(kode); self.send_header('Content-Type', jenis); self.send_header('Content-Length', str(len(b))); kepala.setdefault('Cache_Control', 'no-store')
+        self.send_response(kode); self.send_header('Content-Type', jenis); self.send_header('Content-Length', str(len(b))); self.send_header('X-Versi', VERSI); kepala.setdefault('Cache_Control', 'no-store')
         for k, x in kepala.items():
             self.send_header(k.replace('_', '-'), x)
         self.end_headers(); self.wfile.write(b)
@@ -1697,6 +1766,46 @@ class Layan(BaseHTTPRequestHandler):
         b = self.rfile.read(n)
         return self.kirim(200, foto_unit(lepas, b) if lepas else simpan_foto(b))
 
+    def unduh_lengkap(self, kode):
+        with KUNCI:
+            q = UNDUH.get(kode)
+        if not q or q[2] < time.time() or q[0] != self.siapa():
+            return self.kirim(404, b'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Cadangan</title><p style="font:700 18px/1.5 sans-serif;padding:24px">Tautan cadangannya sudah habis. Tutup halaman ini, lalu siapkan lagi dari Atur.</p>', JENIS['.html'])
+        if not unduh_jalan.acquire(blocking=False):
+            return self.kirim(429, {'kode': 'sibuk'})
+        p = None
+        try:
+            with tempfile.TemporaryDirectory() as tmp:
+                F = isi_cadangan(tmp)
+                # panjangnya dihitung dulu, supaya HP tahu kalau unduhannya terputus di tengah
+                n = -(-(sum(512 + -(-u // 512) * 512 for _, _, u in F) + 1024) // 10240) * 10240
+                p = subprocess.Popen(['openssl', 'enc', '-aes-256-cbc', '-pbkdf2', '-iter', '600000', '-salt', '-pass', 'env:SANDI'], stdin=subprocess.PIPE, stdout=subprocess.PIPE, env=dict(os.environ, SANDI=q[1]))
+
+                def isi():
+                    try:
+                        with tarfile.open(mode='w|', fileobj=p.stdin, format=tarfile.USTAR_FORMAT) as t:
+                            for nama, alamat, u in F:
+                                i = tarfile.TarInfo(nama); i.size, i.mtime = u, int(time.time())
+                                with open(alamat, 'rb') as f:
+                                    t.addfile(i, f)
+                        p.stdin.close()
+                    except (OSError, ValueError) as e:
+                        print('cadangan gagal:', type(e).__name__, file=sys.stderr, flush=True); p.kill()
+                w = threading.Thread(target=isi, daemon=True); w.start()
+                self.send_response(200)
+                for k, x in (('Content-Type', 'application/octet-stream'), ('Content-Length', str(16 + (n // 16 + 1) * 16)), ('Cache-Control', 'no-store'), ('Content-Disposition', 'attachment; filename="cadangan-paser-%s.paser"' % datetime.now(WITA).strftime('%Y-%m-%d'))):
+                    self.send_header(k, x)
+                self.end_headers(); shutil.copyfileobj(p.stdout, self.wfile, 1 << 18); self.wfile.flush(); w.join()
+                if p.wait() == 0:
+                    with KUNCI:
+                        db.execute("INSERT INTO tanda VALUES('unduh', ?) ON CONFLICT(k) DO UPDATE SET n=excluded.n", (sekarang(),))
+        except OSError:
+            self.close_connection = True  # unduhannya dibatalkan di HP
+        finally:
+            if p and p.poll() is None:
+                p.kill(); p.wait()
+            unduh_jalan.release()
+
     def lihat_notif(self):
         try:
             return self.kirim(200, {'kunci': kunci_notif()})
@@ -1723,6 +1832,10 @@ class Layan(BaseHTTPRequestHandler):
             except ValueError:
                 sejak = -1
             return self.kirim(200, baca(sejak, q.get('lahir', [''])[0]))
+        if u.path.startswith('/cadangan-lengkap/'):
+            return self.unduh_lengkap(u.path[18:])
+        if u.path == '/cadangan-lengkap':
+            return self.kirim(200, kabar_unduh())
         if u.path == '/terhapus':
             return self.kirim(200, {'daftar': terhapus()})
         if u.path == '/akun':
@@ -1815,6 +1928,8 @@ class Layan(BaseHTTPRequestHandler):
                 self.kirim(200, jenis_kabar(self.isi(2000)))
             elif self.path == '/tulis':
                 self.kirim(200, tulis_owner(siapa, self.isi(MAKS_KIRIM)))
+            elif self.path == '/cadangan-lengkap':
+                self.kirim(200, siapkan_unduh(siapa, self.isi(2000)))
             elif self.path == '/pulihkan':
                 self.kirim(200, pulihkan(siapa, self.isi(60_000)))
             elif self.path == '/foto':

@@ -83,6 +83,8 @@ html,body{background:#fff!important}
 <div class="isi">
 <div class="kol">
 <sc-if value="{{ ms.ada }}" hint-placeholder-val="{{ false }}"><button onClick="{{ ms.buka }}" style="width: 100%; min-height: 58px; padding: 10px 18px; border-radius: 22px; background: #FFC53D; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; font-size: 15px; line-height: 1.3; font-weight: 900"><span style="min-width: 0">{{ ms.ajak }}</span><span style="flex: none; font-weight: 800">Buka</span></button></sc-if>
+<sc-if value="{{ cdg.hilang }}" hint-placeholder-val="{{ false }}"><button data-bagian="banyak-hapus" onClick="{{ cdg.ke }}" style="border-radius: 26px; background: #FFFFFF; padding: 16px; box-shadow: inset 0 0 0 3px #B3264F; text-align: left; font-size: 15px; line-height: 1.4; font-weight: 800">{{ cdg.teksHilang }}<span style="margin-left: 5px; text-decoration: underline">Buka di Atur</span></button></sc-if>
+<sc-if value="{{ cdg.ingat }}" hint-placeholder-val="{{ false }}"><button data-bagian="ingat-cadangan" onClick="{{ cdg.ke }}" style="border-radius: 26px; background: #FFF1CC; padding: 14px 16px; text-align: left; font-size: 14px; line-height: 1.4; font-weight: 700">{{ cdg.teksIngat }}<span style="margin-left: 5px; text-decoration: underline; font-weight: 800">Unduh di Atur</span></button></sc-if>
 <sc-if value="{{ mh.ada }}" hint-placeholder-val="{{ false }}"><section data-bagian="minta-hapus" style="border-radius: 26px; background: #FFFFFF; padding: 16px; box-shadow: inset 0 0 0 3px #FFC53D">
 <h2 style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">{{ mh.judul }}</h2>
 <sc-for list="{{ mh.daftar }}" as="o" hint-placeholder-count="1"><div role="group" aria-label="Permintaan hapus {{ o.nama }}" style="margin-top: 14px">
@@ -560,6 +562,15 @@ html,body{background:#fff!important}
 </section>
 </div>
 <div class="kol">
+<sc-if value="{{ cdg.ada }}" hint-placeholder-val="{{ false }}"><section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 16px">
+<h2 style="margin: 0; font-size: 18px; line-height: 1.2; font-weight: 900; letter-spacing: -.02em">Cadangan lengkap</h2>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: #4A5F86">Semua catatan, akun, koin, dan foto dalam satu berkas bersandi. Dipakai untuk memulihkan semuanya kalau server rusak. {{ cdg.akhir }}</p>
+<sc-if value="{{ cdg.isi }}" hint-placeholder-val="{{ false }}"><label class="kotak" style="margin-top: 12px; display: block; padding: 7px 14px 5px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Buat sandi cadangan, minimal 10 huruf</span><input type="password" autocomplete="new-password" maxlength="100" value="{{ cdg.a }}" onChange="{{ cdg.ubahA }}" style="display: block; width: 100%; height: 30px; padding: 0; font-size: 16px; font-weight: 800"></label>
+<label class="kotak" style="margin-top: 8px; display: block; padding: 7px 14px 5px"><span style="display: block; font-size: 13px; line-height: 1.2; color: #4A5F86">Ketik sekali lagi</span><input type="password" autocomplete="new-password" maxlength="100" value="{{ cdg.b }}" onChange="{{ cdg.ubahB }}" onKeyDown="{{ cdg.enter }}" style="display: block; width: 100%; height: 30px; padding: 0; font-size: 16px; font-weight: 800"></label>
+<p style="margin: 8px 2px 0; font-size: 13px; line-height: 1.4; font-weight: 700">Catat sandinya. Kalau lupa, berkasnya tidak bisa dibuka siapa pun.</p>
+<button onClick="{{ cdg.buat }}" style="margin-top: 10px; width: 100%; min-height: 50px; border-radius: 17px; background: #0B2A5B; color: #FFFFFF; font-size: 15px; font-weight: 800">Siapkan cadangan</button></sc-if>
+<sc-if value="{{ cdg.siap }}" hint-placeholder-val="{{ false }}"><a href="{{ cdg.tautan }}" onClick="{{ cdg.unduh }}" target="_blank" rel="noopener" style="margin-top: 12px; display: grid; place-items: center; min-height: 54px; border-radius: 17px; background: #FFC53D; font-size: 15px; font-weight: 800; text-decoration: none; color: #0B2A5B">Unduh sekarang</a><p style="margin: 8px 2px 0; font-size: 13px; line-height: 1.4; color: #4A5F86">Setelah terunduh, pindahkan ke Google Drive atau laptop. Tautan ini berlaku 15 menit.</p></sc-if>
+</section></sc-if>
 <sc-if value="{{ hps.ada }}" hint-placeholder-val="{{ false }}"><section style="border-radius: 26px; background: #FFFFFF; padding: 18px 16px 16px">
 <h2 style="margin: 0; font-size: 20px; line-height: 1.2; font-weight: 900">Catatan terhapus</h2>
 <p style="margin: 6px 0 0; font-size: 14px; line-height: 1.4; color: #4A5F86">{{ hps.n }}</p>
@@ -702,7 +713,7 @@ class Component extends DCLogic {
     const d = p.layar ? null : this.daring ? this.bacaTunda() : this.baca(), ada = d && Array.isArray(d.rows);
     const s = {
       layar: p.layar || 'ringkas', rows: ada ? d.rows.filter((r) => r && r.id && r.d) : [], lihat: ada && d.lihat || [], contoh: ada ? !!d.contoh : true,
-      masuk: ada && d.masuk || this.MASUK, keluar: ada && d.keluar || this.KELUAR, target: ada && d.target || {}, paket: this.PAKET, notif: '', tglPk: '', pengantar: [], mlepas: [], koin: { daftar: [], topup: [], akun: [], gerak: [] }, kn: { cari: '', banyak: 5, id: '', jml: '', ket: '', tolak: '', yakin: '', gerak: false }, pilihF: null, disPk: null, alih: '', timbang: {}, antriTiba: this.bacaAntri(), hasilTiba: [], scanTiba: false, ketikTiba: '', ikutTiba: {}, hapusId: '', alasan: '', kasF: null, kpiHari: h, kpi: null, kpiGagal: false, bukuLap: 'semua', lapK: 'ring', cariCs: '', urutCs: 'baru', banyakCs: 20, csId: '', ak: { daftar: [], peran: 'investor', isi: '', baru: null, yakin: '' }, hps: { daftar: [], buka: false, banyak: 20, yakin: '' }, cek: [], tmp: null, titipan: [], lembar: '', tiketId: '', gambarTiket: '', bacaKabar: '', fotoSisa: 0, fotoGagal: '', disKetik: null, salahDis: '', scanKabar: '', tempelOr: '', kabarOr: '', cariOr: '', lewatOr: false, banyakOr: 20, salahCek: '', saring: 'semua', cariPaket: '', banyakPaket: 20, tempelPk: '', kabarPk: '', tulisPk: false, baruPk: {}, bukaPk: '', kurBaru: '', kurIsi: {}, bukaSetor: '', lewatSetor: {}, qrisKabar: '', qrisLb: false,
+      masuk: ada && d.masuk || this.MASUK, keluar: ada && d.keluar || this.KELUAR, target: ada && d.target || {}, paket: this.PAKET, notif: '', tglPk: '', pengantar: [], mlepas: [], koin: { daftar: [], topup: [], akun: [], gerak: [] }, kn: { cari: '', banyak: 5, id: '', jml: '', ket: '', tolak: '', yakin: '', gerak: false }, pilihF: null, disPk: null, alih: '', timbang: {}, antriTiba: this.bacaAntri(), hasilTiba: [], scanTiba: false, ketikTiba: '', ikutTiba: {}, hapusId: '', alasan: '', kasF: null, kpiHari: h, kpi: null, kpiGagal: false, bukuLap: 'semua', lapK: 'ring', cariCs: '', urutCs: 'baru', banyakCs: 20, csId: '', ak: { daftar: [], peran: 'investor', isi: '', baru: null, yakin: '' }, hps: { daftar: [], buka: false, banyak: 20, yakin: '' }, cdg: { akhir: null, mulai: '', a: '', b: '', kode: '', siap: false }, cek: [], tmp: null, titipan: [], lembar: '', tiketId: '', gambarTiket: '', bacaKabar: '', fotoSisa: 0, fotoGagal: '', disKetik: null, salahDis: '', scanKabar: '', tempelOr: '', kabarOr: '', cariOr: '', lewatOr: false, banyakOr: 20, salahCek: '', saring: 'semua', cariPaket: '', banyakPaket: 20, tempelPk: '', kabarPk: '', tulisPk: false, baruPk: {}, bukaPk: '', kurBaru: '', kurIsi: {}, bukaSetor: '', lewatSetor: {}, qrisKabar: '', qrisLb: false,
       y: +h.slice(0, 4), m: +h.slice(5, 7), jangka: 'bulan', dari: h.slice(0, 8) + '01', sampai: h, ty: +h.slice(0, 4),
       f: this.kosong('in'), ketik: {}, cari: '', banyak: 20, sorot: -1, tabel: false, tempel: '', kabarTempel: '', baru: { masuk: '', keluar: '' }, teksSalin: '', kabar: '', balik: null,
       sambung: this.daring ? 'muat' : 'ok', antre: false, tolak: ''
@@ -981,6 +992,9 @@ class Component extends DCLogic {
   componentDidMount() { this.lalu = this.state; this.rowsLama = this.state.rows; if (this.tamu) { this.sambungkan(); return; } this.terimaPesanan();
     if (!this.daring) { addEventListener('storage', this.sinkron); return; }
     addEventListener('pagehide', this.kirim); document.addEventListener('visibilitychange', this.kirim); this.siapNotif(); if (this.server) { this.muatPengantar(); document.addEventListener('visibilitychange', this.lihatPengantar); this.jamLepas = setInterval(() => { this.muatLepas(); this.muatKoin(); }, 12000); setTimeout(() => { this.muatLepas(); this.muatKoin(); }, 400); }
+    /* versi baru boleh dimuat sendiri kalau tidak ada isian, lembar, atau kiriman yang sedang jalan */
+    window.PASER_AMAN = () => { const s = this.state, f = s.f; return !(s.antre || this.sibuk || s.lembar || s.ft || s.cek.length || s.tmp || s.titipan.length || s.fotoSisa || s.fotoGagal || s.scanTiba || s.kasF || (!f.id && (f.name || f.amt)) || s.tempel || s.tempelOr || s.tempelPk || s.tulisPk || s.ak.baru || s.ak.isi || s.cdg.kode || s.cdg.a); };
+    if (this.server && !this.tamu && !this.admin) { this.mintaCadang(); this.mintaTerhapus(); this.jamJaga = setInterval(() => { if (!document.hidden) { this.mintaCadang(); this.mintaTerhapus(); } }, 120000); }
     window.PASER_HIDUP = () => { const s = this.state; return { layar: s.layar, f: s.f, y: s.y, m: s.m, jangka: s.jangka, dari: s.dari, sampai: s.sampai }; };
     this.sambungkan();
   }
@@ -994,7 +1008,7 @@ class Component extends DCLogic {
     if (this.server && lalu && lalu.f.bk !== s.f.bk && s.f.bk && s.tempel && /(pemasukan|pengeluaran)[^\n]*\n/i.test(s.tempel)) this.tempelRekap(s.tempel);
     if (lalu && s.lembar && lalu.lembar !== s.lembar && this.eJudul) this.eJudul.focus({ preventScroll: true });
     if (lalu && lalu.antre && !s.antre && s.layar === 'kpi') this.mintaKpi(s.kpiHari);
-    if (this.layarLama !== s.layar) { this.layarLama = s.layar; if (s.layar === 'atur' && this.server && !this.tamu && !this.admin) { this.mintaAkun(); this.mintaTerhapus(); } if (s.layar === 'kpi') this.mintaKpi(this.hariIni()); if (this.eGulir) this.eGulir.scrollTop = 0; }
+    if (this.layarLama !== s.layar) { this.layarLama = s.layar; if (s.layar === 'atur' && this.server && !this.tamu && !this.admin) { this.mintaAkun(); this.mintaTerhapus(); this.mintaCadang(); } if (s.layar === 'kpi') this.mintaKpi(this.hariIni()); if (this.eGulir) this.eGulir.scrollTop = 0; }
   }
   /* pesanan dari aplikasi masuk sebagai baris kas: 'web': belum dihitung di mana pun sampai diterima */
   masukBaru() { return this.server ? this.state.rows.filter((r) => r.kas === 'web').sort((a, b) => b.at - a.at) : []; }
@@ -1009,10 +1023,10 @@ class Component extends DCLogic {
   }
   /* notifikasi HP: iPhone hanya mengizinkannya kalau Finance dibuka dari ikon di Layar Utama */
   async siapNotif() {
-    if (!this.server || typeof navigator === 'undefined') return; if (location.hash === '#order' || location.hash === '#paket' || (location.hash === '#ringkas' && !this.admin)) { this.setState({ layar: location.hash.slice(1) }); history.replaceState(null, '', location.pathname); }
+    if (!this.server || typeof navigator === 'undefined') return; if (location.hash === '#order' || location.hash === '#paket' || ((location.hash === '#ringkas' || location.hash === '#atur') && !this.admin)) { this.setState({ layar: location.hash.slice(1) }); history.replaceState(null, '', location.pathname); }
     const ios = /iPhone|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1), ikon = navigator.standalone || matchMedia('(display-mode: standalone)').matches;
     if (!navigator.serviceWorker || !window.PushManager || !window.Notification) { this.setState({ notif: ios && !ikon ? 'ikon' : 'tanpa' }); return; }
-    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'order' || e.data === 'paket' || (e.data === 'ringkas' && !this.admin)) this.setState({ layar: e.data }); });
+    navigator.serviceWorker.addEventListener('message', (e) => { if (e.data === 'order' || e.data === 'paket' || ((e.data === 'ringkas' || e.data === 'atur') && !this.admin)) this.setState({ layar: e.data }); });
     try { const w = await navigator.serviceWorker.register('sw.js'), q = await w.pushManager.getSubscription(); if (q && Notification.permission === 'granted') { await this.kirimNotif('tambah', q.endpoint); this.setState({ notif: 'nyala' }); return; } } catch (e) { /* belum pernah dinyalakan, atau server sedang putus */ }
     this.setState({ notif: Notification.permission === 'denied' ? 'tolak' : 'mati' });
   }
@@ -1063,7 +1077,7 @@ class Component extends DCLogic {
       notif: this.server && n && n !== 'tanpa', nyala: n === 'nyala', bisa: n === 'mati' || n === 'tunggu', ajakNotif: n === 'tunggu' ? 'Menunggu izin…' : 'Nyalakan notifikasi', tekan: this.nyalakanNotif, coba: this.cobaNotif, matikan: this.matikanNotif,
       ketNotif: { nyala: bunyi, mati: bunyi, tunggu: 'Tekan Izinkan di pertanyaan yang muncul.', tolak: 'Notifikasi Finance diblokir di HP ini. Buka pengaturan browser atau HP, izinkan, lalu buka ulang halaman ini.', ikon: 'Di iPhone, buka halaman ini di Safari, tekan tombol Bagikan, pilih Tambah ke Layar Utama. Buka Finance dari ikonnya, lalu nyalakan notifikasi di sini.' }[n] || '' };
   }
-  componentWillUnmount() { this.lepasSudah = true; clearInterval(this.jamLepas); this.matikanKamera(); clearTimeout(this.jam); clearTimeout(this.jamKirim); clearTimeout(this.jamMuat); (this.lepasAwan || []).forEach((f) => f()); removeEventListener('storage', this.sinkron); removeEventListener('pagehide', this.kirim); clearTimeout(this.jamTitip); document.removeEventListener('visibilitychange', this.kirim); document.removeEventListener('visibilitychange', this.lihatPengantar); }
+  componentWillUnmount() { this.lepasSudah = true; clearInterval(this.jamLepas); clearInterval(this.jamJaga); this.matikanKamera(); clearTimeout(this.jam); clearTimeout(this.jamKirim); clearTimeout(this.jamMuat); (this.lepasAwan || []).forEach((f) => f()); removeEventListener('storage', this.sinkron); removeEventListener('pagehide', this.kirim); clearTimeout(this.jamTitip); document.removeEventListener('visibilitychange', this.kirim); document.removeEventListener('visibilitychange', this.lihatPengantar); }
   refGulir = (e) => { this.eGulir = e; };
   kabari(teks, balik) { clearTimeout(this.jam); this.setState({ kabar: teks, balik: balik || null }); this.jam = setTimeout(() => this.setState({ kabar: '', balik: null }), balik ? 5000 : 3200); }
 
@@ -1862,6 +1876,23 @@ class Component extends DCLogic {
     return [s.dari, s.sampai];
   }
   /* ---- akun investor dan mitra: dibuat di server, sandinya hanya tampil sekali ---- */
+  /* ---- cadangan lengkap: semua data dan foto dalam satu berkas bersandi, diunduh dua langkah karena HP hanya mau mengunduh dari ketukan langsung ---- */
+  ubahCdg(o) { this.setState((s) => ({ cdg: Object.assign({}, s.cdg, o) })); }
+  async mintaCadang(sandi) {
+    try {
+      const r = await fetch('api/cadangan-lengkap', sandi ? { method: 'POST', cache: 'no-store', headers: { 'Content-Type': 'application/json', 'X-Finance': '1' }, body: JSON.stringify({ sandi }) } : { cache: 'no-store' }); if (!r.ok) throw new Error('cadangan ' + r.status);
+      const d = await r.json(), c = this.state.cdg; this.senyap = !sandi;
+      if (sandi) { this.ubahCdg({ kode: d.kode, a: '', b: '', siap: true }); this.suara.main('lunas'); this.kabari('Cadangan siap diunduh'); setTimeout(() => this.ubahCdg({ kode: '' }), 840000); } else if (d.akhir !== c.akhir || d.mulai !== c.mulai) { if (c.kode && d.akhir !== c.akhir) this.kabari('Cadangan selesai diunduh'); this.ubahCdg(Object.assign({ akhir: d.akhir, mulai: d.mulai }, c.kode && d.akhir !== c.akhir ? { kode: '' } : {})); }
+    } catch (e) { if (sandi) this.salah('Cadangan belum bisa disiapkan, coba lagi'); }
+  }
+  umurCadang() { const c = this.state.cdg, t = c.akhir || c.mulai; return !t || c.akhir === null ? 0 : Math.round((Date.parse(this.hariIni()) - Date.parse(t.slice(0, 10))) / 864e5); }
+  layarCadang() {
+    const c = this.state.cdg, ada = this.server && !this.admin && !this.tamu, n = this.umurCadang(), M = this.layarTerhapus().masal.filter((g) => Date.now() - Date.parse(g.w) < 864e5), ke = () => this.setState({ layar: 'atur' });
+    const buat = () => { const t = c.a.trim(); if (t.length < 10) { this.salah('Sandinya minimal 10 huruf'); return; } if (t !== c.b.trim()) { this.salah('Kedua sandinya belum sama'); return; } this.mintaCadang(t); };
+    return { ada, akhir: c.akhir ? 'Terakhir diunduh ' + this.tgl(c.akhir.slice(0, 10)) + ' jam ' + c.akhir.slice(11, 16).replace(':', '.') + '.' : 'Belum pernah diunduh.', isi: !c.kode, siap: !!c.kode, tautan: 'api/cadangan-lengkap/' + c.kode, unduh: () => { this.suara.main('kirim'); [8000, 30000, 90000].forEach((t) => setTimeout(() => this.mintaCadang(), t)); },
+      a: c.a, b: c.b, ubahA: (e) => this.ubahCdg({ a: e.target.value }), ubahB: (e) => this.ubahCdg({ b: e.target.value }), enter: (e) => { if (e.key === 'Enter') { e.preventDefault(); buat(); } }, buat,
+      ingat: ada && n >= 7, teksIngat: (c.akhir ? 'Cadangan lengkap terakhir diunduh ' + n + ' hari lalu.' : 'Cadangan lengkap belum pernah diunduh.') + ' Simpan satu di luar server.', hilang: ada && M.length > 0, teksHilang: M.length ? M[0].judul + ', ' + M[0].siapa + '. Cek, mungkin tidak sengaja.' : '', ke };
+  }
   /* ---- catatan terhapus: dibaca dari riwayat server, bisa dikembalikan satu per satu atau serombongan ---- */
   async mintaTerhapus(ids) {
     try {
@@ -1872,7 +1903,7 @@ class Component extends DCLogic {
   }
   layarTerhapus() {
     const h = this.state.hps, L = h.daftar, M = {}; L.forEach((q) => { (M[q.g] = M[q.g] || []).push(q); });
-    const masal = Object.keys(M).filter((g) => M[g].length > 3).map((g) => ({ g, judul: M[g].length + ' catatan terhapus hampir bersamaan', ket: this.tgl(M[g][0].w.slice(0, 10)) + ' jam ' + M[g][0].w.slice(11, 16).replace(':', '.') + ', lewat akun ' + M[g][0].siapa + '. Kemungkinan terhapus sendiri, bukan sengaja.', ajak: h.yakin === g ? 'Yakin, kembalikan ' + M[g].length + ' catatan' : 'Kembalikan semuanya', tekan: () => { if (h.yakin === g) { this.setState({ hps: Object.assign({}, h, { yakin: '' }) }); this.mintaTerhapus(M[g].map((q) => q.id)); } else { this.suara.main('ketuk'); this.setState({ hps: Object.assign({}, h, { yakin: g }) }); } } }));
+    const masal = Object.keys(M).filter((g) => M[g].length > 3).map((g) => ({ g, w: M[g][0].w, siapa: 'lewat akun ' + M[g][0].siapa, judul: M[g].length + ' catatan terhapus hampir bersamaan', ket: this.tgl(M[g][0].w.slice(0, 10)) + ' jam ' + M[g][0].w.slice(11, 16).replace(':', '.') + ', lewat akun ' + M[g][0].siapa + '. Kemungkinan terhapus sendiri, bukan sengaja.', ajak: h.yakin === g ? 'Yakin, kembalikan ' + M[g].length + ' catatan' : 'Kembalikan semuanya', tekan: () => { if (h.yakin === g) { this.setState({ hps: Object.assign({}, h, { yakin: '' }) }); this.mintaTerhapus(M[g].map((q) => q.id)); } else { this.suara.main('ketuk'); this.setState({ hps: Object.assign({}, h, { yakin: g }) }); } } }));
     return { ada: this.server && !this.admin && !this.tamu && L.length > 0, n: L.length + ' catatan dalam 60 hari terakhir. Yang dikembalikan langsung masuk lagi ke laporan.', masal, buka: h.buka ? 'true' : 'false', ajak: h.buka ? 'Tutup daftarnya' : 'Lihat satu per satu', tekan: () => { this.suara.main('ketuk'); this.setState({ hps: Object.assign({}, h, { buka: !h.buka, banyak: 20 }) }); },
       daftar: h.buka ? L.slice(0, h.banyak).map((q) => ({ nama: q.name || q.ref || q.cat, nilai: this.rp(q.total || q.amt), ket: [q.ref !== q.name && q.ref, q.note || q.cat, this.tgl(q.d)].filter(Boolean).join(', '), kapan: 'Dihapus ' + this.tgl(q.w.slice(0, 10)) + ' ' + q.w.slice(11, 16).replace(':', '.') + ', ' + q.siapa, ucap: 'Kembalikan ' + (q.name || q.ref || q.cat), balik: () => this.mintaTerhapus([q.id]) })) : [],
       lagi: h.buka && L.length > h.banyak, tambah: () => this.setState({ hps: Object.assign({}, h, { banyak: h.banyak + 20 }) }) };
@@ -2449,7 +2480,7 @@ class Component extends DCLogic {
         kpi: this.server ? [PA('kpi_order', 'Order per hari', 'decimal', 'Tanpa target'), PA('kpi_paket', 'Paket per hari', 'decimal', 'Tanpa target'), PA('kpi_menit', 'Pesanan aplikasi diterima, paling lama (menit)', 'decimal', 'Tanpa target', '1 / -1')] : [],
         kategori: [kat('masuk', 'Kategori pemasukan', 'pemasukan'), kat('keluar', 'Kategori pengeluaran', 'pengeluaran')]
       },
-      ak: this.layarAkun(), hps: this.layarTerhapus(), awan: this.kabarAwan(),
+      ak: this.layarAkun(), hps: this.layarTerhapus(), cdg: this.layarCadang(), awan: this.kabarAwan(),
       sepi: this.server ? 'Belum ada catatan. Tekan Catat untuk mulai.' : 'Belum ada catatan. Tekan Catat, atau pesan kursi lewat aplikasi.',
       salin: this.server ? { tekan: () => this.suara.main('kirim'), judul: 'Tersimpan di server', ket: 'Siapa pun yang punya akun Finance melihat catatan yang sama. Unduh cadangan seminggu sekali dan simpan di luar server.', ajak: 'Unduh cadangan (Excel)', tautan: 'api/cadangan.csv', masuk: () => this.salinkan('in'), keluar: () => this.salinkan('out'), teks: s.teksSalin } : { judul: this.daring ? 'Tersimpan online' : 'Pakai versi online', ket: this.daring ? 'Buka halaman ini di HP atau laptop lain dengan akun Claude yang sama, catatannya ikut. Tombol salin menyiapkan baris untuk ditempel di Google Sheets sebagai cadangan.' : 'Catatan di kanvas ini tersimpan di perangkat ini saja. Untuk dipakai di HP mana pun, buka versi online. Data contoh tidak ikut tersalin.', ajak: this.daring ? 'Buka Finance lama' : 'Buka versi online', tautan: this.daring ? 'https://claude.ai/artifact/38MjwfY9MK6MAU5zAXPPBu' : 'https://claude.ai/artifact/DhExHaKfzxyE7CvJbn5ev8', masuk: () => this.salinkan('in'), keluar: () => this.salinkan('out'), teks: s.teksSalin },
       kabar: { teks: s.kabar, bisa: !!s.balik, balik: s.balik }
