@@ -19,9 +19,9 @@ const luap=pg=>pg.evaluate(()=>{const o=[];document.querySelectorAll('.satu *,.f
   await p.locator('.fin textarea').first().evaluate((e)=>{const s=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;s.call(e,'2026-12-27\tA1\tSolar tempel\tBBM\t250.000\t\t\t\tuji\n27/12/2026\t\tTol\tTOL\t60000\nngawur\t\tx\ty\t1');e.dispatchEvent(new Event('input',{bubbles:true}));});await p.waitForTimeout(300);console.log(await p.getByText('baris masuk ke').textContent());
   await B('Catatan baru').click();await p.waitForTimeout(200);cek('form kosong',await p.locator('.fin [data-f=amt]').inputValue()==='');
   await B('Laporan').click();await p.waitForTimeout(500);await t.foto('s-laporan');console.log('laporan',await luap(p));
-  for(const j of['Tahun','5 tahun','Tanggal']){await B(j).click();await p.waitForTimeout(400);await t.foto('s-lap-'+j[0]);console.log(j,await luap(p));}
+  for(const j of['Annual','5-Year','Custom']){await B(j).click();await p.waitForTimeout(400);await t.foto('s-lap-'+j[0]);console.log(j,await luap(p));}
   await B('Atur').click();await p.waitForTimeout(300);await t.foto('s-atur');console.log('atur',await luap(p));
-  const T=p.locator('.fin input[placeholder="Belum ada"]').last();await T.fill('40jt');await T.blur();await B('Ringkas').click();await p.waitForTimeout(900);await t.foto('s-target');
+  await B('Laporan').click();await B('Setup').click();const T=p.locator('.fin input[placeholder="Belum ada"]').last();await T.fill('40jt');await T.blur();await B('Ringkas').click();await p.waitForTimeout(900);await t.foto('s-target');
   await B('Mulai kosong').click();await p.waitForTimeout(300);await t.foto('s-kosong');
   await p.reload();await p.waitForFunction('window.__akar');await B('Finance').click();await p.waitForTimeout(600);cek('ingat setelah muat ulang',await p.getByText('Isi solar uji').isVisible());cek('contoh tetap hilang',!await p.getByText('Angka ini data contoh').isVisible());
   await B('Pesan').click();await p.waitForTimeout(400);console.log(JSON.stringify(t.er),JSON.stringify(await t.tutup()));}

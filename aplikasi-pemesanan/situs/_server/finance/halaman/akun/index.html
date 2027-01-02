@@ -65,7 +65,46 @@ body{margin:0}
 .fin .menu{order:0;border-top:0;border-bottom:1px solid #D3DFF2;height:60px!important;justify-content:center;gap:8px}
 .fin .menu button{flex:none;flex-direction:row;gap:9px;padding:0 20px;font-size:15px}
 }
+.fin .lbt{scrollbar-width:thin;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.fin .lbh{margin:0;font-size:18px;line-height:1.2;font-weight:900;letter-spacing:-.02em}
+.fin .lbk{border-radius:26px;background:#FFFFFF;padding:18px 16px 16px;min-width:0}
+.fin .lbb{min-height:48px;padding:6px 14px;border-radius:16px;background:#E4ECFA;font-size:14px;line-height:1.2;font-weight:800}
+.fin .lbb.u{background:#FFC53D}.fin .lbb.g{background:#0B2A5B;color:#FFFFFF}
+.fin .lbi{display:block;padding:7px 14px 5px;min-width:0}
+.fin .lbi>span{display:block;font-size:13px;line-height:1.2;color:#4A5F86}
+.fin .lbi>input,.fin .lbi>select{display:block;width:100%;height:30px;padding:0;font-size:16px;font-weight:700}
+.fin .lbi.p{background:#FFFFFF}
+.fin .lbc{font-size:14px;line-height:1.45;color:#4A5F86;margin:6px 0 0}
+.fin .lbtab{display:flex;gap:6px;overflow-x:auto;padding:0 16px;margin:0 -16px;scrollbar-width:none}
+.fin .lbtab::-webkit-scrollbar{display:none}
+.fin .lbtab button{flex:none;min-height:46px;padding:0 15px;border-radius:15px 15px 4px 4px;font-size:14px;font-weight:800;white-space:nowrap}
+.fin .lbp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fin .lbg{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.fin .lbf .r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.fin .lbf .l{grid-column:1/-1}
+.fin .lbx{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+.fin .lbx th,.fin .lbx td{padding:0 0 0 18px;height:42px;text-align:right;border-bottom:1px solid #D3DFF2;font-weight:600;white-space:nowrap}
+.fin .lbx thead th{height:34px;font-size:12.5px;font-weight:800;color:#4A5F86}
+.fin .lbx th:first-child{position:sticky;left:0;z-index:1;background:#FFFFFF;padding:0 8px 0 0;text-align:left;font-weight:700;white-space:normal;min-width:118px;max-width:190px;line-height:1.25}
+.fin .lbx .t th,.fin .lbx .t td{background:#FFF1CC;font-weight:900}
+.fin .lbx .t th:first-child,.fin .lbx .s th:first-child{padding-left:8px}
+.fin .lbx .s th,.fin .lbx .s td{background:#E4ECFA;font-weight:800}
+.fin .lbx .t td:last-child,.fin .lbx .s td:last-child{padding-right:8px}
+.fin .lbx button{width:100%;min-height:42px;text-align:left;text-decoration:underline;text-decoration-color:#8FA3C4;text-underline-offset:4px}
+.fin .lbl{width:100%;min-width:1060px;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+.fin .lbl th,.fin .lbl td{padding:0 12px 0 0;height:46px;text-align:left;border-bottom:1px solid #D3DFF2;font-weight:600;white-space:nowrap}
+.fin .lbl thead th{height:34px;font-size:12.5px;font-weight:800;color:#4A5F86}
+.fin .lbl .n{text-align:right}
+.fin .lbl .p{max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.fin .lbl button{min-height:46px;font-weight:800;text-align:left;text-decoration:underline;text-decoration-color:#8FA3C4;text-underline-offset:4px;max-width:220px;overflow:hidden;text-overflow:ellipsis;display:block}
+.fin .lbd{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:center;justify-items:center}
+.fin .lbs input[type=range]{width:100%;height:44px;accent-color:#FFC53D}
+@container (max-width:559.98px){.fin .lbx{font-size:13px}.fin .lbx th,.fin .lbx td{padding-left:8px}.fin .lbx thead th{font-size:11px}.fin .lbx th:first-child{min-width:88px;max-width:150px}}
+@container (min-width:560px){.fin .lbd{grid-template-columns:200px minmax(0,1fr)}.fin .lbf .r{grid-template-columns:repeat(4,minmax(0,1fr))}.fin .lbf .l{grid-column:span 2}.fin .lbp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (min-width:820px){.fin .lbg.d{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}.fin .lbtab{padding:0;margin:0;flex-wrap:wrap}}
+@container (min-width:1100px){.fin .lbf .r{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media print{
+.fin .lbt{overflow:visible!important}.fin .lbk{padding:8px 0!important}
 @page{size:A4;margin:11mm 14mm}
 html,body{background:#fff!important}
 .bilah,.fin .menu,.fin .takcetak,.fin [role=status],.fin [role=dialog]{display:none!important}

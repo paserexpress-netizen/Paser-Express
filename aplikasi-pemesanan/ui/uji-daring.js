@@ -31,8 +31,8 @@ const tiruan=()=>{const L=[];let G=null;const snap=(id,d)=>({id,exists:!!d,data:
  /* hapus dan urungkan */
  await c.B('Catat').click();await c.locator('.fin [aria-label="Hapus Dari HP"]').click();await c.T(1200);cek('hapus sampai ke perangkat lain',!await a.getByText('Dari HP').isVisible());await c.B('Urungkan').click();await c.T(1300);cek('urungkan sampai juga',await a.getByText('Dari HP').isVisible()&&baris().length===3);
  /* target dan kategori */
- await a.B('Atur').click();const T=a.locator('.fin input[placeholder="Belum ada"]').last();await T.fill('40jt');await T.blur();await a.T(1200);await c.B('Atur').click();cek('target ikut',await c.locator('.fin input[placeholder="Belum ada"]').last().inputValue()==='40.000.000');await foto(a,'d-atur');
- await c.B('Hapus kategori JNT').click();await c.T(1200);cek('kategori ikut',!await a.B('Hapus kategori JNT').isVisible());
+ await a.B('Laporan').click();await a.B('Setup').click();const T=a.locator('.fin input[placeholder="Belum ada"]').last();await T.fill('40jt');await T.blur();await a.T(1200);await c.B('Laporan').click();await c.B('Setup').click();cek('target ikut',await c.locator('.fin input[placeholder="Belum ada"]').last().inputValue()==='40.000.000');await foto(a,'d-atur');
+ for(const x of[a,c])await x.getByRole('button',{name:/^Expense Categories/}).click();await c.B('Hapus kategori JNT').click();await c.T(1200);cek('kategori ikut',!await a.B('Hapus kategori JNT').isVisible()&&await a.B('Hapus kategori BBM').isVisible());
  /* sambungan putus, halaman ditutup, dibuka lagi */
  putus=true;await a.catat('Uang keluar','75rb','Saat putus','TOL');await a.T(1500);cek('jujur saat gagal',await a.getByText('Belum tersimpan online').isVisible()&&!await a.getByText('Tersimpan ✓').isVisible());await foto(a,'d-putus');await a.close();putus=false;
  const a2=await A.buka();await a2.F();await a2.T(1500);cek('titipan terkirim setelah tersambung',baris().some(r=>r.name==='Saat putus')&&baris().length===4);cek('perangkat kedua ikut',await c.B('Ringkas').click().then(()=>c.getByText('Saat putus').isVisible()));
