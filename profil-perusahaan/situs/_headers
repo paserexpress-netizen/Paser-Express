@@ -1,0 +1,8 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=()
+/aset/*
+  Cache-Control: public, max-age=86400
+/huruf/*
+  Cache-Control: public, max-age=86400

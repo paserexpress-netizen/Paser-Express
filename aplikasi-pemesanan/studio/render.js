@@ -1,0 +1,10 @@
+/* node render.js <keluaran> <w> <h> <n> <spek JSON: [{a:'nama',az:[..]|0,f:'berkas',o:{..}}]> */
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');
+(async()=>{const [,,out,W,H,N,spek]=process.argv,D=__dirname;const L=JSON.parse(spek.startsWith('@')?fs.readFileSync(spek.slice(1)):spek);
+ const sv=http.createServer((q,r)=>{const p=path.join(D,decodeURIComponent(q.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':p.endsWith('.html')?'text/html':p.endsWith('.js')?'text/javascript':'font/woff2'});r.end(b);});}).listen(0);const port=sv.address().port;
+ const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ let lama=null,pg;for(const s of L){const w=s.w||W,h=s.h||H;if(lama!==s.a+w+h||s.baru){if(pg)await pg.close();pg=await b.newPage({viewport:{width:800,height:600}});pg.on('pageerror',e=>console.log('ERR',s.a,e.message));await pg.goto(`http://127.0.0.1:${port}/studio.html?w=${w}&h=${h}`);await pg.waitForFunction('window.SIAP3||(window.__errs&&window.__errs.length)',null,{timeout:90000});const er=await pg.evaluate('window.__errs');if(er.length)console.log('ERRS',s.a,er.slice(0,3));
+   await pg.evaluate(a=>{window.__o=ASET[a]();},s.a);lama=s.a+w+h;}
+  const t0=Date.now();const u=await pg.evaluate(([s,n])=>{const o=Object.assign({},window.__o,s.o||{});if(o.putar&&s.ry!=null)o.g.rotation.y=s.ry*Math.PI/180;if(o.siap)o.siap(s);bidik(o);BYG.visible=!!o.alasBayang;BYG.position.y=o.alasBayang===true?0:(o.alasBayang||0);if(o.op)BYG.material.opacity=o.op;const pd=o.pudar||[0,0,3,.45];uPd.value.set(...pd);jepret(o,s.n||n);return REN.domElement.toDataURL('image/png');},[s,+N]);
+  fs.writeFileSync(path.join(out,(s.f||s.a)+'.png'),Buffer.from(u.split(',')[1],'base64'));console.log(s.f||s.a,((Date.now()-t0)/1000).toFixed(1)+'s');}
+ await b.close();sv.close();})().catch(e=>{console.error(e);process.exit(1);});

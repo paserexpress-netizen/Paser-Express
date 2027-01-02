@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pengunjung Paser Express</title>
+<meta name="theme-color" content="#1E6FE0">
+<link rel="icon" type="image/png" sizes="48x48" href="../pesan/ikon/favicon-48.png">
+<link rel="apple-touch-icon" href="../pesan/ikon/apple-touch-icon.png">
+<style>
+/*HURUF*/
+:root{--navy:#0B2A5B;--biru:#1E6FE0;--redup:#4A6087;--garis:#D9E4F5;--alur:#E4EDFB}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:#F1F6FE;color:var(--navy);font:600 16px/1.4 Montserrat,system-ui,sans-serif}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid #FFC02E;outline-offset:2px}
+header{background:var(--biru);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 96px}
+.lebar{max-width:1060px;margin:0 auto}
+.atas{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(14px,4.3vw,22px);font-weight:900;letter-spacing:-.025em}
+.atas .fin{order:1;color:#fff;font-weight:800;text-decoration:none;height:44px;display:flex;align-items:center;margin:-10px 0}.pilih{order:2;display:grid;grid-template-columns:repeat(3,1fr);width:100%;background:rgba(11,42,91,.28);border-radius:18px;padding:4px}
+.pilih button{height:44px;border-radius:14px;font-weight:800;font-size:15px;padding:0 6px}
+.pilih [aria-pressed=true]{background:#fff;color:var(--navy)}
+main{margin-top:-78px;padding:0 14px calc(28px + env(safe-area-inset-bottom))}
+.papan{display:grid;gap:12px}
+section{background:#fff;border-radius:24px;padding:20px 18px;min-width:0}
+h2{margin:0 0 14px;font-size:18px;font-weight:900;letter-spacing:-.02em}
+.besar{display:flex;align-items:baseline;gap:10px;margin:0}
+.besar b{font-size:64px;line-height:1;font-weight:900;letter-spacing:-.045em}
+.besar span{font-size:18px;font-weight:800}
+.beda{margin:6px 0 0;color:var(--redup);font-size:15px}
+.grafik{position:relative;margin-top:22px;height:178px}
+.skala{position:absolute;left:0;right:0;border-top:1px solid var(--garis)}
+.skala i{position:absolute;right:0;top:-20px;font-style:normal;font-size:12px;color:var(--redup);font-variant-numeric:tabular-nums}
+.batang{position:absolute;left:0;right:34px;top:0;bottom:26px;display:flex}
+.batang button{flex:1;min-width:0;padding:0;position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.batang button::before{content:"";display:block;width:calc(100% - 2px);max-width:24px;height:var(--t);background:var(--biru);border-radius:4px 4px 0 0}
+.batang button:hover::before,.batang [aria-current=true]::before{background:var(--navy)}
+.batang small{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:700;color:var(--redup)}
+.baca{margin:14px 0 0;min-height:23px;font-size:15px;font-weight:700}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+li .brs{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+li b{font-weight:900;font-variant-numeric:tabular-nums}
+li .jalur{margin-top:6px;height:10px;background:var(--alur);border-radius:0 4px 4px 0}
+li .jalur i{display:block;height:100%;min-width:0;background:var(--biru);border-radius:0 4px 4px 0}
+.kosong{margin:0;color:var(--redup)}
+.dua{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dua b{display:block;font-size:34px;line-height:1.1;font-weight:900;letter-spacing:-.03em}
+.dua span{font-size:15px;color:var(--redup)}
+.saklar{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;padding:0;font-weight:800}
+.saklar small{display:block;font-size:14px;font-weight:600;color:var(--redup)}
+.saklar i{flex:none;width:54px;height:32px;border-radius:16px;background:#8FA3C4;position:relative;transition:background .18s}
+.saklar i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:12px;background:#fff;transition:transform .18s}
+.saklar[aria-checked=true] i{background:#0B7A5A}.saklar[aria-checked=true] i::after{transform:translateX(22px)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:space-between;font-weight:800;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"";width:10px;height:10px;margin:-5px 6px 0 0;border:solid var(--navy);border-width:0 3px 3px 0;transform:rotate(45deg)}[open]>summary::after{margin-top:5px;transform:rotate(-135deg)}
+.gulung{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 8px;text-align:right;border-top:1px solid var(--garis);white-space:nowrap}th{font-weight:800;border-top:0}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+.kaki{margin:16px 6px 0;color:var(--redup);font-size:14px}
+.awas{background:#FFC02E;font-weight:800}
+[hidden]{display:none!important}
+@media (min-width:860px){header{padding:28px 28px 104px}.pilih{order:1;width:380px;margin-left:auto}.atas .fin{order:2}main{padding:0 28px 40px}.papan{grid-template-columns:repeat(2,1fr);gap:16px}.penuh{grid-column:1/-1}section{padding:26px}.grafik{height:220px}}
+@media (prefers-reduced-motion:reduce){.saklar i,.saklar i::after{transition:none}}
+</style>
+<script defer src="statistik.js"></script>
+</head>
+<body>
+<header><div class="lebar atas"><h1>Pengunjung Paser Express</h1><a class="fin" href="/finance/">Finance</a><div class="pilih" role="group" aria-label="Rentang waktu"><button data-r="1">Hari ini</button><button data-r="7">7 hari</button><button data-r="30">30 hari</button></div></div></header>
+<main><div class="lebar">
+<div class="papan">
+<section class="awas penuh" id="awas" role="status" hidden></section>
+<section class="penuh"><p class="besar"><b id="orang">0</b><span>orang mampir</span></p><p class="beda" id="beda"></p><div class="grafik" id="grafik"></div><p class="baca" id="baca" aria-live="polite"></p></section>
+<section><h2>Sampai mana mereka</h2><ol id="tahap"></ol></section>
+<section><h2>Rute yang dicari</h2><ol id="rute"></ol></section>
+<section><h2>Datang dari</h2><ol id="dari"></ol></section>
+<section><h2>Selain memesan</h2><div class="dua"><div><b id="chat">0</b><span>chat admin</span></div><div><b id="game">0</b><span>main game</span></div></div></section>
+<section class="penuh"><button class="saklar" id="saya" role="switch" aria-checked="false"><span>Jangan hitung HP ini<small>Nyalakan di HP kamu dan tim.</small></span><i></i></button></section>
+<section class="penuh"><details><summary>Lihat semua angka</summary><div class="gulung"><table id="tabel"></table></div></details></section>
+</div>
+<p class="kaki" id="kaki"></p>
+</div></main>
+</body>
+</html>

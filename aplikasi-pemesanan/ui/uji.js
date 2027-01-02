@@ -1,0 +1,8 @@
+/* node uji.js <skenario> : menekan alur seperti orang, memotret tiap layar, mencatat kesalahan */
+const {chromium}=require('playwright'),fs=require('fs'),http=require('http'),path=require('path');
+const D=path.join(__dirname,'lokal'),M={'.html':'text/html','.js':'text/javascript','.webp':'image/webp','.woff2':'font/woff2'};
+exports.buka=async(o={})=>{const sv=http.createServer((q,r)=>{const p=path.join(D,decodeURIComponent(q.url.split('?')[0]));fs.readFile(p,(e,b)=>{if(e){r.writeHead(404);return r.end();}r.writeHead(200,{'content-type':M[path.extname(p)]||'text/plain'});r.end(b);});}).listen(0);
+ const b=await chromium.launch();const cx=await b.newContext({viewport:{width:o.w||390,height:o.h||844},deviceScaleFactor:o.s||1.5,hasTouch:!!o.sentuh,isMobile:!!o.sentuh});const pg=await cx.newPage();const er=[];pg.on('pageerror',e=>er.push(String(e.message).slice(0,300)));pg.on('console',m=>{if(m.type()==='error'&&!/404|DevTools|Failed to load/.test(m.text()))er.push(m.text().slice(0,400));});
+ await pg.goto(`http://127.0.0.1:${sv.address().port}/${o.f||"Main"}.dc.html${o.q||''}`);await pg.waitForFunction('window.__akar||window.__gagal',null,{timeout:15000});await pg.evaluate(()=>document.fonts.ready);
+ return{pg,er,cx,foto:async(n)=>pg.screenshot({path:path.join(__dirname,'potret',n+'.png')}),tutup:async()=>{const w=await pg.evaluate(()=>({w:window.__warn,g:window.__gagal}));await b.close();sv.close();return w;}};};
+if(require.main===module)(async()=>{const t=await exports.buka();await t.pg.waitForTimeout(1600);await t.foto('01-beranda');console.log(JSON.stringify(t.er),JSON.stringify(await t.tutup()));})();

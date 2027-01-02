@@ -1,0 +1,46 @@
+.bilah #keluar{width:auto;margin:0;padding:0 4px 0 14px;color:#FFC53D;font:inherit;font-weight:800}
+.bilah>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.bilah #siapa{color:#C6D5F0;font-weight:700}
+body{margin:0;color:#0B2A5B;overscroll-behavior:auto}
+#isi{min-height:calc(var(--penuh) - var(--bilah));box-sizing:border-box;padding:12px 12px calc(96px + env(safe-area-inset-bottom,0px));background:#F2F6FD;border-radius:26px 26px 0 0}
+#isi>*{max-width:560px;margin:0 auto 12px;box-sizing:border-box}
+#isi>.judul{margin:18px auto 10px;padding:0 4px;font-size:17px}
+article,section{border-radius:26px;background:#fff;padding:16px}
+h2{margin:0;font-size:19px;line-height:1.2;font-weight:900;letter-spacing:-.02em;overflow-wrap:anywhere}
+h3{margin:0 2px;font-size:16px;line-height:1.3;font-weight:800}
+section>p,.tunai p,.qris p{margin:6px 0 0;font-size:14px;line-height:1.4;font-weight:600;color:#4A5F86}
+.atas{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.atas span{flex:none;font-size:14px;font-weight:700;color:#4A5F86}
+.alamat{margin:8px 0 0;font-size:17px;line-height:1.4;font-weight:700;white-space:pre-line;overflow-wrap:anywhere}
+.awas{margin:6px 0 0;font-size:14px;line-height:1.35;font-weight:700;color:#A8480A}
+ul{margin:8px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.5;font-weight:600;color:#4A5F86}
+.tagih,.lunas{margin-top:12px;border-radius:18px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;line-height:1.3;font-weight:700}
+.tagih{background:#FFF1CC}.tagih b{font-size:22px;font-weight:900;letter-spacing:-.02em}
+.lunas{background:#DDF3EA;color:#0A5F45}
+.baris{margin-top:8px;display:flex;flex-wrap:wrap;gap:8px}.baris>*{flex:1 1 0}
+#isi button,#isi a{min-height:52px;box-sizing:border-box;padding:6px 12px;border:0;border-radius:17px;font:800 15px/1.2 Montserrat,system-ui,sans-serif;color:#0B2A5B;text-decoration:none;text-align:center;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}
+#isi .biru{background:#E4ECFA}#isi .utama{background:#FFC53D}#isi .lebar{width:100%;margin-top:12px}
+#isi .teks{min-height:44px;margin:6px 0 -8px;padding:0 4px;background:none;color:#1546A8;font-size:14px}
+#isi button:focus-visible,#isi a:focus-visible{outline:3px solid #0B2A5B;outline-offset:2px}
+.sibuk #isi button{opacity:.55}
+.pilih{margin-top:14px;display:grid;gap:8px}
+.pilih .ket{margin:-2px 2px 0;font-size:14px;line-height:1.4;font-weight:600;color:#4A5F86}.bukti{display:block;width:100%;max-height:320px;object-fit:cover;border-radius:16px}
+.foto{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px}#isi .foto button{padding:0;width:76px;height:76px;min-height:0;overflow:hidden;border-radius:16px;background:#E4ECFA}#isi .foto .besar{width:100%;height:auto}.foto img{display:block;width:100%;height:100%;object-fit:cover}.foto .besar img{height:auto}
+.qris{margin-top:8px;text-align:center}.qris img,.qris canvas{display:block;width:100%;max-width:320px;height:auto;margin:0 auto;border-radius:16px}.qris p{font-size:16px}
+.ringkas{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:22px}
+.ringkas b{display:block;font-size:24px;line-height:1.1;font-weight:900;letter-spacing:-.03em}.ringkas span{display:block;margin-top:3px;font-size:13px;line-height:1.3;font-weight:600;color:#4A5F86}
+.tunai{display:flex;justify-content:space-between;align-items:center;gap:14px}.tunai>b{flex:none;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.selesai li{padding:9px 0;border-top:1px solid #E4ECFA}.selesai li:first-child{border:0}.selesai b{display:block;font-size:15px;color:#0B2A5B;overflow-wrap:anywhere}.selesai span{display:block}
+.kosong{padding:26px 18px}
+.putus{border-radius:18px;background:#FFF1CC;padding:12px 14px;font-size:14px;line-height:1.4;font-weight:700}
+#kabar{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:560px;margin:0 auto;box-sizing:border-box;min-height:56px;padding:8px 18px;border-radius:20px;background:#0B2A5B;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;line-height:1.35;font-weight:700}
+#kabar[hidden]{display:none}
+#kabar button{flex:none;min-height:44px;padding:0 4px;border:0;background:none;color:#FFC53D;font:800 15px Montserrat,system-ui,sans-serif;cursor:pointer}
+@media (min-width:900px){#isi{border-radius:0}}
+#menu{display:flex;gap:8px;max-width:560px;margin:0 auto;box-sizing:border-box;padding:0 12px 12px}#menu[hidden]{display:none}
+#menu button{flex:1;min-height:46px;padding:6px 10px;border:0;border-radius:17px;background:rgba(255,255,255,.14);color:#fff;font:800 15px/1.2 Montserrat,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}#menu [aria-pressed=true]{background:#FFC53D;color:#0B2A5B}
+.bulan{display:flex;align-items:center;justify-content:space-between;gap:10px}#isi .bulan button{width:52px;padding:0;font-size:24px}#isi button:disabled{opacity:.35;cursor:default}
+.kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}.kpi b{display:block;font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-.035em}.kpi span{display:block;margin-top:3px;font-size:14px;line-height:1.3;font-weight:700}.kpi small{display:block;margin-top:2px;font-size:13px;line-height:1.3;font-weight:600;color:#4A5F86}.kpi .uang{grid-column:1/-1;border-top:1px solid #E4ECFA;padding-top:16px}
+.grafik{margin-top:10px;display:flex;align-items:flex-end;height:134px}#isi .grafik button{flex:1 1 0;min-width:0;min-height:0;height:134px;padding:0;border-radius:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}#isi .grafik button:disabled{opacity:1}.grafik b{height:18px;font-size:13px;line-height:18px;font-weight:800;white-space:nowrap}.grafik i{display:block;width:calc(100% - 2px);max-width:22px;border-radius:4px 4px 0 0;background:#1E6FE0}.grafik .redup i{background:#B9CFF2}.grafik span{width:100%;height:20px;border-top:1px solid #C6D5F0;font-size:12px;line-height:20px;font-weight:600;color:#4A5F86;white-space:nowrap;text-align:center}
+#cariR{width:100%;height:50px;margin-top:10px;box-sizing:border-box;border:0;border-radius:17px;background:#F2F6FD;box-shadow:inset 0 0 0 2px #C6D5F0;padding:0 14px;font:700 16px Montserrat,system-ui,sans-serif;color:#0B2A5B}#cariR::placeholder{color:#5B7098;opacity:1}
+.hari{margin-top:16px}#isi .rapat{margin:-10px 0}.hari li>span+span{color:#0B2A5B}
