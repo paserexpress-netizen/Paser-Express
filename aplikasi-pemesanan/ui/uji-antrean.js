@@ -14,7 +14,7 @@ const sv=http.createServer((q,r)=>{if(q.url.startsWith('/api/')){if(putus){r.wri
  cek('hapus massal yang nyangkut tidak menyembunyikan catatan',/Rp2\.000\.000/.test(t)&&!/tidak bisa menyimpan/.test(t),t.slice(0,300));cek('dan tidak menghapus di server',await ada()===5,await ada());
  if(process.argv[2])await p.screenshot({path:process.argv[2]+'/antrean.png'});
  /* hapus yang sengaja tetap jalan walau sinyal putus lalu halaman dimuat ulang */
- const hapus=async(p,n)=>{await p.evaluate(()=>0);await p.getByText('Contoh '+n).first().click();await p.getByRole('button',{name:new RegExp('^Hapus.*Contoh '+n)}).first().click();await tidur(300);if(process.argv[2])await p.screenshot({path:process.argv[2]+'/hapus.png'});};
+ const hapus=async(p,n)=>{await p.evaluate(()=>0);await p.getByText('Contoh '+n).first().click();await p.getByRole('dialog').getByRole('button',{name:'Hapus',exact:true}).click();await tidur(300);if(process.argv[2])await p.screenshot({path:process.argv[2]+'/hapus.png'});};
  putus=true;let bisa=true;try{await hapus(p,'s1');}catch(e){bisa=false;console.log(e.message.slice(0,200));}await tidur(1500);t=await p.locator('.fin').innerText();cek('login habis disebut jelas',bisa&&/[Mm]asuk lagi|login/i.test(t)&&!/Akun ini tidak bisa/.test(t),t.slice(0,200));
  putus=false;await p.reload();for(let i=0;i<20&&await ada()!==4;i++)await tidur(400);await tidur(600);cek('hapus yang sengaja tetap terkirim',await ada()===4&&!(await semua()).s1,Object.entries(await semua()).filter(([k,r])=>!r).map(x=>x[0]));
  /* halaman versi lama yang masih terbuka di HP mengirim hapus tanpa tanda: diabaikan dan isinya dikirim balik */
