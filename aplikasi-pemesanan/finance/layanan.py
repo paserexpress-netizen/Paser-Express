@@ -847,8 +847,8 @@ def baca_tamu(nama, peran, sejak, lahir):
 # Tiap pekerjaan dicatat di tabel kerja, jadi KPI dihitung server dan tidak bisa diisi sendiri.
 PAKET = {'ong': 10000, 'ant': 5000, 'rek': '', 'batas': '', 'hitam_nama': 'Reborn Hitam', 'hitam_kas': 100, 'hitam_mitra': 0, 'silver_nama': 'Reborn Silver', 'silver_kas': 10, 'silver_mitra': 45}
 PAKET_ADMIN = ('kira', 'ong', 'ant', 'ong_random', 'ong_kec', 'rek', 'rek_pe', 'qris', 'kurir', 'batas', 'jam', 'antar', 'hitam_nama', 'silver_nama', 'kpi_order', 'kpi_paket', 'kpi_menit')
-BOLEH_TEKS = {'fbx': 460, 'd': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80, 'alm': 400, 'kra': 20, 'fb': 22, 'ft': 22, 'fk': 22, 'pnm': 240, 'phn': 20, 'brg': 300, 'sew': 10, 'lma': 40, 'ctt': 300, 'dad': 20, 'lps': 20, 'lpb': 10, 'lpf': 22}
-BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh', 'srh', 'tns', 'lpa', 'lpv', 'tbg', 'bks', 'amb', 'kir', 'sct', 'kbt')
+BOLEH_TEKS = {'fbx': 460, 'gab': 40, 'd': 10, 'ref': 60, 'name': 240, 'cat': 80, 'note': 600, 'hp': 20, 'asal': 80, 'tuj': 80, 'jam': 20, 'krs': 80, 'lwt': 120, 'jpt': 400, 'trn': 400, 'bwn': 200, 'peta': 60, 'cara': 20, 'ke': 40, 'dari': 40, 'via': 20, 'bk': 10, 'wil': 20, 'kur': 20, 'mha': 80, 'alm': 400, 'kra': 20, 'fb': 22, 'ft': 22, 'fk': 22, 'pnm': 240, 'phn': 20, 'brg': 300, 'sew': 10, 'lma': 40, 'ctt': 300, 'dad': 20, 'lps': 20, 'lpb': 10, 'lpf': 22}
+BOLEH_ANGKA = ('amt', 'tax', 'fee', 'total', 'mt', 'cod', 'kg', 'ong', 'ant', 'tagih', 'tiba', 'beres', 'setor', 'trf', 'org', 'at', 'mh', 'srh', 'tns', 'lpa', 'lpv', 'tbg', 'bks', 'amb', 'kir', 'sct', 'kbt', 'gbc')
 MULAI_JAM = 7  # pesanan yang datang jam 21.00 sampai 07.00 dihitung menunggu sejak 07.00
 
 
@@ -1065,7 +1065,7 @@ def baca_kurir(nama, sejak, lahir):
         elif not r.get('beres'):
             A.append(dict(q, foto=foto(r), fotos=fotos(r), hp=teks(r.get('hp')), alm=teks(r.get('alm')), wil=wilayah(r), kg=kg, sisa=max(0, total - amt), srh=srh, gga=teks(r.get('gga')) if ggt > srh else ''))
     # nomornya baru terbuka setelah diambil; grup hanya penanda paket milik orang yang sama
-    T = [{'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref')), 'alm': teks(r.get('alm')), 'wil': wilayah(r), 'kg': angka_baris(r, 'kg')[0], 'sisa': max(0, angka_baris(r, 'total')[0] - angka_baris(r, 'amt')[0]), 'siap': 1 if r.get('tiba') else 0, 'foto': foto(r), 'fotos': fotos(r), 'grup': hmac.new(SAMAR, str(r.get('hp') or id).encode(), 'sha256').hexdigest()[:12]} for _, id, r in M]
+    T = [{'id': id, 'nama': teks(r.get('name')), 'resi': teks(r.get('ref')), 'alm': teks(r.get('alm')), 'wil': wilayah(r), 'kg': angka_baris(r, 'kg')[0], 'sisa': max(0, angka_baris(r, 'total')[0] - angka_baris(r, 'amt')[0]), 'siap': 1 if r.get('tiba') else 0, 'foto': foto(r), 'fotos': fotos(r), 'grup': hmac.new(SAMAR, str(r.get('hp') or r.get('gab') or id).encode(), 'sha256').hexdigest()[:12]} for _, id, r in M]
     q = P.get('qris')
     return dict(o, tunggu=T, antar=sorted(A, key=lambda x: x['srh']), selesai=sorted(B, key=lambda x: -x['smp']), qris=q if q is False else {k: q[k] for k in ('nama', 'sisi', 'bit') if k in q} if isinstance(q, dict) else None)
 
