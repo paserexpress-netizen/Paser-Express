@@ -1586,7 +1586,7 @@ KHUSUS = re.compile(r'(app\.js|aset/[\w-]+\.webp)')
 KHUSUS_KURIR = re.compile(r'(app\.js|sw\.js)')
 KHUSUS_LEPAS = KHUSUS_KURIR
 UMUM_AKUN = re.compile(r'(app\.js|manifest\.json)')
-KHUSUS_ADMIN = re.compile(r'(app\.js|sw\.js|baca\.js|aset/[\w-]+\.webp|baca/[\w.-]+)')
+KHUSUS_ADMIN = re.compile(r'(app\.js|sw\.js|baca\.js|pesankan\.html|aset/[\w-]+\.webp|baca/[\w.-]+)')
 
 
 class Layan(BaseHTTPRequestHandler):

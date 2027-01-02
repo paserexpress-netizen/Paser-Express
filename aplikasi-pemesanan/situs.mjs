@@ -34,7 +34,9 @@ if (/\bsitus\s*=[^=]/.test(kelas)) throw new Error('penanda situs berubah, sesua
 const J = JSON.stringify, WA = 'https://wa.me/6281255947557';
 const TUAN = J(alamat ? new URL(alamat).hostname : '');
 const modul = `import React from 'react';import { createRoot } from 'react-dom/client';import { pasangJejak } from './statistik/jejak.js';
-const catat=pasangJejak('app','../',${TUAN});
+/* kantor = Finance atau Admin yang membuka halaman ini untuk memesankan customer: hasilnya ke sana, dan tidak dihitung sebagai pengunjung */
+const meja=document.documentElement.hasAttribute('data-kantor'),kantor=meja&&window.parent!==window&&window.parent.PASER_MEJA||null;if(meja&&!kantor)location.replace('/pesan/');
+const catat=meja?()=>{}:pasangJejak('app','../',${TUAN});
 const $h=React.createElement,$F=React.Fragment,$t=(x)=>x==null?'':x,$S=[${tetap}];
 const tampil=($v)=>$h($F,null,${isi});
 class DCLogic extends React.Component{renderVals(){return {};}render(){return tampil(this.renderVals());}}
@@ -52,8 +54,9 @@ class Penjaga extends React.Component{constructor(p){super(p);this.state={rusak:
 render(){return this.state.rusak?$h('div',{className:'tunggu'},$h('div',{className:'merek'},'PASER',$h('span',null,'EXPRESS')),$h('div',{className:'ganti'},$h('p',null,'Halamannya sedang gangguan. Pesan lewat WhatsApp dulu, ya.'),$h('a',{href:${J(WA)}},'Chat admin'))):this.props.children;}}
 /* statistik: rute yang jadwalnya dibuka dan game yang dimainkan, tanpa data pemesan */
 class Tercatat extends Component{componentDidUpdate(p,l){super.componentDidUpdate();const s=this.state;if(l.layar!==s.layar){if(s.layar==='jadwal'&&l.layar==='beranda')catat('cari',{r:s.dari+'-'+s.ke});else if(/^game-/.test(s.layar))catat('game',{r:s.layar.slice(5)});}}}
+if(kantor){const kirim=(nama,awal)=>{const asli=window[nama];window[nama]=async(o)=>{const ok=await asli(o);if(ok===true||ok===1)kantor.masuk(awal+o.no);return ok;};};window.PASER_KIRIM=async(o)=>kantor.pesan(o);kirim('PASER_JASTIP','js');kirim('PASER_SEWA','sw');}
 const q=new URLSearchParams(location.search);
-createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Tercatat,{asal:q.get('asal')||undefined,tujuan:q.get('tujuan')||undefined,tgl:q.get('tgl')||undefined,main:q.get('main')||undefined})));`;
+createRoot(document.getElementById('aplikasi')).render($h(Penjaga,null,$h(Tercatat,{asal:q.get('asal')||undefined,tujuan:q.get('tujuan')||undefined,tgl:q.get('tgl')||undefined,main:q.get('main')||undefined,kantor})));`;
 const hasil = await esbuild.build({ stdin: { contents: modul, resolveDir: D, loader: 'js' }, bundle: true, minify: true, write: false, format: 'iife', target: ['es2019', 'chrome80', 'safari13'], supported: { destructuring: true }, define: { 'process.env.NODE_ENV': '"production"', situs: 'true' }, legalComments: 'eof', charset: 'utf8', logLevel: 'warning' });
 const js = hasil.outputFiles[0].contents, skrip = `app.${sidik(js)}.js`;
 tulis(skrip, js);
@@ -265,6 +268,16 @@ tulisFin('index.html', kepalaFin('Finance Paser Express', 'Finance Paser', manif
 </body>
 </html>
 `);
+/* memesankan customer dari Finance dan Admin: aplikasi pemesanan yang sama persis (skrip, gambar, dan hurufnya dari /pesan/), dibuka di dalam menu Order */
+const pesanKantor = fs.readFileSync(path.join(KE, 'index.html'), 'utf8').replace('<html lang="id">', '<html lang="id" data-kantor="1">').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/pesan/">\n<meta name="robots" content="noindex, nofollow">').replace(/<meta (property="og|name="(twitter|description|apple))[^>]*>\n|<link rel="(canonical|manifest)"[^>]*>\n/g, '').replace(/<aside class="samping">.*<\/aside>\n/, '').replace('</style>\n<script', `/* dibuka di dalam Finance: selebar bingkainya, tanpa tombol yang hanya untuk pelanggan sendiri */
+html[data-kantor] [data-umum]{display:none!important}
+html[data-kantor]{--l:min(1vw,4.4px)!important;--layar:var(--penuh)!important}
+html[data-kantor] body{display:block!important;padding:0!important;min-height:0!important}
+html[data-kantor] #aplikasi{width:auto!important;border-radius:0!important;box-shadow:none!important}
+</style>
+<script`);
+if (!/data-kantor="1"[\s\S]*<base href="\/pesan\/">[\s\S]*data-umum[\s\S]*<script defer src="app\./.test(pesanKantor) || /samping"|canonical/.test(pesanKantor)) throw new Error('index.html pemesanan berubah, sesuaikan halaman pesankan');
+tulisFin('pesankan.html', pesanKantor);
 /* pintu investor dan mitra: halaman masuk terbuka, halaman laporannya baru dikirim setelah masuk */
 const capMitra = createHash('sha256').update(jsMitra).digest('hex').slice(0, 10), IKON_SUARA = '<button type="button" aria-label="Suara" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="gel" d=""/></svg></button>';
 tulisFin('mitra/app.js', jsMitra);

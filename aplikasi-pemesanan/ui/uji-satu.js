@@ -14,7 +14,7 @@ const luap=pg=>pg.evaluate(()=>{const o=[];document.querySelectorAll('.satu *,.f
   const inti=()=>p.locator('.fin b').first().textContent();const a=await inti();await B('Lunas').click();await p.waitForTimeout(400);const b=await inti();cek('sudah terhitung sebelum lunas, tidak dobel sesudahnya '+a+' -> '+b,a!=='Rp0'&&a===b);
   await B('Urungkan').click();await p.waitForTimeout(300);cek('urungkan',await inti()===a);
   await p.locator('.fin article input').first().fill('200rb');await p.locator('.fin article input').first().blur();await p.waitForTimeout(400);cek('DP kurang',await p.getByText('Kurang Rp').first().isVisible());
-  await B('Catat').click();await p.waitForTimeout(300);await B('Expenses').click();
+  await B('Catat').click();await p.waitForTimeout(300);await B('Tabel').click();await B('Expenses').click();
   const L=n=>p.getByLabel(n,{exact:true});await L('Item / product').fill('Isi solar uji');await L('Category').selectOption('BBM');await L('Amount').fill('325rb');await B('Simpan').click();await p.waitForTimeout(300);cek('tersimpan',await p.getByText('Tersimpan ✓').isVisible());await t.foto('s-catat');console.log('catat',await luap(p));
   await p.locator('.fin textarea').first().evaluate((e)=>{const s=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;s.call(e,'2026-12-27\tA1\tSolar tempel\tBBM\t250.000\t\t\t\tuji\n27/12/2026\t\tTol\tTOL\t60000\nngawur\t\tx\ty\t1');e.dispatchEvent(new Event('input',{bubbles:true}));});await p.waitForTimeout(300);console.log(await p.getByText('baris masuk ke').textContent());
   cek('baris baru kosong lagi',await L('Amount').inputValue()==='');
