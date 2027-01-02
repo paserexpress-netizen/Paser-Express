@@ -1,5 +1,5 @@
 /* node uji-antrean.js : antrean di HP (titipan) yang rusak atau ditolak server tidak boleh menyembunyikan atau menghapus catatan. Semua data karangan. */
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),{spawn}=require('child_process');
+const {chromium}=require('./lengkap.js'),http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),{spawn}=require('child_process');
 const F=path.join(__dirname,'../situs/_server/finance'),T=fs.mkdtempSync(path.join(os.tmpdir(),'antre-')),S=T+'/s.sock';let salah=0,anak,putus=false,R1;const cek=(n,ok,k)=>{if(!ok)salah++;console.log((ok?'ok    ':'SALAH ')+n+(ok?'':' → '+JSON.stringify(k)));},tidur=ms=>new Promise(r=>setTimeout(r,ms));
 const minta=(jalan,isi)=>new Promise((ok,no)=>{const b=isi===undefined?null:JSON.stringify(isi),q=http.request({socketPath:S,path:jalan,method:b===null?'GET':'POST',headers:{'x-pengguna':'paser','x-finance':'1','content-type':'application/json',...(b===null?{}:{'content-length':Buffer.byteLength(b)})}},r=>{let t='';r.on('data',c=>t+=c);r.on('end',()=>ok({k:r.statusCode,j:JSON.parse(t)}));});q.on('error',no);q.end(b);});
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webp':'image/webp','.woff2':'font/woff2','.png':'image/png'};

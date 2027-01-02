@@ -1,5 +1,5 @@
 /* node uji-scan-tiba.js [folder-foto] [resi] : bagian resi = menambah foto setelah Scan resi. Tanpa itu, scan paket tiba. Kamera palsu memperlihatkan enam resi bergantian, layanan.py asli yang mencatat. Semua nama dan nomor karangan. */
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),{spawn,execFileSync}=require('child_process');
+const {chromium}=require('./lengkap.js'),http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),{spawn,execFileSync}=require('child_process');
 const F=path.join(__dirname,'../situs/_server/finance'),foto=process.argv[2],RESI=process.argv[3]==='resi',T=fs.mkdtempSync(path.join(os.tmpdir(),'scan-')),S=T+'/s.sock';
 let salah=0,anak;const cek=(n,ok,k)=>{if(!ok)salah++;console.log((ok?'ok    ':'SALAH ')+n+(ok?'':' → '+JSON.stringify(k)));},tidur=ms=>new Promise(r=>setTimeout(r,ms));
 const minta=(jalan,isi,h={})=>new Promise((ok,no)=>{const b=isi===undefined?null:JSON.stringify(isi),q=http.request({socketPath:S,path:jalan,method:b===null?'GET':'POST',headers:{'content-type':'application/json',...(b===null?{}:{'content-length':Buffer.byteLength(b)}),...h}},r=>{let t='';r.on('data',c=>t+=c);r.on('end',()=>ok({k:r.statusCode,h:r.headers,j:(()=>{try{return JSON.parse(t);}catch(e){return null;}})()}));});q.on('error',no);q.end(b);});

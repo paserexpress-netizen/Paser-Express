@@ -1,5 +1,5 @@
 /* node uji-finance.js [folder-foto] : Finance di server sendiri, memakai layanan.py asli, dua perangkat, dan sambungan yang putus */
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),{spawn,execFileSync}=require('child_process');
+const {chromium}=require('./lengkap.js'),http=require('http'),fs=require('fs'),os=require('os'),path=require('path'),{spawn,execFileSync}=require('child_process');
 const D=path.join(__dirname,'../situs'),F=path.join(D,'_server/finance'),foto=process.argv[2],T=fs.mkdtempSync(path.join(os.tmpdir(),'fin-')),S=T+'/s.sock',csp=fs.readFileSync(path.join(__dirname,'../hosting/keamanan-nginx.txt'),'utf8').match(/Content-Security-Policy "([^"]+)"/)[1];
 let n=0,salah=0,anak,putus=false;const cek=(a,ok,k)=>{n++;if(!ok)salah++;console.log((ok?'ok    ':'SALAH ')+a+(ok?'':' → '+JSON.stringify(k)));};
 const tidur=ms=>new Promise(r=>setTimeout(r,ms)),nyala=async()=>{anak=spawn('python3',[F+'/layanan.py',T,S],{stdio:['ignore','inherit','inherit']});for(let i=0;i<50&&!fs.existsSync(S);i++)await tidur(60);},mati=async()=>{anak.kill();await tidur(150);try{fs.unlinkSync(S);}catch(e){}};

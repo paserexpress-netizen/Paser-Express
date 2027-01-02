@@ -1,6 +1,6 @@
 /* node uji-finance-laporan.js [folder-foto] : laba rugi, arus kas, neraca, perubahan modal, penjualan, dan customer.
    Angka harapannya dihitung tangan dari data karangan di bawah, bukan dari aplikasi. */
-const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),F=path.join(__dirname,'../situs/_server/finance/halaman'),foto=process.argv[2];
+const {chromium}=require('./lengkap.js'),http=require('http'),fs=require('fs'),path=require('path'),F=path.join(__dirname,'../situs/_server/finance/halaman'),foto=process.argv[2];
 let salah=0,v=0;const G={},cek=(n,ok,k)=>{if(!ok)salah++;console.log((ok?'ok    ':'SALAH ')+n+(ok?'':' → '+JSON.stringify(k)));};
 const M={'.html':'text/html; charset=utf-8','.js':'text/javascript','.webp':'image/webp','.woff2':'font/woff2','.png':'image/png'},gabung=(a,b)=>{const o={...a};for(const k in b)o[k]=b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&o[k]&&typeof o[k]==='object'?gabung(o[k],b[k]):b[k];return o;};
 const tulis=(jalur,isi)=>{G[jalur]={jalur,isi:gabung(G[jalur]?G[jalur].isi:{},isi),v:++v};return G[jalur];};

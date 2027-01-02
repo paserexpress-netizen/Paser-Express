@@ -27,8 +27,17 @@ body{margin:0}
 .fin .kotak:focus-within{box-shadow:inset 0 0 0 2.5px #0B2A5B}
 .fin .kotak :focus-visible{outline:none}
 .fin .isi{max-width:1160px;margin:0 auto;padding:16px 16px 28px;display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-.fin .cari-paket .atas{order:-2;grid-column:1/-1}
-.fin .cari-paket[data-cari=ya] .kol:last-child{order:-1}
+.fin .cari-paket .atas{order:-3;grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.fin .cari-paket[data-cari=ya] .kanan{order:-1}
+@container (max-width:819.98px){
+.fin .cari-paket[data-rapi=ya] .kol{display:contents}
+.fin .cari-paket[data-rapi=ya] .atas{order:-5}
+.fin .cari-paket[data-rapi=ya] .status{order:-4}
+.fin .cari-paket[data-rapi=ya] .tugas{order:-3}
+.fin .cari-paket[data-rapi=ya] [data-tutup=ya],.fin .cari-paket[data-rapi=ya][data-cari=ya] .kiri>*{display:none}
+}
+.fin .cari-paket .status{display:flex;flex-wrap:wrap;gap:8px}
+.fin .cari-paket[data-rapi=ya] .status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .fin .kol{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .fin .penuh{grid-column:1/-1}
 .fin .menu{order:2;border-top:1px solid #D3DFF2}
@@ -50,6 +59,7 @@ body{margin:0}
 @container (max-width:359px){.fin .lk .lalu{display:none}}
 .fin .tabel th:first-child{padding-left:0;text-align:left;font-weight:700}
 @container (min-width:820px){
+.fin .cari-paket .sempit{display:none!important}
 .fin .isi{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:24px 28px 40px}
 .fin .kol{gap:18px}
 .fin .menu{order:0;border-top:0;border-bottom:1px solid #D3DFF2;height:60px!important;justify-content:center;gap:8px}
@@ -90,7 +100,7 @@ body{overscroll-behavior:none;background:#0B2A5B;font-family:Montserrat,system-u
 .bilah #siapa{min-width:0;overflow:hidden;text-overflow:ellipsis;color:#C6D5F0;font-weight:700}
 .bilah>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
 </style>
-<script defer src="app.js?v=2ad5601fb0"></script>
+<script defer src="app.js?v=3f0003fc20"></script>
 </head>
 <body>
 <div class="bilah"><span>Admin <span id="siapa"></span></span><div><button type="button" id="keluar">Keluar</button><button type="button" aria-label="Suara" aria-pressed="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z"/><path class="gel" d=""/></svg></button></div></div>
